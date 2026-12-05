@@ -9,6 +9,12 @@ vigente: V4.9.5, revisión documental 9 del 25/11/2026; la PARTE XVIII tiene el 
 en el código sin tenerlo a la mano. Si algo aquí contradice una petición de Ian en la
 conversación, manda lo que Ian diga y luego se actualiza este archivo.
 
+## Leer primero: seguimiento
+
+**Antes de cualquier pedido, leer `docs/SEGUIMIENTO.md`.** Resume lo hecho, lo decidido, lo que
+falta en orden, las reglas que más se olvidan y las lecciones aprendidas, para no depender de
+conversaciones anteriores. Se actualiza al cerrar cada entrega.
+
 ## Metodología: Digital Development Handbook
 
 Desde V4.10.3, el proyecto adopta el **Digital Development Handbook**, y el portafolio completo es su
@@ -67,8 +73,8 @@ acciones ficticias del negocio.
 - Versión `V4.x.#` según la demo que originó el cambio, no según los archivos tocados.
 - Mensajes de commit sin acentos ni guion largo, empezando por la versión
   (`V4.3: ...`). Commits pequeños; formato, herramientas y código del sitio van separados.
-- Cada entrega actualiza `package.json` (versión), `CHANGELOG.md`, `docs/ESTADO_V*.md`
-  y `docs/VALIDACION_V*.md`. Separar siempre: implementado, verificado en pruebas,
+- Cada entrega actualiza `package.json` (versión), `CHANGELOG.md`, `docs/ESTADO_V*.md`,
+  `docs/VALIDACION_V*.md` y `docs/SEGUIMIENTO.md`. Separar siempre: implementado, verificado en pruebas,
   desplegado en producción.
 - Flujo: rama → pull request → vista previa de Vercel revisada por Ian en su teléfono →
   merge a `main` → producción.
@@ -143,8 +149,8 @@ flotante, reservas, perfil de ejemplo, mapa y QR. Entregada en V4.10.6 con su fi
 mayúsculas ni numeración decorativa, aviso de privacidad de ejemplo, «Cotiza un sitio como este»
 (`patio-12`), colores y tipografías como variables, fotos en el tamaño justo y movimiento «servir la
 mesa». Su estado y su contador llegan con su ruta (`RestauranteRuta.jsx`), no con el paquete común.
-Pruebas de navegador en `npm run test:browser:restaurante` (y `:v423`, `:v424`, `:v425`). Pendiente
-del visto bueno de Ian en la vista previa.
+Pruebas de navegador en `npm run test:browser:restaurante` (y `:v423`, `:v424`, `:v425`). Ian la
+integró (pull request #93).
 
 ## Estado de Café
 

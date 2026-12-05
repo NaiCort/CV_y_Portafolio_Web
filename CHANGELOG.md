@@ -1,3 +1,9 @@
+# V4.10.8 · 5 de diciembre de 2026 · Documento de seguimiento
+
+- `docs/SEGUIMIENTO.md`: lo hecho, lo decidido, lo que falta en orden, las reglas que más se olvidan y las lecciones aprendidas, a partir del documento de seguimiento de Ian. `CLAUDE.md` manda leerlo antes de cualquier pedido, y cada entrega lo actualiza.
+- `CLAUDE.md` y `ESTADO_V4.10.7.md` registran que Patio 12 y V4.10.7 ya están integrados.
+- Ladera pasa a V4.10.9.
+
 # V4.10.7 · 28 de noviembre de 2026 · Un solo handbook
 
 - **Decisión de Ian (28/11/2026, DEC-033):** el handbook es uno solo, `NaiCort/Digital-Development-Handbook`. La edición Claude se integra en él y deja de usarse; DEC-017 queda sustituida.
