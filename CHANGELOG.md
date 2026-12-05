@@ -3,6 +3,7 @@
 - `docs/SEGUIMIENTO.md`: lo hecho, lo decidido, lo que falta en orden, las reglas que más se olvidan y las lecciones aprendidas, a partir del documento de seguimiento de Ian. `CLAUDE.md` manda leerlo antes de cualquier pedido, y cada entrega lo actualiza.
 - `CLAUDE.md` y `ESTADO_V4.10.7.md` registran que Patio 12 y V4.10.7 ya están integrados.
 - Ladera pasa a V4.10.9.
+- **Seguridad:** `react-router-dom` y `react-router` pasan de 7.18.2 a 7.18.7. Las vulnerabilidades publicadas sobre 7.18.4 y versiones anteriores (una alta) hacían fallar la auditoría de dependencias de CI.
 
 # V4.10.7 · 28 de noviembre de 2026 · Un solo handbook
 

@@ -26,6 +26,8 @@
   - el documento conserva sus secciones;
   - el documento dice la versión de `package.json`, así que una entrega que suba la versión sin actualizarlo hace fallar las pruebas.
 
+- **Dependencias:** CI falló en `npm audit --omit=dev --audit-level=high` por vulnerabilidades nuevas en `react-router` (7.18.4 y anteriores; una alta). `react-router-dom` y `react-router` pasan de 7.18.2 a 7.18.7, dentro de la misma versión mayor. La auditoría de producción queda sin vulnerabilidades.
+
 ## Implementado, verificado y desplegado
 
 - Implementado y verificado en pruebas: sí (ver [VALIDACION_V4.10.8.md](VALIDACION_V4.10.8.md)).
