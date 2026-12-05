@@ -1,0 +1,183 @@
+# Seguimiento del proyecto
+
+Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
+
+**Estado:** sitio en la versión 4.10.8 (`main` en 4.10.7 hasta integrar esta) · Digital Development Handbook 1.3.0.
+
+**Orden de autoridad:**
+1. Lo que diga Ian en la conversación.
+2. `CLAUDE.md`.
+3. Los documentos de `docs/` (este, el plan y las decisiones).
+4. El handbook.
+
+## 1. Cómo se trabaja con Claude
+
+Plantilla que Ian puede pegar al abrir una conversación nueva:
+
+```text
+Trabajamos en el proyecto CV_y_Portafolio_Web (repositorio NaiCort/CV_y_Portafolio_Web).
+Lee CLAUDE.md, docs/SEGUIMIENTO.md, docs/PLAN_V4.8.md, docs/DECISIONES.md y el
+ESTADO_V4.10.* más reciente antes de empezar.
+Modo de este pedido: [investigar | proponer | implementar | revisar].
+Pedido: [lo que quiero].
+Al terminar, dime lo hecho, lo pendiente y lo que no se comprobó.
+```
+
+- **Modos:** investigar y revisar no cambian nada; proponer da opciones sin tocar código; implementar cambia, prueba y sube a la rama.
+- **«Responde sin realizar cambios»:** solo respuesta.
+- **«Continúa con la siguiente entrega del plan»:** se toma la sección 7.
+- **Conversaciones separadas:** la del CV y Portafolio es solo para este proyecto. El handbook (`NaiCort/Digital-Development-Handbook`) se trabaja en otra conversación.
+- **Cómo informa Claude:** en español y en lenguaje sencillo, lo hecho, lo pendiente y lo no comprobado.
+
+## 2. Qué es el proyecto
+
+El sitio personal de Ian tiene tres partes:
+- el CV web en la portada;
+- siete demos interactivas de sitios para negocios ficticios, una por giro;
+- un cotizador para pedir un sitio.
+
+Las demos simulan funciones reales (citas, pedidos, reservas, expedientes) sin servidor ni pagos.
+
+| Elemento | Dónde |
+| --- | --- |
+| Sitio publicado | https://cv-y-portafolio-web.vercel.app (multiples-demos.vercel.app redirige) |
+| Repositorio | `NaiCort/CV_y_Portafolio_Web` (antes `Multiples_Demos`) |
+| Rama de trabajo de Claude | La que indique la sesión; se reinicia desde `main` cuando su pull request ya se integró |
+| Handbook | `NaiCort/Digital-Development-Handbook` 1.3.0; este portafolio es su demo piloto (`examples/cv-y-portafolio-web/`) |
+| Repositorio obsoleto | `NaiCort/Digital-Development-Handbook-Claude` (1.1.0), ya integrado; Ian decide archivarlo o borrarlo |
+| Planificación maestra | Documento Maestro (fuera del repositorio), V4.9.5; `CLAUDE.md` lo resume |
+
+## 3. Reglas que más se olvidan
+
+Las completas están en `CLAUDE.md`.
+- **Flujo:**
+  1. rama;
+  2. pull request, que abre Ian (Claude no crea pull requests si no se lo piden);
+  3. vista previa de Vercel, que Ian revisa en su teléfono Android (Chrome o Edge) y en Edge en su PC;
+  4. Ian integra.
+
+  La consola del sitio publicado se revisa en InPrivate. Safari, Firefox e iOS no son pendientes.
+- **Numeración:** cada entrega toma el siguiente número consecutivo (DEC-019). Actualiza la versión, `CHANGELOG.md`, `ESTADO_V*.md`, `VALIDACION_V*.md` (con la tabla de puertas G0 a G7) y este documento.
+- **Commits:** en inglés, sin acentos ni guion largo, empezando por la versión (`V4.10.9: ...`). Sin identificadores de modelo y sin force push.
+- **Comprobaciones:** cada una con su propio código de salida, sin ocultarlo con tuberías:
+  - `npm run lint`, `npm run format:check`, `npm test`, `npm run build` y `npm run audit:presupuesto`;
+  - al cerrar una versión, las suites de navegador y las auditorías `audit:cwv` y `audit:encimados`, una vez por tema o variante (`DEMO_STORAGE=clave=valor`).
+- **Privacidad:**
+  - el correo de la cuenta de Ian nunca se envía a servicios externos;
+  - el correo de negocio público es el que ya está en el sitio;
+  - nunca se piden secretos por chat;
+  - no se toca el repositorio rincon-de-imagenes.
+- **Política de contenido:** aplicada desde V4.10.4. Para cambiarla, primero «solo en reporte» y probar con `CSP_ESTRICTA=1`.
+
+## 4. Lo construido
+
+| Etapa | Qué quedó |
+| --- | --- |
+| V4.2 a V4.7 | Las siete demos: Psicólogo, Patio 12 (restaurante), Ladera (café), Brío (gimnasio), Rosales y Vértice (taller), Cotejo (despacho contable) y Revista (Rubor, Prisma y Umbral) |
+| V4.8 | CV web en la portada (dirección «Brasa»), prerenderizado al compilar |
+| V4.9 | Cotizador en `/cotizador`: catálogo, cálculo con IVA, envío por WhatsApp o correo sin servidor |
+| V4.10.1 y V4.10.2 | Investigación de diseño, y Psicólogo como landing de una página con tres temas |
+| V4.10.3 | Adopción del handbook: encabezados de seguridad, `/privacidad`, presupuesto de rendimiento en CI y documentos de operación |
+| V4.10.4 | Política de contenido completa aplicada |
+| V4.10.5 | Psicólogo: velo y vuelta arriba al cambiar de tema, «Respira conmigo», animaciones, mapa sin advertencias, portada de Neblina a tiempo |
+| V4.10.6 | Patio 12 con la lista fija; carga más ligera para todas las demos; mapa base compartido |
+| V4.10.7 | Un solo handbook (DEC-033) |
+| V4.10.8 | Este documento de seguimiento en el repositorio |
+
+| Parte | Estado |
+| --- | --- |
+| CV y cotizador | Cerrados; el cotizador recibe su ajuste final en V4.11 |
+| Psicólogo | Entregado en V4.10, integrado |
+| Patio 12 | Entregado en V4.10.6, integrado (pull request #93) |
+| Ladera | Pendiente: siguiente entrega, V4.10.9 |
+| Brío | Pendiente |
+| Rosales y Vértice | Pendiente, con extras (sección 7) |
+| Cotejo | Pendiente, con un extra (sección 7) |
+| Revista | Cerrada en V4.7.21; falta decidir si lleva «Cotiza un sitio como este» |
+
+## 5. Decisiones que más importan
+
+Todas, con fecha y fuente, en `DECISIONES.md`.
+- **DEC-005:** sin aclaraciones repetidas, conservando los avisos de simulación necesarios.
+- **DEC-009:** el portafolio se queda en Vercel, y pasa a Vercel Pro antes de recibir solicitudes reales.
+- **DEC-019:** numeración consecutiva.
+- **DEC-021:** carga más ligera en cada demo.
+- **DEC-022 y DEC-023:** prueba automática de la vista previa y Dependabot, descartadas por ahora.
+- **DEC-024:** domicilio y revisión legal del aviso, al final de todo.
+- **DEC-025:** velo y vuelta arriba al cambiar de tema cuando cambia la estructura (Psicólogo y Taller; Brío no).
+- **DEC-027:** más y mejores animaciones en cada demo, con Psicólogo y Patio 12 como modelo.
+- **DEC-028:** mapas con el estilo corregido y el motor base compartido.
+- **DEC-029 a DEC-032, para V4.11:**
+  - el hospedaje de los clientes, explicado para ellos;
+  - el dominio siempre es del cliente;
+  - plan de mantenimiento web y correo como opciones;
+  - un desplegable en lenguaje sencillo en cada opción de «Ajuste».
+- **DEC-033:** el handbook es uno solo.
+
+## 6. Lista fija de cada entrega de V4.10
+
+Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
+1. ficha de identidad;
+2. aviso de privacidad de ejemplo, si pide datos;
+3. «Cotiza un sitio como este», con pruebas del contacto real y del enlace;
+4. tipografías de respaldo medidas;
+5. mapa base compartido, si tiene mapa;
+6. colores, espacios y radios como variables, comprobados con capturas píxel por píxel;
+7. metadatos propios por ruta;
+8. sin aclaraciones repetidas ni exceso de patrones vigilados;
+9. su matriz de trazabilidad y la tabla G0 a G7;
+10. más y mejores animaciones, con su versión reducida;
+11. transición con vuelta arriba, si sus temas cambian la estructura;
+12. medir carga y textos encimados en cada tema;
+13. fotos al tamaño justo, y precarga solo donde ayude.
+
+## 7. Lo que falta, en orden
+
+1. **Ian:**
+   - integrar V4.10.8;
+   - archivar o borrar `Digital-Development-Handbook-Claude`.
+2. **Ladera (V4.10.9):** la lista fija completa.
+3. **Brío:** la lista fija, y pasar su mapa al motor compartido.
+4. **Taller:**
+   - la lista fija;
+   - portada de 2.77 s a 2.5 s o menos;
+   - transición al cambiar entre Rosales y Vértice;
+   - mapa compartido.
+5. **Cotejo:** la lista fija, y un fondo de cuadrícula tipo hoja de Excel (idea de Ian).
+6. **Revista:** decidir si lleva el enlace al cotizador.
+7. **V4.11, cotizador final:**
+   - un desplegable explicativo por opción, con una maqueta antes para que Ian apruebe el tono;
+   - la pregunta de hospedaje;
+   - el dominio del cliente;
+   - el plan de mantenimiento y el correo;
+   - los precios vigentes, confirmados.
+8. **Después de V4.11:** versión en inglés, LinkedIn y `npm audit`.
+9. **Al final de todo:**
+   - domicilio y revisión legal del aviso de privacidad;
+   - Vercel Pro antes de recibir solicitudes reales.
+
+## 8. Datos técnicos útiles
+
+- **Herramientas:**
+  - React 19, Vite 8 (Rolldown), Vitest con jsdom, Playwright con Chromium, framer-motion y MapLibre con OpenFreeMap;
+  - las pruebas de navegador usan `scripts/restaurant-browser.mjs`, con axe y la revisión de desbordes.
+- **Portada:**
+  - se prerenderiza con `scripts/prerender.mjs`; las demás rutas usan `dist/app.html`;
+  - el CV se carga aparte: la portada enlaza su CSS y precarga su código (según el manifiesto, que se borra);
+  - la precarga de la foto del CV va primero en la cabecera.
+- **Cargas y precargas:** las cargas perezosas están en `src/rutasDemo.js`. La foto principal se precarga por ruta exacta: Neblina de Psicólogo, e Inicio y Conócenos de Patio 12.
+- **Mapas:** `src/lib/mapaBase.js` (base compartida) y `src/lib/estiloMapa.js` (corrección del estilo).
+- **Patio 12:**
+  - su estado y su contador llegan con su ruta (`RestauranteRuta.jsx`);
+  - las fotos tienen versión de 480 px (`data/fotos.js`).
+- **Auditoría de accesibilidad:** espera solo las animaciones de elementos con nombre. Esperar todas las de la página no termina en Ladera, Cotejo y Revista.
+
+## 9. Lecciones que no hay que repetir
+
+- **Medir cada tema o variante**, no solo la de entrada.
+- **Al quitar algo de una portada, volver a medir:** el elemento principal puede cambiar.
+- **No fundir al cargar lo que puede ser el elemento principal;** las fotos hacen su gesto sin cambiar de opacidad.
+- **Precargar la foto principal solo donde es lo que más tarda,** y leerla del mismo lugar que la página. La precarga de la foto va antes que las demás.
+- **axe mide el contraste con la opacidad del momento:** auditar cuando terminen las animaciones de los elementos animados.
+- **Revisar el código de salida de cada comando.**
+- **Las páginas perezosas se dibujan después del evento `load`:** en los scripts, esperar al elemento antes de contarlo.

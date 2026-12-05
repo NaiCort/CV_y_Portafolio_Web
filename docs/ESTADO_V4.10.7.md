@@ -23,7 +23,7 @@ Los documentos de versiones anteriores (`ESTADO_V*.md`, `VALIDACION_V*.md` y el 
 ## Implementado, verificado y desplegado
 
 - Implementado y verificado en pruebas: sí (ver [VALIDACION_V4.10.7.md](VALIDACION_V4.10.7.md)).
-- Desplegado en producción: no; espera la revisión de Ian.
+- Desplegado en producción: sí. Ian lo integró en `main` (pull request #94).
 
 ## Pendiente
 
