@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { suite, audit, bounds, button, dialog } from "./restaurant-browser.mjs"
+import { suite, audit, bounds, button, dialog, abrirTemas } from "./restaurant-browser.mjs"
 
 const guardado = (page, clave) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), clave)
 const go = async (page, base, path) => {
@@ -138,11 +138,15 @@ await suite("gimnasio", async ({ run, base }) => {
         // Coaches: evaluación gratuita y paquete al carrito.
         await navegar(page, "Coaches")
         await button(page, "Evaluación con Rafa").click()
-        await dialog(page).locator('input[name="eva-dia"]').nth(1).check({ force: true })
-        await dialog(page)
-          .locator('input[name="eva-hora"]:not([disabled])')
-          .first()
-          .check({ force: true })
+        // El primer día (desde el segundo) con alguna hora libre: según la fecha, un día puede
+        // no tener ninguna (el 8/12/2026 Rafa no tenía; V4.12.1).
+        const libres = dialog(page).locator('input[name="eva-hora"]:not([disabled])')
+        const diasEva = dialog(page).locator('input[name="eva-dia"]')
+        for (let i = 1; i < (await diasEva.count()); i++) {
+          await diasEva.nth(i).check({ force: true })
+          if (await libres.count()) break
+        }
+        await libres.first().check({ force: true })
         await dialog(page).locator("#b-eva-nombre").fill("Luis")
         await button(dialog(page), "Agendar evaluación").click()
         await dialog(page).locator(".b-reserva-hecha").waitFor()
@@ -169,6 +173,7 @@ await suite("gimnasio", async ({ run, base }) => {
         assert.equal(tienda.pedidos[0].lineas.length, 2, "Paquete y proteína en el pedido")
 
         // Tema Distrito y aviso de privacidad: borrar todo.
+        await abrirTemas(page)
         await button(page, "Tema Distrito").click()
         // La franja clara de planes no debe mover el contenido ni desbordar (error del 16/11).
         for (const ruta of ["/gimnasio/planes", "/gimnasio"]) {
@@ -191,6 +196,7 @@ await suite("gimnasio", async ({ run, base }) => {
               ),
             ])
           const distrito = await medir()
+          await abrirTemas(page)
           await button(page, "Tema Cobalto").click()
           // La franja nunca queda transparente: si no, en plena animación se ve la página oscura
           // detrás, con el título en blanco (error del 16/11 de Distrito a Cobalto).
@@ -200,6 +206,7 @@ await suite("gimnasio", async ({ run, base }) => {
             `Franja de planes con fondo propio en Cobalto (${ruta})`,
           )
           assert.deepEqual(await medir(), distrito, `Mismo tamaño en los dos temas (${ruta})`)
+          await abrirTemas(page)
           await button(page, "Tema Distrito").click()
         }
         await go(page, base, "/gimnasio/carrito")

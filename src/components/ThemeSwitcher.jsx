@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
+import BotonPliegue from "./PliegueTema"
+import usePliegueTema from "../hooks/usePliegueTema"
 
 // Selector flotante de temas. `themes` es una lista de { id, nombre, color }.
 export default function ThemeSwitcher({ themes, activeTheme, onThemeChange }) {
@@ -7,11 +9,13 @@ export default function ThemeSwitcher({ themes, activeTheme, onThemeChange }) {
   const [hovered, setHovered] = useState(null)
   const [focused, setFocused] = useState(null)
   const reduced = useReducedMotion()
+  const pliegue = usePliegueTema()
   const expanded = !!hovered || !!focused
   const label = THEMES[focused || hovered || activeTheme]?.label || themes[0].nombre
   const selectTheme = (theme) => {
     setHovered(null)
     setFocused(null)
+    pliegue.cerrar()
     onThemeChange(theme)
   }
   return (
@@ -36,12 +40,14 @@ export default function ThemeSwitcher({ themes, activeTheme, onThemeChange }) {
         className="demo-theme-switcher fixed right-3 sm:right-6 z-[80] flex flex-col items-end gap-1"
         role="group"
         aria-label="Estilo visual de la demo"
+        {...pliegue.raizProps}
       >
         <span aria-live="polite" className="text-white text-xs bg-[#111318] px-3 py-1 rounded-full">
           {label}
         </span>
         <div
-          className="flex items-center bg-[#111318]/90 rounded-full p-1"
+          {...pliegue.opcionesProps}
+          className={`${pliegue.opcionesProps.className} flex items-center bg-[#111318]/90 rounded-full p-1`}
           onPointerLeave={() => setHovered(null)}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null)
@@ -72,6 +78,12 @@ export default function ThemeSwitcher({ themes, activeTheme, onThemeChange }) {
             </button>
           ))}
         </div>
+        <BotonPliegue
+          {...pliegue.botonProps}
+          etiqueta="Cambiar estilo"
+          nombre={THEMES[activeTheme]?.label}
+          color={THEMES[activeTheme]?.color}
+        />
       </div>
     </>
   )

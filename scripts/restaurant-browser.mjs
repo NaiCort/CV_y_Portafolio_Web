@@ -50,6 +50,12 @@ export async function audit(page) {
   )
   assert.deepEqual(violations, [], "Accesibilidad automatizada")
 }
+// V4.12.1: en el teléfono el selector de tema está plegado; se despliega antes de elegir uno.
+export async function abrirTemas(page) {
+  const pliegue = page.locator(".demo-tema-pliegue")
+  if ((await pliegue.isVisible()) && (await pliegue.getAttribute("aria-expanded")) === "false")
+    await pliegue.click()
+}
 export async function bounds(page) {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth + 1, null, {

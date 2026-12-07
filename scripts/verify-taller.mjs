@@ -1,5 +1,13 @@
 import assert from "node:assert/strict"
-import { suite, audit as auditar, bounds, button, dialog, close } from "./restaurant-browser.mjs"
+import {
+  suite,
+  audit as auditar,
+  bounds,
+  button,
+  dialog,
+  close,
+  abrirTemas,
+} from "./restaurant-browser.mjs"
 
 // axe mide colores reales: antes se espera a que terminen los fundidos y transiciones.
 const quieto = (page) =>
@@ -21,6 +29,7 @@ const go = async (page, base, path) => {
 const altura = (page) => page.evaluate(() => document.documentElement.scrollHeight)
 // Cambia de taller y espera a que terminen las transiciones de color (200 ms).
 const tema = async (page, nombre) => {
+  await abrirTemas(page)
   await page
     .locator(".t-temas")
     .getByRole("button", { name: new RegExp(`^${nombre}`) })

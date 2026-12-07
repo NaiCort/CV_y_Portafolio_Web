@@ -2923,9 +2923,6 @@ html[data-brio-tema="distrito"] {
     right: 0;
     left: auto;
   }
-  .b-temas-nombre {
-    display: none;
-  }
   .b-clases-cabeza {
     grid-template-columns: 1fr;
     gap: 24px;
