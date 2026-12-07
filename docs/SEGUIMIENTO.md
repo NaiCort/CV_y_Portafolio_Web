@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** `main` tiene V4.12.1 (#97), V4.10.9 (#98), V4.12.3 (#100) y el pull request #99 de Vercel, que duplicó Speed Insights y rompió el presupuesto. V4.12.4 lo corrige, en la rama `claude/speed-insights-v4.12.4`, a la espera de su pull request · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.4 (Speed Insights una sola vez). `main` tiene V4.12.1 (#97), V4.10.9 (#98), V4.12.3 (#100) y el pull request #99 de Vercel, que duplicó Speed Insights y rompió el presupuesto. V4.12.4 lo corrige, en la rama `claude/speed-insights-v4.12.4`, a la espera de su pull request · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -212,3 +212,5 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 - **Un marco que se desliza a lo ancho necesita foco** (`tabIndex={0}`, `role="region"` y nombre) para moverlo con el teclado; axe lo marca a 320 px.
 - **Un sello o una entrada que cambia de opacidad puede fallar el contraste** si axe lo mide a medio camino: que se mueva sin fundirse.
 - **Siluetas que se enciman:** al tocar debe ganar la cara que se ve. Se dibujan al final las más cercanas a la cámara.
+- **Las pruebas también leen los documentos:** `v4108-seguimiento` pide «versión X» en este archivo. Después de tocar documentos, volver a correr `npm test` antes del commit (V4.12.4 llegó al pull request sin hacerlo).
+- **Un pull request que pasa solo puede fallar junto a otro:** el #99 de Vercel pasó sobre el `main` anterior y rompió el presupuesto al integrarse después del #100.
