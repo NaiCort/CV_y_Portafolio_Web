@@ -2,6 +2,7 @@
 // Uso: node scripts/encimados.mjs /ruta1,/ruta2 [selector-excluido]
 // Base: DEMO_BASE_URL (por defecto http://127.0.0.1:4173, la de `vite preview`).
 // DEMO_STORAGE="clave=valor" fija una preferencia antes de cargar, como el tema de una demo (V4.10.5).
+// DEMO_BROWSER_CHANNEL=msedge usa el Edge instalado en lugar del Chromium de Playwright (V4.12.0).
 import { chromium } from "playwright"
 
 const BASE = process.env.DEMO_BASE_URL || "http://127.0.0.1:4173"
@@ -18,7 +19,9 @@ const TAMANOS = [
   [320, 568],
 ]
 
-const browser = await chromium.launch()
+const browser = await chromium.launch(
+  process.env.DEMO_BROWSER_CHANNEL ? { channel: process.env.DEMO_BROWSER_CHANNEL } : {},
+)
 let casos = 0
 for (const [width, height] of TAMANOS)
   for (const ruta of rutas) {
