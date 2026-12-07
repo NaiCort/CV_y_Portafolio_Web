@@ -2,7 +2,7 @@
 
 7 de diciembre de 2026. Pedido de Ian: la entrega de Ladera con la lista fija de V4.10 (`PLAN_V4.8.md`) y las mejoras de la investigación del mismo día («Sí, Ladera»). Rama `claude/ladera-v4.10.9`, que sale de `claude/entrega-comun-v4.12.1`: se integra después de V4.12.1.
 
-**Versión:** el paquete pasa a 4.12.2, porque no puede bajar de 4.12.1; la entrega conserva el nombre V4.10.9 del plan (DEC-039, propuesta para que Ian la confirme).
+**Versión:** el paquete pasa a 4.12.2, porque no puede bajar de 4.12.1; la entrega conserva el nombre V4.10.9 del plan (DEC-039, aprobada por Ian el mismo día).
 
 ## Construido
 
@@ -81,7 +81,6 @@
 
 - **Ian:**
   - integrar V4.12.1 y luego abrir el pull request de `claude/ladera-v4.10.9`;
-  - confirmar DEC-039;
   - decidir el sonido opcional y la bolsa en Blender.
 - **Sin comprobar:**
   - **Pantalla encendida en un teléfono real:** probada con la API simulada. Chrome en Android la ofrece; Safari en iOS, desde la versión 16.4.

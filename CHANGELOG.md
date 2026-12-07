@@ -1,6 +1,6 @@
 # V4.10.9 · versión 4.12.2 · 7 de diciembre de 2026 · Ladera, café de especialidad
 
-- **Pedido de Ian (7/12/2026):** la entrega de Ladera con la lista fija de V4.10 y las mejoras de la investigación del mismo día («Sí, Ladera»). Rama `claude/ladera-v4.10.9`, desde la de V4.12.1. El paquete pasa a 4.12.2 porque la versión no puede bajar (DEC-039, propuesta).
+- **Pedido de Ian (7/12/2026):** la entrega de Ladera con la lista fija de V4.10 y las mejoras de la investigación del mismo día («Sí, Ladera»). Rama `claude/ladera-v4.10.9`, desde la de V4.12.1. El paquete pasa a 4.12.2 porque la versión no puede bajar (DEC-039, aprobada por Ian el 7/12/2026).
 - **Nuevo en Ladera:**
   - **lo de hoy en la barra:** la etiqueta de la foto de Inicio abre una ficha corta del lote del día y lleva a pedirlo en V60 con ese lote;
   - **comparar dos lotes** en Origen, con su relieve, sus datos lado a lado y las diferencias dichas en una frase;

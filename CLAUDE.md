@@ -184,7 +184,7 @@ Café (Ladera) cerrado en V4.3.6 con la dirección «Tueste» (ficha v2 en
 cómo llegar. Pruebas de navegador en `npm run test:browser:cafe`. Idea guardada: los
 bloques de color de la maqueta «Fachadas» para una demo futura.
 
-**V4.10.9 (versión 4.12.2, DEC-039 propuesta):** lista fija de V4.10 y mejoras de la
+**V4.10.9 (versión 4.12.2, DEC-039):** lista fija de V4.10 y mejoras de la
 investigación del 7/12/2026: «Lo de hoy en la barra», comparar dos lotes, bolsa para recoger
 (`state/bolsa.js`), pantalla encendida en Prepara (`src/hooks/usePantallaEncendida.js`, reutilizable),
 cata en el calendario, sello del pedido y relieve ligado al desplazamiento sin framer-motion.

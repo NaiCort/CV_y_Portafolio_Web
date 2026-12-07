@@ -119,7 +119,7 @@ Todas, con fecha y fuente, en `DECISIONES.md`.
 - **DEC-033:** el handbook es uno solo.
 - **DEC-034 a DEC-037:** Celosía como excepción al orden; Photo Sphere Viewer y three, cargados solo al abrir el recorrido; render propio y panoramas CC0; función «Recorrido 360°» propuesta para V4.11.
 - **DEC-038:** entrega común V4.12.1 antes de Ladera.
-- **DEC-039 (propuesta):** Ladera se llama V4.10.9, pero el paquete pasa a 4.12.2.
+- **DEC-039:** Ladera se llama V4.10.9, pero el paquete pasa a 4.12.2.
 
 ## 6. Lista fija de cada entrega de V4.10
 
@@ -143,7 +143,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 1. **Ian:**
    - abrir el pull request de V4.12.1 (`claude/entrega-comun-v4.12.1`), revisar la vista previa e integrar; tras publicar, probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn;
    - después, abrir el de Ladera (`claude/ladera-v4.10.9`), que sale de V4.12.1;
-   - decidir DEC-039 (nombre y versión de las entregas de V4.10) y si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender;
+   - decidir si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender;
    - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
 2. **Brío:** la lista fija, y pasar su mapa al motor compartido.
