@@ -8,10 +8,16 @@
 // 4. Desde V4.10.6 el CV se carga aparte (src/rutasDemo.js): la portada precarga su código y enlaza
 //    su CSS, que se lee del manifiesto de la compilación (dist/.vite/manifest.json). El manifiesto
 //    se borra al terminar: no se publica.
+// 5. Desde V4.12.1 (DEC-038) escribe también una copia de app.html por demo, con su título,
+//    descripción e imagen para compartir (dist/compartir/<id>.html, src/data/compartir.js), y
+//    comprueba que vercel.json las sirva en el mismo orden.
 import { build } from "vite"
 import fs from "node:fs/promises"
 import path from "node:path"
+import process from "node:process"
 import { pathToFileURL } from "node:url"
+import { TARJETAS, reglasDeCompartir } from "../src/data/compartir.js"
+import { cabeceraDeTarjeta } from "./compartir.mjs"
 
 const raiz = path.resolve(import.meta.dirname, "..")
 const dist = path.join(raiz, "dist")
@@ -33,8 +39,31 @@ const { render, personaJsonLd, SITIO } = await import(
   pathToFileURL(path.join(temporal, "entry-server.js")).href
 )
 
-const plantilla = await fs.readFile(path.join(dist, "index.html"), "utf8")
+const tarjeta = (id) => TARJETAS.find((t) => t.id === id)
+const vacia = await fs.readFile(path.join(dist, "index.html"), "utf8")
+// Las rutas sin tarjeta propia (privacidad, páginas no encontradas) comparten la del CV.
+const plantilla = cabeceraDeTarjeta(vacia, tarjeta("cv"), SITIO)
 await fs.writeFile(path.join(dist, "app.html"), plantilla)
+
+// Tarjetas al compartir: cada imagen debe existir, y vercel.json debe servir cada copia en su
+// ruta antes de la regla general hacia app.html.
+const vercel = JSON.parse(await fs.readFile(path.join(raiz, "vercel.json"), "utf8"))
+const esperadas = [...reglasDeCompartir(), { source: "/(.+)", destination: "/app.html" }]
+if (JSON.stringify(vercel.rewrites) !== JSON.stringify(esperadas))
+  throw new Error("vercel.json no coincide con src/data/compartir.js (reglasDeCompartir)")
+await fs.mkdir(path.join(dist, "compartir"), { recursive: true })
+for (const t of TARJETAS) {
+  // COMPARTIR_SIN_IMAGENES=1 solo para compilar antes de capturarlas (scripts/compartir-imagenes.mjs).
+  await fs.access(path.join(dist, "compartir", `${t.id}.jpg`)).catch(() => {
+    if (process.env.COMPARTIR_SIN_IMAGENES !== "1")
+      throw new Error(`Falta public/compartir/${t.id}.jpg (npm run compartir:imagenes)`)
+  })
+  if (t.ruta === "/") continue
+  await fs.writeFile(
+    path.join(dist, "compartir", `${t.id}.html`),
+    cabeceraDeTarjeta(vacia, t, SITIO),
+  )
+}
 
 // Código y CSS del CV, con los trozos que importa (sin la entrada, que ya enlaza el HTML).
 const manifiesto = JSON.parse(await fs.readFile(path.join(dist, ".vite", "manifest.json"), "utf8"))
@@ -52,8 +81,6 @@ if (!cv.js.size || !cv.css.size) throw new Error("El manifiesto no tiene el cód
 const cabeza = [
   `<link rel="canonical" href="${SITIO}/" />`,
   `<meta property="og:url" content="${SITIO}/" />`,
-  `<meta property="og:image" content="${SITIO}/cv/ian-1024.webp" />`,
-  `<meta property="og:image:alt" content="Retrato de Ian Habid Aldana Martínez" />`,
   `<script type="application/ld+json">${JSON.stringify(personaJsonLd()).replace(/</g, "\\u003c")}</script>`,
   ...[...cv.css].map((hoja) => `<link rel="stylesheet" crossorigin href="/${hoja}" />`),
   ...[...cv.js]
@@ -79,4 +106,6 @@ if (!html.includes("Ian Habid Aldana Martínez</h1>"))
 await fs.writeFile(path.join(dist, "index.html"), html)
 await fs.rm(temporal, { recursive: true, force: true })
 await fs.rm(path.join(dist, ".vite"), { recursive: true, force: true })
-console.log("Portada prerenderizada en dist/index.html (las demás rutas usan dist/app.html).")
+console.log(
+  `Portada prerenderizada en dist/index.html; ${TARJETAS.length - 1} tarjetas para compartir en dist/compartir/ (las demás rutas usan dist/app.html).`,
+)

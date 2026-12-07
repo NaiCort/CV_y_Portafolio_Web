@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { suite, audit as auditar, bounds, button } from "./restaurant-browser.mjs"
+import { TARJETAS } from "../src/data/compartir.js"
 
 // CV web y portafolio (V4.8) y cotizador (V4.9).
 const audit = async (page) => {
@@ -35,6 +36,19 @@ await suite("cv", async ({ run, base }) => {
         assert(portada.includes('rel="canonical"'), "URL canónica")
         const demo = await (await page.request.get(`${base}/cafe`)).text()
         assert(demo.includes('<div id="root"></div>'), "Las demos llegan vacías")
+        if (width === 1440)
+          // V4.12.1: cada entrada llega con su tarjeta al compartir (también en sus rutas internas),
+          // y su imagen se sirve como JPEG.
+          for (const t of TARJETAS) {
+            const rutas = t.subrutas ? [t.ruta, `${t.ruta}/una-ruta-interna`] : [t.ruta]
+            for (const ruta of rutas) {
+              const html = await (await page.request.get(`${base}${ruta}`)).text()
+              assert(html.includes(`<title>${t.titulo}</title>`), `Título al compartir en ${ruta}`)
+              assert(html.includes(`/compartir/${t.id}.jpg"`), `Imagen al compartir en ${ruta}`)
+            }
+            const imagen = await page.request.get(`${base}/compartir/${t.id}.jpg`)
+            assert.equal(imagen.headers()["content-type"], "image/jpeg", `${t.id}.jpg`)
+          }
         await go(page, base, "/")
         assert.equal(await page.locator("h1").count(), 1)
         assert.equal(await page.title(), "Ian Habid Aldana Martínez · CV y portafolio")
