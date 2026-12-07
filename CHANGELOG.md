@@ -1,3 +1,13 @@
+# V4.12.4 · 7 de diciembre de 2026 · Speed Insights una sola vez
+
+- **Revisión pedida por Ian (7/12/2026)** después de integrar V4.12.1 (#97), V4.10.9 (#98) y V4.12.3 (#100). Después de #100 entró el pull request #99, que abrió el propio Vercel al activar Speed Insights: agregaba `<SpeedInsights />` en `src/App.jsx`.
+- **El problema:** juntos, los dos cambios cargaban Speed Insights dos veces.
+  - El componente entraba en el código inicial de todas las rutas, y el presupuesto falló en `main`: 94.1 KB de 94 en la portada y 86.3 de 86 en las demás. El pull request #99 había pasado su revisión porque se probó sobre el `main` anterior, con React 19.2.7.
+  - Se registraba antes que la carga de `main.jsx`, así que el filtro que quita «?» y «#» de la dirección no se aplicaba, contra lo que dice `/privacidad`.
+- **La corrección:** se quita el componente de `App.jsx`; queda solo la carga diferida de V4.12.3. El presupuesto vuelve a 93.3 y 85.5 KB.
+- **Prueba nueva:** `tests/v4124-speed-insights.test.js` falla si otro archivo de `src/` importa Speed Insights, o si `main.jsx` deja de cargarlo de forma diferida, tras la bandera de Vercel y sin parámetros.
+- Speed Insights ya está activado: `/_vercel/speed-insights/script.js` responde en el sitio publicado.
+
 # V4.12.3 · 7 de diciembre de 2026 · React 19.3 y Vercel Speed Insights
 
 - **Pedido de Ian (7/12/2026):** instalar las herramientas que la investigación del mismo día dio por necesarias. Para el sitio eligió React 19.3 y Vercel Speed Insights (DEC-040). Rama `claude/herramientas-v4.12.3`, desde la de Ladera.

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from "react"
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
 import { MotionConfig } from "framer-motion"
-import { SpeedInsights } from "@vercel/speed-insights/react"
 import NotFound from "./pages/NotFound"
 import RouteErrorBoundary from "./components/shared/RouteErrorBoundary"
 import VolverCotizador from "./components/shared/VolverCotizador"
@@ -58,7 +57,6 @@ export default function App() {
             </Routes>
           </Suspense>
         </RouteErrorBoundary>
-        <SpeedInsights />
       </MotionConfig>
     </BrowserRouter>
   )

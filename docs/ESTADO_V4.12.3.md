@@ -23,7 +23,7 @@ Corrió fuera del repositorio (con `npx`, sin dependencia nueva) sobre la vista 
 ## Implementado, verificado y desplegado
 
 - Implementado y verificado en pruebas: sí (ver [VALIDACION_V4.12.3.md](VALIDACION_V4.12.3.md)).
-- Desplegado en producción: no; espera su pull request, después de los de V4.12.1 y V4.10.9.
+- Desplegado en producción: sí, con el pull request #100. Después entró el #99 de Vercel, que lo duplicó; lo corrige V4.12.4 (`ESTADO_V4.12.4.md`).
 
 ## Pendiente
 
