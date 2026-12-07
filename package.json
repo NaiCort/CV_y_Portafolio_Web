@@ -33,6 +33,7 @@
   "dependencies": {
     "@photo-sphere-viewer/core": "5.15.1",
     "@photo-sphere-viewer/markers-plugin": "5.15.1",
+    "@vercel/speed-insights": "^2.1.1",
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.24.0",
     "maplibre-gl": "6.14.0",
