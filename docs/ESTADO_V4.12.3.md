@@ -5,7 +5,7 @@
 ## Construido
 
 - **React y React DOM 19.3.1** (antes 19.2.7). Sin cambios de código. Abre la puerta a `<ViewTransition>` estable, pensado para la transición entre Rosales y Vértice en Taller; esta entrega no lo usa todavía.
-  - **Costo medido:** unos 8.4 KB más de JavaScript inicial en cada ruta. El presupuesto pasa, pero con 0.7 KB de margen en la portada y 0.5 KB en las demás rutas (`VALIDACION_V4.12.3.md`).
+  - **Costo medido:** unos 8.4 KB más de JavaScript inicial en cada ruta. El presupuesto pasa, pero con 0.7 KB de margen en la portada y 0.5 KB en las demás rutas (`VALIDACION_V4.12.3.md`). Ian decidió dejar 19.3 de todos modos (7/12/2026): lo siguiente que entre al código inicial tendrá que compensarse.
 - **Vercel Speed Insights** (`@vercel/speed-insights` 2.1.1, Apache 2.0):
   - `vite.config.js` define `__SPEED_INSIGHTS__` con `VERCEL === "1"`, y `__SPEED_INSIGHTS_CONFIG__` con la configuración que Vercel pasa al compilar;
   - `src/main.jsx` lo carga después del evento `load`, cuando el navegador está libre (`requestIdleCallback`, cuatro segundos como máximo), en un trozo aparte;
@@ -29,7 +29,6 @@ Corrió fuera del repositorio (con `npx`, sin dependencia nueva) sobre la vista 
 
 - **Ian:**
   - activar Speed Insights en la pestaña Speed Insights del proyecto, en el panel de Vercel. Sin activarlo no se mide nada: la ruta del script no existe (así pasa en la vista previa local) y el sitio no se afecta;
-  - decidir si React 19.3 se queda ya, con el presupuesto casi lleno, o si vuelve a 19.2.7 hasta que Taller use `<ViewTransition>`;
   - abrir los pull requests en orden: V4.12.1, V4.10.9 y V4.12.3.
 - **Sin comprobar:**
   - **el envío real a Vercel:** en local el script no existe (404). En la vista previa del pull request, con Speed Insights activado, la consola no debe mostrar errores de la política y la pestaña de red debe mostrar el envío a `/_vercel/speed-insights/`;

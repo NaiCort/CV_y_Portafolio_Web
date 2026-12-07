@@ -30,7 +30,7 @@ Medido con la misma compilación, cambiando solo React:
 | JavaScript inicial, demás rutas | 77.1 KB | 85.5 KB | 86 KB |
 | CSS inicial | 9.1 y 5.6 KB | 9.1 y 5.6 KB | 12 y 8 KB |
 
-React 19.3.1 suma unos 8.4 KB a cada ruta. El presupuesto pasa, pero quedan 0.7 KB de margen en la portada y 0.5 KB en las demás rutas: casi cualquier cosa que se agregue al código inicial lo hará fallar. Ningún código usa todavía lo nuevo de 19.3 (`<ViewTransition>`). Ian decide si se queda ahora o si se sube cuando Taller lo use.
+React 19.3.1 suma unos 8.4 KB a cada ruta. El presupuesto pasa, pero quedan 0.7 KB de margen en la portada y 0.5 KB en las demás rutas: casi cualquier cosa que se agregue al código inicial lo hará fallar. Ningún código usa todavía lo nuevo de 19.3 (`<ViewTransition>`). Ian decidió dejar 19.3 (7/12/2026).
 
 ## Unlighthouse
 

@@ -1,7 +1,7 @@
 # V4.12.3 · 7 de diciembre de 2026 · React 19.3 y Vercel Speed Insights
 
 - **Pedido de Ian (7/12/2026):** instalar las herramientas que la investigación del mismo día dio por necesarias. Para el sitio eligió React 19.3 y Vercel Speed Insights (DEC-040). Rama `claude/herramientas-v4.12.3`, desde la de Ladera.
-- **React y React DOM** pasan de 19.2.7 a 19.3.1, sin cambios de código: las 478 pruebas y las suites de navegador pasan igual. **Costo:** unos 8.4 KB más de JavaScript inicial en cada ruta (portada 84.9 → 93.3 KB, demás rutas 77.1 → 85.5 KB). El presupuesto pasa con 0.7 y 0.5 KB de margen; Ian decide si se queda (`VALIDACION_V4.12.3.md`).
+- **React y React DOM** pasan de 19.2.7 a 19.3.1, sin cambios de código: las 478 pruebas y las suites de navegador pasan igual. **Costo:** unos 8.4 KB más de JavaScript inicial en cada ruta (portada 84.9 → 93.3 KB, demás rutas 77.1 → 85.5 KB). El presupuesto pasa con 0.7 y 0.5 KB de margen; Ian decidió dejar 19.3 (7/12/2026, DEC-040).
 - **Vercel Speed Insights** (`@vercel/speed-insights` 2.1.1, licencia Apache 2.0) mide la carga con visitantes reales:
   - solo entra en las compilaciones de Vercel (`VERCEL=1`); en local, en las pruebas y en la vista previa el código desaparece al compilar;
   - se carga después de la página, cuando el navegador está libre, en un trozo aparte;
