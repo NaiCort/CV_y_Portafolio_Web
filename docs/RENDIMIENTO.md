@@ -20,6 +20,8 @@ Desde V4.10.6 la portada y las demás rutas se miden aparte. El CV se carga apar
 
 **Visor 360° (desde V4.12.0, DEC-035):** Photo Sphere Viewer, su plugin de marcadores y three (JavaScript y CSS del trozo `visor360`) bajan solo al abrir el recorrido de Celosía. Se miden aparte, como el mapa, con un presupuesto de 185 KB. En V4.12.0 midieron 170.5 KB. Las demás cifras no cambiaron: 84.6 y 76.8 KB de JavaScript inicial.
 
+**V4.12.1 (entrega común):** el pliegue del selector de tema y la utilidad `.ics` suben el JavaScript inicial de las demás rutas a 76.9 KB (+0.1 KB); la portada sigue en 84.6 KB. Las imágenes de las tarjetas al compartir (`public/compartir/`, de 63 a 123 KB) solo las piden las redes sociales: ninguna página las descarga.
+
 **Por qué estas cifras:** son lo medido con unos 10 KB de margen en JavaScript y unos 3 KB en CSS. Así, cualquier crecimiento se nota y se decide a propósito. En V4.10.6 bajaron con el paquete común (DEC-021).
 
 ### Laboratorio

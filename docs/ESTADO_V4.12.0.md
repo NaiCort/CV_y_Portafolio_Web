@@ -65,14 +65,10 @@ Sirve también para probar si el showroom se puede vender como servicio en Méxi
 ## Implementado, verificado y desplegado
 
 - Implementado y verificado en pruebas: sí (ver [VALIDACION_V4.12.0.md](VALIDACION_V4.12.0.md)).
-- Desplegado en producción: no; espera la revisión de Ian en la vista previa.
+- Desplegado en producción: sí. Ian la integró con el pull request #96 (anotado en V4.12.1).
 
 ## Pendiente
 
-- **Ian:**
-  - abrir el pull request de `claude/showroom-v4.12.0`;
-  - revisar la vista previa en su teléfono y en Edge;
-  - integrar.
 - **Sin comprobar:** arrastre con el dedo en un teléfono real (la suite toca, pero arrastra solo con el ratón); el recorrido 360° en un Android de gama baja.
 - **V4.11:** decidir el precio de la función «Recorrido 360°» (DEC-037).
 - **Siguiente entrega:** Ladera (V4.10.9). Antes de medir sus respaldos, conviene revisar la medida de Archivo: es la misma que aquí resultó 14 % angosta.

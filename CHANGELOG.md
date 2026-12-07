@@ -1,3 +1,18 @@
+# V4.12.1 · 7 de diciembre de 2026 · Entrega común: tarjetas al compartir, selectores plegados y calendario
+
+- **Decisión de Ian (7/12/2026, DEC-038):** una entrega común pequeña antes de Ladera, a partir de la investigación de mejoras del mismo día.
+- **Tarjetas al compartir por demo:** WhatsApp, LinkedIn y las demás redes no ejecutan JavaScript, así que un enlace a cualquier demo se veía como el del CV, sin imagen.
+  - Cada demo, cada cabecera de la Revista y el cotizador tienen su título, descripción e imagen de 1200 × 630 (`src/data/compartir.js`, `public/compartir/`).
+  - `scripts/prerender.mjs` escribe `dist/compartir/<id>.html` y `vercel.json` los sirve en su ruta y en sus rutas internas, antes de la regla general. La compilación falla si no coinciden.
+  - La portada y las rutas sin tarjeta propia usan la imagen nueva del CV, en JPEG.
+  - La vista previa respeta las reglas de `vercel.json` en orden, como Vercel.
+  - `npm run compartir:imagenes` vuelve a capturar las imágenes.
+- **Selector de tema plegado en el teléfono** (Psicólogo, Brío y Taller): en 640 px o menos es un solo botón redondo que despliega las opciones y se pliega al elegir, con Escape o al tocar fuera. En pantallas más anchas no cambia.
+- **Calendario:** una sola utilidad `.ics` (`src/lib/ics.js`); Brío y Taller la usan con el mismo resultado. Nuevo «Agregar a mi calendario» en la agenda del Psicólogo y en la visita de Celosía.
+- **CV:** se quita «CV visual · pronto»; el CV visual aparecerá cuando tenga archivo.
+- **Pruebas:** `tests/v4121-compartir.test.js`, `tests/v4121-pliegue.test.jsx` y `tests/v4121-ics.test.jsx`; las suites de CV, Psicólogo, Brío y Taller comprueban las tarjetas, el pliegue y la descarga. La de Brío ya no falla en los días en que un coach no tiene horas libres.
+- **Documentos:** V4.12.0 queda registrada como integrada y publicada (pull request #96).
+
 # V4.12.0 · 7 de diciembre de 2026 · Celosía, showroom inmobiliario
 
 - **Decisiones de Ian (7/12/2026):**

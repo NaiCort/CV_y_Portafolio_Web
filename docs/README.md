@@ -1,6 +1,6 @@
 # Documentación del proyecto
 
-Índice de `docs/` (V4.12.0), ordenado por uso. La metodología es el Digital Development Handbook (`NaiCort/Digital-Development-Handbook`, el único handbook; versión 1.3.0), y la adopción y las equivalencias con sus plantillas están en [HANDBOOK.md](HANDBOOK.md). Las reglas de trabajo diarias están en `CLAUDE.md`, en la raíz.
+Índice de `docs/` (V4.12.1), ordenado por uso. La metodología es el Digital Development Handbook (`NaiCort/Digital-Development-Handbook`, el único handbook; versión 1.3.0), y la adopción y las equivalencias con sus plantillas están en [HANDBOOK.md](HANDBOOK.md). Las reglas de trabajo diarias están en `CLAUDE.md`, en la raíz.
 
 ## Para empezar
 
