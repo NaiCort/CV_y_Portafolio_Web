@@ -16,6 +16,8 @@ const PRESUPUESTO = {
   "CSS inicial, portada": 12,
   "CSS inicial, demás rutas": 8,
   "Ruta más pesada (sin el mapa)": 70,
+  // V4.12.0 (DEC-035): three y Photo Sphere Viewer, que solo bajan al abrir un recorrido 360°.
+  "Visor 360° (al abrir el recorrido)": 185,
 }
 
 const dist = path.resolve("dist")
@@ -56,10 +58,21 @@ for (const [entrada, nombre] of [
 }
 
 // Cada demo y el cotizador se cargan aparte (rutas perezosas). Se reporta el trozo propio más
-// pesado; el motor del mapa (MapLibre) se excluye porque solo se descarga al acercarse al mapa.
-const trozos = fs
-  .readdirSync(path.join(dist, "assets"))
-  .filter((f) => f.endsWith(".js") && !f.startsWith("index-") && !f.startsWith("maplibre"))
+// pesado; el motor del mapa (MapLibre) y el visor 360° se excluyen porque solo se descargan al
+// acercarse al mapa o al abrir el recorrido. El visor se mide aparte, con su CSS.
+const assets = fs.readdirSync(path.join(dist, "assets"))
+const visor = assets.filter((f) => f.startsWith("visor360-"))
+medidas["Visor 360° (al abrir el recorrido)"] = kb(
+  visor.reduce((s, f) => s + gzip(path.join("assets", f)), 0),
+)
+const trozos = assets
+  .filter(
+    (f) =>
+      f.endsWith(".js") &&
+      !f.startsWith("index-") &&
+      !f.startsWith("maplibre") &&
+      !f.startsWith("visor360-"),
+  )
   .map((f) => ({ f, kb: kb(gzip(path.join("assets", f))) }))
   .sort((a, b) => b.kb - a.kb)
 medidas["Ruta más pesada (sin el mapa)"] = trozos[0]?.kb ?? 0
