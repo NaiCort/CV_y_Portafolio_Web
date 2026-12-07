@@ -5,7 +5,8 @@ Plantilla TRACEABILITY del Digital Development Handbook (regla GEN-004; adopció
 **Qué cubre:**
 - los requisitos transversales;
 - el cotizador;
-- Psicólogo y Patio 12, las dos primeras demos de V4.10.
+- Psicólogo y Patio 12, las dos primeras demos de V4.10;
+- Celosía (V4.12.0).
 
 Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matriz se escribe en su entrega de V4.10, junto con sus cambios.
 
@@ -75,8 +76,28 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RNF-R05 | Metadatos propios por página | `RestauranteApp.jsx` (`usePageMetadata`) | `v4106-patio.test.jsx` | Aprobado |
 | RNF-R06 | Movimiento con su versión reducida; el título y la foto principal no se funden al cargar | `restaurante.css` (movimiento de V4.10.6) y `useEntradas` | `verify-restaurante.mjs` (escenario V4.10.6 y anchos con movimiento reducido) | Aprobado |
 
+## Celosía (V4.12.0)
+
+| ID | Requisito | Implementación | Prueba | Estado |
+| --- | --- | --- | --- | --- |
+| RF-I01 | La torre gira al arrastrar, con botones y con un control deslizante; nunca gira sola | `components/Torre.jsx` | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` (arrastre con ratón desde 1024 px) | Aprobado |
+| RF-I02 | Cada piso se señala y se elige sobre la imagen o desde la lista | `components/Torre.jsx` (siluetas ordenadas por cercanía a la cámara), `data/siluetas.json`, `pages/Inicio.jsx` | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` (toque sobre el piso 8) | Aprobado |
+| RF-I03 | Plano de cada piso con el estado de sus departamentos y un piso inexistente vuelve a la torre | `components/PlanoPiso.jsx`, `pages/Piso.jsx` | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` | Aprobado |
+| RF-I04 | Inventario estable, con al menos un departamento disponible por piso | `lib/inventario.js` | `v4120-inmobiliaria.test.jsx` | Aprobado |
+| RF-I05 | Recorrido 360° con cambio de cuarto, y la imagen plana si no hay WebGL | `components/Recorrido360.jsx`, `lib/visor360.js`, `data/torre.js` (`CUARTOS`) | `v4120-inmobiliaria.test.jsx` (sin WebGL); `verify-inmobiliaria.mjs` (con la política de contenido aplicada) | Aprobado |
+| RF-I06 | Plan de pagos cuyas partes suman exacto el precio final | `lib/pagos.js`, `components/PlanPagos.jsx` | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` (contado de 5B) | Aprobado |
+| RF-I07 | Apartado simulado en cinco estados, guardado solo en el navegador; un vendido no se aparta | `components/Apartar.jsx`, `lib/inventario.js` | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` | Aprobado |
+| RF-I08 | Visita a la sala de ventas: pide hora, se agenda y se cancela | `components/Visita.jsx`, `lib/visita.js` | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` | Aprobado |
+| RF-I09 | Contacto real y «Cotiza un sitio como este» con el identificador `celosia` | `InmobiliariaApp.jsx` (`ComercialCTA`), `data/catalogo.js` | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` | Aprobado |
+| RNF-I01 | El visor 360° baja solo al abrir el recorrido y tiene su propio presupuesto | Importación dinámica de `lib/visor360.js`; `scripts/presupuesto.mjs` | `npm run audit:presupuesto` | Aprobado |
+| RNF-I02 | Cada imagen registrada con origen, licencia y huella | `public/inmobiliaria/medios-origen.json`, `pages/Creditos.jsx` | `v4120-inmobiliaria.test.jsx` | Aprobado |
+| RNF-I03 | Carga en 2.5 s o menos y sin saltos al llegar la tipografía | `inmobiliaria.css` (respaldos medidos, uno ancho para los títulos) | `npm run audit:cwv` por ruta (V4.12.0) | Aprobado |
+| RNF-I04 | Metadatos propios por ruta y un solo h1 | `InmobiliariaApp.jsx` (`usePageMetadata`) | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` | Aprobado |
+| RNF-I05 | Movimiento con su versión reducida | `inmobiliaria.css` (`cel-entrar`, `cel-fundido`); el recorrido cambia de cuarto sin transición | `verify-inmobiliaria.mjs` (cuatro anchos con movimiento reducido) | Aprobado |
+
 ## Discrepancias y pendientes
 
 - **RF-002:** falta la prueba del contacto real en Ladera, Brío, Taller, Cotejo y Revista; va en sus entregas.
 - **RF-003:** cuatro demos sin el enlace al cotizador: Ladera, Brío, Taller y Cotejo lo reciben en su entrega de V4.10. Revista no está en la lista de V4.10, así que queda a decisión de Ian.
 - **Revisión manual de accesibilidad:** TalkBack y teclado completo, sin prueba automatizable (`SEGURIDAD.md`).
+- **Celosía:** el arrastre con el dedo solo se probó con el ratón; falta un teléfono real.

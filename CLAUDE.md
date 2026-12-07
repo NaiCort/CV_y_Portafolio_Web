@@ -1,7 +1,7 @@
 # CV_y_Portafolio_Web: reglas para Claude
 
-CV web y portafolio de Ian Habid Aldana Martínez, con siete demos interactivas (una por giro de
-negocio) y un cotizador. Repositorio renombrado de `Multiples_Demos` a
+CV web y portafolio de Ian Habid Aldana Martínez, con ocho demos interactivas (siete por giro de
+negocio y el showroom inmobiliario Celosía, V4.12.0) y un cotizador. Repositorio renombrado de `Multiples_Demos` a
 `CV_y_Portafolio_Web` el 24/11/2026; sitio en https://cv-y-portafolio-web.vercel.app (el dominio
 anterior, multiples-demos.vercel.app, redirige).
 La fuente de planificación es el **Documento Maestro** (fuera del repositorio, versión
@@ -151,6 +151,17 @@ mayúsculas ni numeración decorativa, aviso de privacidad de ejemplo, «Cotiza 
 mesa». Su estado y su contador llegan con su ruta (`RestauranteRuta.jsx`), no con el paquete común.
 Pruebas de navegador en `npm run test:browser:restaurante` (y `:v423`, `:v424`, `:v425`). Ian la
 integró (pull request #93).
+
+## Estado de Celosía
+
+**Celosía**, showroom inmobiliario en `/inmobiliaria` (V4.12.0, excepción al orden por DEC-034;
+Ladera y V4.11 siguen después). Torre ficticia en Xalapa con 24 vistas renderizadas en Blender
+(`scripts/inmobiliaria/torre-blender.py`) y la silueta de cada piso, plano de cada piso, ficha de
+cada departamento con recorrido 360° (Photo Sphere Viewer y three, cargados solo al abrir el
+recorrido y medidos aparte en el presupuesto, DEC-035), plan de pagos, apartado simulado y visita.
+Panoramas CC0 de Poly Haven presentados como «interior de referencia» (DEC-036). Ficha en
+`docs/FICHA_INMOBILIARIA.md`; leerla antes de tocar `src/giros/inmobiliaria/`. Pruebas de navegador
+en `npm run test:browser:inmobiliaria`. Sin consejos de inversión: el plan de pagos es un ejemplo.
 
 ## Estado de Café
 
