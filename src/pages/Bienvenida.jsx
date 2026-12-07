@@ -44,26 +44,22 @@ function Foto() {
   )
 }
 
+// Solo los documentos publicados: desde V4.12.1 el CV visual no se anuncia como «pronto»; aparece
+// cuando tenga archivo (src/data/cv.js).
 function Documentos() {
   return (
     <div className="cv-docs">
-      {DOCUMENTOS.map((d) =>
-        d.disponible ? (
-          <a
-            key={d.id}
-            className="cv-boton cv-boton-acento"
-            href={d.url}
-            target="_blank"
-            rel="noopener"
-          >
-            {d.etiqueta}
-          </a>
-        ) : (
-          <span key={d.id} className="cv-boton cv-boton-pronto" aria-disabled="true">
-            {d.etiqueta.replace(" (PDF)", "")} · pronto
-          </span>
-        ),
-      )}
+      {DOCUMENTOS.filter((d) => d.disponible).map((d) => (
+        <a
+          key={d.id}
+          className="cv-boton cv-boton-acento"
+          href={d.url}
+          target="_blank"
+          rel="noopener"
+        >
+          {d.etiqueta}
+        </a>
+      ))}
     </div>
   )
 }
