@@ -188,14 +188,6 @@ html:has(.cv-root) {
   color: var(--brasa-2);
   border-color: var(--brasa-2);
 }
-.cv-boton-pronto {
-  color: var(--texto-3);
-  cursor: not-allowed;
-}
-.cv-boton-pronto:hover {
-  border-style: dashed;
-  border-color: var(--filete);
-}
 /* Sin cursor (pantallas táctiles) no hay «pasar encima»: un contorno tenue indica que se tocan. */
 @media (hover: none) {
   .cv-boton {

@@ -86,6 +86,51 @@ button:disabled {
 .demo-theme-switcher {
   bottom: calc(1.9rem + env(safe-area-inset-bottom, 0px));
 }
+/* Selector de tema plegado en el teléfono (V4.12.1, src/components/PliegueTema.jsx): un solo
+   botón redondo que despliega las opciones. El nombre del tema se oculta a la vista, no a los
+   lectores de pantalla, para que sigan oyendo el cambio. */
+.demo-tema-pliegue {
+  display: none;
+}
+@media (max-width: 640px) {
+  .demo-tema-pliegue {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #111318e6;
+    color: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+    cursor: pointer;
+  }
+  .demo-tema-pliegue:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .demo-tema-pliegue-color {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+  }
+  .demo-theme-switcher:not([data-abierto]) .demo-tema-opciones {
+    display: none;
+  }
+  .demo-theme-switcher:not([data-abierto]) > [aria-live] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .route-message {
   min-height: 100dvh;
   background: #0f1418;

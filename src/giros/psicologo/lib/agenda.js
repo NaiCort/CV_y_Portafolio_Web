@@ -1,5 +1,7 @@
 // Agenda simulada del consultorio (V4.10.2): días, horarios, zonas horarias y validación del
 // contacto. Funciones puras para probarlas sin navegador. Nada se guarda ni se envía.
+import { PERSONA } from "../data/consultorio"
+import { instanteXalapa } from "../../../lib/ics"
 
 export const TIPOS = [
   {
@@ -123,4 +125,24 @@ export function textoRecordatorio({ tipo, dia, hora, modalidad, zona }) {
         ? "Te mando el enlace de la videollamada una hora antes."
         : "Te espero en el consultorio; si llegas antes, hay sala de espera."
   return `Hola, soy Valeria. Te recuerdo ${que} mañana, ${dia}, a las ${horaEnZona(hora, zona)}. ${donde} Si necesitas cambiarla, respóndeme por aquí.`
+}
+
+// Evento para «Agregar a mi calendario» (V4.12.1, src/lib/ics.js). La hora elegida es la del
+// consultorio; el calendario del visitante la pasa a su zona. No lleva su nombre ni su contacto.
+export function eventoDeCita({ tipo, dia, hora, modalidad }) {
+  const llamada = tipo === "llamada"
+  const donde = llamada
+    ? "Por teléfono"
+    : modalidad === "linea"
+      ? "En línea (enlace de videollamada una hora antes)"
+      : `${PERSONA.direccion} (consultorio ficticio)`
+  return {
+    marca: "Psicologo",
+    id: `${tipo}-${dia.id}-${hora}`,
+    titulo: `${llamada ? "Llamada previa" : "Primera sesión"} con ${PERSONA.nombre}`,
+    inicio: instanteXalapa(dia.fecha, hora),
+    minutos: llamada ? 15 : 50,
+    lugar: donde,
+    descripcion: `${PERSONA.nombre}, psicóloga ficticia. Cita simulada en una demo de portafolio: no se apartó ningún horario real.`,
+  }
 }

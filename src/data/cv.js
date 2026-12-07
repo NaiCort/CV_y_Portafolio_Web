@@ -54,7 +54,8 @@ export const DOCUMENTOS = [
     url: "/cv/cv-ian-aldana-noviembre-2026.pdf",
     disponible: true,
   },
-  // El CV visual se publicará cuando Ian lo actualice (decidido el 21/11/2026).
+  // El CV visual se publicará cuando Ian lo actualice (decidido el 21/11/2026). Mientras no tenga
+  // archivo no se muestra (V4.12.1: antes se anunciaba como «pronto»).
   { id: "cv-visual", etiqueta: "CV visual (PDF)", url: null, disponible: false },
 ]
 

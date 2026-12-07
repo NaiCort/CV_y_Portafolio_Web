@@ -60,4 +60,4 @@ La suite falla si aparece un mensaje de la política de contenido en la consola,
 | G4 Seguridad | Aprobado | Política de contenido aplicada en la suite, sin mensajes en la consola. Sin envíos POST. Dependencias de producción sin vulnerabilidades. Lo apartado se queda en el navegador y no lleva datos personales |
 | G5 Accesibilidad | Aprobado | axe sin fallos en cinco rutas y cinco anchos; la torre y el plano también se usan con teclado y desde listas. La revisión manual con TalkBack queda pendiente, como en las demás demos |
 | G6 Rendimiento | Aprobado | LCP de 2.06 s o menos y CLS de 0.001 o menos; presupuesto con el visor medido aparte |
-| G7 Publicación | No ejecutado | Ian abre el pull request e integra |
+| G7 Publicación | Aprobado | Ian la integró con el pull request #96 y está publicada (anotado en V4.12.1) |

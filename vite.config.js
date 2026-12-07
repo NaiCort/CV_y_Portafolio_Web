@@ -25,6 +25,10 @@ const encabezados = (vercel.headers ?? []).map((h) => ({
   patron: patronVercel(h.source),
   valores: h.headers,
 }))
+const reescrituras = (vercel.rewrites ?? []).map((r) => ({
+  patron: patronVercel(r.source),
+  destino: r.destination,
+}))
 
 // En la vista previa, como en Vercel (vercel.json): la portada usa el HTML prerenderizado y las
 // demás rutas el HTML vacío de la aplicación (dist/app.html, scripts/prerender.mjs), con los mismos
@@ -48,8 +52,15 @@ const rutasDeAplicacion = {
         }
       }
       if (politicas.length) res.setHeader("Content-Security-Policy", politicas)
-      const app = path.resolve(server.config.build.outDir, "app.html")
-      if (ruta !== "/" && !path.extname(ruta) && fs.existsSync(app)) req.url = "/app.html"
+      // Reescrituras de vercel.json en orden, la primera que coincide (V4.12.1): las tarjetas al
+      // compartir de cada demo (dist/compartir/<id>.html) y, al final, dist/app.html. Como en
+      // Vercel, un archivo que existe se sirve tal cual; aquí basta con saltar las rutas con
+      // extensión.
+      if (ruta !== "/" && !path.extname(ruta)) {
+        const regla = reescrituras.find(({ patron }) => patron.test(ruta))
+        const destino = regla && path.join(server.config.build.outDir, regla.destino)
+        if (destino && fs.existsSync(destino)) req.url = regla.destino
+      }
       next()
     })
   },

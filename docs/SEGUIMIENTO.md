@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.0, en la rama `claude/showroom-v4.12.0` (`main` en 4.10.8, integrada en el pull request #95) · Digital Development Handbook 1.4.0 publicado (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.1, en la rama `claude/entrega-comun-v4.12.1` (`main` en 4.12.0, integrada y publicada con el pull request #96) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -84,13 +84,14 @@ Las completas están en `CLAUDE.md`.
 | V4.10.7 | Un solo handbook (DEC-033) |
 | V4.10.8 | Este documento de seguimiento en el repositorio |
 | V4.12.0 | Celosía, showroom inmobiliario: torre que gira, pisos, recorrido 360°, plan de pagos y apartado (excepción al orden, DEC-034) |
+| V4.12.1 | Entrega común (DEC-038): tarjetas al compartir por demo, selectores de tema plegados en el teléfono, utilidad `.ics` común y sin «CV visual · pronto» |
 
 | Parte | Estado |
 | --- | --- |
 | CV y cotizador | Cerrados; el cotizador recibe su ajuste final en V4.11 |
 | Psicólogo | Entregado en V4.10, integrado |
 | Patio 12 | Entregado en V4.10.6, integrado (pull request #93) |
-| Celosía | Entregada en V4.12.0; espera el pull request y la revisión de Ian |
+| Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para después (investigación del 7/12/2026) |
 | Ladera | Pendiente: siguiente entrega, V4.10.9 |
 | Brío | Pendiente |
 | Rosales y Vértice | Pendiente, con extras (sección 7) |
@@ -116,6 +117,7 @@ Todas, con fecha y fuente, en `DECISIONES.md`.
   - un desplegable en lenguaje sencillo en cada opción de «Ajuste».
 - **DEC-033:** el handbook es uno solo.
 - **DEC-034 a DEC-037:** Celosía como excepción al orden; Photo Sphere Viewer y three, cargados solo al abrir el recorrido; render propio y panoramas CC0; función «Recorrido 360°» propuesta para V4.11.
+- **DEC-038:** entrega común V4.12.1 antes de Ladera.
 
 ## 6. Lista fija de cada entrega de V4.10
 
@@ -137,7 +139,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 ## 7. Lo que falta, en orden
 
 1. **Ian:**
-   - abrir el pull request de V4.12.0 (`claude/showroom-v4.12.0`), revisar la vista previa e integrar;
+   - abrir el pull request de V4.12.1 (`claude/entrega-comun-v4.12.1`), revisar la vista previa e integrar; tras publicar, probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn;
+   - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
 2. **Ladera (V4.10.9):** la lista fija completa. Revisar antes la medida del respaldo de Archivo (V4.12.0 la encontró 14 % angosta).
 3. **Brío:** la lista fija, y pasar su mapa al motor compartido.
@@ -169,6 +172,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
   - se prerenderiza con `scripts/prerender.mjs`; las demás rutas usan `dist/app.html`;
   - el CV se carga aparte: la portada enlaza su CSS y precarga su código (según el manifiesto, que se borra);
   - la precarga de la foto del CV va primero en la cabecera.
+- **Tarjetas al compartir (V4.12.1):** `src/data/compartir.js` es la lista; `scripts/prerender.mjs` escribe `dist/compartir/<id>.html` y comprueba que `vercel.json` tenga las mismas reglas, en el mismo orden. Al cambiar la portada de una demo, volver a capturar su imagen con `npm run compartir:imagenes` (necesita la vista previa).
+- **Utilidades comunes (V4.12.1):** `src/lib/ics.js` (calendario), `src/components/BotonCalendario.jsx` y el pliegue de los selectores de tema (`src/components/PliegueTema.jsx` y `src/hooks/usePliegueTema.js`). En las suites, `abrirTemas(page)` despliega el selector antes de elegir un tema.
 - **Cargas y precargas:** las cargas perezosas están en `src/rutasDemo.js`. La foto principal se precarga por ruta exacta: Neblina de Psicólogo, e Inicio y Conócenos de Patio 12.
 - **Mapas:** `src/lib/mapaBase.js` (base compartida) y `src/lib/estiloMapa.js` (corrección del estilo).
 - **Patio 12:**
@@ -193,4 +198,6 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 - **Revisar el código de salida de cada comando.**
 - **Las páginas perezosas se dibujan después del evento `load`:** en los scripts, esperar al elemento antes de contarlo.
 - **Medir el respaldo de cada tipografía sobre la página, no copiarlo de otra demo:** la medida de Archivo era 14 % angosta. Una fuente con eje de anchura necesita su propio respaldo para los textos extendidos, porque Arial no se estira.
+- **Las pruebas no deben depender de la fecha:** la de Brío elegía siempre el segundo día, y el 8/12/2026 Rafa no tenía horas libres.
+- **Un servidor de vista previa viejo sigue sirviendo la configuración anterior:** antes de probar un cambio en `vite.config.js`, comprobar que el puerto 4173 esté libre.
 - **Siluetas que se enciman:** al tocar debe ganar la cara que se ve. Se dibujan al final las más cercanas a la cámara.

@@ -43,11 +43,12 @@ describe("V4.8: CV web y portafolio", () => {
     }
   })
 
-  it("el PDF de noviembre se abre y el CV visual queda como pronto", async () => {
+  it("el PDF de noviembre se abre y el CV visual no se anuncia hasta tener archivo (V4.12.1)", async () => {
     const { container } = await montar()
     const pdf = container.querySelector('a[href$=".pdf"]')
     expect(pdf.getAttribute("href")).toBe("/cv/cv-ian-aldana-noviembre-2026.pdf")
-    expect(container.querySelector('[aria-disabled="true"]').textContent).toMatch(/pronto/)
+    expect(container.querySelector(".cv-docs").children).toHaveLength(1)
+    expect(container.textContent).not.toMatch(/CV visual|· pronto/)
   })
 
   it("el botón Demos abre y cierra la lista", async () => {

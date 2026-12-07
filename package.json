@@ -1,7 +1,7 @@
 {
   "name": "cv-y-portafolio-web",
   "private": true,
-  "version": "4.12.0",
+  "version": "4.12.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -27,7 +27,8 @@
     "audit:encimados": "node scripts/encimados.mjs",
     "audit:cwv": "node scripts/cwv.mjs",
     "audit:presupuesto": "node scripts/presupuesto.mjs",
-    "pdf:prisma": "node scripts/pdf-prisma.mjs"
+    "pdf:prisma": "node scripts/pdf-prisma.mjs",
+    "compartir:imagenes": "node scripts/compartir-imagenes.mjs"
   },
   "dependencies": {
     "@photo-sphere-viewer/core": "5.15.1",

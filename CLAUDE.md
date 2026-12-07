@@ -163,6 +163,20 @@ Panoramas CC0 de Poly Haven presentados como «interior de referencia» (DEC-036
 `docs/FICHA_INMOBILIARIA.md`; leerla antes de tocar `src/giros/inmobiliaria/`. Pruebas de navegador
 en `npm run test:browser:inmobiliaria`. Sin consejos de inversión: el plan de pagos es un ejemplo.
 
+## Utilidades comunes (V4.12.1)
+
+Entrega común antes de Ladera (DEC-038):
+- **Tarjetas al compartir:** cada demo, cada cabecera de la Revista y el cotizador tienen título,
+  descripción e imagen de 1200 × 630 en `src/data/compartir.js` y `public/compartir/`.
+  `scripts/prerender.mjs` escribe `dist/compartir/<id>.html` y falla si `vercel.json` no tiene las
+  mismas reglas, en el mismo orden. Al cambiar la portada de una demo, recapturar su imagen con
+  `npm run compartir:imagenes` (sobre `vite preview`).
+- **Selector de tema plegado en el teléfono** (640 px o menos) en Psicólogo, Brío y Taller:
+  `src/components/PliegueTema.jsx` y `src/hooks/usePliegueTema.js`. Un selector nuevo de otra demo
+  usa lo mismo. En las suites, `abrirTemas(page)` lo despliega antes de elegir.
+- **Calendario:** `src/lib/ics.js` y `src/components/BotonCalendario.jsx`. Las demos siguientes
+  usan esta utilidad, no una copia.
+
 ## Estado de Café
 
 Café (Ladera) cerrado en V4.3.6 con la dirección «Tueste» (ficha v2 en

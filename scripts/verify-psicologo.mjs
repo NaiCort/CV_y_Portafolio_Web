@@ -1,5 +1,13 @@
 import assert from "node:assert/strict"
-import { suite, audit as auditar, bounds, button, dialog, close } from "./restaurant-browser.mjs"
+import {
+  suite,
+  audit as auditar,
+  bounds,
+  button,
+  dialog,
+  close,
+  abrirTemas,
+} from "./restaurant-browser.mjs"
 
 // Psicólogo, V4.10.2: los tres temas (Sala con luz, Neblina y Cuaderno) en cinco anchos. Recorre la
 // agenda completa, «Respira conmigo», «Pedir información», el formulario, el menú del celular y el
@@ -72,6 +80,12 @@ await suite("psicologo", async ({ run, base }) => {
           await button(d, "Apartar el horario").click()
           await d.locator(".p-resultado").waitFor()
           assert.match(await d.locator(".p-resultado").textContent(), /Ana/)
+          // V4.12.1: la cita se descarga como .ics para el calendario.
+          const [ics] = await Promise.all([
+            page.waitForEvent("download"),
+            button(d, "Agregar a mi calendario").click(),
+          ])
+          assert.match(ics.suggestedFilename(), /^cita-llamada-\d{4}-\d{2}-\d{2}\.ics$/)
           await d.getByRole("button", { name: /Recuérdamelo por WhatsApp/ }).click()
           assert.match(await d.locator(".p-wa").textContent(), /llamada de 15 minutos/)
           await audit(page)
@@ -167,6 +181,42 @@ await suite("psicologo", async ({ run, base }) => {
       }
       await page.reload()
       await page.locator(".psi-cuaderno").waitFor()
+    },
+  )
+
+  // V4.12.1: en el teléfono el selector es un solo botón que no tapa la entrada; se despliega,
+  // se pliega con Escape, al tocar fuera y al elegir un tema.
+  await run(
+    "Selector de tema plegado en el teléfono",
+    { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+    async ({ page }) => {
+      await page.goto(`${base}/psicologo`)
+      await page.locator("main h1").waitFor()
+      const pliegue = page.locator(".demo-tema-pliegue")
+      const neblina = page.getByRole("button", { name: "Tema Neblina" })
+      const abierto = async () => (await pliegue.getAttribute("aria-expanded")) === "true"
+      assert(await pliegue.isVisible(), "Botón del selector plegado")
+      assert.equal(await abierto(), false)
+      assert.equal(await neblina.isVisible(), false, "Opciones plegadas")
+      const caja = await page.locator(".demo-theme-switcher").boundingBox()
+      assert(
+        caja.width <= 48 && caja.height <= 48,
+        `Plegado ocupa un botón (${caja.width}×${caja.height})`,
+      )
+      await pliegue.click()
+      assert(await abierto(), "Se despliega")
+      assert(await neblina.isVisible())
+      await page.keyboard.press("Escape")
+      assert.equal(await abierto(), false, "Escape lo pliega")
+      await abrirTemas(page)
+      await page.locator("main h1").click()
+      assert.equal(await abierto(), false, "Tocar fuera lo pliega")
+      await abrirTemas(page)
+      await neblina.click()
+      await page.locator(".psi-neblina").waitFor()
+      assert.equal(await abierto(), false, "Elegir un tema lo pliega")
+      assert.match(await pliegue.getAttribute("aria-label"), /Neblina/)
+      await audit(page)
     },
   )
 
