@@ -753,6 +753,24 @@ export const PUNTOS_DE_PARTIDA = {
       "pagina-extra*4",
     ],
   },
+  // Showroom inmobiliario (V4.12.0). El recorrido 360° todavía no es una función con precio propio
+  // (DEC-037, para V4.11): mientras tanto, la galería y la calculadora lo representan.
+  celosia: {
+    categoria: "varias",
+    esencial: ["paginas", "galeria", "whatsapp", "formulario"],
+    recomendada: ["paginas", "galeria", "whatsapp", "formulario", "calculadora*1", "citas"],
+    completa: [
+      "paginas",
+      "galeria",
+      "whatsapp",
+      "formulario",
+      "calculadora*1",
+      "citas",
+      "busqueda",
+      "mapa",
+      "cotizacion",
+    ],
+  },
 }
 
 export const VERSIONES = [

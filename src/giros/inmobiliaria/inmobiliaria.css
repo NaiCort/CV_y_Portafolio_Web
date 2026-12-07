@@ -1,0 +1,1017 @@
+/* Celosía (V4.12.0). Ficha de identidad: docs/FICHA_INMOBILIARIA.md.
+   Respaldos con la medida de Archivo y Literata: mientras llega la tipografía, el texto ocupa casi
+   lo mismo y la página no salta. El ancho de Archivo se midió sobre los párrafos de Créditos
+   (1.142 veces el de Arial al 86.2 %); los ascent y descent se dividen entre el mismo factor porque
+   size-adjust también los escala, y así la altura de línea no cambia. */
+@font-face {
+  font-family: "Celosia Sans Respaldo";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 98.4%;
+  ascent-override: 89.2%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Celosia Sans Respaldo N";
+  src: local("Noto Sans"), local("Roboto"), local("DejaVu Sans");
+  size-adjust: 87.5%;
+  ascent-override: 100.3%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+/* Los títulos usan Archivo al 118 % de anchura y Arial no tiene ese eje: con el respaldo normal un
+   título largo («Departamento 12PO») cabía en una línea y pasaba a dos al llegar la fuente, y la
+   ficha saltaba (CLS 0.17). Este respaldo es 1.475 veces más grande, el ancho medido; con el
+   line-height fijo de los títulos, las líneas miden igual y se parten en el mismo lugar. */
+@font-face {
+  font-family: "Celosia Ancha Respaldo";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 127.1%;
+  ascent-override: 69.1%;
+  descent-override: 16.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Celosia Ancha Respaldo N";
+  src: local("Noto Sans"), local("Roboto"), local("DejaVu Sans");
+  size-adjust: 113%;
+  ascent-override: 77.7%;
+  descent-override: 18.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Celosia Serif Respaldo";
+  src: local("Times New Roman"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 117.6%;
+}
+@font-face {
+  font-family: "Celosia Serif Respaldo N";
+  src: local("Noto Serif"), local("DejaVu Serif");
+  size-adjust: 91.4%;
+}
+@font-face {
+  font-family: "Celosia Sans";
+  src: url("/inmobiliaria/fuentes/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Celosia Serif";
+  src: url("/inmobiliaria/fuentes/literata-latin.woff2") format("woff2-variations");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+.cel-root {
+  --c-cal: #eeeae3;
+  --c-cal-alta: #f7f5f1;
+  --c-basalto: #1d2023;
+  --c-franja: #15181b;
+  --c-toba: #5e6166;
+  --c-junta: #d6d0c6;
+  --c-ocre: #8c5214;
+  --c-ocre-claro: #e0a458;
+  --c-tinte: #f3e6d3;
+  --c-radio: 4px;
+  --c-sombra: 0 10px 30px rgb(0 0 0 / 0.28);
+  --c-sans:
+    "Celosia Sans", "Celosia Sans Respaldo", "Celosia Sans Respaldo N", system-ui, sans-serif;
+  --c-ancha:
+    "Celosia Sans", "Celosia Ancha Respaldo", "Celosia Ancha Respaldo N", system-ui, sans-serif;
+  --c-serif: "Celosia Serif", "Celosia Serif Respaldo", "Celosia Serif Respaldo N", Georgia, serif;
+  padding-top: 44px;
+  min-height: 100vh;
+  background: var(--c-cal);
+  color: var(--c-basalto);
+  font-family: var(--c-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.cel-root :focus-visible {
+  outline: 2px solid var(--c-ocre);
+  outline-offset: 2px;
+}
+.cel-escena :focus-visible {
+  outline-color: var(--c-ocre-claro);
+}
+.cel-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.cel-num {
+  font-variant-numeric: tabular-nums;
+}
+.cel-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cel-root h1,
+.cel-root h2 {
+  font-family: var(--c-ancha);
+  font-stretch: 118%;
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.cel-root h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin-bottom: 0.4em;
+}
+.cel-root h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.6em;
+}
+.cel-root h1:focus,
+.cel-root h2:focus {
+  outline: none;
+}
+.cel-folleto {
+  font-family: var(--c-serif);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.cel-folleto p + p {
+  margin-top: 0.8em;
+}
+.cel-entrada {
+  color: var(--c-toba);
+  max-width: 62ch;
+  margin-bottom: 1.6rem;
+}
+.cel-nota {
+  color: var(--c-toba);
+  font-size: 0.875rem;
+  max-width: 70ch;
+  margin-top: 1rem;
+}
+
+/* Botones */
+.cel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--c-basalto);
+  border-radius: var(--c-radio);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+.cel-btn:hover {
+  background: var(--c-cal-alta);
+}
+.cel-btn-p {
+  background: var(--c-ocre);
+  border-color: var(--c-ocre);
+  color: #fff;
+}
+.cel-btn-p:hover {
+  background: #74430f;
+}
+.cel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.cel-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Cabecera */
+.cel-cab {
+  background: var(--c-cal);
+  border-bottom: 1px solid var(--c-junta);
+}
+.cel-cab-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+.cel-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-basalto);
+  text-decoration: none;
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+.cel-logo rect {
+  fill: var(--c-ocre);
+}
+.cel-nav {
+  display: flex;
+  gap: 4px;
+}
+.cel-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--c-basalto);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+.cel-nav a[aria-current="page"] {
+  border-bottom-color: var(--c-ocre);
+}
+
+/* Escena de la torre */
+.cel-escena {
+  background: var(--c-franja);
+  color: var(--c-cal);
+  padding: 28px 0 36px;
+}
+.cel-escena-grid {
+  display: grid;
+  gap: 24px;
+}
+.cel-escena h1 {
+  font-stretch: 125%;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.25em;
+}
+.cel-lema {
+  font-family: var(--c-serif);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #d9d4cb;
+  max-width: 44ch;
+}
+.cel-datos {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 4px 28px;
+  margin: 22px 0;
+}
+.cel-datos dt {
+  font-size: 0.8rem;
+  color: var(--c-toba);
+}
+.cel-escena .cel-datos dt,
+.cel-escena .cel-ayuda {
+  color: #a4a7ab;
+}
+.cel-datos dd {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.cel-ayuda {
+  font-size: 0.9rem;
+  max-width: 40ch;
+}
+.cel-escena .cel-btn {
+  border-color: rgb(238 234 227 / 0.4);
+}
+.cel-escena .cel-btn-p {
+  background: var(--c-ocre-claro);
+  border-color: var(--c-ocre-claro);
+  color: var(--c-franja);
+}
+.cel-escena .cel-btn-p:hover {
+  background: #ebb877;
+}
+
+.cel-torre {
+  margin: 0;
+  max-width: 560px;
+  width: 100%;
+  justify-self: center;
+}
+.cel-torre-escena {
+  position: relative;
+  aspect-ratio: 720 / 900;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cel-torre-escena:active {
+  cursor: grabbing;
+}
+.cel-torre-escena img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.cel-torre-pisos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cel-torre-pisos polygon {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+  transition:
+    fill 200ms ease-out,
+    stroke 200ms ease-out;
+}
+.cel-torre-pisos polygon.activa {
+  fill: rgb(224 164 88 / 0.3);
+  stroke: var(--c-ocre-claro);
+}
+.cel-torre-controles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.cel-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(238 234 227 / 0.3);
+  border-radius: var(--c-radio);
+  background: transparent;
+  color: var(--c-cal);
+  cursor: pointer;
+}
+.cel-giro {
+  flex: 1;
+  display: flex;
+}
+.cel-giro input {
+  width: 100%;
+  accent-color: var(--c-ocre-claro);
+  min-height: 44px;
+}
+.cel-grados {
+  min-width: 3.5ch;
+  text-align: right;
+  color: #a4a7ab;
+  font-size: 0.9rem;
+}
+
+.cel-pisos ul {
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+.cel-pisos button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgb(238 234 227 / 0.16);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-cal);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+.cel-pisos button:hover {
+  background: rgb(238 234 227 / 0.08);
+}
+.cel-pisos button[aria-pressed="true"] {
+  background: var(--c-ocre-claro);
+  border-color: var(--c-ocre-claro);
+  color: var(--c-franja);
+  font-weight: 600;
+}
+.cel-pisos-libres {
+  opacity: 0.8;
+}
+.cel-ficha-piso {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(238 234 227 / 0.2);
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  animation: cel-entrar 240ms ease-out;
+}
+.cel-ficha-titulo {
+  font-family: var(--c-ancha);
+  font-stretch: 118%;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+.cel-ficha-vacia {
+  color: #a4a7ab;
+  font-size: 0.9rem;
+}
+
+.cel-escena-grid {
+  grid-template-areas: "texto" "torre" "datos" "pisos";
+}
+.cel-escena-texto {
+  grid-area: texto;
+}
+.cel-escena-datos {
+  grid-area: datos;
+}
+.cel-torre {
+  grid-area: torre;
+}
+.cel-pisos {
+  grid-area: pisos;
+}
+.cel-pisos ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cel-escena-datos .cel-datos {
+  margin-top: 0;
+}
+@media (max-width: 759px) {
+  .cel-escena-grid {
+    gap: 16px;
+  }
+  .cel-lema {
+    font-size: 1rem;
+  }
+  .cel-nav a {
+    padding: 0 8px;
+  }
+}
+@media (min-width: 760px) {
+  .cel-escena {
+    padding: 32px 0 44px;
+  }
+  .cel-escena-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "texto torre"
+      "datos torre"
+      "pisos torre";
+    align-items: start;
+    row-gap: 8px;
+  }
+  .cel-escena-datos .cel-datos {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 1120px) {
+  .cel-escena-grid {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 470px) 210px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "texto torre pisos"
+      "datos torre pisos";
+  }
+  .cel-escena-texto {
+    padding-top: 32px;
+  }
+  .cel-pisos ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Secciones */
+.cel-seccion {
+  padding: 56px 0;
+}
+.cel-seccion-alta {
+  background: var(--c-cal-alta);
+}
+.cel-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.cel-tabla th,
+.cel-tabla td {
+  text-align: left;
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--c-junta);
+  vertical-align: top;
+}
+.cel-tabla thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--c-toba);
+}
+.cel-tabla tbody th {
+  font-weight: 600;
+}
+.cel-tabla a {
+  color: var(--c-ocre);
+  font-weight: 700;
+}
+.cel-tabla tr[data-estado="vendido"] {
+  color: var(--c-toba);
+}
+.cel-tipos-texto {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  max-width: 75ch;
+}
+.cel-tipos-texto b {
+  font-family: var(--c-sans);
+}
+@media (max-width: 700px) {
+  #tipos .cel-tabla th:nth-child(3),
+  #tipos .cel-tabla td:nth-child(3),
+  #tipos .cel-tabla th:nth-child(5),
+  #tipos .cel-tabla td:nth-child(5),
+  #tipos .cel-tabla th:nth-child(6),
+  #tipos .cel-tabla td:nth-child(6) {
+    display: none;
+  }
+}
+.cel-obra {
+  display: grid;
+  gap: 8px;
+}
+
+/* Planos */
+.cel-migas {
+  font-size: 0.9rem;
+  color: var(--c-toba);
+  margin-bottom: 12px;
+}
+.cel-migas a {
+  color: var(--c-basalto);
+}
+.cel-piso-grid,
+.cel-depa-grid {
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 900px) {
+  .cel-piso-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .cel-depa-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.cel-plano {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--c-cal-alta);
+  border: 1px solid var(--c-junta);
+  border-radius: 2px;
+}
+.cel-planta {
+  fill: var(--c-cal-alta);
+  stroke: var(--c-basalto);
+  stroke-width: 0.18;
+}
+.cel-nucleo {
+  fill: var(--c-junta);
+}
+.cel-nucleo-texto,
+.cel-cota {
+  fill: var(--c-toba);
+  font-size: 0.75px;
+  font-family: var(--c-sans);
+}
+.cel-unidad {
+  stroke: var(--c-toba);
+  stroke-width: 0.1;
+  transition:
+    stroke-width 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.cel-unidad[data-estado="disponible"] {
+  fill: var(--c-tinte);
+  stroke: var(--c-ocre);
+  stroke-width: 0.16;
+}
+.cel-unidad[data-estado="apartado"] {
+  fill: url(#cel-lamas);
+}
+.cel-unidad[data-estado="vendido"] {
+  fill: rgb(29 32 35 / 0.12);
+}
+.cel-unidad[data-estado="tuyo"] {
+  fill: var(--c-ocre);
+  stroke: var(--c-basalto);
+  stroke-width: 0.2;
+}
+.cel-unidad[data-apagado] {
+  opacity: 0.3;
+}
+.cel-lama {
+  fill: var(--c-ocre);
+  opacity: 0.45;
+}
+.cel-unidad-id,
+.cel-unidad-dato {
+  fill: var(--c-basalto);
+  font-family: var(--c-sans);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.cel-unidad-id {
+  font-size: 1.25px;
+  font-weight: 700;
+}
+.cel-unidad-dato {
+  font-size: 0.75px;
+}
+.cel-unidad[data-estado="tuyo"] ~ text {
+  fill: #fff;
+}
+.cel-plano a:hover .cel-unidad,
+.cel-plano a:focus-visible .cel-unidad {
+  stroke: var(--c-basalto);
+  stroke-width: 0.32;
+}
+.cel-plano a:focus {
+  outline: none;
+}
+.cel-leyenda {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--c-toba);
+}
+.cel-leyenda li::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 1px solid var(--c-toba);
+  border-radius: 2px;
+}
+.cel-leyenda [data-estado="disponible"]::before {
+  background: var(--c-tinte);
+  border-color: var(--c-ocre);
+}
+.cel-leyenda [data-estado="apartado"]::before {
+  background: repeating-linear-gradient(90deg, rgb(140 82 20 / 0.45) 0 3px, transparent 3px 8px);
+}
+.cel-leyenda [data-estado="vendido"]::before {
+  background: rgb(29 32 35 / 0.12);
+}
+.cel-leyenda [data-estado="tuyo"]::before {
+  background: var(--c-ocre);
+}
+.cel-pisos-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+/* Ficha del departamento */
+.cel-estado {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--c-toba);
+}
+.cel-estado[data-estado="disponible"],
+.cel-estado[data-estado="tuyo"] {
+  border-color: var(--c-ocre);
+  color: var(--c-ocre);
+  background: var(--c-tinte);
+}
+.cel-precio {
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin: 10px 0 4px;
+}
+.cel-depa-grid .cel-datos {
+  grid-template-columns: repeat(3, auto);
+}
+.cel-espacios {
+  margin: 14px 0 0 1.1em;
+  display: grid;
+  gap: 4px;
+}
+
+/* Recorrido 360° */
+.cel-cuartos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.cel-cuartos button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--c-basalto);
+  border-radius: var(--c-radio);
+  background: transparent;
+  color: var(--c-basalto);
+  font: inherit;
+  cursor: pointer;
+}
+.cel-cuartos button[aria-pressed="true"] {
+  background: var(--c-basalto);
+  color: var(--c-cal);
+}
+.cel-visor {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--c-franja);
+  border-radius: var(--c-radio);
+  overflow: hidden;
+}
+@media (min-width: 700px) {
+  .cel-visor {
+    aspect-ratio: 16 / 9;
+  }
+}
+.cel-visor-lienzo {
+  position: absolute;
+  inset: 0;
+}
+.cel-visor-portada {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--c-cal);
+}
+.cel-visor-portada p {
+  max-width: 46ch;
+}
+.cel-visor-portada small {
+  color: #a4a7ab;
+}
+.cel-visor-portada .cel-btn {
+  border-color: rgb(238 234 227 / 0.4);
+}
+.cel-visor-portada .cel-btn-p {
+  background: var(--c-ocre-claro);
+  border-color: var(--c-ocre-claro);
+  color: var(--c-franja);
+}
+.cel-marcador {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--c-ocre-claro);
+  border-radius: var(--c-radio);
+  background: rgb(21 24 27 / 0.85);
+  color: var(--c-cal);
+  font: 600 14px/1.2 var(--c-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Plan de pagos */
+.cel-pagos {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  .cel-pagos {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+  .cel-pagos .cel-nota {
+    grid-column: 1 / -1;
+  }
+}
+.cel-planes {
+  display: grid;
+  gap: 8px;
+  border: 0;
+}
+.cel-planes legend,
+.cel-dias legend,
+.cel-horas legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.cel-plan {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--c-junta);
+  border-radius: var(--c-radio);
+  background: var(--c-cal-alta);
+  cursor: pointer;
+}
+.cel-plan input {
+  grid-row: span 2;
+  accent-color: var(--c-ocre);
+  width: 18px;
+  height: 18px;
+}
+.cel-plan span {
+  font-weight: 700;
+}
+.cel-plan small {
+  color: var(--c-toba);
+}
+.cel-plan[data-elegido] {
+  border-color: var(--c-ocre);
+  background: var(--c-tinte);
+}
+.cel-cifras {
+  display: grid;
+}
+.cel-cifras div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-junta);
+}
+.cel-cifras dt {
+  color: var(--c-toba);
+}
+.cel-cifras dd {
+  font-weight: 600;
+  text-align: right;
+}
+.cel-cifra-total dd,
+.cel-cifra-total dt {
+  color: var(--c-basalto);
+  font-weight: 700;
+}
+.cel-cifra-mes dd {
+  font-stretch: 112%;
+  font-size: 1.5rem;
+  color: var(--c-ocre);
+}
+
+/* Apartado y visita */
+.cel-dos {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 900px) {
+  .cel-dos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cel-flujo {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 60ch;
+  animation: cel-entrar 240ms ease-out;
+}
+.cel-flujo-ok {
+  padding: 16px;
+  border-radius: var(--c-radio);
+  background: var(--c-tinte);
+}
+.cel-dias,
+.cel-horas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border: 0;
+}
+.cel-dias legend,
+.cel-horas legend {
+  width: 100%;
+}
+.cel-dias label,
+.cel-horas label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--c-junta);
+  border-radius: var(--c-radio);
+  background: var(--c-cal);
+  cursor: pointer;
+}
+.cel-dias input,
+.cel-horas input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.cel-dias label:has(input:focus-visible),
+.cel-horas label:has(input:focus-visible) {
+  outline: 2px solid var(--c-ocre);
+  outline-offset: 2px;
+}
+.cel-dias span {
+  font-size: 0.75rem;
+  color: var(--c-toba);
+}
+.cel-dias [data-elegido],
+.cel-horas [data-elegido] {
+  border-color: var(--c-ocre);
+  background: var(--c-tinte);
+}
+.cel-horas label {
+  align-content: center;
+}
+
+/* Créditos */
+.cel-creditos h2 {
+  font-size: 1.2rem;
+  margin: 1.6em 0 0.4em;
+}
+.cel-creditos p,
+.cel-creditos ul {
+  max-width: 70ch;
+}
+.cel-creditos ul {
+  margin-left: 1.1em;
+  display: grid;
+  gap: 4px;
+}
+.cel-creditos a {
+  color: var(--c-ocre);
+}
+
+/* Pie */
+.cel-pie {
+  border-top: 1px solid var(--c-junta);
+  padding: 24px 0;
+  font-size: 0.875rem;
+  color: var(--c-toba);
+}
+.cel-pie-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cel-pie a {
+  color: var(--c-basalto);
+}
+
+@keyframes cel-entrar {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cel-ficha-piso,
+  .cel-flujo {
+    animation-name: cel-fundido;
+  }
+  .cel-torre-pisos polygon,
+  .cel-btn,
+  .cel-pisos button,
+  .cel-unidad {
+    transition: none;
+  }
+}
+@keyframes cel-fundido {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Enlaces dentro de texto: subrayados (Tailwind les quita el subrayado). */
+.cel-migas a,
+.cel-pie a,
+.cel-creditos a,
+.cel-tabla a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

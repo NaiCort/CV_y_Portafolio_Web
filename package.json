@@ -23,6 +23,7 @@
     "test:browser:despacho": "node scripts/verify-despacho.mjs",
     "test:browser:revista": "node scripts/verify-revista.mjs",
     "test:browser:cv": "node scripts/verify-cv.mjs",
+    "test:browser:inmobiliaria": "node scripts/verify-inmobiliaria.mjs",
     "audit:encimados": "node scripts/encimados.mjs",
     "audit:cwv": "node scripts/cwv.mjs",
     "audit:presupuesto": "node scripts/presupuesto.mjs",

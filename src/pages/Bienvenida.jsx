@@ -180,7 +180,7 @@ function ListaDemos({ alElegir }) {
 export default function Bienvenida() {
   usePageMetadata(
     `${PERSONA.nombre} · CV y portafolio`,
-    "Ingeniero en Sistemas Computacionales en Xalapa: SQL, PostgreSQL y backend. CV, proyectos y siete demos interactivas por giro de negocio.",
+    "Ingeniero en Sistemas Computacionales en Xalapa: SQL, PostgreSQL y backend. CV, proyectos y ocho demos interactivas por giro de negocio.",
   )
   useFavicon("/favicon.svg")
   useRouteFocus()

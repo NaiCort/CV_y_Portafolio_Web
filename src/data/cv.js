@@ -117,7 +117,7 @@ export const PROYECTOS = [
     periodo: "Agosto 2026 – actualidad",
     url: "/",
     puntos: [
-      "Esta misma página: mi CV y siete demos interactivas, una por giro de negocio, que se abren desde la sección «Demos». Cada demo tiene identidad visual propia y simulaciones funcionales: reservas, pedidos con precio en tiempo real, presupuestos, áreas de cliente y vista previa de WhatsApp.",
+      "Esta misma página: mi CV y ocho demos interactivas, una por giro de negocio, que se abren desde la sección «Demos». Cada demo tiene identidad visual propia y simulaciones funcionales: reservas, pedidos con precio en tiempo real, presupuestos, áreas de cliente y vista previa de WhatsApp.",
       "Pruebas unitarias con Vitest y de navegador con Playwright y axe (WCAG 2.2 AA) en cada entrega.",
     ],
     stack: [
