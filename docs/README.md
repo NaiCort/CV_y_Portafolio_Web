@@ -1,6 +1,6 @@
 # Documentación del proyecto
 
-Índice de `docs/` (V4.10.8), ordenado por uso. La metodología es el Digital Development Handbook (`NaiCort/Digital-Development-Handbook`, el único handbook; versión 1.3.0), y la adopción y las equivalencias con sus plantillas están en [HANDBOOK.md](HANDBOOK.md). Las reglas de trabajo diarias están en `CLAUDE.md`, en la raíz.
+Índice de `docs/` (V4.12.0), ordenado por uso. La metodología es el Digital Development Handbook (`NaiCort/Digital-Development-Handbook`, el único handbook; versión 1.3.0), y la adopción y las equivalencias con sus plantillas están en [HANDBOOK.md](HANDBOOK.md). Las reglas de trabajo diarias están en `CLAUDE.md`, en la raíz.
 
 ## Para empezar
 
@@ -29,6 +29,7 @@ Las fichas siguen la Guía de identidad y calidad visual v1.1, que hace de la pl
 - **Rosales y Vértice:** [FICHA_TALLER.md](FICHA_TALLER.md).
 - **Cotejo:** [FICHA_DESPACHO.md](FICHA_DESPACHO.md).
 - **Revista:** [FICHA_REVISTA.md](FICHA_REVISTA.md) y [FICHA_UMBRAL.md](FICHA_UMBRAL.md).
+- **Celosía (showroom inmobiliario):** [FICHA_INMOBILIARIA.md](FICHA_INMOBILIARIA.md).
 - **Patio 12:** sin ficha todavía. Su ficha a posteriori va en su entrega de V4.10; su estado de cierre está en [README_PATIO12_V4.2.5.md](README_PATIO12_V4.2.5.md), [LOCALES_V4.2.5.md](LOCALES_V4.2.5.md) y [MAPA_RESTAURANTE.md](MAPA_RESTAURANTE.md).
 
 ## Investigación y referencias
@@ -63,5 +64,6 @@ Cada entrega tiene dos documentos:
 | V4.8 | 8 | CV y portafolio |
 | V4.9 | 6 | Cotizador |
 | V4.10 | en curso | Demos con el cotizador; V4.10.2, Psicólogo; V4.10.3, adopción del handbook; V4.10.4, política de contenido aplicada; V4.10.5, cambio de tema, «Respira conmigo» y animaciones de Psicólogo; V4.10.6, Patio 12 y una carga más ligera para todas las demos |
+| V4.12 | 1 | Celosía, showroom inmobiliario (excepción al orden, DEC-034) |
 
 El resumen de cada versión está en `CHANGELOG.md`, en la raíz.

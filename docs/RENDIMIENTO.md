@@ -1,6 +1,6 @@
 # Rendimiento: presupuesto y mediciones
 
-Regla GEN-011 y puerta G6 del Digital Development Handbook (adopción en `HANDBOOK.md`). Actualizado el 26/11/2026, en V4.10.6.
+Regla GEN-011 y puerta G6 del Digital Development Handbook (adopción en `HANDBOOK.md`). Actualizado el 7/12/2026, en V4.12.0.
 
 ## Presupuesto
 
@@ -17,6 +17,8 @@ Desde V4.10.6 la portada y las demás rutas se miden aparte. El CV se carga apar
 | CSS inicial, portada | Hojas que enlaza `dist/index.html`, con la del CV | 12 KB | 8.8 KB | 8.9 KB |
 | CSS inicial, demás rutas | Hojas que enlaza `dist/app.html` | 8 KB | 8.8 KB | 5.4 KB |
 | Trozo de ruta más pesado | El código propio de una demo o del cotizador, sin el motor del mapa (MapLibre), que solo baja al acercarse a un mapa | 70 KB | 61.0 KB (Revista) | 61.0 KB (Revista) |
+
+**Visor 360° (desde V4.12.0, DEC-035):** Photo Sphere Viewer, su plugin de marcadores y three (JavaScript y CSS del trozo `visor360`) bajan solo al abrir el recorrido de Celosía. Se miden aparte, como el mapa, con un presupuesto de 185 KB. En V4.12.0 midieron 170.5 KB. Las demás cifras no cambiaron: 84.6 y 76.8 KB de JavaScript inicial.
 
 **Por qué estas cifras:** son lo medido con unos 10 KB de margen en JavaScript y unos 3 KB en CSS. Así, cualquier crecimiento se nota y se decide a propósito. En V4.10.6 bajaron con el paquete común (DEC-021).
 
@@ -36,6 +38,25 @@ DEMO_STORAGE=demo-psicologo-theme=neblina npm run audit:cwv -- /psicologo
 | CLS (desplazamiento de contenido) | 0.1 o menos |
 
 Es una medición de laboratorio, no de visitantes reales. Para datos de campo haría falta analítica, que hoy el sitio no tiene a propósito (`/privacidad`).
+
+## Mediciones de V4.12.0
+
+Celosía, medida una vez por ruta sobre Edge:
+
+| Página | LCP | CLS | Elemento principal |
+| --- | --- | --- | --- |
+| `/inmobiliaria` | 2.03 s | 0.001 | Vista de la torre |
+| `/inmobiliaria/piso/5` | 1.96 s | 0.001 | Título |
+| `/inmobiliaria/depa/5B` | 2.06 s | 0.000 | Descripción |
+| `/inmobiliaria/depa/12PO` | 2.04 s | 0.001 | Descripción |
+| `/inmobiliaria/depa/5C` | 1.96 s | 0.000 | Descripción |
+| `/inmobiliaria/creditos` | 1.79 s | 0.000 | Párrafo |
+
+**Antes de medir los respaldos sobre la página,** la ficha de 5B daba un CLS de 0.168 y Créditos, 0.199:
+- la medida de Archivo copiada de otras demos (Arial al 86.2 %) era 14 % angosta;
+- Arial no se estira a la anchura del 118 % de los títulos.
+
+Con Arial al 98.4 % y un respaldo ancho al 127.1 % para los títulos, ninguna ruta pasa de 0.001.
 
 ## Mediciones de V4.10.6
 

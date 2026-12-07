@@ -117,6 +117,19 @@ export const DEMOS = [
     ],
     funciones: ["varias-paginas", "lectura", "suscripcion", "area-cliente", "musica"],
   },
+  {
+    id: "celosia",
+    color: "#8C5214",
+    giro: "Desarrollo inmobiliario",
+    nombre: "Celosía",
+    ruta: "/inmobiliaria",
+    estado: "disponible",
+    version: "V4.12.0",
+    resumen:
+      "Torre en preventa que gira al arrastrar, pisos con disponibilidad, recorrido 360° y plan de pagos.",
+    variantes: [],
+    funciones: ["varias-paginas", "recorrido-360", "inventario", "calculadora", "citas"],
+  },
 ]
 
 export const demoPorId = (id) =>

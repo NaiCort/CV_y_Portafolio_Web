@@ -1,3 +1,21 @@
+# V4.12.0 · 7 de diciembre de 2026 · Celosía, showroom inmobiliario
+
+- **Decisiones de Ian (7/12/2026):**
+  - la demo se construye ya, en una rama aparte, como excepción al orden; Ladera y V4.11 siguen después (DEC-034);
+  - Photo Sphere Viewer y three para el recorrido 360° (DEC-035);
+  - render propio con Blender y panoramas CC0 de Poly Haven (DEC-036);
+  - propuesta para V4.11: una función «Recorrido 360°» con precio propio en el cotizador (DEC-037).
+- **Celosía en `/inmobiliaria`**, torre residencial ficticia en Xalapa (`docs/FICHA_INMOBILIARIA.md`):
+  - torre en 24 vistas que gira al arrastrar, con cada piso señalable sobre la imagen;
+  - plano de cada piso generado desde los datos, con el estado de sus departamentos;
+  - ficha de cada departamento con recorrido 360°, plan de pagos, apartado simulado y visita a la sala de ventas;
+  - inventario estable de 44 departamentos; lo apartado se queda en el navegador;
+  - créditos y registro con huella de cada imagen.
+- **Portafolio:** ocho demos en el catálogo, el CV y las metaetiquetas; punto de partida de Celosía en el cotizador.
+- **Carga:** el visor 360° baja solo al abrir el recorrido y se mide aparte en el presupuesto (185 KB). Las tipografías de respaldo se midieron sobre la página, con un respaldo ancho para los títulos. Así ninguna ruta pasa de un CLS de 0.001.
+- **Herramientas:** `audit:cwv` y `audit:encimados` aceptan `DEMO_BROWSER_CHANNEL`; suite nueva `npm run test:browser:inmobiliaria`.
+- **Pruebas nuevas:** `tests/v4120-inmobiliaria.test.jsx` y `scripts/verify-inmobiliaria.mjs`.
+
 # V4.10.8 · 5 de diciembre de 2026 · Documento de seguimiento
 
 - `docs/SEGUIMIENTO.md`: lo hecho, lo decidido, lo que falta en orden, las reglas que más se olvidan y las lecciones aprendidas, a partir del documento de seguimiento de Ian. `CLAUDE.md` manda leerlo antes de cualquier pedido, y cada entrega lo actualiza.

@@ -1,7 +1,7 @@
 {
   "name": "cv-y-portafolio-web",
   "private": true,
-  "version": "4.10.8",
+  "version": "4.12.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -23,19 +23,23 @@
     "test:browser:despacho": "node scripts/verify-despacho.mjs",
     "test:browser:revista": "node scripts/verify-revista.mjs",
     "test:browser:cv": "node scripts/verify-cv.mjs",
+    "test:browser:inmobiliaria": "node scripts/verify-inmobiliaria.mjs",
     "audit:encimados": "node scripts/encimados.mjs",
     "audit:cwv": "node scripts/cwv.mjs",
     "audit:presupuesto": "node scripts/presupuesto.mjs",
     "pdf:prisma": "node scripts/pdf-prisma.mjs"
   },
   "dependencies": {
+    "@photo-sphere-viewer/core": "5.15.1",
+    "@photo-sphere-viewer/markers-plugin": "5.15.1",
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.24.0",
     "maplibre-gl": "6.14.0",
     "qrcode": "1.5.4",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "three": "0.185.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

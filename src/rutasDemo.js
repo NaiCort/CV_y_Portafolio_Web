@@ -22,6 +22,7 @@ export const CARGAS = {
   "/taller": () => import("./giros/taller/TallerApp"),
   "/despacho": () => import("./giros/despacho/DespachoApp"),
   "/revista": () => import("./giros/revista/RevistaApp"),
+  "/inmobiliaria": () => import("./giros/inmobiliaria/InmobiliariaApp"),
 }
 
 export const precargar = (ruta) => CARGAS[ruta]?.().catch(() => {})

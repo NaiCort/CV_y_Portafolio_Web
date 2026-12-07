@@ -16,6 +16,7 @@ const GimnasioApp = lazy(CARGAS["/gimnasio"])
 const TallerApp = lazy(CARGAS["/taller"])
 const DespachoApp = lazy(CARGAS["/despacho"])
 const RevistaApp = lazy(CARGAS["/revista"])
+const InmobiliariaApp = lazy(CARGAS["/inmobiliaria"])
 
 // Mientras llega el código de una ruta perezosa (demos, cotizador y aviso de privacidad).
 function RouteLoading() {
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="/taller/*" element={<TallerApp />} />
               <Route path="/despacho/*" element={<DespachoApp />} />
               <Route path="/revista/*" element={<RevistaApp />} />
+              <Route path="/inmobiliaria/*" element={<InmobiliariaApp />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

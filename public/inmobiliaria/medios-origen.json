@@ -1,0 +1,244 @@
+[
+  {
+    "id": "torre",
+    "titulo": "Torre Celosía, 24 vistas (vista-00 a vista-23)",
+    "autor": "Render propio con Blender 5.3 (Cycles) para esta demo, sin texturas descargadas",
+    "licencia": "Propia del portafolio",
+    "cambios": "Fondo transparente, WebP con alfa; siluetas de cada piso en src/giros/inmobiliaria/data/siluetas.json",
+    "archivo": "/inmobiliaria/torre/vista-00.webp",
+    "sha256": "da0b7ac3031e64b3698eda12c32751db8fc68889761765578e8e1c5269437bc4",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-01",
+    "archivo": "/inmobiliaria/torre/vista-01.webp",
+    "sha256": "4b0a1d05dc8722d08f065b3d7add77c3bcf51aced637281ba04a849bb1a6c3d7",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-02",
+    "archivo": "/inmobiliaria/torre/vista-02.webp",
+    "sha256": "d536d891f380c42859587b2dc06267172cd27e4614a750fc42b39440e61116de",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-03",
+    "archivo": "/inmobiliaria/torre/vista-03.webp",
+    "sha256": "0ad6ea4cf12eaa249cbf0335120bdb5a19f60943f371ee8f1b51c03b64e2ed52",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-04",
+    "archivo": "/inmobiliaria/torre/vista-04.webp",
+    "sha256": "ba92cc2a2998674954d2099edff2cc1ad1ed97c1b5351c8e24050e8ad13cbc3b",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-05",
+    "archivo": "/inmobiliaria/torre/vista-05.webp",
+    "sha256": "5f069a77808d721a1fe6c4b6b57623a408290c70fbff6d316e2a8e1f9a2364e2",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-06",
+    "archivo": "/inmobiliaria/torre/vista-06.webp",
+    "sha256": "0719c62c90219b133f703acdae5736113e56a89abaed169b4d97e4effdb0c86b",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-07",
+    "archivo": "/inmobiliaria/torre/vista-07.webp",
+    "sha256": "4549206405e6b2fc6ffeea48e206f072dea14c38997ad6d30e2045bbb062a66b",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-08",
+    "archivo": "/inmobiliaria/torre/vista-08.webp",
+    "sha256": "2b709a8c0b4c3658d446363b009c199175191c20b7314afb7ac1cad5012115eb",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-09",
+    "archivo": "/inmobiliaria/torre/vista-09.webp",
+    "sha256": "2617000fc46e1b62dec90303d7b47649e137ce850b49af8c6de0115397038086",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-10",
+    "archivo": "/inmobiliaria/torre/vista-10.webp",
+    "sha256": "5919b97d4fd63a82274f90ca5cb45969bdbba0a8de659645c35bf3f86ed13350",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-11",
+    "archivo": "/inmobiliaria/torre/vista-11.webp",
+    "sha256": "d237368029b36ef0bb535a9ac78f38f1b93cef2e8dd90d133cec3b7f726379a7",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-12",
+    "archivo": "/inmobiliaria/torre/vista-12.webp",
+    "sha256": "f2511221e2dcb8e1636bfa2f0bccade59141b3693f446cac4c10a26491d11fa4",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-13",
+    "archivo": "/inmobiliaria/torre/vista-13.webp",
+    "sha256": "dd0676226052a34767d76d13a7b24787441b5efae136482410512b51dcb81c8b",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-14",
+    "archivo": "/inmobiliaria/torre/vista-14.webp",
+    "sha256": "674b27ef39786ed054b0f04b5a077127ab0a81e6f60bcc788ab9fb1fe1d9cc44",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-15",
+    "archivo": "/inmobiliaria/torre/vista-15.webp",
+    "sha256": "0dba86b70509c0e4c61c6df4fb986051d7c23f18f4431bfda4a564795a2fbad4",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-16",
+    "archivo": "/inmobiliaria/torre/vista-16.webp",
+    "sha256": "425d669b2597e74804d110c74818a2291ac8855d420c5ae1440985c4887b84dd",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-17",
+    "archivo": "/inmobiliaria/torre/vista-17.webp",
+    "sha256": "27ac2c09a7aca18629e5bf7202a48307b822e95ec3b0bed0009d45400b0aaedf",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-18",
+    "archivo": "/inmobiliaria/torre/vista-18.webp",
+    "sha256": "d669853adef2a58c8c682d9f3ddc7631c9f3ab66f3551bcb0a8ab9c86a00241d",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-19",
+    "archivo": "/inmobiliaria/torre/vista-19.webp",
+    "sha256": "3865051e0498beccbc96a5872ff8df7999abcc72d06f1f7bd61d1daf5e07fc49",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-20",
+    "archivo": "/inmobiliaria/torre/vista-20.webp",
+    "sha256": "26bab5d06040b2ff847243c22cdc95b186efeb21307cf172deb6f3b52785de99",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-21",
+    "archivo": "/inmobiliaria/torre/vista-21.webp",
+    "sha256": "607421254240f924c0ce688028afe5df28f1a52018285094b21d69d81441e012",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-22",
+    "archivo": "/inmobiliaria/torre/vista-22.webp",
+    "sha256": "6bdd004214be85c977253fb16f2e0c19e83a3fcd59a0a84b578885608a3ced36",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "torre-23",
+    "archivo": "/inmobiliaria/torre/vista-23.webp",
+    "sha256": "75ba46ae921eb264d40227ec1070575b683fb7407d07cdbd9a41403ccb8988dd",
+    "ancho": 720,
+    "alto": 900
+  },
+  {
+    "id": "cocina",
+    "titulo": "Kiara Interior",
+    "autor": "Greg Zaal",
+    "licencia": "CC0 (dominio público), Poly Haven",
+    "pagina": "https://polyhaven.com/a/kiara_interior",
+    "original": "JPG equirectangular de 8192 × 4096 descargado de Poly Haven (MD5 17df3e469b1bfb8e4ef4c29d32bd53aa)",
+    "cambios": "Reducido a 4096 y 2048 px en WebP; se presenta como «interior de referencia»",
+    "archivo": "/inmobiliaria/panoramas/cocina-4096.webp",
+    "sha256": "a0f8f84d23d000592d0963371d1be54c3098b157e9f192cb44e233a7011e3142",
+    "ancho": 4096,
+    "alto": 2048
+  },
+  {
+    "id": "cocina-2048",
+    "archivo": "/inmobiliaria/panoramas/cocina-2048.webp",
+    "sha256": "8f5e4d4500e3032a142079502572e5911a917bcceb58d6bff421f5ec0ca7763d",
+    "ancho": 2048,
+    "alto": 1024
+  },
+  {
+    "id": "recamara",
+    "titulo": "Relax Inn Seaview Suite",
+    "autor": "Dario Barresi (fotografía) y Jenelle van Heerden (procesado)",
+    "licencia": "CC0 (dominio público), Poly Haven",
+    "pagina": "https://polyhaven.com/a/relax_inn_seaview_suite",
+    "original": "JPG equirectangular de 8192 × 4096 descargado de Poly Haven (MD5 2f5bdca6a5234d8e66ad1bff803a9626)",
+    "cambios": "Reducido a 4096 y 2048 px en WebP; se presenta como «interior de referencia»",
+    "archivo": "/inmobiliaria/panoramas/recamara-4096.webp",
+    "sha256": "d9c39099886ae029b36483849c4050f0e8804b1a403bd517206a54dbecc3a35e",
+    "ancho": 4096,
+    "alto": 2048
+  },
+  {
+    "id": "recamara-2048",
+    "archivo": "/inmobiliaria/panoramas/recamara-2048.webp",
+    "sha256": "5a4ba179f3968c5fa2954d5f0032f2cd61f20c65c2424a3d8523c3b2977c2bc0",
+    "ancho": 2048,
+    "alto": 1024
+  },
+  {
+    "id": "bano",
+    "titulo": "Modern Bathroom",
+    "autor": "Adrian Kubasa",
+    "licencia": "CC0 (dominio público), Poly Haven",
+    "pagina": "https://polyhaven.com/a/modern_bathroom",
+    "original": "JPG equirectangular de 8192 × 4096 descargado de Poly Haven (MD5 8907d5b71508a37cd9297ffbbeda6bc4)",
+    "cambios": "Reducido a 4096 y 2048 px en WebP; se presenta como «interior de referencia»",
+    "archivo": "/inmobiliaria/panoramas/bano-4096.webp",
+    "sha256": "04c0e064afc52e175c19bd579f4d25a3db1bae6be91a18690d2a65a497d98c5c",
+    "ancho": 4096,
+    "alto": 2048
+  },
+  {
+    "id": "bano-2048",
+    "archivo": "/inmobiliaria/panoramas/bano-2048.webp",
+    "sha256": "462f1f2ca5c227bcc8e238048ad938d98117676f406ecc77859925f1449e3914",
+    "ancho": 2048,
+    "alto": 1024
+  },
+  {
+    "id": "miniatura",
+    "titulo": "Miniatura de Celosía para el catálogo de demos",
+    "autor": "Dos vistas del render propio de la torre sobre la franja basalto",
+    "licencia": "Propia del portafolio",
+    "archivo": "/cv/demos/celosia.webp",
+    "sha256": "299e888f7efd10f99c811e8d578f769c8d3068dddfd684fa6910ef90ed02ce91",
+    "ancho": 480,
+    "alto": 270
+  }
+]

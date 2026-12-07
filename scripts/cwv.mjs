@@ -2,12 +2,15 @@
 // Uso: node scripts/cwv.mjs /ruta1,/ruta2   (base: DEMO_BASE_URL o http://127.0.0.1:4173)
 // Cada tema o variante se mide por separado (V4.10.5): DEMO_STORAGE="clave=valor" la fija antes de
 // cargar, p. ej. DEMO_STORAGE=demo-psicologo-theme=neblina npm run audit:cwv -- /psicologo
+// DEMO_BROWSER_CHANNEL=msedge usa el Edge instalado en lugar del Chromium de Playwright (V4.12.0).
 import { chromium } from "playwright"
 
 const BASE = process.env.DEMO_BASE_URL || "http://127.0.0.1:4173"
 const rutas = (process.argv[2] || "/").split(",")
 const preferencia = process.env.DEMO_STORAGE?.split(/=(.*)/s).slice(0, 2)
-const browser = await chromium.launch()
+const browser = await chromium.launch(
+  process.env.DEMO_BROWSER_CHANNEL ? { channel: process.env.DEMO_BROWSER_CHANNEL } : {},
+)
 for (const ruta of rutas) {
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 },

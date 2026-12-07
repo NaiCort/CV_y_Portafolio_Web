@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.10.8 (`main` en 4.10.7 hasta integrar esta) · Digital Development Handbook 1.3.0.
+**Estado:** sitio en la versión 4.12.0, en la rama `claude/showroom-v4.12.0` (`main` en 4.10.8, integrada en el pull request #95) · Digital Development Handbook 1.4.0 publicado (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -33,7 +33,7 @@ Al terminar, dime lo hecho, lo pendiente y lo que no se comprobó.
 
 El sitio personal de Ian tiene tres partes:
 - el CV web en la portada;
-- siete demos interactivas de sitios para negocios ficticios, una por giro;
+- ocho demos interactivas de sitios para negocios ficticios: siete por giro y un showroom inmobiliario (Celosía, V4.12.0);
 - un cotizador para pedir un sitio.
 
 Las demos simulan funciones reales (citas, pedidos, reservas, expedientes) sin servidor ni pagos.
@@ -83,12 +83,14 @@ Las completas están en `CLAUDE.md`.
 | V4.10.6 | Patio 12 con la lista fija; carga más ligera para todas las demos; mapa base compartido |
 | V4.10.7 | Un solo handbook (DEC-033) |
 | V4.10.8 | Este documento de seguimiento en el repositorio |
+| V4.12.0 | Celosía, showroom inmobiliario: torre que gira, pisos, recorrido 360°, plan de pagos y apartado (excepción al orden, DEC-034) |
 
 | Parte | Estado |
 | --- | --- |
 | CV y cotizador | Cerrados; el cotizador recibe su ajuste final en V4.11 |
 | Psicólogo | Entregado en V4.10, integrado |
 | Patio 12 | Entregado en V4.10.6, integrado (pull request #93) |
+| Celosía | Entregada en V4.12.0; espera el pull request y la revisión de Ian |
 | Ladera | Pendiente: siguiente entrega, V4.10.9 |
 | Brío | Pendiente |
 | Rosales y Vértice | Pendiente, con extras (sección 7) |
@@ -113,6 +115,7 @@ Todas, con fecha y fuente, en `DECISIONES.md`.
   - plan de mantenimiento web y correo como opciones;
   - un desplegable en lenguaje sencillo en cada opción de «Ajuste».
 - **DEC-033:** el handbook es uno solo.
+- **DEC-034 a DEC-037:** Celosía como excepción al orden; Photo Sphere Viewer y three, cargados solo al abrir el recorrido; render propio y panoramas CC0; función «Recorrido 360°» propuesta para V4.11.
 
 ## 6. Lista fija de cada entrega de V4.10
 
@@ -134,9 +137,9 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 ## 7. Lo que falta, en orden
 
 1. **Ian:**
-   - integrar V4.10.8;
+   - abrir el pull request de V4.12.0 (`claude/showroom-v4.12.0`), revisar la vista previa e integrar;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
-2. **Ladera (V4.10.9):** la lista fija completa.
+2. **Ladera (V4.10.9):** la lista fija completa. Revisar antes la medida del respaldo de Archivo (V4.12.0 la encontró 14 % angosta).
 3. **Brío:** la lista fija, y pasar su mapa al motor compartido.
 4. **Taller:**
    - la lista fija;
@@ -150,6 +153,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - la pregunta de hospedaje;
    - el dominio del cliente;
    - el plan de mantenimiento y el correo;
+   - el precio de la función «Recorrido 360°» (DEC-037);
    - los precios vigentes, confirmados.
 8. **Después de V4.11:** versión en inglés, LinkedIn y `npm audit`.
 9. **Al final de todo:**
@@ -171,6 +175,13 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
   - su estado y su contador llegan con su ruta (`RestauranteRuta.jsx`);
   - las fotos tienen versión de 480 px (`data/fotos.js`).
 - **Auditoría de accesibilidad:** espera solo las animaciones de elementos con nombre. Esperar todas las de la página no termina en Ladera, Cotejo y Revista.
+- **Celosía:**
+  - torre en `public/inmobiliaria/torre/` con sus siluetas en `data/siluetas.json`, renderizada con `scripts/inmobiliaria/torre-blender.py` (en su cabecera, los pasos para publicar las vistas y las siluetas);
+  - el visor 360° está en `lib/visor360.js` y baja aparte.
+- **En Windows:**
+  - `DEMO_BROWSER_CHANNEL=msedge` evita descargar los navegadores de Playwright;
+  - `MSYS_NO_PATHCONV=1` evita que Git Bash convierta `/ruta` en una ruta de Windows al pasarla a las auditorías;
+  - `format:check` falla solo por CRLF; se comprueba con `--end-of-line auto`.
 
 ## 9. Lecciones que no hay que repetir
 
@@ -181,3 +192,5 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 - **axe mide el contraste con la opacidad del momento:** auditar cuando terminen las animaciones de los elementos animados.
 - **Revisar el código de salida de cada comando.**
 - **Las páginas perezosas se dibujan después del evento `load`:** en los scripts, esperar al elemento antes de contarlo.
+- **Medir el respaldo de cada tipografía sobre la página, no copiarlo de otra demo:** la medida de Archivo era 14 % angosta. Una fuente con eje de anchura necesita su propio respaldo para los textos extendidos, porque Arial no se estira.
+- **Siluetas que se enciman:** al tocar debe ganar la cara que se ve. Se dibujan al final las más cercanas a la cámara.
