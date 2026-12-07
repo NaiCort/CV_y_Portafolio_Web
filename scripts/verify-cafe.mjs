@@ -46,6 +46,13 @@ await suite("cafe", async ({ run, base }) => {
             "Foto local",
           )
         }
+        // V4.10.9: la etiqueta de la foto abre «Lo de hoy en la barra».
+        await page.locator(".l-hero-tag-button").click()
+        await dialog(page).getByText("Lo de hoy en la barra").first().waitFor()
+        await bounds(page)
+        await audit(page)
+        await button(dialog(page), "Cerrar ventana").click()
+        await dialog(page).waitFor({ state: "detached" })
 
         await go(page, base, "/cafe/carta")
         await button(page, "Agregar Latte").click()
@@ -63,6 +70,25 @@ await suite("cafe", async ({ run, base }) => {
         await dialog(page).getByRole("radio", { name: "Prensa francesa" }).check()
         await dialog(page).locator('button[type="submit"]').click()
         assert.equal((await storage(page)).cart.length, 2)
+        // V4.10.9: comparar dos lotes y la bolsa para recoger.
+        await page.selectOption("#l-comparar-1", { index: 2 })
+        assert.equal(await page.locator(".l-compare-table thead th").count(), 2)
+        await bounds(page)
+        await button(page.locator("#bolsa"), "Suscribirme").click()
+        await page.locator('#bolsa button[type="submit"]').click()
+        assert.equal(await page.locator("#l-bolsa-nombre").getAttribute("aria-invalid"), "true")
+        await page.fill("#l-bolsa-nombre", "Ana")
+        await page.locator('#bolsa button[type="submit"]').click()
+        await page.clock.runFor(1000)
+        await page.getByText("Tu bolsa está apartada").waitFor()
+        assert.equal(await page.locator(".l-bag-dates li").count(), 3)
+        await bounds(page)
+        await audit(page)
+        await button(page, "Pausar").click()
+        await page.getByText("Suscripción en pausa").waitFor()
+        await button(page, "Cancelar la suscripción").click()
+        await button(page, "Sí, cancelar").click()
+        await page.getByText("Suscripción cancelada").waitFor()
 
         await go(page, base, "/cafe/pedido")
         await page.getByRole("button", { name: "Eliminar Latte del pedido" }).click()
@@ -76,6 +102,7 @@ await suite("cafe", async ({ run, base }) => {
         await page.locator(".l-stages").waitFor()
         await page.clock.runFor(61_000)
         await page.getByText("Tu pedido está listo.").waitFor()
+        await page.locator(".l-ticket.is-sellado").waitFor()
         await audit(page)
         await page.reload()
         await page.getByText("Tu pedido está listo.").waitFor()
@@ -105,6 +132,11 @@ await suite("cafe", async ({ run, base }) => {
         await page.getByRole("button", { name: /Apartar 1 lugar/ }).click()
         await page.clock.runFor(1000)
         await page.getByText("Lugar apartado").waitFor()
+        const [ics] = await Promise.all([
+          page.waitForEvent("download"),
+          button(page, "Agregar a mi calendario").click(),
+        ])
+        assert.match(ics.suggestedFilename(), /^cata-ladera\.ics$/)
         await button(page, "Cancelar la reserva").click()
         await button(page, "Sí, cancelar").click()
         await page.locator("#l-cata-nombre").waitFor()
