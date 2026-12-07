@@ -34,8 +34,8 @@ export default function Creditos() {
               <p className="l-credit-meta">
                 <a href={foto.pagina} target="_blank" rel="noopener noreferrer">
                   {foto.autor}, en Wikimedia Commons
-                </a>{" "}
-                ·{" "}
+                </a>
+                <span aria-hidden="true">·</span>
                 {LICENCIAS[foto.licencia] ? (
                   <a href={LICENCIAS[foto.licencia]} target="_blank" rel="noopener noreferrer">
                     {foto.licencia}

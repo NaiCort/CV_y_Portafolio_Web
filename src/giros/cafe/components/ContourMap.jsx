@@ -1,9 +1,7 @@
-import { useMemo } from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { contourLines } from "../lib/contour"
 import { metros } from "../data/lotes"
 
-const EASE = [0.23, 1, 0.32, 1]
 // Escala de tueste: del grano verde en lo bajo al tostado oscuro en lo alto.
 // La cima lleva el color del lote (o la cereza en la portada).
 const TUESTE = [
@@ -28,22 +26,23 @@ export default function ContourMap({
   slice = false,
   seed = lote.seed,
 }) {
-  const reduced = useReducedMotion()
   const lines = useMemo(
     () => contourLines({ seed, altitude: lote.altitud, width, height, step }),
     [seed, lote.altitud, width, height, step],
   )
+  const [relieveRef, esperando] = useEsperaHastaVerse()
   const last = lines.length - 1
   const tint = (index) =>
     index === last
       ? summit
       : TUESTE[Math.min(TUESTE.length - 1, Math.floor((index / last) * TUESTE.length))]
   const dark = (index) => index === last || Math.floor((index / last) * TUESTE.length) >= DARK_FROM
-  // El relieve completo se colorea en menos de 1.2 s aunque tenga muchas curvas.
+  // Respaldo sin animation-timeline: el relieve completo se colorea en menos de 1.2 s.
   const stagger = Math.min(0.05, 0.6 / Math.max(1, last))
   return (
     <svg
-      className={`l-contour ${className}`}
+      ref={relieveRef}
+      className={`l-contour${esperando ? " is-waiting" : ""} ${className}`}
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio={slice ? "xMidYMid slice" : "xMidYMid meet"}
       role="img"
@@ -51,18 +50,16 @@ export default function ContourMap({
     >
       <rect width={width} height={height} fill={TUESTE[0]} />
       {lines.map((line, index) => (
-        <motion.path
+        <path
           key={line.level}
+          className="l-contour-band"
+          style={{ "--i": last ? index / last : 1, "--d": `${(index * stagger).toFixed(3)}s` }}
           d={line.d}
           fill={tint(index)}
           stroke="#2A1E19"
           strokeOpacity={0.28}
           strokeWidth={1}
           vectorEffect="non-scaling-stroke"
-          initial={reduced ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, delay: index * stagger, ease: EASE }}
         />
       ))}
       {lines.map((line, index) =>
@@ -84,4 +81,30 @@ export default function ContourMap({
       )}
     </svg>
   )
+}
+
+// V4.10.9: las franjas se colorean conforme el relieve entra en pantalla, con CSS
+// (`animation-timeline: view()`, en cafe.css). Sin ese soporte, esta espera las oculta hasta que el
+// relieve se ve y luego aparecen en escalera, como antes. Con movimiento reducido no hay espera.
+function useEsperaHastaVerse() {
+  const ref = useRef(null)
+  const [activa, setActiva] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof IntersectionObserver !== "undefined" &&
+      !window.CSS?.supports?.("animation-timeline: view()") &&
+      !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  )
+  useEffect(() => {
+    if (!activa || !ref.current) return undefined
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) setActiva(false)
+      },
+      { threshold: 0.2 },
+    )
+    observador.observe(ref.current)
+    return () => observador.disconnect()
+  }, [activa])
+  return [ref, activa]
 }

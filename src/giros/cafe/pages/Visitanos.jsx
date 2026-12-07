@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import BotonCalendario from "../../../components/BotonCalendario"
 import ComoLlegar from "../components/ComoLlegar"
 import Foto from "../components/Foto"
 import { Link } from "react-router-dom"
 import { MessageCircle, Minus, Plus } from "lucide-react"
 import { LOCAL } from "../data/local"
+import { PORTADAS } from "../portada"
 import { pesos } from "../data/lotes"
 import { SELLOS } from "../state/pedido"
 import {
@@ -11,6 +13,7 @@ import {
   HORARIOS_CATA,
   PRECIO_CATA,
   disponibles,
+  eventoDeCata,
   loadCata,
   proximosSabados,
   saveCata,
@@ -47,7 +50,7 @@ function Tarjeta({ visitas, onCanjear }) {
           Hacer un pedido para recoger
         </Link>
       )}
-      <p className="l-fiction">Tarjeta simulada: vive solo en este navegador.</p>
+      <p className="l-fiction">Se guarda solo en este navegador.</p>
     </section>
   )
 }
@@ -85,6 +88,7 @@ function Cata({ onPrivacy }) {
       const nueva = {
         codigo: `CATA-${String(Date.now()).slice(-4)}`,
         fecha: fechas.find((f) => f.iso === fecha).texto,
+        iso: fecha,
         hora,
         personas: personasValidas,
         nombre: nombre.trim().slice(0, 40),
@@ -133,6 +137,15 @@ function Cata({ onPrivacy }) {
           <p className="l-fiction">
             Reserva simulada a nombre de {reserva.nombre}. No se envió a ningún lugar ni se cobró.
           </p>
+          {eventoDeCata(reserva) && (
+            <div className="l-actions">
+              <BotonCalendario
+                evento={eventoDeCata(reserva)}
+                nombre="cata-ladera"
+                className="l-button l-button-ink"
+              />
+            </div>
+          )}
           {confirmCancel ? (
             <div className="l-confirm" role="group" aria-label="Confirmar cancelación">
               <p>¿Liberar {reserva.personas === 1 ? "el lugar" : "los lugares"}?</p>
@@ -271,7 +284,12 @@ export default function Visitanos({ visitas, onCanjear, onWhatsApp, onPrivacy })
           Un solo local en {LOCAL.zona}, {LOCAL.referencia}. El parque es solo una referencia: el
           local no existe.
         </p>
-        <Foto id="ventana" priority className="l-head-photo l-head-photo-tall" sizes="100vw" />
+        <Foto
+          id="ventana"
+          priority
+          className="l-head-photo l-head-photo-tall"
+          sizes={PORTADAS["/cafe/visitanos"].sizes}
+        />
       </section>
       <section className="l-section l-visit-grid" aria-label="Horario y tarjeta de visitas">
         <div>

@@ -107,7 +107,8 @@ function Seguimiento({ order, onPickup, onReset }) {
       <dl className="l-order-meta">
         <div>
           <dt>Pedido</dt>
-          <dd className="l-num">{order.numero}</dd>
+          {/* V4.10.9: al quedar listo, el número se sella en tinta cereza, como un ticket. */}
+          <dd className={`l-num l-ticket${ready ? " is-sellado" : ""}`}>{order.numero}</dd>
         </div>
         <div>
           <dt>Nombre en el vaso</dt>

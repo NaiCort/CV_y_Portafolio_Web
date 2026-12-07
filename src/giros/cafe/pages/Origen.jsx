@@ -1,4 +1,6 @@
 import AltitudeProfile from "../components/AltitudeProfile"
+import BolsaRecoger from "../components/BolsaRecoger"
+import CompararLotes from "../components/CompararLotes"
 import Foto from "../components/Foto"
 import LoteSheet from "../components/LoteSheet"
 import { findItem } from "../data/carta"
@@ -19,7 +21,7 @@ const PROCESOS = [
   ],
 ]
 
-export default function Origen({ onChoose }) {
+export default function Origen({ onChoose, onPrivacy }) {
   return (
     <>
       <section className="l-page-head" aria-labelledby="l-origen-titulo">
@@ -76,6 +78,9 @@ export default function Origen({ onChoose }) {
           </div>
         </section>
       ))}
+
+      <CompararLotes />
+      <BolsaRecoger onPrivacy={onPrivacy} />
 
       <section className="l-section l-reading" aria-labelledby="l-leer-titulo">
         <h2 id="l-leer-titulo">Cómo leer la ficha</h2>

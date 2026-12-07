@@ -1,4 +1,7 @@
 // Reserva simulada de la cata de los sábados. Funciones puras; se guarda aparte del pedido.
+import { instanteXalapa } from "../../../lib/ics"
+import { LOCAL } from "../data/local"
+
 export const CATA_KEY = "ladera-cata-v1"
 export const HORARIOS_CATA = ["10:00", "12:00"]
 export const CUPO = 8
@@ -38,5 +41,25 @@ export function saveCata(storage, reserva) {
     else storage?.removeItem(CATA_KEY)
   } catch {
     /* Sin almacenamiento, la reserva dura mientras la página siga abierta. */
+  }
+}
+
+// V4.10.9: la cata se agrega al calendario (src/lib/ics.js). Dura noventa minutos, en la hora del
+// local. Sin el nombre de quien reserva. Las reservas guardadas antes de V4.10.9 no tienen `iso` y
+// no ofrecen el calendario.
+export const MINUTOS_CATA = 90
+export function eventoDeCata(reserva) {
+  if (!reserva?.iso) return null
+  const [anio, mes, dia] = reserva.iso.split("-").map(Number)
+  const [h, m] = reserva.hora.split(":").map(Number)
+  const lugares = reserva.personas === 1 ? "1 lugar" : `${reserva.personas} lugares`
+  return {
+    marca: "Ladera",
+    id: `cata-${reserva.codigo}`,
+    titulo: "Cata de café en Ladera",
+    inicio: instanteXalapa(new Date(anio, mes - 1, dia), h, m),
+    minutos: MINUTOS_CATA,
+    lugar: `Ladera, ${LOCAL.zona} (café ficticio)`,
+    descripcion: `Tres lotes en espresso y en filtrado. ${lugares}, código ${reserva.codigo}. Reserva simulada en una demo de portafolio: no se apartó ningún lugar real.`,
   }
 }
