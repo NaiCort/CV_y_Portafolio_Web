@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.1, en la rama `claude/entrega-comun-v4.12.1` (`main` en 4.12.0, integrada y publicada con el pull request #96) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.2 (entrega V4.10.9, Ladera), en la rama `claude/ladera-v4.10.9`, que sale de `claude/entrega-comun-v4.12.1` (V4.12.1, a la espera de su pull request; `main` en 4.12.0, integrada y publicada con el pull request #96) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -85,6 +85,7 @@ Las completas están en `CLAUDE.md`.
 | V4.10.8 | Este documento de seguimiento en el repositorio |
 | V4.12.0 | Celosía, showroom inmobiliario: torre que gira, pisos, recorrido 360°, plan de pagos y apartado (excepción al orden, DEC-034) |
 | V4.12.1 | Entrega común (DEC-038): tarjetas al compartir por demo, selectores de tema plegados en el teléfono, utilidad `.ics` común y sin «CV visual · pronto» |
+| V4.10.9 (4.12.2) | Ladera con la lista fija: lo de hoy en la barra, comparar lotes, bolsa para recoger, pantalla encendida en Prepara, cata en el calendario, respaldos medidos y portada de 3.9 a 2.4 s |
 
 | Parte | Estado |
 | --- | --- |
@@ -92,7 +93,7 @@ Las completas están en `CLAUDE.md`.
 | Psicólogo | Entregado en V4.10, integrado |
 | Patio 12 | Entregado en V4.10.6, integrado (pull request #93) |
 | Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para después (investigación del 7/12/2026) |
-| Ladera | Pendiente: siguiente entrega, V4.10.9 |
+| Ladera | Entregada en V4.10.9 (versión 4.12.2); espera su pull request, después del de V4.12.1 |
 | Brío | Pendiente |
 | Rosales y Vértice | Pendiente, con extras (sección 7) |
 | Cotejo | Pendiente, con un extra (sección 7) |
@@ -118,6 +119,7 @@ Todas, con fecha y fuente, en `DECISIONES.md`.
 - **DEC-033:** el handbook es uno solo.
 - **DEC-034 a DEC-037:** Celosía como excepción al orden; Photo Sphere Viewer y three, cargados solo al abrir el recorrido; render propio y panoramas CC0; función «Recorrido 360°» propuesta para V4.11.
 - **DEC-038:** entrega común V4.12.1 antes de Ladera.
+- **DEC-039 (propuesta):** Ladera se llama V4.10.9, pero el paquete pasa a 4.12.2.
 
 ## 6. Lista fija de cada entrega de V4.10
 
@@ -140,26 +142,27 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 
 1. **Ian:**
    - abrir el pull request de V4.12.1 (`claude/entrega-comun-v4.12.1`), revisar la vista previa e integrar; tras publicar, probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn;
+   - después, abrir el de Ladera (`claude/ladera-v4.10.9`), que sale de V4.12.1;
+   - decidir DEC-039 (nombre y versión de las entregas de V4.10) y si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender;
    - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
-2. **Ladera (V4.10.9):** la lista fija completa. Revisar antes la medida del respaldo de Archivo (V4.12.0 la encontró 14 % angosta).
-3. **Brío:** la lista fija, y pasar su mapa al motor compartido.
-4. **Taller:**
+2. **Brío:** la lista fija, y pasar su mapa al motor compartido.
+3. **Taller:**
    - la lista fija;
    - portada de 2.77 s a 2.5 s o menos;
    - transición al cambiar entre Rosales y Vértice;
    - mapa compartido.
-5. **Cotejo:** la lista fija, y un fondo de cuadrícula tipo hoja de Excel (idea de Ian).
-6. **Revista:** decidir si lleva el enlace al cotizador.
-7. **V4.11, cotizador final:**
+4. **Cotejo:** la lista fija, y un fondo de cuadrícula tipo hoja de Excel (idea de Ian).
+5. **Revista:** decidir si lleva el enlace al cotizador.
+6. **V4.11, cotizador final:**
    - un desplegable explicativo por opción, con una maqueta antes para que Ian apruebe el tono;
    - la pregunta de hospedaje;
    - el dominio del cliente;
    - el plan de mantenimiento y el correo;
    - el precio de la función «Recorrido 360°» (DEC-037);
    - los precios vigentes, confirmados.
-8. **Después de V4.11:** versión en inglés, LinkedIn y `npm audit`.
-9. **Al final de todo:**
+7. **Después de V4.11:** versión en inglés, LinkedIn y `npm audit`.
+8. **Al final de todo:**
    - domicilio y revisión legal del aviso de privacidad;
    - Vercel Pro antes de recibir solicitudes reales.
 
@@ -174,7 +177,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
   - la precarga de la foto del CV va primero en la cabecera.
 - **Tarjetas al compartir (V4.12.1):** `src/data/compartir.js` es la lista; `scripts/prerender.mjs` escribe `dist/compartir/<id>.html` y comprueba que `vercel.json` tenga las mismas reglas, en el mismo orden. Al cambiar la portada de una demo, volver a capturar su imagen con `npm run compartir:imagenes` (necesita la vista previa).
 - **Utilidades comunes (V4.12.1):** `src/lib/ics.js` (calendario), `src/components/BotonCalendario.jsx` y el pliegue de los selectores de tema (`src/components/PliegueTema.jsx` y `src/hooks/usePliegueTema.js`). En las suites, `abrirTemas(page)` despliega el selector antes de elegir un tema.
-- **Cargas y precargas:** las cargas perezosas están en `src/rutasDemo.js`. La foto principal se precarga por ruta exacta: Neblina de Psicólogo, e Inicio y Conócenos de Patio 12.
+- **Cargas y precargas:** las cargas perezosas están en `src/rutasDemo.js`. La foto principal se precarga por ruta exacta: Neblina de Psicólogo, Inicio y Conócenos de Patio 12, e Inicio y Visítanos de Ladera. En Ladera la precarga va además en el HTML (`dist/compartir/cafe-inicio.html` y `cafe-visitanos.html`), después de `<meta name="viewport">`.
+- **Pantalla encendida (V4.10.9):** `src/hooks/usePantallaEncendida.js` pide `navigator.wakeLock` mientras algo corre y lo vuelve a pedir al regresar a la pestaña; sirve para cualquier temporizador o recorrido guiado.
 - **Mapas:** `src/lib/mapaBase.js` (base compartida) y `src/lib/estiloMapa.js` (corrección del estilo).
 - **Patio 12:**
   - su estado y su contador llegan con su ruta (`RestauranteRuta.jsx`);
@@ -200,4 +204,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 - **Medir el respaldo de cada tipografía sobre la página, no copiarlo de otra demo:** la medida de Archivo era 14 % angosta. Una fuente con eje de anchura necesita su propio respaldo para los textos extendidos, porque Arial no se estira.
 - **Las pruebas no deben depender de la fecha:** la de Brío elegía siempre el segundo día, y el 8/12/2026 Rafa no tenía horas libres.
 - **Un servidor de vista previa viejo sigue sirviendo la configuración anterior:** antes de probar un cambio en `vite.config.js`, comprobar que el puerto 4173 esté libre.
+- **Un `<link rel="preload">` con `imagesizes` va después de `<meta name="viewport">`:** antes, el navegador supone 980 px y precarga la foto más grande.
+- **No cargar diferido un bloque que está sobre el pie:** el «Trabajemos juntos» diferido empujó el pie al llegar (CLS 0.16 en Pedido de Ladera).
+- **Un marco que se desliza a lo ancho necesita foco** (`tabIndex={0}`, `role="region"` y nombre) para moverlo con el teclado; axe lo marca a 320 px.
+- **Un sello o una entrada que cambia de opacidad puede fallar el contraste** si axe lo mide a medio camino: que se mueva sin fundirse.
 - **Siluetas que se enciman:** al tocar debe ganar la cara que se ve. Se dibujan al final las más cercanas a la cámara.

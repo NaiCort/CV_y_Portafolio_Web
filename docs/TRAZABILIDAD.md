@@ -1,11 +1,11 @@
 # Trazabilidad: requisito, implementación y prueba
 
-Plantilla TRACEABILITY del Digital Development Handbook (regla GEN-004; adopción en `HANDBOOK.md`). Actualizado el 26/11/2026, en V4.10.6.
+Plantilla TRACEABILITY del Digital Development Handbook (regla GEN-004; adopción en `HANDBOOK.md`). Actualizado el 7/12/2026, en V4.10.9.
 
 **Qué cubre:**
 - los requisitos transversales;
 - el cotizador;
-- Psicólogo y Patio 12, las dos primeras demos de V4.10;
+- Psicólogo, Patio 12 y Ladera, las demos que ya pasaron su entrega de V4.10;
 - Celosía (V4.12.0).
 
 Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matriz se escribe en su entrega de V4.10, junto con sus cambios.
@@ -20,8 +20,8 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | ID | Requisito | Implementación | Prueba | Estado (V4.10.3) |
 | --- | --- | --- | --- | --- |
 | RF-001 | Toda simulación lo declara (principio rector) | `DemoBanner` en cada demo; textos «simulado» o «de ejemplo» en cada flujo | Suites de navegador: ninguna demo envía peticiones reales (`scripts/restaurant-browser.mjs`, `submissions`) | Aprobado |
-| RF-002 | Hay un contacto real con Ian, separado de las acciones del negocio | `ComercialCTA` («Hablemos») y el banner, presentes en cada demo | Patio 12: `tests/v4106-patio.test.jsx` («Hablemos» lleva a WhatsApp). Demás demos: en su entrega de V4.10 | Parcial |
-| RF-003 | Cada demo lleva a cotizar «un sitio como este» con su identificador | Prop `cotizar` de `ComercialCTA` | Psicólogo: `themes-routes.test.jsx` y `verify-psicologo.mjs`. Patio 12: `v4106-patio.test.jsx` y `verify-restaurante.mjs`. Demás demos: en su entrega | Parcial |
+| RF-002 | Hay un contacto real con Ian, separado de las acciones del negocio | `ComercialCTA` («Hablemos») y el banner, presentes en cada demo | Patio 12: `tests/v4106-patio.test.jsx` («Hablemos» lleva a WhatsApp). Ladera: `v4109-ladera.test.jsx`. Demás demos: en su entrega de V4.10 | Parcial |
+| RF-003 | Cada demo lleva a cotizar «un sitio como este» con su identificador | Prop `cotizar` de `ComercialCTA` | Psicólogo: `themes-routes.test.jsx` y `verify-psicologo.mjs`. Patio 12: `v4106-patio.test.jsx` y `verify-restaurante.mjs`. Ladera: `v4109-ladera.test.jsx`. Demás demos: en su entrega | Parcial |
 | RNF-001 | Un solo h1 y metadatos propios por ruta | `usePageMetadata` | Suites de navegador (cuentan los h1) | Aprobado |
 | RNF-002 | Accesibilidad automatizada sin fallos (WCAG 2.0 a 2.2 A y AA) | Componentes y fichas | axe en `audit()` de todas las suites | Aprobado |
 | RNF-003 | Sin desborde horizontal de 320 a 1440 px | CSS de cada demo | `bounds()` en todas las suites | Aprobado |
@@ -95,9 +95,29 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RNF-I04 | Metadatos propios por ruta y un solo h1 | `InmobiliariaApp.jsx` (`usePageMetadata`) | `v4120-inmobiliaria.test.jsx`; `verify-inmobiliaria.mjs` | Aprobado |
 | RNF-I05 | Movimiento con su versión reducida | `inmobiliaria.css` (`cel-entrar`, `cel-fundido`); el recorrido cambia de cuarto sin transición | `verify-inmobiliaria.mjs` (cuatro anchos con movimiento reducido) | Aprobado |
 
+## Ladera (V4.10.9)
+
+| ID | Requisito | Implementación | Prueba | Estado |
+| --- | --- | --- | --- | --- |
+| RF-L01 | Carta con personalización, pedido simulado con seguimiento y número que se sella al quedar listo | `pages/Carta.jsx`, `components/ItemPanel.jsx`, `pages/Pedido.jsx` (`.l-ticket.is-sellado`) | `cafe.test.jsx`, `v4109-ladera.test.jsx`; `verify-cafe.mjs` | Aprobado |
+| RF-L02 | «Lo de hoy en la barra»: la etiqueta de la foto abre la ficha corta del lote y lleva a pedirlo en V60 con el lote elegido | `components/HoyEnBarra.jsx`, `pages/Inicio.jsx` | `v4109-ladera.test.jsx`; `verify-cafe.mjs` | Aprobado |
+| RF-L03 | Comparar dos lotes lado a lado, con diferencias que salen de los datos y sin comparar un lote consigo mismo | `components/CompararLotes.jsx`, `lib/comparar.js` | `v4109-ladera.test.jsx`; `verify-cafe.mjs` | Aprobado |
+| RF-L04 | Bolsa para recoger: suscripción simulada en cinco estados, con pausar y cancelar junto a ella; fechas de recogida en sábado | `components/BolsaRecoger.jsx`, `state/bolsa.js` | `v4109-ladera.test.jsx`; `verify-cafe.mjs` | Aprobado |
+| RF-L05 | Temporizador de Prepara en casa que mantiene la pantalla encendida donde el navegador lo permite | `components/BrewTimer.jsx`, `src/hooks/usePantallaEncendida.js` | `v4109-ladera.test.jsx` (con y sin soporte) | Aprobado |
+| RF-L06 | La cata apartada se agrega al calendario, en la hora del local y sin el nombre de quien aparta | `state/cata.js` (`eventoDeCata`), `pages/Visitanos.jsx`, `src/components/BotonCalendario.jsx` | `v4109-ladera.test.jsx`; `verify-cafe.mjs` (descarga) | Aprobado |
+| RF-L07 | Aviso de privacidad de ejemplo que nombra lo que se guarda, y borrado de todo, la bolsa incluida | `components/Privacidad.jsx`, `CafeApp.jsx` | `v4109-ladera.test.jsx`; `verify-cafe.mjs` | Aprobado |
+| RF-L08 | Contacto real y «Cotiza un sitio como este» con el identificador `ladera` | `CafeApp.jsx` (`ComercialCTA`), `data/catalogo.js` | `v4109-ladera.test.jsx` | Aprobado |
+| RNF-L01 | Cada página carga en 2.5 s o menos, sin saltos al llegar la tipografía | `cafe.css` (respaldos medidos por peso y anchura), `portada.js`, precarga en el HTML de Inicio y Visítanos | `npm run audit:cwv` por ruta (V4.10.9); `v4109-ladera.test.jsx` (precargas y reglas de Vercel) | Aprobado |
+| RNF-L02 | Fotos en el tamaño justo, cada archivo con su registro y su huella | `data/fotos.js`; `public/cafe/fotos/fotos-origen.json` | `v4109-ladera.test.jsx` | Aprobado |
+| RNF-L03 | Colores, sombras y radios como variables, compartidas con las ventanas | `cafe.css` (`.ladera-root, .ladera-modal`) | `v4109-ladera.test.jsx` | Aprobado |
+| RNF-L04 | Metadatos propios por ruta y un solo h1 | `CafeApp.jsx` (`DESCRIPTIONS`) | `v4109-ladera.test.jsx`; `verify-cafe.mjs` | Aprobado |
+| RNF-L05 | Movimiento ligado al desplazamiento con su versión reducida y su respaldo; la foto principal no se funde | `cafe.css` (`l-franja`, `l-trazo`, `l-sello`, `l-asentar`), `components/ContourMap.jsx` | `v4109-ladera.test.jsx`; `verify-cafe.mjs` (cuatro anchos con movimiento reducido) | Aprobado |
+| RNF-L06 | Sin aclaraciones repetidas (DEC-005), conservando el aviso de café ficticio | `pages/Inicio.jsx`, `data/local.js`, `pages/Visitanos.jsx` | `v4109-ladera.test.jsx` | Aprobado |
+| RNF-L07 | Sin textos encimados de 320 a 1440 px | `pages/Creditos.jsx`, `cafe.css` | `npm run audit:encimados` en las siete rutas (V4.10.9) | Aprobado |
+
 ## Discrepancias y pendientes
 
-- **RF-002:** falta la prueba del contacto real en Ladera, Brío, Taller, Cotejo y Revista; va en sus entregas.
-- **RF-003:** cuatro demos sin el enlace al cotizador: Ladera, Brío, Taller y Cotejo lo reciben en su entrega de V4.10. Revista no está en la lista de V4.10, así que queda a decisión de Ian.
+- **RF-002:** falta la prueba del contacto real en Brío, Taller, Cotejo y Revista; va en sus entregas.
+- **RF-003:** tres demos sin el enlace al cotizador: Brío, Taller y Cotejo lo reciben en su entrega de V4.10. Revista no está en la lista de V4.10, así que queda a decisión de Ian.
 - **Revisión manual de accesibilidad:** TalkBack y teclado completo, sin prueba automatizable (`SEGURIDAD.md`).
 - **Celosía:** el arrastre con el dedo solo se probó con el ratón; falta un teléfono real.

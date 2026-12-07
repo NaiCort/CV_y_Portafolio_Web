@@ -1,3 +1,24 @@
+# V4.10.9 · versión 4.12.2 · 7 de diciembre de 2026 · Ladera, café de especialidad
+
+- **Pedido de Ian (7/12/2026):** la entrega de Ladera con la lista fija de V4.10 y las mejoras de la investigación del mismo día («Sí, Ladera»). Rama `claude/ladera-v4.10.9`, desde la de V4.12.1. El paquete pasa a 4.12.2 porque la versión no puede bajar (DEC-039, propuesta).
+- **Nuevo en Ladera:**
+  - **lo de hoy en la barra:** la etiqueta de la foto de Inicio abre una ficha corta del lote del día y lleva a pedirlo en V60 con ese lote;
+  - **comparar dos lotes** en Origen, con su relieve, sus datos lado a lado y las diferencias dichas en una frase;
+  - **bolsa para recoger:** suscripción simulada cada una, dos o cuatro semanas, con las próximas recogidas en sábado, y pausar o cancelar junto a ella;
+  - **Prepara en casa** mantiene la pantalla encendida mientras corre el temporizador, donde el navegador lo permite (`src/hooks/usePantallaEncendida.js`);
+  - **la cata apartada se agrega al calendario**, en la hora del local y sin el nombre de quien aparta;
+  - el número del pedido **se sella en tinta cereza** al quedar listo.
+- **Lista fija:**
+  - «Cotiza un sitio como este» con el identificador `ladera`;
+  - respaldos de Archivo y Source Serif medidos sobre el texto real, por peso, anchura y tamaño;
+  - colores, sombras y radios como variables, compartidas con las ventanas;
+  - una descripción propia por página;
+  - sin las aclaraciones repetidas de horario e indicaciones;
+  - el relieve y la pendiente se dibujan con el desplazamiento (CSS, sin framer-motion), con su versión reducida;
+  - autor y licencia de los créditos ya no se enciman en el teléfono.
+- **Carga:** Inicio baja de 3.9 a 2.4 s (mediana) y Visítanos de 2.7 a 2.3 s: foto de 1200 px para los teléfonos y precarga en el HTML de esas dos rutas. Ninguna ruta pasa de un CLS de 0.003.
+- **Pruebas:** `tests/v4109-ladera.test.jsx` (21 pruebas); `verify-cafe.mjs` recorre la ficha del día, la comparación, la bolsa, el sello y la descarga del calendario.
+
 # V4.12.1 · 7 de diciembre de 2026 · Entrega común: tarjetas al compartir, selectores plegados y calendario
 
 - **Decisión de Ian (7/12/2026, DEC-038):** una entrega común pequeña antes de Ladera, a partir de la investigación de mejoras del mismo día.

@@ -52,6 +52,9 @@ junto al nombre): Durazno `#E3A07A`, Ciruela `#6B3A5B`, Miel `#C9952F`, Pizarra 
 - **Navegación, botones, etiquetas y cifras:** Archivo (ancho normal; condensada solo en
   el logotipo). Cifras tabulares en precios, horas y altitudes.
 - Ambas servidas desde el sitio, licencia OFL.
+- **Respaldos (V4.10.9):** Arial y Georgia ajustadas con `size-adjust` a lo medido sobre el
+  texto de Ladera, con una cara por peso, otra para la condensada y otra para los párrafos de
+  entrada; Roboto, Noto Sans y Noto Serif en Android. Las cifras están en `RENDIMIENTO.md`.
 
 ## Fotografía
 
@@ -70,7 +73,10 @@ lugares de Xalapa. La foto principal y las de encabezado cargan con prioridad.
 ## Movimiento
 
 - **Momento propio:** el relieve se colorea franja por franja al entrar en pantalla
-  (1.2 s como máximo).
+  (1.2 s como máximo). Desde V4.10.9 va ligado al desplazamiento (`animation-timeline`), sin
+  JavaScript, y la pendiente de Origen se traza igual.
+- **Sello del pedido (V4.10.9):** al quedar listo, el número se estampa en cereza, girado 4°;
+  se mueve sin fundirse.
 - **Cinta del día** en cereza: se desplaza despacio, se puede detener, y con movimiento
   reducido queda quieta y sin botón.
 - Temporizador real, vapor solo en «tu pedido está listo», 200 ms con ease-out en la
@@ -100,9 +106,9 @@ ilustración decorativa, emojis, monoespaciada como adorno.
 
 | Página | Ruta | Fotos |
 |---|---|---|
-| Inicio | `/cafe` | interior, latte, cortado, gotero, salón |
+| Inicio (con «Lo de hoy en la barra») | `/cafe` | interior, latte, cortado, gotero, salón |
 | La carta y pedido | `/cafe/carta`, `/cafe/pedido` | espresso, gotero, tostador |
-| Origen | `/cafe/origen` | cerezas, secado, escala de tueste |
+| Origen (con «Comparar dos lotes» y «Tu bolsa para recoger») | `/cafe/origen` | cerezas, secado, escala de tueste |
 | Prepara en casa | `/cafe/prepara` | gotero |
 | Visítanos | `/cafe/visitanos` | ventana |
 | Créditos | `/cafe/creditos` | todas, en miniatura |
