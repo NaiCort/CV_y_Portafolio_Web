@@ -16,8 +16,8 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import process from "node:process"
 import { pathToFileURL } from "node:url"
-import { TARJETAS, reglasDeCompartir } from "../src/data/compartir.js"
-import { cabeceraDeTarjeta } from "./compartir.mjs"
+import { TARJETAS, archivoConPrecarga, reglasDeCompartir } from "../src/data/compartir.js"
+import { cabeceraDeTarjeta, conPrecarga } from "./compartir.mjs"
 
 const raiz = path.resolve(import.meta.dirname, "..")
 const dist = path.join(raiz, "dist")
@@ -59,10 +59,13 @@ for (const t of TARJETAS) {
       throw new Error(`Falta public/compartir/${t.id}.jpg (npm run compartir:imagenes)`)
   })
   if (t.ruta === "/") continue
-  await fs.writeFile(
-    path.join(dist, "compartir", `${t.id}.html`),
-    cabeceraDeTarjeta(vacia, t, SITIO),
-  )
+  const html = cabeceraDeTarjeta(vacia, t, SITIO)
+  await fs.writeFile(path.join(dist, "compartir", `${t.id}.html`), html)
+  for (const [ruta, foto] of Object.entries(t.precargas ?? {}))
+    await fs.writeFile(
+      path.join(dist, "compartir", `${archivoConPrecarga(t, ruta)}.html`),
+      conPrecarga(html, foto),
+    )
 }
 
 // Código y CSS del CV, con los trozos que importa (sin la entrada, que ya enlaza el HTML).

@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "framer-motion"
 import { metros } from "../data/lotes"
 
 const W = 720
@@ -11,7 +10,6 @@ const y = (alt) => PAD.top + ((MAX - alt) / (MAX - MIN)) * (H - PAD.top - PAD.bo
 
 // Perfil de ladera: los lotes se ordenan por altitud sobre una misma pendiente.
 export default function AltitudeProfile({ lotes }) {
-  const reduced = useReducedMotion()
   const sorted = [...lotes].sort((a, b) => a.altitud - b.altitud)
   const step = (W - PAD.left - PAD.right) / (sorted.length + 1)
   const points = sorted.map((lote, index) => ({
@@ -46,14 +44,8 @@ export default function AltitudeProfile({ lotes }) {
           </text>
         </g>
       ))}
-      <motion.path
-        d={path}
-        className="l-slope"
-        initial={reduced ? false : { pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 1.1, ease: [0.23, 1, 0.32, 1] }}
-      />
+      {/* La pendiente se dibuja conforme la gráfica entra en pantalla (cafe.css, V4.10.9). */}
+      <path d={path} className="l-slope" pathLength={1} />
       {points.map(({ lote, x, y: py }) => (
         <g key={lote.id}>
           <rect x={x - 6} y={py - 6} width="12" height="12" fill={lote.color} />

@@ -181,9 +181,17 @@ Entrega común antes de Ladera (DEC-038):
 
 Café (Ladera) cerrado en V4.3.6 con la dirección «Tueste» (ficha v2 en
 `docs/FICHA_CAFE.md`): V4.3.5 rediseño y V4.3.6 privacidad, alérgenos, IVA, tamaños y
-cómo llegar. Pendiente del visto bueno de Ian en la vista previa. Pruebas de
-navegador en `npm run test:browser:cafe`. Idea guardada: los bloques de color de la
-maqueta «Fachadas» para una demo futura.
+cómo llegar. Pruebas de navegador en `npm run test:browser:cafe`. Idea guardada: los
+bloques de color de la maqueta «Fachadas» para una demo futura.
+
+**V4.10.9 (versión 4.12.2, DEC-039):** lista fija de V4.10 y mejoras de la
+investigación del 7/12/2026: «Lo de hoy en la barra», comparar dos lotes, bolsa para recoger
+(`state/bolsa.js`), pantalla encendida en Prepara (`src/hooks/usePantallaEncendida.js`, reutilizable),
+cata en el calendario, sello del pedido y relieve ligado al desplazamiento sin framer-motion.
+Respaldos medidos por peso y anchura en `cafe.css`; Inicio y Visítanos llevan la precarga de su
+foto en el HTML (`dist/compartir/cafe-inicio.html` y `cafe-visitanos.html`). Rama
+`claude/ladera-v4.10.9`, apilada sobre la de V4.12.1. Sin decidir: sonido opcional en Prepara y
+bolsa renderizada con Blender.
 
 ## Estado de Gimnasio
 

@@ -16,6 +16,7 @@ import Visitanos from "./pages/Visitanos"
 import Creditos from "./pages/Creditos"
 import ItemPanel from "./components/ItemPanel"
 import Privacidad from "./components/Privacidad"
+import { BOLSA_KEY } from "./state/bolsa"
 import { CATA_KEY } from "./state/cata"
 import { findItem } from "./data/carta"
 import { cartCount, load, reducer, save } from "./state/pedido"
@@ -35,6 +36,18 @@ const TITLES = Object.fromEntries([
   ["/cafe/pedido", "Tu pedido"],
   ["/cafe/creditos", "Créditos"],
 ])
+// Una descripción por página (V4.10.9): la de Inicio es también la de la tarjeta al compartir
+// (src/data/compartir.js).
+const PORTAFOLIO = "Portafolio de Ian Aldana Martínez."
+const DESCRIPTIONS = {
+  "/cafe": `Café de especialidad ficticio en Xalapa: lotes de altura con productor, proceso y precio publicados. ${PORTAFOLIO}`,
+  "/cafe/carta": `La carta de Ladera: espresso, filtrados y bolsas de café, con leche, shots y molienda a tu gusto, para recoger en barra. ${PORTAFOLIO}`,
+  "/cafe/origen": `Cuatro lotes de fincas alrededor de Xalapa: quién los cultivó, a qué altura y cuánto se pagó por kilo. Compara dos y aparta tu bolsa. ${PORTAFOLIO}`,
+  "/cafe/prepara": `Recetas de gotero V60, Chemex, prensa francesa y moka, con un temporizador que marca cada vertido. ${PORTAFOLIO}`,
+  "/cafe/visitanos": `Horario, cómo llegar, tarjeta de visitas y cata de los sábados de Ladera, café ficticio en Xalapa centro. ${PORTAFOLIO}`,
+  "/cafe/pedido": `Pedido para recoger en Ladera: elige la hora y sigue su paso por la barra. Simulado, sin cobro. ${PORTAFOLIO}`,
+  "/cafe/creditos": `Fotografías de Wikimedia Commons y tipografías libres de Ladera, con su autor y licencia. ${PORTAFOLIO}`,
+}
 const storage = () => {
   try {
     return window.localStorage
@@ -67,12 +80,18 @@ function CafeGuide() {
           seguimiento, y se conserva en este navegador al recargar.
         </li>
         <li>
-          Prepara en casa tiene un temporizador real: cuenta el tiempo y marca cada vertido de la
-          receta elegida. Las recetas son orientativas.
+          Origen compara dos lotes lado a lado y tiene una suscripción simulada: una bolsa para
+          recoger cada una, dos o cuatro semanas, que se pausa o se cancela con un botón.
+        </li>
+        <li>
+          Prepara en casa tiene un temporizador real: cuenta el tiempo, marca cada vertido de la
+          receta elegida y, si el navegador lo permite, deja la pantalla encendida. Las recetas son
+          orientativas.
         </li>
         <li>
           Visítanos incluye una tarjeta de visitas (cada pedido recogido suma un sello) y la reserva
-          de una cata los sábados. Ambas son simuladas y se guardan en este navegador.
+          de una cata los sábados, que se puede agregar al calendario. Ambas son simuladas y se
+          guardan en este navegador.
         </li>
         <li>WhatsApp abre una conversación simulada; no se envía ningún mensaje.</li>
       </ul>
@@ -94,6 +113,7 @@ export default function CafeApp() {
   const borrar = () => {
     try {
       window.localStorage.removeItem(CATA_KEY)
+      window.localStorage.removeItem(BOLSA_KEY)
     } catch {
       /* Sin almacenamiento no hay nada que borrar. */
     }
@@ -102,7 +122,7 @@ export default function CafeApp() {
     navigate("/cafe")
     setNotice({
       id: Date.now(),
-      text: "Se borraron el pedido, la tarjeta de visitas y la reserva de esta demo.",
+      text: "Se borraron el pedido, la tarjeta de visitas, la reserva y la bolsa de esta demo.",
     })
   }
   useEffect(() => {
@@ -134,10 +154,11 @@ export default function CafeApp() {
       link: true,
     })
   }
-  const title = TITLES[pathname.replace(/\/+$/, "")]
+  const ruta = pathname.replace(/\/+$/, "")
+  const title = TITLES[ruta]
   usePageMetadata(
     `${title || "Página no encontrada"} — Ladera, café de altura · Demo de Ian Aldana Martínez`,
-    "Café de especialidad ficticio en Xalapa: lotes de altura con productor, proceso y precio publicados. Portafolio de Ian Aldana Martínez.",
+    DESCRIPTIONS[ruta] || DESCRIPTIONS["/cafe"],
   )
   useEffect(() => {
     if (document.querySelector("dialog[open]")) return
@@ -183,13 +204,16 @@ export default function CafeApp() {
       </header>
       <main id="contenido" tabIndex={-1}>
         <Routes>
-          <Route index element={<Inicio onWhatsApp={() => setWhatsapp(true)} />} />
+          <Route
+            index
+            element={<Inicio onWhatsApp={() => setWhatsapp(true)} onChoose={choose} />}
+          />
           <Route path="carta" element={<Carta onChoose={choose} />} />
           <Route
             path="pedido"
             element={<Pedido state={state} dispatch={dispatch} onPrivacy={openPrivacy} />}
           />
-          <Route path="origen" element={<Origen onChoose={choose} />} />
+          <Route path="origen" element={<Origen onChoose={choose} onPrivacy={openPrivacy} />} />
           <Route path="prepara" element={<Prepara onChoose={choose} />} />
           <Route path="creditos" element={<Creditos />} />
           <Route
@@ -214,11 +238,12 @@ export default function CafeApp() {
       </main>
       <ComercialCTA
         giro="cafetería"
+        cotizar="ladera"
         accentColor="#F7F1E8"
         backgroundColor="#2A1E19"
         textColor="#F7F1E8"
-        fontFamily="Ladera Serif, Georgia, serif"
-        headingFontFamily="Ladera Sans, sans-serif"
+        fontFamily='"Ladera Serif", "Ladera Serif Respaldo", "Ladera Serif Respaldo N", serif'
+        headingFontFamily='"Ladera Sans", "Ladera Sans Respaldo", "Ladera Sans Respaldo N", sans-serif'
         radius={2}
       />
       <footer className="l-footer">

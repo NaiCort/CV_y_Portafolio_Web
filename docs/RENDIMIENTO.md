@@ -1,6 +1,6 @@
 # Rendimiento: presupuesto y mediciones
 
-Regla GEN-011 y puerta G6 del Digital Development Handbook (adopción en `HANDBOOK.md`). Actualizado el 7/12/2026, en V4.12.0.
+Regla GEN-011 y puerta G6 del Digital Development Handbook (adopción en `HANDBOOK.md`). Actualizado el 7/12/2026, en V4.10.9 (Ladera).
 
 ## Presupuesto
 
@@ -22,6 +22,8 @@ Desde V4.10.6 la portada y las demás rutas se miden aparte. El CV se carga apar
 
 **V4.12.1 (entrega común):** el pliegue del selector de tema y la utilidad `.ics` suben el JavaScript inicial de las demás rutas a 76.9 KB (+0.1 KB); la portada sigue en 84.6 KB. Las imágenes de las tarjetas al compartir (`public/compartir/`, de 63 a 123 KB) solo las piden las redes sociales: ninguna página las descarga.
 
+**V4.10.9 (Ladera):** el JavaScript inicial queda en 84.9 KB en la portada y 77.1 KB en las demás rutas (+0.2 KB por las precargas de Ladera en `src/rutasDemo.js`). El código propio de Ladera pesa 24.6 KB de JavaScript y 6.7 KB de CSS con gzip, con la comparación de lotes y la bolsa para recoger dentro.
+
 **Por qué estas cifras:** son lo medido con unos 10 KB de margen en JavaScript y unos 3 KB en CSS. Así, cualquier crecimiento se nota y se decide a propósito. En V4.10.6 bajaron con el paquete común (DEC-021).
 
 ### Laboratorio
@@ -40,6 +42,24 @@ DEMO_STORAGE=demo-psicologo-theme=neblina npm run audit:cwv -- /psicologo
 | CLS (desplazamiento de contenido) | 0.1 o menos |
 
 Es una medición de laboratorio, no de visitantes reales. Para datos de campo haría falta analítica, que hoy el sitio no tiene a propósito (`/privacidad`).
+
+## Mediciones de V4.10.9
+
+Ladera, sobre Edge. «Antes» es una medición al empezar la entrega; «después», tres tandas de las siete rutas y cuatro mediciones sueltas de Inicio.
+
+| Página | Antes | Después | CLS antes | CLS después | Elemento principal |
+| --- | --- | --- | --- | --- | --- |
+| `/cafe` | 3.91 s | 2.33 a 2.59 s (mediana 2.38) | 0.021 | 0.003 | Foto del local |
+| `/cafe/carta` | 1.88 s | 1.95 a 2.01 s | sin dato | 0.001 | Foto |
+| `/cafe/origen` | 1.82 s | 2.03 a 2.18 s | sin dato | 0.001 | Párrafo de entrada |
+| `/cafe/prepara` | 2.05 s | 2.08 a 2.10 s | 0.043 | 0.001 | Foto |
+| `/cafe/visitanos` | 2.68 s | 2.26 a 2.43 s | sin dato | 0.001 | Foto de la ventana |
+| `/cafe/creditos` | 1.79 s | 1.80 a 1.93 s | 0.022 | 0.001 | Párrafo de entrada |
+| `/cafe/pedido` | 1.98 s | 1.89 a 2.08 s | 0.017 | 0.002 | Párrafo |
+
+- **Inicio:** dos de siete mediciones pasaron de la meta (2.57 y 2.59 s). Las dos fueron la primera ruta de una tanda; sueltas, las cuatro dieron de 2.33 a 2.39 s. Conviene repetirla en la vista previa de Vercel.
+- **Origen** subió unos 0.25 s: la página creció con la comparación de lotes y la bolsa, y su elemento principal es el párrafo de entrada, que espera al código de Ladera. Sigue dentro de la meta.
+- Las demás páginas quedan iguales, dentro del ruido de la medición.
 
 ## Mediciones de V4.12.0
 
@@ -106,6 +126,23 @@ Todo cumple las metas. Neblina no las cumplía desde V4.10.2, y no se había vis
 Las cuatro rutas cumplen las metas.
 
 **`/privacidad` queda cerca del límite de CLS:** al llegar la tipografía Source Serif 4, algunos párrafos cambian de renglón; es una página de puro texto. Mejora posible: precargar esa fuente en esta ruta o aplicar el pendiente 7 de `CLAUDE.md`.
+
+## Cambios de V4.10.9
+
+- **Respaldos medidos sobre el texto real de Ladera** (Archivo y Source Serif 4). Se midió el ancho de cada texto visible, en 390 y 1280 px, con la tipografía y con cada respaldo:
+  - Archivo normal mide el 99.6 % de Arial. El respaldo anterior, Arial Narrow sin ajustar, era unos 17 % más angosto;
+  - la marca y la cinta usan Archivo condensada: 78.3 % de Arial, con su propia cara por `font-stretch`;
+  - Archivo en negrita mide el 96.4 % de Arial Bold;
+  - Source Serif mide el 104.3 % de Georgia en el texto, el 101.1 % en los párrafos de entrada (cara aparte, «Ladera Serif Entrada Respaldo») y el 79.5 % de Georgia Bold en los títulos;
+  - Android: Roboto al 100.2 % (normal), 103.2 % (negrita) y 84.6 % (condensada). Noto Serif se dedujo de la medida de Celosía, no se midió.
+- **Por qué una cara para los párrafos de entrada:** con un solo respaldo de Georgia al 104.3 %, el párrafo de Visítanos ocupaba una línea más y daba un CLS de 0.044. Con su cara al 101.1 %, 0.001.
+- **Foto de Inicio en un tamaño intermedio:** con DPR 3 a 390 px el teléfono pedía la foto de 1280 px (191 KB). Nueva versión de 1200 px (124 KB, `interior-1200.webp`, con su registro y su huella).
+- **Precarga en el HTML de Inicio y Visítanos:** la precarga por JavaScript llegaba tarde. Ahora `scripts/prerender.mjs` escribe `dist/compartir/cafe-inicio.html` y `cafe-visitanos.html`, la tarjeta de Ladera más un `<link rel="preload" as="image" imagesrcset>`, y `vercel.json` los sirve en esas dos rutas exactas. La foto y la precarga leen el mismo dato (`src/giros/cafe/portada.js`).
+- **Movimiento sin framer-motion en Ladera:** el relieve se colorea y la pendiente se traza con el desplazamiento (`animation-timeline: view()`), sin JavaScript. Sin soporte, las franjas aparecen con una transición al verse (`IntersectionObserver`); con movimiento reducido, completas.
+- **Lecciones:**
+  - el `<link rel="preload">` con `imagesizes` debe ir después de `<meta name="viewport">`: antes, el navegador supone 980 px y elige la foto más grande;
+  - cargar diferido el bloque «Trabajemos juntos» (`ComercialCTA`) empujó el pie al llegar y dio un CLS de 0.16 en Pedido: se dejó como importación normal;
+  - medir el respaldo por grupos (peso, anchura y tamaño), no con una sola cifra por familia: los títulos en negrita y el texto corrido piden medidas muy distintas.
 
 ## Cambios de V4.10.6
 

@@ -3,10 +3,12 @@ import { Link } from "react-router-dom"
 import { MapPin, MessageCircle } from "lucide-react"
 import ContourMap from "../components/ContourMap"
 import Foto from "../components/Foto"
+import HoyEnBarra from "../components/HoyEnBarra"
 import LoteSheet from "../components/LoteSheet"
 import Marquee from "../components/Marquee"
 import { findItem } from "../data/carta"
 import { LOCAL } from "../data/local"
+import { PORTADAS } from "../portada"
 import { LOTES, LOTE_SEMANA, metros, pesos } from "../data/lotes"
 import { HORARIOS_CATA, disponibles, proximosSabados } from "../state/cata"
 import { estadoLocal } from "../state/pedido"
@@ -17,7 +19,8 @@ const DESTACADOS = [
   { foto: "goteo", item: "v60", seccion: "filtrado" },
 ]
 
-export default function Inicio({ onWhatsApp }) {
+export default function Inicio({ onWhatsApp, onChoose }) {
+  const [hoy, setHoy] = useState(false)
   const otros = LOTES.filter((lote) => !lote.semana)
   const [estado] = useState(() => estadoLocal(new Date()))
   const [cinta] = useState(() => {
@@ -46,7 +49,7 @@ export default function Inicio({ onWhatsApp }) {
               <strong className={estado.abierto ? "l-open" : ""}>
                 {estado.abierto ? "Abierto ahora" : "Cerrado"}
               </strong>
-              <span> · {estado.texto} (horario de ejemplo)</span>
+              <span> · {estado.texto}</span>
             </li>
             <li>
               <MapPin size={17} aria-hidden="true" />
@@ -68,15 +71,34 @@ export default function Inicio({ onWhatsApp }) {
           </p>
         </div>
         <figure className="l-hero-photo">
-          <Foto id="interior" priority sizes="(min-width: 960px) 55vw, 100vw" />
+          <Foto id="interior" priority sizes={PORTADAS["/cafe"].sizes} />
           <figcaption className="l-hero-tag">
-            <strong>{LOTE_SEMANA.nombre}</strong>
-            <span className="l-num">
-              {LOTE_SEMANA.municipio} · {metros(LOTE_SEMANA.altitud)} · en la barra hoy
-            </span>
+            <button
+              type="button"
+              className="l-hero-tag-button"
+              aria-haspopup="dialog"
+              onClick={() => setHoy(true)}
+            >
+              <span className="l-sr-only">Lo de hoy en la barra: </span>
+              <strong>{LOTE_SEMANA.nombre}</strong>
+              <span className="l-num">
+                {LOTE_SEMANA.municipio} · {metros(LOTE_SEMANA.altitud)} · en la barra hoy
+              </span>
+              <span className="l-hero-tag-more">Ver la ficha corta</span>
+            </button>
           </figcaption>
         </figure>
       </section>
+      {hoy && (
+        <HoyEnBarra
+          lote={LOTE_SEMANA}
+          onClose={() => setHoy(false)}
+          onChoose={(item, config) => {
+            setHoy(false)
+            onChoose(item, config)
+          }}
+        />
+      )}
 
       <Marquee items={cinta} />
 
@@ -125,9 +147,14 @@ export default function Inicio({ onWhatsApp }) {
           Lo preparamos en espresso y en filtrado. La ficha es la misma que acompaña cada taza.
         </p>
         <LoteSheet lote={LOTE_SEMANA} headingId="l-semana-lote" />
-        <Link className="l-text-link" to="/cafe/origen">
-          Ver las fichas de los cuatro lotes
-        </Link>
+        <div className="l-text-links">
+          <Link className="l-text-link" to="/cafe/origen">
+            Ver las fichas de los cuatro lotes
+          </Link>
+          <Link className="l-text-link" to="/cafe/origen#bolsa">
+            Recoger una bolsa cada dos semanas
+          </Link>
+        </div>
       </section>
 
       <section className="l-section l-section-tight" aria-labelledby="l-otros-titulo">

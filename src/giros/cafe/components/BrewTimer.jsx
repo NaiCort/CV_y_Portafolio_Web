@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react"
 import { Pause, Play, RotateCcw } from "lucide-react"
+import usePantallaEncendida from "../../../hooks/usePantallaEncendida"
 import { clock, stepIndex } from "../state/guia"
 
 // Temporizador de preparación: cuenta de verdad y marca cada vertido. Se monta de nuevo
-// al cambiar de método o de tazas, así que su estado pertenece a una sola preparación.
+// al cambiar de método o de tazas, así que su estado pertenece a una sola preparación. Mientras
+// corre, la pantalla no se apaga (V4.10.9): las manos están ocupadas con el agua.
 export default function BrewTimer({ guia, receta }) {
   const [accumulated, setAccumulated] = useState(0)
   const [startedAt, setStartedAt] = useState(null)
@@ -15,6 +17,7 @@ export default function BrewTimer({ guia, receta }) {
   const paso = receta.pasos[index]
   const started = running || accumulated > 0
   const resultRef = useRef(null)
+  const pantalla = usePantallaEncendida(running && !done)
 
   useEffect(() => {
     if (!running || done) return undefined
@@ -114,6 +117,9 @@ export default function BrewTimer({ guia, receta }) {
             </button>
           )}
         </div>
+      )}
+      {pantalla && !done && (
+        <p className="l-timer-note">La pantalla se queda encendida mientras corre el tiempo.</p>
       )}
     </div>
   )

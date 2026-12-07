@@ -11,6 +11,18 @@
   "sha256": "11ebb56ce0258c9442dae8145c95366f26bbe765125088a70c21fa5ece929a0f"
  },
  {
+  "archivo": "interior-1200.webp",
+  "derivada_de": "interior.webp",
+  "proceso": "V4.10.9: tamaño intermedio para teléfonos de pantalla 3x; ffmpeg, escala lanczos a 1200 px y WebP calidad 66",
+  "titulo": "File:Newark-on-Trent, Interior of 'Cherizena Coffee Shop', 23-24 Stodman Street - geograph.org.uk - 7846323.jpg",
+  "autor": "Michael Garlick",
+  "licencia": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Newark-on-Trent,_Interior_of_%27Cherizena_Coffee_Shop%27,_23-24_Stodman_Street_-_geograph.org.uk_-_7846323.jpg",
+  "ancho": 1200,
+  "alto": 800,
+  "sha256": "34cd9d4fba9fdfd5e0135996dd19790dba95408f2382392cfd85010980bd676e"
+ },
+ {
   "archivo": "ventana.webp",
   "titulo": "File:Window in a cafe in San Gimignano (02182)2.jpg",
   "autor": "Rhododendrites",

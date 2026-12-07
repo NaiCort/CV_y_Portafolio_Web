@@ -11,14 +11,16 @@ export default function Privacidad({ onClose, onBorrar }) {
     >
       <div className="l-privacy">
         <p>
-          Ladera es un café ficticio. El nombre que escribes para el vaso o para la cata, el
-          carrito, el pedido en curso, la tarjeta de visitas y la reserva de la cata se guardan solo
-          en el almacenamiento local de este navegador, para que el recorrido siga al recargar. No
-          se envían a ningún servidor ni se comparten entre dispositivos.
+          Ladera es un café ficticio. El nombre que escribes para el vaso, la cata o la bolsa, el
+          carrito, el pedido en curso, la tarjeta de visitas, la reserva de la cata y la suscripción
+          a la bolsa se guardan solo en el almacenamiento local de este navegador, para que el
+          recorrido siga al recargar. No se envían a ningún servidor ni se comparten entre
+          dispositivos.
         </p>
         <p>
           No se piden teléfonos, correos, tarjetas ni datos fiscales, y no se cobra nada. WhatsApp
-          es una conversación simulada que no sale de la página.
+          es una conversación simulada que no sale de la página. El archivo de calendario de la cata
+          se arma en tu navegador y no lleva tu nombre.
         </p>
         <p>
           Las fotografías y las tipografías se sirven desde este mismo sitio. El alojamiento recibe
