@@ -10,7 +10,7 @@ import "./privacidad.css"
 // Es lo único del sitio con datos reales: el CV y el cotizador. Las demos tienen su propio aviso de
 // ejemplo. El texto solo afirma lo que hace el código; lo que falta confirmar está en
 // docs/SEGURIDAD.md (domicilio completo y revisión legal antes de recibir solicitudes reales).
-const ACTUALIZADO = "25 de noviembre de 2026"
+const ACTUALIZADO = "7 de diciembre de 2026"
 
 export default function Privacidad() {
   useRouteFocus()
@@ -110,10 +110,18 @@ export default function Privacidad() {
             navegador y puedes borrarlos desde cada demo o borrando los datos de este sitio.
           </p>
           <p>
-            No uso cookies de seguimiento ni herramientas de analítica. Las tipografías, las fotos y
-            la música se sirven desde este mismo sitio. Los mapas de las demos cargan sus imágenes
-            de OpenFreeMap, y el alojamiento (Vercel) recibe los datos técnicos de cada visita, como
-            la dirección IP, para poder mostrarte el sitio.
+            No uso cookies de seguimiento ni herramientas de analítica de visitantes. Las
+            tipografías, las fotos y la música se sirven desde este mismo sitio. Los mapas de las
+            demos cargan sus imágenes de OpenFreeMap, y el alojamiento (Vercel) recibe los datos
+            técnicos de cada visita, como la dirección IP, para poder mostrarte el sitio.
+          </p>
+          <p>
+            Para saber qué tan rápido carga el sitio uso Vercel Speed Insights. Cuando termina de
+            cargar una página, tu navegador envía a Vercel cuánto tardó y si algo se movió: la ruta
+            de la página (sin lo que va después de «?» o «#»), el tipo de dispositivo, el navegador,
+            el sistema operativo, la velocidad aproximada de la conexión y el país. No usa cookies
+            ni guarda nada en tu navegador, y Vercel no liga esas mediciones a tu persona ni a tu
+            dirección IP.
           </p>
         </section>
 

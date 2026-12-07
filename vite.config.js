@@ -71,4 +71,11 @@ export default defineConfig({
   // scripts/prerender.mjs lee el manifiesto para precargar en la portada el código y el CSS del CV
   // (V4.10.6) y luego lo borra: no se publica.
   build: { manifest: true },
+  // Vercel Speed Insights solo en las compilaciones de Vercel (V4.12.3, src/main.jsx). Vercel
+  // define VERCEL=1 al compilar y, con Speed Insights activado, la configuración del cliente en
+  // VERCEL_OBSERVABILITY_CLIENT_CONFIG; aquí se copia tal cual al código.
+  define: {
+    __SPEED_INSIGHTS__: JSON.stringify(process.env.VERCEL === "1"),
+    __SPEED_INSIGHTS_CONFIG__: JSON.stringify(process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG ?? ""),
+  },
 })

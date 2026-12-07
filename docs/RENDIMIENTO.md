@@ -41,7 +41,33 @@ DEMO_STORAGE=demo-psicologo-theme=neblina npm run audit:cwv -- /psicologo
 | LCP (carga del elemento principal) | 2.5 s o menos |
 | CLS (desplazamiento de contenido) | 0.1 o menos |
 
-Es una medición de laboratorio, no de visitantes reales. Para datos de campo haría falta analítica, que hoy el sitio no tiene a propósito (`/privacidad`).
+Es una medición de laboratorio, no de visitantes reales. Desde V4.12.3, Vercel Speed Insights da los datos de visitantes reales en el panel de Vercel, cuando Ian lo active (DEC-040, `/privacidad`).
+
+## React 19.3 (V4.12.3)
+
+Misma compilación, cambiando solo React: el JavaScript inicial pasa de 84.9 a 93.3 KB en la portada (límite 94) y de 77.1 a 85.5 KB en las demás rutas (límite 86). Ningún código usa todavía `<ViewTransition>`. Si React 19.3 se queda, lo siguiente que entre al código inicial tendrá que compensarse, por ejemplo con `motion` y `LazyMotion` en lugar de `framer-motion` (investigación del 7/12/2026).
+
+## Segunda opinión con Unlighthouse (7/12/2026)
+
+Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió fuera del repositorio, contra la vista previa de Ladera, con Edge, teléfono y la red lenta simulada de Lighthouse. Esa simulación es más dura que `audit:cwv`, así que sus tiempos no se comparan con la tabla de arriba.
+
+| Ruta | Rendimiento | LCP | CLS |
+| --- | --- | --- | --- |
+| `/` | 96 | 2.7 s | 0 |
+| `/cafe` | 87 | 4.1 s | 0.002 |
+| `/cotizador` | 96 | 2.8 s | 0.037 |
+| `/despacho` | 93 | 3.0 s | 0.040 |
+| `/gimnasio` | 97 | 2.5 s | 0.064 |
+| `/inmobiliaria` | 98 | 2.3 s | 0.001 |
+| `/privacidad` | 93 | 2.9 s | 0.091 |
+| `/psicologo` | 95 | 2.9 s | 0 |
+| `/restaurante` | 87 | 4.1 s | 0 |
+| `/revista` | 85 | 4.3 s | 0.001 |
+| `/taller` | 89 | 3.8 s | 0 |
+
+- Accesibilidad, buenas prácticas y SEO: 100 en las 11 rutas.
+- Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
+- **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
 ## Mediciones de V4.10.9
 

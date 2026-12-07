@@ -47,7 +47,7 @@ Plantilla SECURITY-ACCESSIBILITY del Digital Development Handbook (puertas G4 y 
 | SEC-005 | Permisos del navegador que el sitio no usa | `Permissions-Policy`: sin cámara, micrófono, pagos, USB ni temas publicitarios; ubicación solo propia | Aprobado en configuración | Ídem; la ubicación de Patio 12 sigue funcionando (suite de Patio 12) |
 | SEC-006 | Conexión sin cifrar | `Strict-Transport-Security` de dos años | Aprobado en configuración; no ejecutado en producción | `vercel.json` |
 | SEC-007 | Dependencias vulnerables en lo publicado | `npm audit --omit=dev --audit-level=high` en CI | Aprobado | 0 vulnerabilidades en producción (25/11/2026) |
-| SEC-008 | Dependencias vulnerables de desarrollo | `npm audit` completo | Parcial | Quedan 3 moderadas de `minimatch` dentro de ESLint, sin versión compatible; no llegan al sitio publicado (pendiente 8 de `CLAUDE.md`) |
+| SEC-008 | Dependencias vulnerables de desarrollo | `npm audit` completo | Aprobado | 0 vulnerabilidades desde V4.12.3: `npm audit fix` actualizó `minimatch` y `cross-spawn` dentro de ESLint (7/12/2026) |
 | SEC-009 | Una pestaña abierta por un enlace manipula a la página de origen | `rel="noopener"` o `noreferrer` en los enlaces con `target="_blank"`; `window.open` con `noopener` | Aprobado | Revisión del código (V4.10.3) |
 | SEC-010 | Datos personales sin aviso | `/privacidad`, enlazado desde el CV y el cotizador | Parcial | DEC-024: falta que Ian confirme el domicilio completo y la revisión legal |
 | SEC-011 | Datos sensibles en formularios | Los formularios de las demos no piden datos de salud; el cotizador pide no incluirlos | Aprobado en Psicólogo y en el cotizador | `TRAZABILIDAD.md` (RF-P02 y RF-C07) |
@@ -64,6 +64,8 @@ Plantilla SECURITY-ACCESSIBILITY del Digital Development Handbook (puertas G4 y 
 3. Si urge, se vuelve a la publicación anterior (`DESPLIEGUE.md`).
 
 Para probar antes un cambio de la política, se publica primero «solo en reporte» y se prueba localmente con `CSP_ESTRICTA=1`.
+
+Vercel Speed Insights (V4.12.3) carga `/_vercel/speed-insights/script.js` y envía a la misma ruta, así que cabe en `'self'` sin cambiar la política.
 
 La barra de comentarios de Vercel en las vistas previas carga scripts de `vercel.live`, y la política la bloquea. El sitio no se ve afectado, y Ian revisa las vistas previas en el teléfono, sin esa barra.
 

@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.2 (entrega V4.10.9, Ladera), en la rama `claude/ladera-v4.10.9`, que sale de `claude/entrega-comun-v4.12.1` (V4.12.1, a la espera de su pull request; `main` en 4.12.0, integrada y publicada con el pull request #96) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.3 (React 19.3 y Vercel Speed Insights), en la rama `claude/herramientas-v4.12.3`, que sale de `claude/ladera-v4.10.9` (V4.10.9, versión 4.12.2), y esta de `claude/entrega-comun-v4.12.1` (V4.12.1); las tres esperan su pull request, en ese orden ( `main` en 4.12.0, integrada y publicada con el pull request #96) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -86,6 +86,7 @@ Las completas están en `CLAUDE.md`.
 | V4.12.0 | Celosía, showroom inmobiliario: torre que gira, pisos, recorrido 360°, plan de pagos y apartado (excepción al orden, DEC-034) |
 | V4.12.1 | Entrega común (DEC-038): tarjetas al compartir por demo, selectores de tema plegados en el teléfono, utilidad `.ics` común y sin «CV visual · pronto» |
 | V4.10.9 (4.12.2) | Ladera con la lista fija: lo de hoy en la barra, comparar lotes, bolsa para recoger, pantalla encendida en Prepara, cata en el calendario, respaldos medidos y portada de 3.9 a 2.4 s |
+| V4.12.3 | React 19.3 y Vercel Speed Insights solo en Vercel (DEC-040); `/privacidad` lo explica |
 
 | Parte | Estado |
 | --- | --- |
@@ -120,6 +121,7 @@ Todas, con fecha y fuente, en `DECISIONES.md`.
 - **DEC-034 a DEC-037:** Celosía como excepción al orden; Photo Sphere Viewer y three, cargados solo al abrir el recorrido; render propio y panoramas CC0; función «Recorrido 360°» propuesta para V4.11.
 - **DEC-038:** entrega común V4.12.1 antes de Ladera.
 - **DEC-039:** Ladera se llama V4.10.9, pero el paquete pasa a 4.12.2.
+- **DEC-040:** Vercel Speed Insights mide la carga con visitantes reales, solo en Vercel; sin Umami.
 
 ## 6. Lista fija de cada entrega de V4.10
 

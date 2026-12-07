@@ -1,3 +1,17 @@
+# V4.12.3 · 7 de diciembre de 2026 · React 19.3 y Vercel Speed Insights
+
+- **Pedido de Ian (7/12/2026):** instalar las herramientas que la investigación del mismo día dio por necesarias. Para el sitio eligió React 19.3 y Vercel Speed Insights (DEC-040). Rama `claude/herramientas-v4.12.3`, desde la de Ladera.
+- **React y React DOM** pasan de 19.2.7 a 19.3.1, sin cambios de código: las 478 pruebas y las suites de navegador pasan igual. **Costo:** unos 8.4 KB más de JavaScript inicial en cada ruta (portada 84.9 → 93.3 KB, demás rutas 77.1 → 85.5 KB). El presupuesto pasa con 0.7 y 0.5 KB de margen; Ian decide si se queda (`VALIDACION_V4.12.3.md`).
+- **Vercel Speed Insights** (`@vercel/speed-insights` 2.1.1, licencia Apache 2.0) mide la carga con visitantes reales:
+  - solo entra en las compilaciones de Vercel (`VERCEL=1`); en local, en las pruebas y en la vista previa el código desaparece al compilar;
+  - se carga después de la página, cuando el navegador está libre, en un trozo aparte;
+  - a Vercel va la ruta sin lo que sigue a «?» o «#»;
+  - el script y los envíos son del mismo sitio (`/_vercel/speed-insights/`), así que la política de contenido no cambia;
+  - empieza a medir cuando Ian lo active en el panel de Vercel. El plan Hobby incluye 10,000 eventos cada 30 días, sin costo.
+- **`/privacidad`** dice qué envía Speed Insights y que no usa cookies; fecha del aviso, 7 de diciembre de 2026.
+- **Dependencias de desarrollo:** `npm audit fix` actualiza `cross-spawn` y `minimatch` dentro de ESLint; el audit completo queda en 0.
+- **Unlighthouse** (fuera del repositorio) dio una segunda opinión de laboratorio de 11 rutas: accesibilidad, buenas prácticas y SEO en 100 en todas, rendimiento de 85 a 98 (`RENDIMIENTO.md`).
+
 # V4.10.9 · versión 4.12.2 · 7 de diciembre de 2026 · Ladera, café de especialidad
 
 - **Pedido de Ian (7/12/2026):** la entrega de Ladera con la lista fija de V4.10 y las mejoras de la investigación del mismo día («Sí, Ladera»). Rama `claude/ladera-v4.10.9`, desde la de V4.12.1. El paquete pasa a 4.12.2 porque la versión no puede bajar (DEC-039, aprobada por Ian el 7/12/2026).
