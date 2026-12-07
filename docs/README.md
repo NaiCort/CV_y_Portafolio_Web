@@ -1,6 +1,6 @@
 # Documentación del proyecto
 
-Índice de `docs/` (V4.10.9, versión 4.12.2), ordenado por uso. La metodología es el Digital Development Handbook (`NaiCort/Digital-Development-Handbook`, el único handbook; versión 1.3.0), y la adopción y las equivalencias con sus plantillas están en [HANDBOOK.md](HANDBOOK.md). Las reglas de trabajo diarias están en `CLAUDE.md`, en la raíz.
+Índice de `docs/` (versión 4.12.3), ordenado por uso. La metodología es el Digital Development Handbook (`NaiCort/Digital-Development-Handbook`, el único handbook; versión 1.3.0), y la adopción y las equivalencias con sus plantillas están en [HANDBOOK.md](HANDBOOK.md). Las reglas de trabajo diarias están en `CLAUDE.md`, en la raíz.
 
 ## Para empezar
 
@@ -64,6 +64,6 @@ Cada entrega tiene dos documentos:
 | V4.8 | 8 | CV y portafolio |
 | V4.9 | 6 | Cotizador |
 | V4.10 | en curso | Demos con el cotizador; V4.10.2, Psicólogo; V4.10.3, adopción del handbook; V4.10.4, política de contenido aplicada; V4.10.5, cambio de tema, «Respira conmigo» y animaciones de Psicólogo; V4.10.6, Patio 12 y una carga más ligera para todas las demos; V4.10.7, un solo handbook; V4.10.8, documento de seguimiento; V4.10.9, Ladera (versión 4.12.2, DEC-039) |
-| V4.12 | 2 | Celosía, showroom inmobiliario (excepción al orden, DEC-034), y la entrega común V4.12.1 |
+| V4.12 | 3 | Celosía, showroom inmobiliario (excepción al orden, DEC-034); la entrega común V4.12.1; React 19.3 y Speed Insights en V4.12.3 |
 
 El resumen de cada versión está en `CHANGELOG.md`, en la raíz.

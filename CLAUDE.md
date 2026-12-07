@@ -193,6 +193,13 @@ foto en el HTML (`dist/compartir/cafe-inicio.html` y `cafe-visitanos.html`). Ram
 `claude/ladera-v4.10.9`, apilada sobre la de V4.12.1. Sin decidir: sonido opcional en Prepara y
 bolsa renderizada con Blender.
 
+## Medición con visitantes reales (V4.12.3)
+
+Vercel Speed Insights (DEC-040) solo entra en las compilaciones de Vercel: `vite.config.js` define
+`__SPEED_INSIGHTS__` con `VERCEL === "1"` y `src/main.jsx` lo carga después de la página, con la
+ruta sin parámetros. En local, en las pruebas y en la vista previa no existe, así que no altera el
+presupuesto ni las suites. Si se cambia qué se envía, `/privacidad` se actualiza en la misma entrega.
+
 ## Estado de Gimnasio
 
 **Gimnasio = Brío**, cerrado en V4.4.7 y ampliado en V4.4.8 con las propuestas de
@@ -279,8 +286,8 @@ Se resuelven dentro de la entrega de cada demo (ver `docs/PLAN_V4.8.md`).
    tipografía mueve el texto (CLS 0.146 medido en Créditos de Ladera). Modelo ya probado en
    Cotejo (V4.6.8): tipografías de respaldo con `size-adjust` medido, que bajaron el CLS a 0.002.
 8. Dependencias: en V4.10.3 se actualizaron vite, vitest, undici y zod, y Tailwind pasó a
-   `devDependencies`; producción queda sin avisos. Quedan 3 moderados de `minimatch` dentro de
-   ESLint, sin versión compatible: actualizar cuando la haya.
+   `devDependencies`; producción queda sin avisos. Resuelto en V4.12.3: `npm audit fix` actualizó
+   `minimatch` y `cross-spawn` dentro de ESLint, y el audit completo queda en 0.
 9. **Animaciones (DEC-027, pedido de Ian del 26/11/2026):** más y mejores en cada demo, con Psicólogo
    V4.10.5 como modelo; en **Taller**, además, transición con vuelta arriba al cambiar entre Rosales
    y Vértice (DEC-025). En Brío no hace falta: solo cambia la paleta.

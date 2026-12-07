@@ -54,7 +54,11 @@ describe("V4.10.3: aviso de privacidad del sitio (GEN-008)", () => {
     const texto = document.querySelector("main").textContent
     for (const parte of ["Ian Habid Aldana Martínez", "cotizador", "ARCO", "20 días hábiles"])
       expect(texto).toContain(parte)
-    expect(texto).toContain("No uso cookies de seguimiento ni herramientas de analítica")
+    expect(texto).toContain(
+      "No uso cookies de seguimiento ni herramientas de analítica de visitantes",
+    )
+    // V4.12.3: Speed Insights se nombra con lo que envía.
+    expect(texto).toContain("Vercel Speed Insights")
     expect(document.querySelector('a[href^="mailto:"]')).not.toBeNull()
   })
   it("el CV enlaza el aviso", async () => {

@@ -14,7 +14,12 @@ export default defineConfig([
       reactRefresh.configs.vite,
     ],
     languageOptions: {
-      globals: globals.browser,
+      // Las dos constantes de Speed Insights las define vite.config.js al compilar.
+      globals: {
+        ...globals.browser,
+        __SPEED_INSIGHTS__: "readonly",
+        __SPEED_INSIGHTS_CONFIG__: "readonly",
+      },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
