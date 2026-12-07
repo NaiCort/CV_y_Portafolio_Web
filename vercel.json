@@ -18,7 +18,11 @@
     },
     {
       "source": "/cafe",
-      "destination": "/compartir/cafe.html"
+      "destination": "/compartir/cafe-inicio.html"
+    },
+    {
+      "source": "/cafe/visitanos",
+      "destination": "/compartir/cafe-visitanos.html"
     },
     {
       "source": "/cafe/(.*)",

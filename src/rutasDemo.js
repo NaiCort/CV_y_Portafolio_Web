@@ -1,3 +1,4 @@
+import { precargarLadera } from "./giros/cafe/portada"
 import { precargarPortada as precargarPortadaPsicologo } from "./giros/psicologo/portadas"
 import {
   precargarConocenos,
@@ -35,5 +36,7 @@ const PORTADAS = {
   "/psicologo": precargarPortadaPsicologo,
   "/restaurante": precargarPortadaPatio,
   "/restaurante/conocenos": precargarConocenos,
+  "/cafe": () => precargarLadera("/cafe"),
+  "/cafe/visitanos": () => precargarLadera("/cafe/visitanos"),
 }
 export const precargarPortada = (ruta) => PORTADAS[ruta.replace(/\/+$/, "") || "/"]?.()

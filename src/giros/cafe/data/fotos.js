@@ -6,6 +6,7 @@ export const FOTOS = {
     src: "/cafe/fotos/interior.webp",
     w: 1280,
     h: 853,
+    intermedios: [1200],
     alt: "Interior de una cafetería con vigas de madera, repisas con plantas y mesas junto a la barra",
     autor: "Michael Garlick",
     licencia: "CC BY-SA 2.0",
