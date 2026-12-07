@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react"
 import Modal from "../../../components/shared/Modal"
+import BotonCalendario from "../../../components/BotonCalendario"
 import {
   diasDisponibles,
+  eventoDeCita,
   horaEnZona,
   horarios,
   MEDIOS,
@@ -292,6 +294,11 @@ export default function Agenda({ tema, tipoInicial = null, onClose }) {
               </dd>
             </div>
           </dl>
+          <BotonCalendario
+            className="p-btn p-btn-s"
+            nombre={`cita-${tipo}-${diaElegido.id}`}
+            evento={eventoDeCita({ tipo, dia: diaElegido, hora, modalidad })}
+          />
           <button
             type="button"
             className="p-btn p-btn-s"

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { TORRE } from "../data/torre"
-import { proximosDias } from "../lib/visita"
+import { eventoDeVisita, proximosDias } from "../lib/visita"
+import BotonCalendario from "../../../components/BotonCalendario"
 
 // Cita en la sala de ventas, simulada y sin datos personales: día y hora, confirmación,
 // procesamiento, resultado y salida (cambiar o cancelar). No se guarda ni se envía.
@@ -37,6 +38,11 @@ export default function Visita({ unidad }) {
           envió ni se guardó nada.
         </p>
         <div className="cel-acciones">
+          <BotonCalendario
+            className="cel-btn cel-btn-p"
+            nombre={`visita-${unidad.id}`}
+            evento={eventoDeVisita({ dia: dias[dia], hora, unidad: unidad.id })}
+          />
           <button type="button" className="cel-btn" onClick={() => setPaso("inicial")}>
             Cambiar la hora
           </button>
