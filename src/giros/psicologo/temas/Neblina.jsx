@@ -55,10 +55,14 @@ function Pausa({ foto, alt, children }) {
   )
 }
 
-export default function Neblina({ onAgendar, onPrivacidad, onPedirInfo, temaContacto }) {
+export default function Neblina({ onAgendar, onPrivacidad, onPedirInfo, temaContacto, selector }) {
   return (
     <div className="psi psi-neblina">
-      <Cabecera marca="Valeria Romero · Psicología" onAgendar={() => onAgendar("llamada")} />
+      <Cabecera
+        marca="Valeria Romero · Psicología"
+        onAgendar={() => onAgendar("llamada")}
+        selector={selector}
+      />
       <main id="contenido" tabIndex={-1}>
         <section id="inicio" className="p-portada" aria-labelledby="inicio-titulo">
           <Foto {...PORTADAS.neblina} alt="" className="p-portada-foto" prioridad />

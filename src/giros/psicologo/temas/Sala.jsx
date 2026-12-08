@@ -26,10 +26,10 @@ import {
 
 // Sala con luz (docs/FICHA_PSICOLOGO.md): por bandas. Portada con arco, listas de dos columnas,
 // tarjetas en honorarios y una banda olivo de lado a lado para la primera sesión.
-export default function Sala({ onAgendar, onPrivacidad, onPedirInfo, temaContacto }) {
+export default function Sala({ onAgendar, onPrivacidad, onPedirInfo, temaContacto, selector }) {
   return (
     <div className="psi psi-sala">
-      <Cabecera marca="Valeria Romero" onAgendar={() => onAgendar("llamada")} />
+      <Cabecera marca="Valeria Romero" onAgendar={() => onAgendar("llamada")} selector={selector} />
       <main id="contenido" tabIndex={-1}>
         <section id="inicio" className="p-portada" aria-labelledby="inicio-titulo">
           <div className="p-wrap p-portada-in">

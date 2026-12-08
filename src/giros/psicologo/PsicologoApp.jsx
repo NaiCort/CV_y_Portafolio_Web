@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "framer-motion"
 import useRouteFocus from "../../hooks/useRouteFocus"
-import ThemeSwitcher from "../../components/ThemeSwitcher"
 import WaterMark from "../../components/WaterMark"
 import DemoBanner from "../../components/shared/DemoBanner"
 import ComercialCTA from "../../components/shared/ComercialCTA"
@@ -11,6 +10,7 @@ import { readTheme, saveTheme, THEME_NAMES } from "../../utils/themeStorage"
 import { TEMAS } from "./data/consultorio"
 import Agenda from "./components/Agenda"
 import { AvisoPrivacidad } from "./components/piezas"
+import SelectorTema from "./components/SelectorTema"
 import Sala from "./temas/Sala"
 import Neblina from "./temas/Neblina"
 import Cuaderno from "./temas/Cuaderno"
@@ -36,8 +36,8 @@ function Guia() {
       </p>
       <ul className="list-disc pl-5 space-y-3">
         <li>
-          Hay tres temas con el mismo contenido: Sala con luz, Neblina y Cuaderno. Se cambian con
-          los círculos de abajo a la derecha, y cada uno acomoda la página a su manera.
+          Hay tres temas con el mismo contenido: Sala con luz, Neblina y Cuaderno. Se cambian con el
+          botón de la paleta, en el encabezado, y cada uno acomoda la página a su manera.
         </li>
         <li>
           «Agenda una llamada» abre una agenda simulada: llamada previa o primera sesión, modalidad,
@@ -162,6 +162,7 @@ export default function PsicologoApp() {
         onPrivacidad={() => setPrivacidad(true)}
         onPedirInfo={pedirInfo}
         temaContacto={temaContacto}
+        selector={<SelectorTema tema={velo?.a ?? tema} onCambiar={cambiarTema} />}
       />
       <ComercialCTA
         accentColor={cta.acento}
@@ -175,7 +176,6 @@ export default function PsicologoApp() {
           <span className="psi-velo-nombre">{TEMAS.find((t) => t.id === velo.a).nombre}</span>
         </div>
       )}
-      <ThemeSwitcher themes={TEMAS} activeTheme={velo?.a ?? tema} onThemeChange={cambiarTema} />
       <WaterMark />
       {agenda && <Agenda tema={tema} tipoInicial={agenda.tipo} onClose={() => setAgenda(null)} />}
       {privacidad && <AvisoPrivacidad tema={tema} onClose={() => setPrivacidad(false)} />}
