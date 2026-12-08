@@ -119,26 +119,89 @@
   size-adjust: 99.5%;
 }
 
+/* Paleta y radios (V4.10.10): cada color y cada radio de Brío tiene nombre. Los temas y las
+   piezas usan estas variables; ninguna regla lleva un color fijo. Las ventanas (.b-modal) se montan
+   fuera de .brio-root, así que también reciben el bloque. */
+.brio-root,
+.b-modal {
+  --b-blanco: #ffffff;
+  --b-negro: #000000;
+  --b-hule: #16171a;
+  --b-hule-claro: #25272b;
+  --b-noche: #141518;
+  --b-noche-honda: #111318;
+  --b-carbon: #141312;
+  --b-carbon-claro: #1c1a18;
+  --b-gis: #ece8e1;
+  --b-gis-claro: #f6f3ee;
+  --b-papel: #f6f2ea;
+  --b-hueso: #ede8df;
+  --b-humo: #eeedea;
+  --b-arena: #d3cec4;
+  --b-arena-hueso: #dcd5c9;
+  --b-grafito: #5d5e63;
+  --b-grafito-calido: #6b6964;
+  --b-grafito-hueso: #6b655c;
+  --b-piedra: #8a877f;
+  --b-piedra-borde: #8f8c85;
+  --b-niebla: #a2a4aa;
+  --b-niebla-calida: #a39c90;
+  --b-linea-noche: #30333a;
+  --b-linea-carbon: #34302b;
+  --b-linea-carbon-media: #3a3530;
+  --b-cobalto: #1f47c9;
+  --b-cobalto-luz: #6a8cff;
+  --b-cobalto-gris: #7d8fd6;
+  --b-cobalto-tinte: #e4e9fa;
+  --b-cobalto-hielo: #e6ebff;
+  --b-terracota: #b8431f;
+  --b-terracota-luz: #e0683f;
+  --b-terracota-honda: #8f3216;
+  --b-terracota-sombra: #3a2620;
+  --b-terracota-tinte: #f6e1d8;
+  --b-acero: #b9bcc2;
+  --b-acero-medio: #8d9097;
+  --b-acero-oscuro: #6c6f75;
+  --b-plata: #d4d5d8;
+  --b-video: #222222;
+  --b-error: #b42318;
+  --b-error-luz: #ff8a73;
+  --b-r-xxs: 2px;
+  --b-r-xs: 3px;
+  --b-r-s: 4px;
+  --b-r-sm: 6px;
+  --b-r-m: 10px;
+  --b-r-ml: 12px;
+  --b-r-l: 14px;
+  --b-r-lx: 16px;
+  --b-r-xl: 18px;
+  --b-r-xxl: 22px;
+  --b-r-xxxl: 24px;
+  --b-r-pantalla: 42px;
+  --b-r-telefono: 52px;
+  --b-r-pastilla: 999px;
+}
+
 /* Ficha de identidad: docs/FICHA_GIMNASIO.md. Tema Cobalto (predeterminado). */
 .brio-root {
-  --b-fondo: #ece8e1;
-  --b-hoja: #f6f3ee;
-  --b-tinta: #16171a;
-  --b-suave: #5d5e63;
-  --b-linea: #d3cec4;
-  --b-acento: #1f47c9;
-  --b-sobre-acento: #ffffff;
-  --b-tinte: #e4e9fa;
-  --b-oscuro: #141518;
-  --b-oscuro-texto: #eeedea;
-  --b-oscuro-suave: #a2a4aa;
-  --b-oscuro-linea: #30333a;
-  --b-oscuro-acento: #6a8cff;
-  --b-telefono: #16171a;
-  --b-pantalla: #f6f3ee;
-  --b-pantalla-texto: #16171a;
-  --b-planes-fondo: #ece8e1;
-  --b-planes-tinta: #16171a;
+  --b-fondo: var(--b-gis);
+  --b-hoja: var(--b-gis-claro);
+  --b-tinta: var(--b-hule);
+  --b-suave: var(--b-grafito);
+  --b-linea: var(--b-arena);
+  --b-acento: var(--b-cobalto);
+  --b-sobre-acento: var(--b-blanco);
+  --b-tinte: var(--b-cobalto-tinte);
+  --b-oscuro: var(--b-noche);
+  --b-oscuro-texto: var(--b-humo);
+  --b-oscuro-suave: var(--b-niebla);
+  --b-oscuro-linea: var(--b-linea-noche);
+  --b-oscuro-acento: var(--b-cobalto-luz);
+  --b-telefono: var(--b-hule);
+  --b-pantalla: var(--b-gis-claro);
+  --b-pantalla-texto: var(--b-hule);
+  --b-planes-fondo: var(--b-gis);
+  --b-planes-tinta: var(--b-hule);
   --b-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --b-titulo: "Brio Titulo", "Brio Titulo Respaldo", "Arial Black", sans-serif;
   --b-texto: "Brio Texto", "Brio Texto Respaldo", system-ui, sans-serif;
@@ -156,23 +219,23 @@
 }
 /* Tema Distrito: la paleta de la maqueta B sobre la misma estructura. */
 .brio-root[data-tema="distrito"] {
-  --b-fondo: #141312;
-  --b-hoja: #1c1a18;
-  --b-tinta: #ede8df;
-  --b-suave: #a39c90;
-  --b-linea: #34302b;
-  --b-acento: #b8431f;
-  --b-tinte: #3a2620;
-  --b-oscuro: #1c1a18;
-  --b-oscuro-texto: #ede8df;
-  --b-oscuro-suave: #a39c90;
-  --b-oscuro-linea: #3a3530;
-  --b-oscuro-acento: #e0683f;
-  --b-telefono: #000000;
-  --b-pantalla: #ede8df;
-  --b-pantalla-texto: #141312;
-  --b-planes-fondo: #ede8df;
-  --b-planes-tinta: #141312;
+  --b-fondo: var(--b-carbon);
+  --b-hoja: var(--b-carbon-claro);
+  --b-tinta: var(--b-hueso);
+  --b-suave: var(--b-niebla-calida);
+  --b-linea: var(--b-linea-carbon);
+  --b-acento: var(--b-terracota);
+  --b-tinte: var(--b-terracota-sombra);
+  --b-oscuro: var(--b-carbon-claro);
+  --b-oscuro-texto: var(--b-hueso);
+  --b-oscuro-suave: var(--b-niebla-calida);
+  --b-oscuro-linea: var(--b-linea-carbon-media);
+  --b-oscuro-acento: var(--b-terracota-luz);
+  --b-telefono: var(--b-negro);
+  --b-pantalla: var(--b-hueso);
+  --b-pantalla-texto: var(--b-carbon);
+  --b-planes-fondo: var(--b-hueso);
+  --b-planes-tinta: var(--b-carbon);
 }
 .brio-root ::selection {
   background: var(--b-acento);
@@ -240,7 +303,7 @@
   min-height: 46px;
   padding: 0 20px;
   border: 2px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   background: transparent;
   color: inherit;
   font: 700 0.9375rem var(--b-texto);
@@ -295,8 +358,11 @@
 }
 
 /* Portada */
+/* clip y no hidden (V4.10.10): hidden vuelve al marco un contenedor de desplazamiento, y el giro
+   del disco (animation-timeline: view()) seguiría al marco, que nunca se mueve, en vez de la
+   página. */
 .b-hero-marco {
-  overflow: hidden;
+  overflow: clip;
 }
 .b-hero {
   position: relative;
@@ -338,8 +404,36 @@
   width: min(640px, 48vw);
   height: min(640px, 48vw);
 }
+/* Giro ligado al desplazamiento (V4.10.10): de −60° al entrar a 200° al salir, el mismo recorrido
+   que tenía con framer-motion. Sin soporte (Firefox) o con movimiento reducido, queda a −18°. */
 .b-disco {
-  will-change: transform;
+  rotate: -18deg;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .b-disco {
+      animation: b-disco-giro linear both;
+      animation-timeline: view();
+      will-change: rotate;
+    }
+  }
+}
+@keyframes b-disco-giro {
+  from {
+    rotate: -60deg;
+  }
+  to {
+    rotate: 200deg;
+  }
+}
+.b-disco-buje {
+  fill: var(--b-acero);
+}
+.b-disco-buje-interior {
+  fill: var(--b-acero-medio);
+}
+.b-disco-tornillo {
+  fill: var(--b-acero-oscuro);
 }
 .b-disco svg {
   display: block;
@@ -347,11 +441,11 @@
   height: 100%;
 }
 .b-disco-hule {
-  fill: #16171a;
+  fill: var(--b-hule);
 }
 .b-disco-surco {
   fill: none;
-  stroke: #25272b;
+  stroke: var(--b-hule-claro);
   stroke-width: 2;
 }
 .b-disco-color {
@@ -362,7 +456,7 @@
   fill: var(--b-fondo);
 }
 .b-disco-texto {
-  fill: #ece8e1;
+  fill: var(--b-gis);
   font: 800 30px var(--b-titulo);
   font-stretch: 140%;
   letter-spacing: 4px;
@@ -394,14 +488,18 @@
   height: 6px;
   margin-top: 10px;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: var(--b-r-xs);
   background: var(--b-linea);
 }
+/* La barra se llena con transform y no con width (V4.10.10): al cambiar el aforo, el navegador
+   solo recompone la capa, sin volver a calcular la página. */
 .b-barra i {
   display: block;
   height: 100%;
   background: var(--b-tinta);
-  transition: width 300ms var(--b-ease);
+  transform: scaleX(var(--lleno, 0));
+  transform-origin: left;
+  transition: transform 300ms var(--b-ease);
 }
 .b-barra.is-alta i {
   background: var(--b-acento);
@@ -429,12 +527,12 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--b-oscuro-linea);
-  border-radius: 18px;
+  border-radius: var(--b-r-xl);
 }
 .b-mapa {
   position: relative;
   aspect-ratio: 760 / 560;
-  background: #141518;
+  background: var(--b-noche);
 }
 /* Más específico que .maplibregl-map, que impone position: relative al contenedor. */
 .b-mapa .b-mapa-lienzo {
@@ -460,22 +558,22 @@
   padding: 0 10px 0 0;
   border: 0;
   background: none;
-  color: #eeedea;
+  color: var(--b-humo);
   font: 700 0.9375rem var(--b-texto);
   cursor: pointer;
 }
 .b-marca-nombre {
   padding: 2px 8px;
-  border-radius: 999px;
-  background: #141518e6;
+  border-radius: var(--b-r-pastilla);
+  background: color-mix(in srgb, var(--b-noche) 90.2%, transparent);
 }
 .b-marca-punto {
   width: 18px;
   height: 18px;
-  border: 3px solid #141518;
+  border: 3px solid var(--b-noche);
   border-radius: 50%;
-  background: #eeedea;
-  box-shadow: 0 0 0 2px #eeedea55;
+  background: var(--b-humo);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--b-humo) 33.3%, transparent);
   transition: transform 200ms var(--b-ease);
 }
 .b-marca.is-on {
@@ -589,9 +687,9 @@
   display: block;
   height: 460px;
   overflow: hidden;
-  border-radius: 18px;
-  background: #222;
-  color: #fff;
+  border-radius: var(--b-r-xl);
+  background: var(--b-video);
+  color: var(--b-blanco);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -603,15 +701,15 @@
   position: absolute;
   inset: auto 0 0;
   padding: 22px;
-  background: linear-gradient(transparent, #141518ee);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--b-noche) 93.3%, transparent));
 }
 .b-etiqueta {
   display: inline-block;
   margin-bottom: 10px;
   padding: 4px 11px;
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   background: var(--b-acento);
-  color: #fff;
+  color: var(--b-blanco);
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -621,7 +719,7 @@
 }
 .b-clase-info p {
   margin-top: 6px;
-  color: #d4d5d8;
+  color: var(--b-plata);
   font-size: 0.9375rem;
 }
 
@@ -667,23 +765,23 @@
   width: 340px;
   height: 700px;
   padding: 12px;
-  border-radius: 52px;
+  border-radius: var(--b-r-telefono);
   background: var(--b-telefono);
-  box-shadow: 0 40px 80px -40px #16171a80;
+  box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--b-hule) 50.2%, transparent);
   transform: translateX(-50%);
 }
 .b-pantalla {
   height: 100%;
   padding: 46px 18px 18px;
   overflow: hidden;
-  border-radius: 42px;
+  border-radius: var(--b-r-pantalla);
   background: var(--b-pantalla);
   color: var(--b-pantalla-texto);
 }
 .b-pantalla small,
 .b-pantalla span,
 .b-pantalla em {
-  color: #5d5e63;
+  color: var(--b-grafito);
 }
 .b-hola {
   display: flex;
@@ -711,8 +809,8 @@
   gap: 14px;
   align-items: center;
   padding: 16px;
-  border-radius: 22px;
-  background: #fff;
+  border-radius: var(--b-r-xxl);
+  background: var(--b-blanco);
 }
 .b-qr {
   width: 112px;
@@ -731,7 +829,7 @@
   display: inline-block;
   margin-top: 8px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   background: var(--b-tinte);
   color: var(--b-acento);
   font-size: 0.6875rem;
@@ -740,27 +838,27 @@
 }
 .brio-root[data-tema="distrito"] .b-pase em,
 .brio-root[data-tema="distrito"] .b-tienda-aviso {
-  background: #f6e1d8;
+  background: var(--b-terracota-tinte);
 }
 .b-siguiente {
   margin-top: 12px;
   padding: 16px;
-  border-radius: 22px;
+  border-radius: var(--b-r-xxl);
   background: var(--b-acento);
-  color: #fff;
+  color: var(--b-blanco);
 }
 .brio-root .b-siguiente small,
 .brio-root .b-siguiente span {
-  color: #e6ebff;
+  color: var(--b-cobalto-hielo);
   font-size: 0.75rem;
 }
 .brio-root[data-tema="distrito"] .b-siguiente small,
 .brio-root[data-tema="distrito"] .b-siguiente span {
-  color: #ffffff;
+  color: var(--b-blanco);
 }
 .brio-root[data-tema="distrito"] .b-pase em,
 .brio-root[data-tema="distrito"] .b-tienda-aviso span {
-  color: #8f3216;
+  color: var(--b-terracota-honda);
 }
 .b-siguiente b {
   display: block;
@@ -770,8 +868,8 @@
 .b-semana {
   margin-top: 12px;
   padding: 16px;
-  border-radius: 22px;
-  background: #fff;
+  border-radius: var(--b-r-xxl);
+  background: var(--b-blanco);
 }
 .b-semana-h {
   display: flex;
@@ -791,11 +889,11 @@
 }
 .b-barras i {
   flex: 1;
-  border-radius: 6px;
-  background: #d3cec4;
+  border-radius: var(--b-r-sm);
+  background: var(--b-arena);
 }
 .b-barras i.is-on {
-  background: #16171a;
+  background: var(--b-hule);
 }
 .b-dias {
   display: flex;
@@ -810,7 +908,7 @@
 .b-tienda-aviso {
   margin-top: 12px;
   padding: 14px 16px;
-  border-radius: 22px;
+  border-radius: var(--b-r-xxl);
   background: var(--b-tinte);
   font-size: 0.75rem;
 }
@@ -831,18 +929,18 @@
   left: 0;
   width: 196px;
   padding: 14px 16px;
-  border-radius: 18px;
-  background: #fff;
-  color: #16171a;
+  border-radius: var(--b-r-xl);
+  background: var(--b-blanco);
+  color: var(--b-hule);
   font-size: 0.8125rem;
-  box-shadow: 0 20px 40px -24px #16171a55;
+  box-shadow: 0 20px 40px -24px color-mix(in srgb, var(--b-hule) 33.3%, transparent);
 }
 .brio-root[data-tema="distrito"] .b-flota {
-  background: #ede8df;
-  color: #141312;
+  background: var(--b-hueso);
+  color: var(--b-carbon);
 }
 .b-flota span {
-  color: #5d5e63;
+  color: var(--b-grafito);
 }
 .b-flota b {
   display: block;
@@ -878,7 +976,7 @@
 }
 .b-tabla-marco {
   overflow-x: auto;
-  border-radius: 24px;
+  border-radius: var(--b-r-xxxl);
 }
 .b-planes table {
   width: 100%;
@@ -887,7 +985,7 @@
   background: var(--b-hoja);
 }
 .brio-root[data-tema="distrito"] .b-planes table {
-  background: #f6f2ea;
+  background: var(--b-papel);
 }
 .b-planes th,
 .b-planes td {
@@ -897,7 +995,7 @@
   vertical-align: top;
 }
 .brio-root[data-tema="distrito"] .b-planes :is(th, td) {
-  border-color: #dcd5c9;
+  border-color: var(--b-arena-hueso);
 }
 .b-planes thead th {
   padding-top: 26px;
@@ -929,24 +1027,24 @@
   background: var(--b-tinte);
 }
 .brio-root[data-tema="distrito"] .b-planes td.is-on {
-  background: #f6e1d8;
+  background: var(--b-terracota-tinte);
 }
 .b-planes thead th.is-on {
   background: var(--b-acento);
-  color: #fff;
+  color: var(--b-blanco);
 }
 .b-planes thead th.is-on small {
-  color: #e6ebff;
+  color: var(--b-cobalto-hielo);
 }
 .b-planes td.is-no {
-  color: #6b6964;
+  color: var(--b-grafito-calido);
 }
 .brio-root[data-tema="distrito"]
   :is(.b-planes thead th small, .b-precio small, .b-planes > .b-lead) {
-  color: #6b655c;
+  color: var(--b-grafito-hueso);
 }
 .brio-root[data-tema="distrito"] .b-planes thead th.is-on small {
-  color: #ffffff;
+  color: var(--b-blanco);
 }
 
 /* Planes en teléfono: una tarjeta por plan que se apila al desplazarse. */
@@ -962,9 +1060,9 @@
   margin-bottom: 18px;
   padding: 20px 18px 8px;
   border: 1px solid var(--b-linea);
-  border-radius: 22px;
+  border-radius: var(--b-r-xxl);
   background: var(--b-hoja);
-  box-shadow: 0 -10px 30px -18px #16171a66;
+  box-shadow: 0 -10px 30px -18px color-mix(in srgb, var(--b-hule) 40%, transparent);
 }
 .b-planes-movil li:nth-child(2) {
   top: 72px;
@@ -975,7 +1073,7 @@
 .b-planes-movil li.is-on {
   border-color: var(--b-acento);
   background: var(--b-acento);
-  color: #fff;
+  color: var(--b-blanco);
 }
 .b-plan-cabeza {
   display: flex;
@@ -1008,23 +1106,23 @@
   font-size: 0.875rem;
 }
 .b-planes-movil li.is-on dl > div {
-  border-color: #ffffff40;
+  border-color: color-mix(in srgb, var(--b-blanco) 25.1%, transparent);
 }
 .b-planes-movil dt {
   font-weight: 600;
 }
 .b-planes-movil .is-no dd {
-  color: #6b6964;
+  color: var(--b-grafito-calido);
 }
 .b-planes-movil li.is-on .is-no dd {
-  color: #ffffffcc;
+  color: color-mix(in srgb, var(--b-blanco) 80%, transparent);
 }
 .brio-root[data-tema="distrito"] .b-planes-movil li:not(.is-on) {
-  border-color: #dcd5c9;
-  background: #f6f2ea;
+  border-color: var(--b-arena-hueso);
+  background: var(--b-papel);
 }
 .brio-root[data-tema="distrito"] .b-planes-movil li:not(.is-on) dl > div {
-  border-color: #dcd5c9;
+  border-color: var(--b-arena-hueso);
 }
 
 /* Video y foto de disciplina (Clip): blanco y negro en reposo, color y video al activarse */
@@ -1111,8 +1209,8 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 22px;
-  background: #222;
+  border-radius: var(--b-r-xxl);
+  background: var(--b-video);
 }
 .b-horario {
   padding-block: 24px 64px;
@@ -1155,7 +1253,7 @@
   min-height: 40px;
   padding: 0 16px;
   border: 1.5px solid var(--b-linea);
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -1191,7 +1289,7 @@
   min-height: 44px;
   padding: 0 12px;
   border: 1.5px solid var(--b-linea);
-  border-radius: 12px;
+  border-radius: var(--b-r-ml);
   background: var(--b-hoja);
   color: var(--b-tinta);
   font: 500 1rem var(--b-texto);
@@ -1253,17 +1351,17 @@
   --b-texto: "Brio Texto", "Brio Texto Respaldo", system-ui, sans-serif;
   --b-titulo: "Brio Titulo", "Brio Titulo Respaldo", "Arial Black", sans-serif;
   --b-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --b-modal-acento: #1f47c9;
-  border-color: #d3cec4;
-  background: #f6f3ee;
-  color: #16171a;
+  --b-modal-acento: var(--b-cobalto);
+  border-color: var(--b-arena);
+  background: var(--b-gis-claro);
+  color: var(--b-hule);
   font-family: var(--b-texto);
   font-variant-numeric: tabular-nums;
 }
 html[data-brio-tema="distrito"] .b-modal {
-  --b-modal-acento: #b8431f;
-  background: #ede8df;
-  border-color: #dcd5c9;
+  --b-modal-acento: var(--b-terracota);
+  background: var(--b-hueso);
+  border-color: var(--b-arena-hueso);
 }
 .b-modal h2 {
   font: 850 1.625rem/1.05 var(--b-titulo);
@@ -1275,7 +1373,7 @@ html[data-brio-tema="distrito"] .b-modal {
 }
 .b-reserva-meta {
   margin: -10px 0 14px;
-  color: #5d5e63;
+  color: var(--b-grafito);
 }
 .b-reserva-campos {
   display: grid;
@@ -1306,34 +1404,34 @@ html[data-brio-tema="distrito"] .b-modal {
   display: grid;
   place-items: center;
   height: 44px;
-  border: 1.5px solid #d3cec4;
-  border-radius: 10px;
+  border: 1.5px solid var(--b-arena);
+  border-radius: var(--b-r-m);
   font-weight: 700;
   cursor: pointer;
 }
 .b-lugares-rejilla .is-ocupado span {
   border-style: dashed;
-  background: #ece8e1;
-  color: #8a877f;
+  background: var(--b-gis);
+  color: var(--b-piedra);
   text-decoration: line-through;
   cursor: not-allowed;
 }
 .b-lugares-rejilla input:checked + span {
   border-color: var(--b-modal-acento);
   background: var(--b-modal-acento);
-  color: #fff;
+  color: var(--b-blanco);
 }
 .b-lugares-rejilla input:focus-visible + span {
   outline: 3px solid var(--b-modal-acento);
   outline-offset: 2px;
 }
 .b-modal .b-campo {
-  color: #5d5e63;
+  color: var(--b-grafito);
 }
 .b-modal .b-campo input {
-  border-color: #8f8c85;
-  background: #fff;
-  color: #16171a;
+  border-color: var(--b-piedra-borde);
+  background: var(--b-blanco);
+  color: var(--b-hule);
 }
 .b-regla,
 .b-ficcion {
@@ -1341,24 +1439,24 @@ html[data-brio-tema="distrito"] .b-modal {
   font-size: 0.875rem;
 }
 .b-modal :is(.b-regla, .b-ficcion) {
-  color: #5d5e63;
+  color: var(--b-grafito);
 }
 .b-error {
-  color: #b42318;
+  color: var(--b-error);
   font-weight: 600;
 }
 .b-aviso-lleno {
   padding: 12px 14px;
-  border-radius: 12px;
-  background: #ece8e1;
+  border-radius: var(--b-r-ml);
+  background: var(--b-gis);
 }
 .b-modal .b-btn {
-  color: #16171a;
+  color: var(--b-hule);
 }
 .b-modal .b-btn-p {
   border-color: var(--b-modal-acento);
   background: var(--b-modal-acento);
-  color: #fff;
+  color: var(--b-blanco);
 }
 .b-reserva-hecha {
   display: grid;
@@ -1385,7 +1483,7 @@ html[data-brio-tema="distrito"] .b-modal {
   gap: 14px;
   padding: 18px 20px;
   border: 1px solid var(--b-linea);
-  border-radius: 18px;
+  border-radius: var(--b-r-xl);
   background: var(--b-hoja);
 }
 .b-reserva-cabeza {
@@ -1405,7 +1503,7 @@ html[data-brio-tema="distrito"] .b-modal {
 .b-estado {
   align-self: start;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   background: var(--b-tinte);
   font-size: 0.8125rem;
   font-weight: 700;
@@ -1444,13 +1542,13 @@ html[data-brio-tema="distrito"] .b-modal {
 .b-zonas i,
 .b-zonas-leyenda i {
   display: block;
-  border-radius: 4px;
+  border-radius: var(--b-r-s);
 }
 .b-zona-0 {
-  background: #b9bcc2;
+  background: var(--b-acero);
 }
 .b-zona-1 {
-  background: #7d8fd6;
+  background: var(--b-cobalto-gris);
 }
 .b-zona-2 {
   background: var(--b-acento);
@@ -1514,7 +1612,7 @@ html[data-brio-tema="distrito"] .b-modal {
 }
 .b-estrellas input:focus-visible + span {
   outline: 3px solid var(--b-acento);
-  border-radius: 6px;
+  border-radius: var(--b-r-sm);
 }
 .brio-root[data-tema="distrito"] .b-estrellas span.is-on {
   color: var(--b-oscuro-acento);
@@ -1534,9 +1632,9 @@ html[data-brio-tema="distrito"] .b-modal {
   margin: 8px 0 12px;
 }
 .brio-root .b-planes-movil a.b-btn-plan-on {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: #16171a;
+  border-color: var(--b-blanco);
+  background: var(--b-blanco);
+  color: var(--b-hule);
 }
 
 /* Página de Planes */
@@ -1655,7 +1753,7 @@ html[data-brio-tema="distrito"] .b-modal {
   gap: 2px;
   padding: 16px 18px 16px 52px;
   border: 1.5px solid var(--b-linea);
-  border-radius: 16px;
+  border-radius: var(--b-r-lx);
   background: var(--b-hoja);
   cursor: pointer;
 }
@@ -1678,16 +1776,16 @@ html[data-brio-tema="distrito"] .b-modal {
   min-height: 48px;
   padding: 0 14px;
   border: 1.5px solid var(--b-suave);
-  border-radius: 12px;
+  border-radius: var(--b-r-ml);
   background: var(--b-hoja);
   color: var(--b-tinta);
   font: 500 1rem var(--b-texto);
 }
 .b-campo-alta input[aria-invalid="true"] {
-  border-color: #b42318;
+  border-color: var(--b-error);
 }
 .brio-root[data-tema="distrito"] .b-error {
-  color: #ff8a73;
+  color: var(--b-error-luz);
 }
 .b-firma {
   font-style: italic;
@@ -1746,14 +1844,14 @@ html[data-brio-tema="distrito"] .b-modal {
   gap: 8px 18px;
   margin-bottom: 18px;
   padding: 14px 18px;
-  border-radius: 14px;
+  border-radius: var(--b-r-l);
   background: var(--b-tinte);
 }
 .b-prueba-etiqueta {
   display: inline-block;
   margin-left: 10px;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   background: var(--b-tinte);
   font: 700 0.75rem var(--b-texto);
   vertical-align: middle;
@@ -1787,7 +1885,7 @@ html[data-brio-tema="distrito"] .b-modal {
 .b-renovacion {
   margin: 22px 0 0;
   padding: 14px 18px;
-  border-radius: 14px;
+  border-radius: var(--b-r-l);
   background: var(--b-tinte);
 }
 .b-renovacion a {
@@ -1805,7 +1903,7 @@ html[data-brio-tema="distrito"] .b-modal {
   gap: 12px;
   padding: 22px;
   border: 1px solid var(--b-linea);
-  border-radius: 22px;
+  border-radius: var(--b-r-xxl);
   background: var(--b-hoja);
 }
 .b-socio-tarjeta h2 {
@@ -1814,10 +1912,10 @@ html[data-brio-tema="distrito"] .b-modal {
 }
 .b-area .b-pase {
   border: 1px solid var(--b-linea);
-  color: #16171a;
+  color: var(--b-hule);
 }
 .b-area .b-pase span {
-  color: #5d5e63;
+  color: var(--b-grafito);
 }
 .b-entrada {
   display: flex;
@@ -1835,7 +1933,7 @@ html[data-brio-tema="distrito"] .b-modal {
   min-height: 46px;
   padding: 0 12px;
   border: 1.5px solid var(--b-suave);
-  border-radius: 12px;
+  border-radius: var(--b-r-ml);
   background: var(--b-fondo);
   color: var(--b-tinta);
   font: 500 1rem var(--b-texto);
@@ -2015,7 +2113,7 @@ html[data-brio-tema="distrito"] .b-modal {
   min-width: 24px;
   height: 24px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   background: var(--b-acento);
   color: var(--b-sobre-acento);
   font-size: 0.8125rem;
@@ -2052,7 +2150,7 @@ html[data-brio-tema="distrito"] .b-modal {
   gap: 12px;
   max-width: 28rem;
   padding: 18px 20px;
-  border-radius: 18px;
+  border-radius: var(--b-r-xl);
   background: var(--b-tinte);
 }
 .b-equipo {
@@ -2104,7 +2202,7 @@ html[data-brio-tema="distrito"] .b-modal {
 .b-coach-formacion li {
   padding: 4px 12px;
   border: 1px solid var(--b-linea);
-  border-radius: 999px;
+  border-radius: var(--b-r-pastilla);
   font-size: 0.875rem;
 }
 .b-coach .b-acciones {
@@ -2121,7 +2219,7 @@ html[data-brio-tema="distrito"] .b-modal {
   margin: 26px 0 0;
   padding: 0;
   list-style: none;
-  border-radius: 22px;
+  border-radius: var(--b-r-xxl);
   background: var(--b-hoja);
 }
 .b-paquetes-lista li {
@@ -2191,7 +2289,7 @@ html[data-brio-tema="distrito"] .b-modal {
   place-items: center;
   aspect-ratio: 1;
   margin-bottom: 8px;
-  border-radius: 18px;
+  border-radius: var(--b-r-xl);
   background: var(--b-tinte);
   color: var(--b-acento);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -2278,7 +2376,7 @@ a.b-producto:hover .b-producto-nombre {
 .b-producto-picto-grande {
   position: sticky;
   top: 24px;
-  border-radius: 24px;
+  border-radius: var(--b-r-xxxl);
 }
 .b-ficha-texto {
   display: grid;
@@ -2389,7 +2487,7 @@ a.b-producto:hover .b-producto-nombre {
 .b-linea-picto {
   grid-area: picto;
   margin: 0;
-  border-radius: 14px;
+  border-radius: var(--b-r-l);
 }
 .b-linea-sesiones {
   font: 850 1.5rem/1 var(--b-titulo);
@@ -2476,7 +2574,7 @@ a.b-producto:hover .b-producto-nombre {
   display: block;
   width: 10px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--b-r-xxs);
   background: var(--b-linea);
 }
 .b-intensidad i.is-on {
@@ -2591,11 +2689,11 @@ a.b-producto:hover .b-producto-nombre {
 }
 .b-aforo-barras i {
   display: block;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--b-r-xs) var(--b-r-xs) 0 0;
   background: color-mix(in srgb, var(--b-oscuro-texto) 38%, transparent);
 }
 .b-aforo-barras .is-ahora i {
-  background: var(--b-oscuro-acento, #6a8cff);
+  background: var(--b-oscuro-acento);
 }
 .b-aforo-barras span {
   height: 16px;
@@ -2710,13 +2808,13 @@ html[data-brio-tema="distrito"] {
   }
   /* También en los diálogos, que se montan fuera de .brio-root. */
   .brio-root .b-btn-p:not(:disabled):hover {
-    border-color: color-mix(in srgb, var(--b-acento) 84%, #000000);
-    background-color: color-mix(in srgb, var(--b-acento) 84%, #000000);
+    border-color: color-mix(in srgb, var(--b-acento) 84%, var(--b-negro));
+    background-color: color-mix(in srgb, var(--b-acento) 84%, var(--b-negro));
   }
   /* Los diálogos se montan fuera de .brio-root y tienen su propio acento. */
   .b-modal .b-btn.b-btn-p:not(:disabled):hover {
-    border-color: color-mix(in srgb, var(--b-modal-acento) 84%, #000000);
-    background-color: color-mix(in srgb, var(--b-modal-acento) 84%, #000000);
+    border-color: color-mix(in srgb, var(--b-modal-acento) 84%, var(--b-negro));
+    background-color: color-mix(in srgb, var(--b-modal-acento) 84%, var(--b-negro));
   }
   .b-chip:hover input:not(:disabled) + span {
     border-color: currentColor;
@@ -2745,10 +2843,14 @@ html[data-brio-tema="distrito"] {
   gap: 18px;
   align-items: center;
 }
+/* La foto no se encoge (V4.10.10): mientras cargaba medía 160 px y, al llegar, el flex la
+   reducía a 100 px en el teléfono; el texto se ensanchaba y la lista subía (CLS 0.124). En el
+   teléfono mide 112 px desde el principio. */
 .b-creditos-lista img {
+  flex-shrink: 0;
   width: 160px;
   height: 107px;
-  border-radius: 10px;
+  border-radius: var(--b-r-m);
   object-fit: cover;
   filter: grayscale(1);
 }
@@ -2786,44 +2888,99 @@ html[data-brio-tema="distrito"] {
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: #16171a;
-  color: #fff;
+  border-radius: var(--b-r-l);
+  background: var(--b-hule);
+  color: var(--b-blanco);
   font-size: 0.9375rem;
   animation: b-entra 240ms var(--b-ease);
 }
 .b-aviso button {
   flex-shrink: 0;
   padding: 6px 10px;
-  border: 1px solid #ffffff66;
-  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--b-blanco) 40%, transparent);
+  border-radius: var(--b-r-pastilla);
   background: none;
-  color: #fff;
+  color: var(--b-blanco);
   font: 600 0.8125rem var(--b-texto);
   cursor: pointer;
 }
+/* Selector de tema en el encabezado (V4.10.10): un botón con la paleta y el color del tema; las
+   opciones se despliegan debajo. src/index.css solo pliega el selector en el teléfono; aquí se
+   pliega a cualquier ancho y se anula el desplazamiento de los selectores flotantes. */
 .b-temas {
-  position: fixed;
-  right: 12px;
+  position: relative;
+  bottom: auto;
   z-index: 70;
+  flex-shrink: 0;
+}
+.b-temas .demo-tema-pliegue {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid currentColor;
+  border-radius: var(--b-r-pastilla);
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 120ms var(--b-ease);
+}
+.b-temas .demo-tema-pliegue:active {
+  transform: scale(0.97);
+}
+.b-temas .demo-tema-pliegue:focus-visible {
+  outline: 3px solid var(--b-acento);
+  outline-offset: 3px;
+}
+.b-temas .demo-tema-pliegue-color {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--b-fondo);
+  border-radius: 50%;
+}
+.b-temas-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
 }
+.b-temas:not([data-abierto]) .demo-tema-opciones {
+  display: none;
+}
+.b-temas:not([data-abierto]) .b-temas-nombre {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.b-temas[data-abierto] .b-temas-panel {
+  animation: b-entra 180ms var(--b-ease);
+  transform-origin: top right;
+}
 .b-temas-nombre {
   padding: 4px 12px;
-  border-radius: 999px;
-  background: #111318;
-  color: #fff;
+  white-space: nowrap;
+  border-radius: var(--b-r-pastilla);
+  background: var(--b-noche-honda);
+  color: var(--b-blanco);
   font-size: 0.75rem;
 }
 .b-temas-botones {
   display: flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 999px;
-  background: #111318e6;
+  border-radius: var(--b-r-pastilla);
+  background: color-mix(in srgb, var(--b-noche-honda) 90.2%, transparent);
 }
 .b-temas-botones button {
   display: grid;
@@ -2838,7 +2995,7 @@ html[data-brio-tema="distrito"] {
 .b-temas-botones span {
   width: 20px;
   height: 20px;
-  border: 2px solid #ffffffcc;
+  border: 2px solid color-mix(in srgb, var(--b-blanco) 80%, transparent);
   border-radius: 50%;
   transition: transform 200ms var(--b-ease);
 }
@@ -2852,7 +3009,116 @@ html[data-brio-tema="distrito"] {
   }
 }
 
+/* Reserva y socio (V4.10.10) */
+.b-politica {
+  margin: 0 0 6px;
+  color: var(--b-suave);
+  font-size: 0.875rem;
+}
+.b-pase-clase {
+  display: grid;
+  gap: 2px;
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border-radius: var(--b-r-l);
+  background: var(--b-tinte);
+}
+.b-pase-clase small,
+.b-pase-clase span {
+  color: var(--b-suave);
+  font-size: 0.8125rem;
+}
+.b-pase-clase b {
+  font-size: 1.0625rem;
+}
+.b-mes-titulo {
+  margin: 18px 0 8px;
+  font: 800 1rem/1.2 var(--b-titulo);
+  font-stretch: 100%;
+}
+.b-mes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-mes li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 30px;
+}
+.b-mes svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.b-mes span {
+  color: var(--b-suave);
+  font-size: 0.6875rem;
+}
+.b-mes-hule {
+  fill: var(--b-hule);
+}
+.b-mes-color {
+  fill: var(--b-acento);
+}
+.b-mes-centro {
+  fill: var(--b-acero);
+}
+/* Cada disco del mes rueda a su lugar, uno tras otro. */
+@media (prefers-reduced-motion: no-preference) {
+  .b-mes svg {
+    animation: b-mes-rueda 420ms var(--b-ease) both;
+    animation-delay: calc(var(--i) * 30ms);
+  }
+}
+@keyframes b-mes-rueda {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) rotate(-120deg);
+  }
+}
+
+/* Barra del alta: se carga con el plan elegido. */
+.b-barra-carga {
+  max-width: 320px;
+  margin: 0 0 18px;
+}
+.b-barra-carga svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.b-barra-eje,
+.b-barra-tope {
+  fill: var(--b-acero-medio);
+}
+.b-barra-disco {
+  fill: var(--b-hule);
+  opacity: 0;
+  transform: translateX(calc(var(--lado) * 26px));
+  transform-box: fill-box;
+  transition:
+    opacity 220ms var(--b-ease),
+    transform 320ms var(--b-ease);
+  transition-delay: calc(var(--i) * 60ms);
+}
+.b-barra-disco.is-10 {
+  fill: var(--b-acento);
+}
+.b-barra-disco.is-on {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .b-barra-disco {
+    transform: none;
+  }
   .brio-root,
   .brio-root * {
     transition-duration: 0ms !important;
@@ -2910,6 +3176,10 @@ html[data-brio-tema="distrito"] {
 @media (max-width: 640px) {
   .b-wrap {
     padding-inline: 18px;
+  }
+  .b-creditos-lista img {
+    width: 112px;
+    height: 75px;
   }
   .b-btn-reservar {
     display: none;
@@ -3066,6 +3336,10 @@ html[data-brio-tema="distrito"] {
     display: block;
   }
   .b-temas-botones button {
+    width: 40px;
+    height: 40px;
+  }
+  .b-temas .demo-tema-pliegue {
     width: 40px;
     height: 40px;
   }

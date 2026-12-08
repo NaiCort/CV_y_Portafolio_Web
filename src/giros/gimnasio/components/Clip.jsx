@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { useReducedMotion } from "framer-motion"
+import useMovimientoReducido from "../../../hooks/useMovimientoReducido"
 import { MEDIOS } from "../data/medios"
 
 // Medio de una disciplina (docs/FICHA_GIMNASIO.md). En reposo es una imagen fija en blanco y
@@ -11,7 +11,7 @@ const ahorroDeDatos = () =>
 
 export default function Clip({ id, activo = false, decorativa = false, prioridad = false }) {
   const medio = MEDIOS[id]
-  const reduced = useReducedMotion()
+  const reduced = useMovimientoReducido()
   const video = useRef(null)
   // El video se pide la primera vez que se activa la tarjeta, no al cargar la página.
   const [cargado, setCargado] = useState(false)

@@ -6,7 +6,17 @@ import MisReservas from "../components/MisReservas"
 import { CREDENCIALES, SOCIO } from "../data/socio"
 import { PLANES } from "../data/planes"
 import { SUCURSALES, findSucursal } from "../data/sucursales"
-import { INVITADOS_POR_PLAN, invitadosDelMes, renovacionDe } from "../lib/socio"
+import {
+  INVITADOS_POR_PLAN,
+  invitadosDelMes,
+  proximaReserva,
+  renovacionDe,
+  visitasDelMes,
+} from "../lib/socio"
+import { findCategoria } from "../data/clases"
+import { cuandoTexto } from "../lib/horario"
+import { NOMBRE_LUGAR } from "../lib/reservas"
+import usePantallaEncendida from "../../../hooks/usePantallaEncendida"
 
 const pesos = (n) => `$${n.toLocaleString("en-US")}`
 const fecha = (f, opciones = { day: "numeric", month: "long" }) =>
@@ -215,7 +225,7 @@ function Reloj({ conectado, onCambiar }) {
             aria-valuemax={r.metaPasos}
             aria-valuenow={r.pasos}
           >
-            <i style={{ width: `${Math.min(100, (r.pasos / r.metaPasos) * 100)}%` }} />
+            <i style={{ "--lleno": Math.min(1, r.pasos / r.metaPasos) }} />
           </div>
           <p className="b-nota">
             Meta: {r.metaPasos.toLocaleString("en-US")} pasos. Datos de ejemplo: no se leyó ningún
@@ -520,6 +530,9 @@ export default function Socio({
 }) {
   const titulo = useRef(null)
   const [sucursalEntrada, setSucursalEntrada] = useState(SOCIO.base)
+  // Mientras el pase está a la vista, la pantalla no se apaga (en la fila del torniquete), donde
+  // el navegador lo permite (V4.10.10).
+  const pantallaEncendida = usePantallaEncendida(socio.sesion && socio.membresia === "activa")
   useEffect(() => {
     if (!socio.sesion) return
     window.scrollTo(0, 0)
@@ -547,6 +560,9 @@ export default function Socio({
   const total = semana.reduce((a, b) => a + b, 0)
   const max = Math.max(...semana, 1)
   const activa = socio.membresia === "activa"
+  const proxima = proximaReserva(reservas, ahora)
+  const mes = visitasDelMes(ahora, SOCIO.semana, socio.entradas)
+  const nombreMes = ahora.toLocaleDateString("es-MX", { month: "long" })
   return (
     <div className="b-wrap b-area">
       <section className="b-area-cabeza" aria-labelledby="b-titulo">
@@ -582,6 +598,32 @@ export default function Socio({
           ) : (
             <>
               <PaseQR base={SOCIO.codigo} />
+              <p className="b-pase-clase">
+                {proxima ? (
+                  <>
+                    <small>Tu próxima clase</small>
+                    <b className="b-num">
+                      {findCategoria(proxima.categoria).nombre} ·{" "}
+                      {cuandoTexto(new Date(proxima.fecha), ahora)}
+                    </b>
+                    <span>
+                      {findSucursal(proxima.sucursal).nombre}
+                      {proxima.lugar
+                        ? ` · ${NOMBRE_LUGAR[proxima.categoria].toLowerCase()} ${proxima.lugar}`
+                        : ""}{" "}
+                      · reserva {proxima.id}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <small>Sin clases reservadas</small>
+                    <Link to="/gimnasio/clases">Reservar una clase</Link>
+                  </>
+                )}
+              </p>
+              {pantallaEncendida && (
+                <p className="b-nota">La pantalla se queda encendida mientras ves tu pase.</p>
+              )}
               <div className="b-entrada">
                 <label htmlFor="b-entrada-sucursal">Sucursal</label>
                 <select
@@ -599,6 +641,8 @@ export default function Socio({
                   type="button"
                   className="b-btn b-btn-p"
                   onClick={() => {
+                    // Una vibración corta confirma la entrada en Android; los demás la ignoran.
+                    navigator.vibrate?.(40)
                     dispatch({
                       type: "entrada",
                       registro: { fecha: ahora.toISOString(), sucursal: sucursalEntrada },
@@ -638,6 +682,21 @@ export default function Socio({
             Meta: {SOCIO.meta} visitas por semana · Racha de {SOCIO.racha} semanas.
             {entradasHoy > 0 && " Hoy ya cuenta tu entrada."}
           </p>
+          <h3 className="b-mes-titulo">
+            Visitas de {nombreMes}: <span className="b-num">{mes.length}</span>
+          </h3>
+          <ol className="b-mes" aria-label={`Días con visita en ${nombreMes}`}>
+            {mes.map((d, i) => (
+              <li key={d} style={{ "--i": i }}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" className="b-mes-hule" />
+                  <circle cx="12" cy="12" r="8" className="b-mes-color" />
+                  <circle cx="12" cy="12" r="3" className="b-mes-centro" />
+                </svg>
+                <span className="b-num">{d}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <Reloj

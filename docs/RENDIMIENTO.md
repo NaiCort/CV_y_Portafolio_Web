@@ -69,6 +69,15 @@ Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió f
 - Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
 - **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
+## Mediciones de V4.10.10
+
+Brío, sobre Edge, en sus once rutas y en los dos temas (`DEMO_STORAGE=brio-tema-v1=distrito` para Distrito, que nunca se había medido). Una medición por ruta y tema; la portada, tres más por lado contra `main`.
+
+- **Todas en la meta:** de 2.00 a 2.56 s, CLS de 0.004 o menos. Los dos temas cargan igual: la paleta no cambia lo que se descarga.
+- **Portada:** 2.44 a 2.55 s en la rama y 2.46 a 2.59 s en `main`. El elemento principal es el texto curvo del disco. Quitar framer-motion de Brío ahorra 1.8 KB comprimidos en su código; la biblioteca sigue llegando con `ComercialCTA`.
+- **Créditos:** de 0.124 a 0.001. La foto de cada crédito medía 160 px al cargar y el flex la encogía a 100 px al llegar; ahora no se encoge.
+- **El salto de 0.064 que marcó Unlighthouse en el disco** ya había bajado a 0.005 en V4.12.5 con los respaldos medidos; el giro con CSS no agrega saltos (`rotate` no mueve la página).
+
 ## Mediciones de V4.10.9
 
 Ladera, sobre Edge. «Antes» es una medición al empezar la entrega; «después», tres tandas de las siete rutas y cuatro mediciones sueltas de Inicio.

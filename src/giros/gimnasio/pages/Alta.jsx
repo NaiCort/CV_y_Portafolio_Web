@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import { PLANES } from "../data/planes"
+import Barra from "../components/Barra"
 import { SUCURSALES, findSucursal } from "../data/sucursales"
 import { METODOS_PAGO, PASOS, REGLAMENTO, TEMAS_SALUD } from "../data/alta"
 
@@ -160,6 +161,7 @@ export default function Alta() {
         <fieldset disabled={enviando} className="b-alta-campos">
           {paso === 0 && (
             <>
+              <Barra plan={datos.plan} />
               <fieldset className="b-alta-planes">
                 <legend>Membresía</legend>
                 {PLANES.map((p) => (

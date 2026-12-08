@@ -58,6 +58,21 @@ const TITULOS = {
   "/gimnasio/primera-visita": "Tu primera visita",
   "/gimnasio/creditos": "Créditos",
 }
+// Una descripción por página (V4.10.10): la de Inicio es también la de la tarjeta al compartir
+// (src/data/compartir.js). Las fichas de producto usan la de la tienda.
+const PORTAFOLIO = "Portafolio de Ian Aldana Martínez."
+const DESCRIPCIONES = {
+  "/gimnasio": `Gimnasio ficticio con cinco sucursales: aforo en vivo, clases, tres niveles de membresía y área de socio simulada. ${PORTAFOLIO}`,
+  "/gimnasio/clases": `Horario de la semana de Brío con filtros por disciplina, nivel, sucursal y coach; reserva con lugar elegido y lista de espera. ${PORTAFOLIO}`,
+  "/gimnasio/planes": `Las tres membresías de Brío, Acceso, Club y Total, comparadas en palabras, con opiniones de socios de ejemplo. ${PORTAFOLIO}`,
+  "/gimnasio/alta": `Hazte socio de Brío en cinco pasos: plan, cuenta, salud, reglamento con firma y pago. Simulado: nada se guarda. ${PORTAFOLIO}`,
+  "/gimnasio/socio": `Área de socio de Brío con el perfil de ejemplo: pase QR, próxima clase, visitas del mes, invitados y membresía. ${PORTAFOLIO}`,
+  "/gimnasio/coaches": `Seis coaches de planta de Brío, sus especialidades y la evaluación gratuita para empezar. ${PORTAFOLIO}`,
+  "/gimnasio/tienda": `Tienda de Brío: equipo, nutrición y ropa para apartar en línea y pagar al recoger en tu sucursal. ${PORTAFOLIO}`,
+  "/gimnasio/carrito": `Carrito de la tienda de Brío: elige la sucursal donde recoges y aparta sin pagar en línea. ${PORTAFOLIO}`,
+  "/gimnasio/primera-visita": `Qué pasa en tu primera visita a Brío y a qué hora está tranquila cada sucursal. ${PORTAFOLIO}`,
+  "/gimnasio/creditos": `Videos y fotos de Wikimedia Commons y tipografías libres de Brío, con su autor y licencia. ${PORTAFOLIO}`,
+}
 const storage = () => {
   try {
     return window.localStorage
@@ -91,8 +106,8 @@ function GuiaBrio() {
           segundos y no abre ningún torniquete.
         </li>
         <li>
-          Hay dos temas de color, Cobalto y Distrito, en la esquina inferior derecha. La elección se
-          guarda en este navegador.
+          Hay dos temas de color, Cobalto y Distrito, en el botón de la paleta del encabezado. La
+          elección se guarda en este navegador.
         </li>
         <li>
           Clases tiene el horario de la semana con filtros y reservas con lugar elegido. Si la clase
@@ -112,7 +127,8 @@ function GuiaBrio() {
           El área de socio se abre con el perfil de ejemplo de Andrea (los datos para entrar se
           muestran en pantalla). Ahí están el pase, la semana, la composición corporal, el reloj
           simulado, los pases de invitado y la membresía: congelar, cancelar en un paso y el aviso
-          antes de renovar.
+          antes de renovar. El pase muestra tu próxima clase reservada y, donde el navegador lo
+          permite, la pantalla no se apaga mientras lo ves.
         </li>
         <li>
           Cada disciplina dice su nivel, su intensidad y qué traer; el horario se filtra por nivel.
@@ -161,7 +177,10 @@ export default function GimnasioApp() {
     TITULOS[ruta] || (ruta.startsWith("/gimnasio/tienda/") && findProducto(ruta.slice(17))?.nombre)
   usePageMetadata(
     `${titulo || "Página no encontrada"} — Brío, club de entrenamiento · Demo de Ian Aldana Martínez`,
-    "Gimnasio ficticio con cinco sucursales: aforo en vivo, clases, tres niveles de membresía y área de socio simulada. Portafolio de Ian Aldana Martínez.",
+    DESCRIPCIONES[ruta] ||
+      (ruta.startsWith("/gimnasio/tienda/")
+        ? DESCRIPCIONES["/gimnasio/tienda"]
+        : DESCRIPCIONES["/gimnasio"]),
   )
   useEffect(() => {
     const destino = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
@@ -265,6 +284,7 @@ export default function GimnasioApp() {
             <Link className="b-btn b-btn-p b-btn-reservar" to="/gimnasio/clases">
               Reservar clase
             </Link>
+            <SelectorTema tema={tema} onCambiar={setTema} />
             <button
               type="button"
               className="b-btn b-btn-menu"
@@ -366,6 +386,7 @@ export default function GimnasioApp() {
           fontFamily="Brio Texto, system-ui, sans-serif"
           headingFontFamily="Brio Titulo, system-ui, sans-serif"
           radius={18}
+          cotizar="brio"
         />
         <footer className="b-footer b-wrap">
           <p>Brío · club de entrenamiento. Negocio ficticio creado para una demostración.</p>
@@ -410,7 +431,6 @@ export default function GimnasioApp() {
             }}
           />
         )}
-        <SelectorTema tema={tema} onCambiar={setTema} />
         <WaterMark />
       </div>
     </>

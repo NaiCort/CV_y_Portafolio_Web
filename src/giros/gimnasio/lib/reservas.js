@@ -7,6 +7,10 @@ export const RESERVAS_KEY = "brio-reservas-v1"
 export const ESPERA_PASO_MS = 12_000
 // Se cancela sin consecuencia hasta 2 h antes; después cuenta como clase tomada.
 export const LIMITE_CANCELACION_MS = 2 * 60 * 60 * 1000
+// El horario abre una semana: hoy y los seis días siguientes.
+export const DIAS_DE_RESERVA = 7
+// La política en una línea, igual en el horario y en la reserva (V4.10.10).
+export const POLITICA_RESERVA = `Reservas hasta ${DIAS_DE_RESERVA} días antes · cancela sin costo hasta ${LIMITE_CANCELACION_MS / 3600000} h antes.`
 
 // Clases con lugar elegido; en Ritmo cada quien se acomoda donde quiera.
 export const NOMBRE_LUGAR = {

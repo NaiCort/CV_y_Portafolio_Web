@@ -6,7 +6,7 @@
 //   resultado (no se dibuja el escudo) y sin aviso.
 // - El estilo oscuro pide la textura «wood-pattern», que su paquete de íconos no trae. Se entrega
 //   una imagen transparente de 1 px, como indica la documentación de MapLibre.
-// Lo usa el mapa de Psicólogo; los de Patio 12, Brío y Taller lo adoptan en su entrega de V4.10.
+// Lo usan los mapas de Psicólogo, Patio 12 y Brío (V4.10.10); el de Taller lo adopta en su entrega.
 
 const LARGO = JSON.stringify(["get", "ref_length"])
 const LARGO_SEGURO = JSON.stringify(["number", ["get", "ref_length"], 99])

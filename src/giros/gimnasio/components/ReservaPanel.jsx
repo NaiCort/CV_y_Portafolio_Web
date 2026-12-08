@@ -6,7 +6,7 @@ import { findCategoria } from "../data/clases"
 import { findCoach } from "../data/coaches"
 import { findSucursal } from "../data/sucursales"
 import { cuandoTexto, lugaresLibres } from "../lib/horario"
-import { ESPERA_PASO_MS, NOMBRE_LUGAR, lugaresOcupados } from "../lib/reservas"
+import { ESPERA_PASO_MS, NOMBRE_LUGAR, POLITICA_RESERVA, lugaresOcupados } from "../lib/reservas"
 
 // Reserva simulada: elegir lugar (o lista de espera), nombre, confirmar, resultado.
 export default function ReservaPanel({
@@ -97,14 +97,16 @@ export default function ReservaPanel({
             )}
             {llena ? (
               <p className="b-aviso-lleno">
-                Esta clase está llena. Puedes unirte a la lista de espera: si alguien cancela, el
-                lugar es tuyo.
+                Esta clase está llena: <span className="b-num">0 de {cat.cupo}</span> lugares
+                libres. Si alguien cancela, te avisamos y el lugar es tuyo.
               </p>
             ) : etiqueta ? (
               <fieldset className="b-lugares">
                 <legend>
                   Elige {etiqueta === "Bici" ? "tu bici" : `tu ${etiqueta.toLowerCase()}`}{" "}
-                  <span className="b-num">({libres} libres)</span>
+                  <span className="b-num">
+                    ({libres} de {cat.cupo} libres)
+                  </span>
                 </legend>
                 <div className="b-lugares-rejilla">
                   {Array.from({ length: cat.cupo }, (_, i) => i + 1).map((n) => {
@@ -154,9 +156,7 @@ export default function ReservaPanel({
                 aria-describedby={error ? "b-reserva-error" : undefined}
               />
             </label>
-            <p className="b-regla">
-              Cancelas sin consecuencia hasta 2 horas antes. Después cuenta como clase tomada.
-            </p>
+            <p className="b-regla">{POLITICA_RESERVA} Después cuenta como clase tomada.</p>
             {error && (
               <p id="b-reserva-error" className="b-error" role="alert">
                 {error}
@@ -166,7 +166,7 @@ export default function ReservaPanel({
               {enviando
                 ? "Reservando…"
                 : llena
-                  ? "Unirme a la lista de espera"
+                  ? "Avísame si se libera"
                   : lugar
                     ? `Reservar ${etiqueta.toLowerCase()} ${lugar}`
                     : "Reservar"}
