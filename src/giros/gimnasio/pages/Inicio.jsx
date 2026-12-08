@@ -50,7 +50,7 @@ function Aforo({ ahora }) {
               aria-valuenow={pct ?? 0}
               aria-valuetext={pct === null ? "cerrada" : `${pct} por ciento, ${estado}`}
             >
-              <i style={{ width: `${pct ?? 0}%` }} />
+              <i style={{ "--lleno": (pct ?? 0) / 100 }} />
             </div>
           </div>
         )
@@ -228,7 +228,8 @@ function TarjetaClase({ sesion, ahora, activa, onActivar }) {
       <Clip id={cat.foto} activo={activa} decorativa />
       <div className="b-clase-info">
         <span className="b-etiqueta b-num">
-          {cuando} · {libres === 0 ? "lista de espera" : `${libres} lugares`}
+          {cuando} ·{" "}
+          {libres === 0 ? "llena, con lista de espera" : `${libres} de ${cat.cupo} lugares libres`}
         </span>
         <h3>{cat.nombre}</h3>
         <p>
@@ -236,7 +237,7 @@ function TarjetaClase({ sesion, ahora, activa, onActivar }) {
           {cat.minutos} min
         </p>
         <span className="b-clase-ir">
-          {libres === 0 ? "Entrar a la lista de espera" : "Reservar"}
+          {libres === 0 ? "Avísame si se libera" : "Reservar"}
           <span aria-hidden="true"> →</span>
         </span>
       </div>

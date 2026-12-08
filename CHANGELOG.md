@@ -1,3 +1,14 @@
+# V4.10.10 · versión 4.12.7 · 7 de diciembre de 2026 · Brío con la lista fija
+
+- **Pedido de Ian (7/12/2026):** la entrega de Brío con la lista fija de V4.10 y las mejoras de la investigación del mismo día, sin la versión instalable por ahora.
+- **Selector de tema en el encabezado (DEC-042):** flotando, tapaba el disco en el teléfono y la barra de «Natura» en el escritorio. Ahora es un botón plegado junto a «Entrar».
+- **Reserva:** «5 de 14 lugares libres» también en la portada; «Avísame si se libera» en las clases llenas; la política en una línea («Reservas hasta 7 días antes · cancela sin costo hasta 2 h antes»); la próxima clase reservada aparece en el pase.
+- **Socio:** la pantalla no se apaga mientras el pase está a la vista; vibración corta al simular la entrada (Android); visitas del mes como una fila de discos.
+- **Movimiento:** el disco gira con CSS ligado al desplazamiento, sin framer-motion; la barra del alta se carga con el plan; el aforo se llena con `transform`.
+- **Lista fija:** «Cotiza un sitio como este» con `brio`, mapa sobre el motor compartido, una descripción por página, 42 colores y 14 radios con nombre.
+- **Créditos sin salto:** la foto de cada crédito se encogía al cargar (CLS de 0.124 a 0.001). Once rutas medidas en los dos temas, todas dentro de la meta.
+- Pruebas nuevas: `tests/v41010-brio.test.jsx` (15) y más pasos en `scripts/verify-gimnasio.mjs`. Sin dependencias nuevas; el código inicial no cambia (93.3 y 85.5 KB).
+
 # V4.12.6 · 7 de diciembre de 2026 · Rutas con nombre en Speed Insights
 
 - **Pedido de Ian (7/12/2026):** llegaron las primeras mediciones de Speed Insights (teléfono, puntuación 100), pero todas en la ruta «Unknown». Ian pidió que cada página tenga la suya.

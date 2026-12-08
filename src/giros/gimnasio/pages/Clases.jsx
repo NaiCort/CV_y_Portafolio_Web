@@ -9,13 +9,14 @@ import { COACHES, findCoach } from "../data/coaches"
 import { SUCURSALES, findSucursal } from "../data/sucursales"
 import { MEDIOS } from "../data/medios"
 import { cuandoTexto, lugaresLibres, proximasClases } from "../lib/horario"
+import { DIAS_DE_RESERVA, POLITICA_RESERVA } from "../lib/reservas"
 import { sesionPorId } from "../lib/reservas"
 
 const DIA = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]
 const hora = (f) => `${f.getHours()}:${String(f.getMinutes()).padStart(2, "0")}`
 
 function dias(ahora) {
-  return Array.from({ length: 7 }, (_, i) => {
+  return Array.from({ length: DIAS_DE_RESERVA }, (_, i) => {
     const f = new Date(ahora)
     f.setHours(0, 0, 0, 0)
     f.setDate(f.getDate() + i)
@@ -221,6 +222,7 @@ export default function Clases({
           </div>
         </div>
 
+        <p className="b-politica">{POLITICA_RESERVA}</p>
         <p className="b-resultado" role="status">
           {sesiones.length === 0
             ? "No hay clases con esos filtros este día."
@@ -277,10 +279,10 @@ export default function Clases({
                   <button
                     type="button"
                     className={libres === 0 ? "b-btn" : "b-btn b-btn-p"}
-                    aria-label={`${libres === 0 ? "Lista de espera" : "Reservar"}: ${cat.nombre} a las ${hora(s.fecha)}`}
+                    aria-label={`${libres === 0 ? "Avísame si se libera" : "Reservar"}: ${cat.nombre} a las ${hora(s.fecha)}`}
                     onClick={() => setAbierta(s)}
                   >
-                    {libres === 0 ? "Lista de espera" : "Reservar"}
+                    {libres === 0 ? "Avísame si se libera" : "Reservar"}
                   </button>
                 )}
               </li>

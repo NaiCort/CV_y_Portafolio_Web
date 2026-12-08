@@ -215,7 +215,11 @@ gratuita, tienda corta y «Tu primera visita». Dirección «Combinada» con dos
 Distrito); las tarjetas de clase son el enlace y su video en color solo corre al
 activarlas. Cerrado con el visto bueno de Ian el 16/11/2026. Pruebas de navegador en
 `npm run test:browser:gimnasio`. Leer `docs/FICHA_GIMNASIO.md` antes de tocar
-`src/giros/gimnasio/`. Sin medio propio todavía: Movilidad y Ritmo.
+`src/giros/gimnasio/`. Sin medio propio todavía: Movilidad y Ritmo. Pasó por la lista fija en
+V4.10.10 (versión 4.12.7): selector de tema en el encabezado (DEC-042), mapa sobre el motor
+compartido, disco con CSS, política de reserva en una línea, clase reservada en el pase, pantalla
+encendida, visitas del mes en discos y colores con nombre en `gimnasio.css` (ninguna regla lleva un
+color fijo; `tests/v41010-brio.test.jsx` lo exige).
 
 ## Estado de Taller mecánico
 
@@ -297,8 +301,8 @@ Se resuelven dentro de la entrega de cada demo (ver `docs/PLAN_V4.8.md`).
 9. **Animaciones (DEC-027, pedido de Ian del 26/11/2026):** más y mejores en cada demo, con Psicólogo
    V4.10.5 como modelo; en **Taller**, además, transición con vuelta arriba al cambiar entre Rosales
    y Vértice (DEC-025). En Brío no hace falta: solo cambia la paleta.
-10. **Mapas de Brío y Taller:** pasar su motor al mapa base compartido (`src/lib/mapaBase.js`, con el
+10. **Mapa de Taller:** pasar su motor al mapa base compartido (`src/lib/mapaBase.js`, con el
    estilo corregido de DEC-028) para que la consola quede sin advertencias. Patio 12 y Psicólogo ya lo
-   usan desde V4.10.6.
+   usan desde V4.10.6, y Brío desde V4.10.10.
 11. **Taller:** su portada midió 2.77 s en el laboratorio de `docs/RENDIMIENTO.md` (meta: 2.5 s); se
    corrige en su entrega.

@@ -43,9 +43,11 @@ ficticio: sucursales, coaches, socios, precios y productos.
 ## Temas
 
 Una sola estructura y dos paletas, cambiadas con variables de CSS (sin duplicar
-componentes, a diferencia de Psicólogo). El selector va en la esquina, como en Psicólogo,
-pero es propio de Brío: no se toca el `ThemeSwitcher` compartido de una demo cerrada. La
-elección se guarda en el navegador (`brio-tema-v1`).
+componentes, a diferencia de Psicólogo). El selector es propio de Brío: no se toca el
+`ThemeSwitcher` compartido de una demo cerrada. Desde V4.10.10 va en el encabezado, plegado en un
+botón con la paleta y el color del tema (DEC-042): flotando en la esquina tapaba el disco en el
+teléfono y la barra de «Natura» en el escritorio. La elección se guarda en el navegador
+(`brio-tema-v1`).
 
 ### Cobalto (predeterminado)
 
@@ -123,10 +125,14 @@ pide, se reserva o está elegido. Nunca degradados con él.
 ## Movimiento
 
 - **Momento propio:** el disco gira al desplazarse (rotación ligada al scroll, SVG,
-  sin WebGL). Con movimiento reducido queda quieto.
+  sin WebGL). Desde V4.10.10 es CSS (`animation-timeline: view()`), sin framer-motion. Sin
+  soporte o con movimiento reducido queda quieto a −18°. Su marco recorta con `overflow: clip`:
+  con `hidden` el disco no gira.
+- **El disco reaparece con sentido** (V4.10.10): la barra del alta se carga con el plan (uno, dos
+  o tres discos por lado) y las visitas del mes del socio son una fila de discos pequeños.
 - Pase QR que se renueva cada 30 s con una cuenta visible.
 - Tarjetas de planes que se apilan al desplazarse en teléfono.
-- Aforo que se actualiza con una transición corta.
+- Aforo que se actualiza con una transición corta (300 ms, con `transform` desde V4.10.10).
 - Interfaz: 200–300 ms, ease-out, entradas desde 0.95, fundido con movimiento reducido.
 
 ## Anclas

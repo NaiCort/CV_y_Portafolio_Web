@@ -1,56 +1,27 @@
-import {
-  AttributionControl,
-  LngLatBounds,
-  Map,
-  Marker,
-  NavigationControl,
-  setWorkerUrl,
-} from "maplibre-gl"
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"
-import "maplibre-gl/dist/maplibre-gl.css"
+import { LngLatBounds, Marker } from "maplibre-gl"
+import { crearMapaBase } from "../../../lib/mapaBase"
 
-// Motor del mapa de Brío: MapLibre con el estilo oscuro de OpenFreeMap (sin clave), como el
-// mapa de Patio 12 (docs/MAPA_RESTAURANTE.md). Se importa en diferido desde MapaXalapa.
-setWorkerUrl(workerUrl)
-
+// Motor del mapa de Brío. Desde V4.10.10 va sobre el mapa base compartido (src/lib/mapaBase.js,
+// DEC-028), como Psicólogo y Patio 12: OpenFreeMap sin clave, controles en español y el estilo
+// oscuro corregido para que la consola quede sin advertencias. Se importa en diferido desde
+// MapaXalapa. Aquí van solo las marcas de las sucursales.
 export function crearMapa(contenedor, { sucursales, elegida, onElegir, onListo, onError }) {
   const limites = new LngLatBounds()
   sucursales.forEach((s) => limites.extend(s.coordenadas))
   // Las etiquetas van a la derecha de cada punto: se deja más margen de ese lado.
   const ancho = contenedor.clientWidth >= 560
-  const map = new Map({
-    container: contenedor,
-    style: "https://tiles.openfreemap.org/styles/dark",
+  const { map, quitar } = crearMapaBase(contenedor, {
+    estilo: "oscuro",
+    etiqueta:
+      "Mapa de Xalapa con las cinco sucursales ficticias de Brío junto a parques de referencia",
+    atribucion: "bottom-left",
     bounds: limites,
     fitBoundsOptions: {
       padding: ancho
         ? { top: 60, bottom: 60, left: 50, right: 140 }
         : { top: 50, bottom: 50, left: 30, right: 110 },
     },
-    attributionControl: false,
-    cooperativeGestures: true,
-    locale: {
-      "NavigationControl.ZoomIn": "Acercar",
-      "NavigationControl.ZoomOut": "Alejar",
-      "NavigationControl.ResetBearing": "Orientar al norte",
-      "AttributionControl.ToggleAttribution": "Mostrar atribución",
-      "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl y la rueda para acercar el mapa",
-      "CooperativeGesturesHandler.MacHelpText": "Usa ⌘ y la rueda para acercar el mapa",
-      "CooperativeGesturesHandler.MobileHelpText": "Usa dos dedos para mover el mapa",
-    },
   })
-  // Controles arriba a la derecha y atribución abajo a la izquierda.
-  map.addControl(new NavigationControl({ showCompass: false }), "top-right")
-  map.addControl(new AttributionControl({ compact: true }), "bottom-left")
-  // El mapa se redimensiona con su caja, no solo con la ventana.
-  const observador = new ResizeObserver(() => map.resize())
-  observador.observe(contenedor)
-  map
-    .getCanvas()
-    .setAttribute(
-      "aria-label",
-      "Mapa de Xalapa con las cinco sucursales ficticias de Brío junto a parques de referencia",
-    )
   const marcas = sucursales.map((s) => {
     const boton = document.createElement("button")
     boton.type = "button"
@@ -98,9 +69,6 @@ export function crearMapa(contenedor, { sucursales, elegida, onElegir, onListo, 
         duration: quieto ? 0 : 400,
       })
     },
-    destruir: () => {
-      observador.disconnect()
-      map.remove()
-    },
+    destruir: quitar,
   }
 }

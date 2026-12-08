@@ -115,9 +115,26 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RNF-L06 | Sin aclaraciones repetidas (DEC-005), conservando el aviso de café ficticio | `pages/Inicio.jsx`, `data/local.js`, `pages/Visitanos.jsx` | `v4109-ladera.test.jsx` | Aprobado |
 | RNF-L07 | Sin textos encimados de 320 a 1440 px | `pages/Creditos.jsx`, `cafe.css` | `npm run audit:encimados` en las siete rutas (V4.10.9) | Aprobado |
 
+## Brío (V4.10.10)
+
+| ID | Requisito | Implementación | Prueba | Estado |
+| --- | --- | --- | --- | --- |
+| RF-B01 | Selector de tema en el encabezado, plegado, sin encimarse con el disco ni con el aforo (DEC-042) | `components/SelectorTema.jsx`, `GimnasioApp.jsx`, `gimnasio.css` (`.b-temas`) | `v41010-brio.test.jsx`, `v4121-pliegue.test.jsx`; `verify-gimnasio.mjs` (cinco anchos) | Aprobado |
+| RF-B02 | Reserva con cupo visible, «Avísame si se libera» en clases llenas y la política en una línea, igual en el horario y en la ventana | `lib/reservas.js` (`POLITICA_RESERVA`), `pages/Clases.jsx`, `pages/Inicio.jsx`, `components/ReservaPanel.jsx` | `v41010-brio.test.jsx`, `gimnasio-clases.test.jsx` | Aprobado |
+| RF-B03 | La reserva confirmada se agrega al calendario y aparece en el pase del socio | `lib/calendario.js`, `lib/socio.js` (`proximaReserva`), `pages/Socio.jsx` | `v41010-brio.test.jsx`; `verify-gimnasio.mjs` (descarga y pase) | Aprobado |
+| RF-B04 | Pantalla encendida con el pase a la vista y vibración corta al simular la entrada, solo donde el navegador lo permite | `src/hooks/usePantallaEncendida.js`, `pages/Socio.jsx` | `v41010-brio.test.jsx` (con y sin la API) | Aprobado |
+| RF-B05 | Visitas del mes como una fila de discos, una por visita | `lib/socio.js` (`visitasDelMes`), `pages/Socio.jsx` | `v41010-brio.test.jsx`; `verify-gimnasio.mjs` | Aprobado |
+| RF-B06 | Contacto real y «Cotiza un sitio como este» con el identificador `brio` | `GimnasioApp.jsx` (`ComercialCTA`), `data/catalogo.js` | `v41010-brio.test.jsx` | Aprobado |
+| RNF-B01 | Cada página carga en 2.5 s o menos en los dos temas, sin saltos | `gimnasio.css` (respaldos de V4.12.5; fotos de Créditos que no se encogen) | `npm run audit:cwv` por ruta y tema (V4.10.10) | Aprobado; la portada queda en 2.44 a 2.56 s, como en `main` |
+| RNF-B02 | Mapa sobre el motor compartido, con el estilo corregido | `components/mapaMotor.js`, `src/lib/mapaBase.js` | `v41010-brio.test.jsx` | Aprobado |
+| RNF-B03 | Colores y radios como variables, compartidas con las ventanas | `gimnasio.css` (`.brio-root, .b-modal`) | `v41010-brio.test.jsx` | Aprobado |
+| RNF-B04 | Metadatos propios por ruta y un solo h1 | `GimnasioApp.jsx` (`DESCRIPCIONES`) | `v41010-brio.test.jsx`; `verify-gimnasio.mjs` | Aprobado |
+| RNF-B05 | Movimiento con su versión reducida: disco con CSS, barra del alta, discos del mes, aforo con `transform` | `components/Disco.jsx`, `components/Barra.jsx`, `gimnasio.css` | `v41010-brio.test.jsx`; `verify-gimnasio.mjs` (giro a 1440 px, quieto en los demás anchos) | Aprobado |
+| RNF-B06 | Videos de clase de 800 KB o menos, sin audio | `public/gimnasio/videos/` | ffprobe (V4.10.10): 187, 558 y 712 KB | Aprobado |
+
 ## Discrepancias y pendientes
 
-- **RF-002:** falta la prueba del contacto real en Brío, Taller, Cotejo y Revista; va en sus entregas.
-- **RF-003:** tres demos sin el enlace al cotizador: Brío, Taller y Cotejo lo reciben en su entrega de V4.10. Revista no está en la lista de V4.10, así que queda a decisión de Ian.
+- **RF-002:** falta la prueba del contacto real en Taller, Cotejo y Revista; va en sus entregas.
+- **RF-003:** dos demos sin el enlace al cotizador: Taller y Cotejo lo reciben en su entrega de V4.10. Revista no está en la lista de V4.10, así que queda a decisión de Ian.
 - **Revisión manual de accesibilidad:** TalkBack y teclado completo, sin prueba automatizable (`SEGURIDAD.md`).
 - **Celosía:** el arrastre con el dedo solo se probó con el ratón; falta un teléfono real.

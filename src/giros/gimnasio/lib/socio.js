@@ -93,3 +93,28 @@ export function invitadosDelMes(invitados, ahora) {
     return f.getMonth() === d.getMonth() && f.getFullYear() === d.getFullYear()
   }).length
 }
+
+// Visitas del mes en curso, hasta hoy (V4.10.10): los días que siguen la semana tipo del perfil
+// de ejemplo (`semana`, de lunes a domingo, minutos por día) más los días con una entrada simulada.
+// Devuelve el número de cada día con visita, en orden.
+export function visitasDelMes(ahora, semana, entradas = []) {
+  const conEntrada = new Set(
+    entradas
+      .map((e) => new Date(e.fecha))
+      .filter((f) => f.getFullYear() === ahora.getFullYear() && f.getMonth() === ahora.getMonth())
+      .map((f) => f.getDate()),
+  )
+  const dias = []
+  for (let d = 1; d <= ahora.getDate(); d++) {
+    const dia = new Date(ahora.getFullYear(), ahora.getMonth(), d)
+    if (semana[(dia.getDay() + 6) % 7] > 0 || conEntrada.has(d)) dias.push(d)
+  }
+  return dias
+}
+
+// La próxima clase confirmada que aún no empieza, para mostrarla junto al pase.
+export function proximaReserva(reservas, ahora) {
+  return reservas
+    .filter((r) => r.estado === "confirmada" && new Date(r.fecha) > ahora)
+    .sort((a, b) => new Date(a.fecha) - new Date(b.fecha))[0]
+}

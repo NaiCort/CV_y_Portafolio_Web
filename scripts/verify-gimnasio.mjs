@@ -47,8 +47,41 @@ await suite("gimnasio", async ({ run, base }) => {
           await audit(page)
         }
 
-        // Inicio: las tarjetas de clase son el enlace; el video corre solo al activarlas.
+        // Inicio: el selector de tema vive en el encabezado y no se encima con el disco ni con el
+        // aforo (V4.10.10; antes flotaba sobre el disco en el teléfono y sobre «Natura»).
         await go(page, base, "/gimnasio")
+        const caja = (s) => page.locator(s).first().boundingBox()
+        const cruzan = (a, b) =>
+          a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
+        const temas = await caja(".b-temas")
+        const encabezado = await caja(".b-header")
+        assert(
+          temas.y >= encabezado.y && temas.y + temas.height <= encabezado.y + encabezado.height,
+        )
+        // El disco es un círculo: su caja crece al girar, así que se mide contra el círculo.
+        const disco = await page.locator(".b-disco").evaluate((d) => {
+          const r = d.getBoundingClientRect()
+          return { x: r.x + r.width / 2, y: r.y + r.height / 2, radio: d.offsetWidth / 2 }
+        })
+        const cercaX = Math.max(temas.x, Math.min(disco.x, temas.x + temas.width))
+        const cercaY = Math.max(temas.y, Math.min(disco.y, temas.y + temas.height))
+        assert(
+          Math.hypot(cercaX - disco.x, cercaY - disco.y) > disco.radio,
+          "El selector no tapa el disco",
+        )
+        for (const celda of await page.locator(".b-aforo > div").all())
+          assert(!cruzan(temas, await celda.boundingBox()), "El selector no tapa el aforo")
+        // El disco gira con el desplazamiento (CSS); con movimiento reducido queda quieto.
+        const giro = () => page.locator(".b-disco").evaluate((d) => getComputedStyle(d).rotate)
+        const antes = await giro()
+        await page.mouse.wheel(0, 400)
+        await page.waitForTimeout(300)
+        const despues = await giro()
+        if (width === 1440) assert.notEqual(antes, despues, "El disco gira al desplazarse")
+        else assert.equal(despues, "-18deg", "Disco quieto con movimiento reducido")
+        await page.mouse.wheel(0, -400)
+
+        // Inicio: las tarjetas de clase son el enlace; el video corre solo al activarlas.
         const tarjeta = page.locator("#clases a.b-clase-tarjeta").first()
         await tarjeta.scrollIntoViewIfNeeded()
         assert.equal(await page.locator("#clases video").count(), 0, "Ningún video al cargar")
@@ -106,6 +139,17 @@ await suite("gimnasio", async ({ run, base }) => {
         await navegar(page, "Planes")
         await page.getByRole("link", { name: "Elegir Club" }).first().click()
         await page.locator('input[name="plan"]:checked').waitFor()
+        // La barra se carga con el plan: dos discos por lado en Club, tres en Total.
+        const discos = () =>
+          page
+            .locator(".b-barra-disco")
+            .evaluateAll((todos) => todos.filter((d) => getComputedStyle(d).opacity === "1").length)
+        await page.waitForTimeout(500)
+        assert.equal(await discos(), 4, "Club: dos discos por lado")
+        await page.locator(".b-alta-plan", { hasText: "Total" }).click()
+        await page.waitForTimeout(600)
+        assert.equal(await discos(), 6, "Total: tres discos por lado")
+        await page.locator(".b-alta-plan", { hasText: "Club" }).click()
         await button(page, "Continuar").click()
         await button(page, "Continuar").click()
         assert.equal(await page.locator(".b-error").count(), 3, "Tres errores en la cuenta")
@@ -126,6 +170,9 @@ await suite("gimnasio", async ({ run, base }) => {
         await button(page, "Usar el perfil de ejemplo").click()
         await button(page, "Entrar").click()
         await page.locator(".b-area-cabeza h1").waitFor()
+        // El pase muestra la clase reservada en Clases y los discos de visitas del mes.
+        assert.match(await page.locator(".b-pase-clase").textContent(), /Tu próxima clase/)
+        assert(await page.locator(".b-mes li").count(), "Visitas del mes")
         await button(page, "Conectar reloj").click()
         await button(dialog(page), "Conectar (simulado)").click()
         await page.locator(".b-reloj-datos").waitFor()

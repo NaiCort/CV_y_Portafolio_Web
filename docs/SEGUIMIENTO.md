@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.6 (rutas con nombre en Speed Insights), en la rama `claude/rutas-speed-insights-v4.12.6`, a la espera de su pull request. `main` tiene hasta V4.12.5 (#102) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.7 (Brío con la lista fija, V4.10.10), en la rama `claude/brio-v4.10.10`, a la espera de su pull request. `main` tiene hasta V4.12.6 (#103) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -90,6 +90,7 @@ Las completas están en `CLAUDE.md`.
 | V4.12.4 | Speed Insights una sola vez: fuera el componente que agregó Vercel en el pull request #99 |
 | V4.12.6 | Rutas con nombre en Speed Insights: cada página con la suya y las de parte variable agrupadas, en lugar de «Unknown» |
 | V4.12.5 | Arreglos pequeños: respaldos medidos en Brío (Clases sin el salto de 0.27), texto legible en la Carta de Patio 12, títulos sin saltos en Origen y Planes, Speed Insights sin navegadores automatizados |
+| V4.10.10 (4.12.7) | Brío con la lista fija: selector de tema en el encabezado, reserva con cupo, aviso y política en una línea, clase en el pase, pantalla encendida, visitas del mes en discos, disco con CSS, mapa compartido y Créditos sin salto |
 
 | Parte | Estado |
 | --- | --- |
@@ -98,7 +99,7 @@ Las completas están en `CLAUDE.md`.
 | Patio 12 | Entregado en V4.10.6, integrado (pull request #93) |
 | Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para después (investigación del 7/12/2026) |
 | Ladera | Entregada en V4.10.9 (versión 4.12.2), integrada (pull request #98) |
-| Brío | Pendiente |
+| Brío | Entregado en V4.10.10 (versión 4.12.7), a la espera de su pull request |
 | Rosales y Vértice | Pendiente, con extras (sección 7) |
 | Cotejo | Pendiente, con un extra (sección 7) |
 | Revista | Cerrada en V4.7.21; falta decidir si lleva «Cotiza un sitio como este» |
@@ -147,12 +148,13 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 ## 7. Lo que falta, en orden
 
 1. **Ian:**
-   - abrir el pull request de V4.12.1 (`claude/entrega-comun-v4.12.1`), revisar la vista previa e integrar; tras publicar, probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn;
-   - después, abrir el de Ladera (`claude/ladera-v4.10.9`), que sale de V4.12.1;
+   - abrir el pull request de Brío (`claude/brio-v4.10.10`) y revisar el selector de tema en el encabezado (DEC-042);
+   - probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn (las tarjetas de V4.12.1 ya están publicadas);
    - decidir si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender;
+   - decidir si Brío lleva la versión instalable del pase (PWA, con `vite-plugin-pwa`, dependencia nueva);
    - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
-2. **Brío:** la lista fija, y pasar su mapa al motor compartido. Los respaldos de tipografía ya entraron en V4.12.5.
+2. **Brío en un teléfono real:** la pantalla encendida, la vibración y el giro del disco en Safari.
 3. **Taller:**
    - la lista fija;
    - portada de 2.77 s a 2.5 s o menos;
@@ -220,4 +222,6 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 - **El elemento que marca Lighthouse es el que se mueve, no la causa:** en Clases de Brío marcaba el video, que ya tenía su espacio reservado; lo empujaba un párrafo que cambiaba de renglones al llegar la tipografía. Se encuentra retrasando las fuentes y comparando posiciones.
 - **Un detector de contraste puede medir contra el color equivocado de un degradado:** antes de cambiar colores, fotografiar el fondo real detrás del texto (Rubor, V4.12.5).
 - **Leer el script de un servicio antes de suponer cómo usa una opción:** Vercel ignora la ruta que devuelve `beforeSend` y ya descartaba los navegadores automatizados por su cuenta (V4.12.6).
+- **`overflow: hidden` rompe las animaciones ligadas al desplazamiento:** vuelve al marco un contenedor de desplazamiento, y `animation-timeline: view()` sigue a ese marco, que nunca se mueve. Para recortar sin eso, `overflow: clip` (disco de Brío, V4.10.10).
+- **Una imagen dentro de un flex se encoge al llegar** si no tiene `flex-shrink: 0`: mientras carga mide lo que dice su CSS y, al conocer su tamaño, el flex la reduce y mueve lo que está al lado (Créditos de Brío, CLS 0.124).
 - **No pedir decenas de rutas al sitio publicado:** después de 34, Vercel respondió con un desafío anti-bots. Las mediciones masivas van contra la vista previa local.
