@@ -85,13 +85,35 @@ function useEntradas(tema) {
   }, [tema])
 }
 
-// Cambio de tema (V4.10.5, pedido de Ian): los tres temas tienen estructura distinta, así que al
-// cambiar, un velo con el color y el nombre del tema nuevo cubre la página, la página vuelve arriba
-// y el tema nuevo aparece desde el inicio. Así no se disparan solas las animaciones de más abajo.
-// Cada paso dura menos de 300 ms. Con movimiento reducido no hay velo: el tema cambia y la página
-// vuelve arriba de inmediato. (En Brío solo cambia la paleta y no hace falta.)
-const CUBRE = 260
-const DESCUBRE = 300
+// Cambio de tema (V4.10.5, pedido de Ian; coreografía nueva en V4.10.12): los tres temas tienen
+// estructura distinta, así que al cambiar, un velo con el color y el nombre del tema nuevo cubre la
+// página, la página vuelve arriba y el tema nuevo aparece desde el inicio. Así no se disparan solas
+// las animaciones de más abajo. Tres tiempos (ver docs/INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md):
+// 1. Cubre (450 ms): el velo se abre en círculo desde el botón que se tocó (revelado circular).
+// 2. Sostiene (300 ms): debajo se monta el tema nuevo; el nombre se alcanza a leer.
+// 3. Descubre (450 ms): cada tema se despide a su manera (la luz se aclara, la bruma se levanta,
+//    la hoja se va).
+// Con movimiento reducido no hay velo: el tema cambia y la página vuelve arriba de inmediato.
+const CUBRE = 450
+const SOSTIENE = 300
+const DESCUBRE = 450
+
+// Centro del círculo, relativo al velo (que empieza bajo la franja de la demo, a 44 px), y radio
+// que alcanza la esquina más lejana.
+function origenDelVelo(boton) {
+  const ancho = window.innerWidth
+  const alto = window.innerHeight - 44
+  const caja = boton?.getBoundingClientRect?.()
+  const r = caja?.width ? caja : null
+  const x = r ? r.left + r.width / 2 : ancho - 40
+  const y = r ? r.top + r.height / 2 - 44 : 0
+  const radio = Math.ceil(Math.hypot(Math.max(x, ancho - x), Math.max(y, alto - y)))
+  return {
+    "--velo-x": `${Math.round(x)}px`,
+    "--velo-y": `${Math.round(y)}px`,
+    "--velo-r": `${radio}px`,
+  }
+}
 
 function useCambioDeTema(tema, setTema) {
   const reducido = useReducedMotion()
@@ -100,21 +122,23 @@ function useCambioDeTema(tema, setTema) {
   useEffect(() => () => relojes.current.forEach(clearTimeout), [])
   const subir = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" })
   const cambiar = useCallback(
-    (nuevo) => {
+    (nuevo, boton) => {
       if (!THEME_NAMES.includes(nuevo) || nuevo === tema || velo) return
       if (reducido) {
         setTema(nuevo)
         subir()
         return
       }
-      setVelo({ a: nuevo, fase: "cubre" })
+      const origen = origenDelVelo(boton)
+      setVelo({ a: nuevo, fase: "cubre", origen })
       relojes.current = [
         setTimeout(() => {
           subir()
           setTema(nuevo)
-          setVelo({ a: nuevo, fase: "descubre" })
+          setVelo({ a: nuevo, fase: "sostiene", origen })
         }, CUBRE),
-        setTimeout(() => setVelo(null), CUBRE + DESCUBRE),
+        setTimeout(() => setVelo({ a: nuevo, fase: "descubre", origen }), CUBRE + SOSTIENE),
+        setTimeout(() => setVelo(null), CUBRE + SOSTIENE + DESCUBRE),
       ]
     },
     [tema, setTema, velo, reducido],
@@ -172,7 +196,12 @@ export default function PsicologoApp() {
         cotizar={variante}
       />
       {velo && (
-        <div className={`psi-velo psi-velo-${velo.a}`} data-fase={velo.fase} aria-hidden="true">
+        <div
+          className={`psi-velo psi-velo-${velo.a}`}
+          data-fase={velo.fase}
+          style={velo.origen}
+          aria-hidden="true"
+        >
           <span className="psi-velo-nombre">{TEMAS.find((t) => t.id === velo.a).nombre}</span>
         </div>
       )}

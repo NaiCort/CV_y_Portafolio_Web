@@ -1,3 +1,16 @@
+# V4.10.12 · versión 4.12.10 · 8 de diciembre de 2026 · Psicólogo: respiración con fuente y cambio de tema en tres tiempos
+
+- **Pedido de Ian (8/12/2026):** que «Respira conmigo» sea lo más legítimo posible, que el cambio de tema deje de ser plano y que los tiempos tengan fundamento. La investigación, con fuentes, está en `docs/INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md` (DEC-045).
+- **«Respira conmigo» con dos ritmos:** «Exhalación larga» (4 y 6 s, seis veces; 6 respiraciones por minuto, la de más estudios a favor) y «Cuadrada» (4, 4, 4 y 4 s, cuatro veces), con «Sostén» y «Pausa». Al sostener, el disco se queda quieto y el anillo se marca. Aviso nuevo: «Por la nariz si puedes y sin forzar: si te mareas o te falta el aire, cambia a la exhalación larga o vuelve a tu respiración normal.»
+- **Cambio de tema en tres tiempos (1.2 s):** el velo se abre en círculo desde la paleta (450 ms), sostiene el nombre mientras se monta el tema nuevo (300 ms) y cada tema se despide a su manera (450 ms): en Sala la luz se aclara, en Neblina la bruma se levanta y en Cuaderno la hoja rayada se va hacia arriba. Antes eran 560 ms con el mismo fundido. Con movimiento reducido, sin velo, como antes.
+- **Neblina:** la lámpara de la foto de «Un minuto para ti» ya no queda detrás del párrafo: en lo ancho asoma en el borde derecho y en lo angosto solo se ve el muro.
+- **Lo que quedaba de Psicólogo sin decisión de Ian:**
+  - Sala: retrato 4:3 en el teléfono (el título y la acción caben en la primera pantalla), grano de papel con `feTurbulence`, bandas con borde en onda, fotos un poco más cálidas y Respira como luz cálida.
+  - Neblina: fotos de las pausas que salen de la bruma y Respira como bruma que se aclara al inhalar.
+  - Cuaderno: marcatexto solo en la palabra clave, un dibujo de línea por sección que se traza al entrar, nota adhesiva que se asienta con un rebote y foto que se descubre.
+  - En los tres: palomita trazada al confirmar el formulario (y «WhatsApp» con mayúscula) y anillo de foco que se ajusta.
+- Pruebas nuevas: `tests/v41012-psicologo.test.jsx` (12) y más pasos en «Velo, respiración y mapa» y «Subrayado de Cuaderno al entrar». Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
+
 # V4.10.11 · versión 4.12.9 · 8 de diciembre de 2026 · Psicólogo: encabezado que acompaña y movimiento al bajar
 
 - **Primera demo de la vuelta de mejoras (DEC-043),** con lo investigado el 7/12/2026 para Psicólogo, el encabezado y los sitios de referencia.

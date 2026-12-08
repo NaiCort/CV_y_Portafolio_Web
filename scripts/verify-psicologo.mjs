@@ -250,11 +250,31 @@ await suite("psicologo", async ({ run, base }) => {
       assert.deepEqual(avisosMapa, [], "Advertencias del estilo del mapa")
 
       // Velo con el nombre del tema nuevo y vuelta arriba.
+      // V4.10.12: tres tiempos (cubre, sostiene, descubre) y el círculo nace en la paleta.
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
       await abrirTemas(page)
+      await page.evaluate(() => {
+        window.__fases = []
+        new MutationObserver(() => {
+          const velo = document.querySelector(".psi-velo")
+          if (velo && window.__fases.at(-1)?.fase !== velo.dataset.fase)
+            window.__fases.push({
+              fase: velo.dataset.fase,
+              x: velo.style.getPropertyValue("--velo-x"),
+            })
+        }).observe(document.body, { subtree: true, childList: true, attributes: true })
+      })
+      const paleta = await page.locator(".p-temas .demo-tema-pliegue").boundingBox()
       await page.getByRole("button", { name: "Tema Neblina" }).click()
       await page.locator(".psi-velo", { hasText: "Neblina" }).waitFor()
       await page.locator(".psi-velo").waitFor({ state: "detached" })
+      const fases = await page.evaluate(() => window.__fases)
+      assert.deepEqual(
+        fases.map((f) => f.fase),
+        ["cubre", "sostiene", "descubre"],
+        "Fases del velo",
+      )
+      assert.equal(fases[0].x, `${Math.round(paleta.x + paleta.width / 2)}px`, "Origen del círculo")
       assert.equal(await page.evaluate(() => window.scrollY), 0)
       assert(await page.locator(".psi-neblina").count())
       await audit(page)
@@ -275,6 +295,16 @@ await suite("psicologo", async ({ run, base }) => {
       await button(respira, "Detener").click()
       await page.waitForTimeout(1200)
       assert.equal((await disco()).opacidad, 0, "Se apaga al detener")
+
+      // V4.10.12: ritmo cuadrado; al sostener, el disco se queda lleno y el anillo se marca.
+      await respira.getByLabel(/Cuadrada/).check()
+      await button(respira, "Empezar").click()
+      await respira.locator('.p-respira-figura[data-fase="sostiene"]').waitFor({ timeout: 6000 })
+      await page.waitForTimeout(500)
+      assert((await disco()).escala > 0.95, "Lleno al sostener")
+      assert.match(await respira.locator(".p-respira-estado").textContent(), /^Sostén\./)
+      assert(await respira.locator(".p-respira-ritmos").evaluate((f) => f.disabled))
+      await button(respira, "Detener").click()
     },
   )
 
@@ -407,10 +437,18 @@ await suite("psicologo", async ({ run, base }) => {
         await page.goto(`${base}/psicologo`)
         await page.locator(".psi-cuaderno main h1").waitFor()
         await page.waitForTimeout(400)
+        // V4.10.12: el trazo va en la palabra clave (`mark`) y el dibujo del margen se traza.
         const h2 = page.locator("#honorarios-titulo")
-        const trazo = () => h2.evaluate((n) => getComputedStyle(n).backgroundSize)
-        if (movimiento === "no-preference")
+        const trazo = () => h2.locator("mark").evaluate((n) => getComputedStyle(n).backgroundSize)
+        const dibujo = () =>
+          page
+            .locator("#honorarios .p-dibujo path")
+            .first()
+            .evaluate((n) => parseFloat(getComputedStyle(n).strokeDashoffset))
+        if (movimiento === "no-preference") {
           assert.match(await trazo(), /^0%/, "Sin trazo antes de entrar")
+          assert.equal(await dibujo(), 1, "Dibujo sin trazar antes de entrar")
+        }
         await h2.scrollIntoViewIfNeeded()
         await page.waitForFunction(() =>
           document
@@ -418,8 +456,9 @@ await suite("psicologo", async ({ run, base }) => {
             .closest("[data-entra]")
             .classList.contains("p-visto"),
         )
-        await page.waitForTimeout(450)
+        await page.waitForTimeout(1000)
         assert.match(await trazo(), /^100%/, "Trazo completo al entrar")
+        assert.equal(await dibujo(), 0, "Dibujo trazado al entrar")
         await audit(page)
       },
     )

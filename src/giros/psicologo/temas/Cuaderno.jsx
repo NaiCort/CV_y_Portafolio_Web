@@ -2,6 +2,7 @@ import { CONTACTO_INTRO, PERSONA, PORTADA } from "../data/consultorio"
 import { PORTADAS } from "../portadas"
 import Contacto from "../components/Contacto"
 import Respira from "../components/Respira"
+import Dibujo from "../components/Dibujo"
 import {
   Cabecera,
   Cedula,
@@ -89,18 +90,41 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
           </div>
         </section>
 
-        <Seccion id="te-suena" titulo="¿Te suena esto?" margen="lo que más escucho en consulta">
+        <Seccion
+          id="te-suena"
+          titulo={
+            <>
+              ¿Te suena <mark>esto</mark>?
+            </>
+          }
+          margen="lo que más escucho en consulta"
+          dibujo="conversacion"
+        >
           <Motivos />
         </Seccion>
 
-        <Seccion id="como-trabajo" titulo="Cómo trabajo" margen="sin jerga, prometido">
+        <Seccion
+          id="como-trabajo"
+          titulo={
+            <>
+              Cómo <mark>trabajo</mark>
+            </>
+          }
+          margen="sin jerga, prometido"
+          dibujo="camino"
+        >
           <Enfoque />
         </Seccion>
 
         <Seccion
           id="sobre-mi"
-          titulo="Sobre mí"
+          titulo={
+            <>
+              Sobre <mark>mí</mark>
+            </>
+          }
           margen={`${PERSONA.anios} años de práctica · supervisión cada mes`}
+          dibujo="libro"
         >
           <div className="p-dos">
             <div>
@@ -114,14 +138,24 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
           </div>
         </Seccion>
 
-        <Seccion id="honorarios" titulo="Honorarios" margen="precios claros antes de escribir">
+        <Seccion
+          id="honorarios"
+          titulo={<mark>Honorarios</mark>}
+          margen="precios claros antes de escribir"
+          dibujo="recibo"
+        >
           <Honorarios forma="libreta" />
         </Seccion>
 
         <Seccion
           id="primera-sesion"
-          titulo="Así es tu primera sesión"
+          titulo={
+            <>
+              Así es tu <mark>primera sesión</mark>
+            </>
+          }
           margen="notas de la primera sesión"
+          dibujo="calendario"
         >
           <PrimeraSesion conNota />
           <button type="button" className="p-btn p-btn-s" onClick={() => onAgendar("primera")}>
@@ -129,7 +163,16 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
           </button>
         </Seccion>
 
-        <Seccion id="en-linea" titulo="Terapia en línea" margen="desde donde estés">
+        <Seccion
+          id="en-linea"
+          titulo={
+            <>
+              Terapia <mark>en línea</mark>
+            </>
+          }
+          margen="desde donde estés"
+          dibujo="pantalla"
+        >
           <EnLinea />
           <Foto
             nombre="cuaderno"
@@ -142,12 +185,21 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
 
         <section className="p-seccion" aria-labelledby="respira-titulo">
           <div className="p-wrap p-seccion-in" data-entra="">
-            <p className="p-margen">un minuto, cuando quieras</p>
+            <p className="p-margen">
+              un minuto, cuando quieras
+              <Dibujo nombre="viento" />
+            </p>
             <div className="p-cuerpo">
-              <Respira titulo="Respira conmigo">
+              <Respira
+                titulo={
+                  <>
+                    Respira <mark>conmigo</mark>
+                  </>
+                }
+              >
                 <p>
-                  Sigue la línea: sube mientras inhalas 4 segundos y baja mientras exhalas 6. Tú lo
-                  empiezas y lo detienes. No sustituye la terapia.
+                  Sigue la mancha: crece cuando inhalas, se queda quieta cuando sostienes y se
+                  encoge cuando exhalas. Tú la empiezas y la detienes. No sustituye la terapia.
                 </p>
               </Respira>
             </div>
@@ -156,17 +208,36 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
 
         <Seccion
           id="instituciones"
-          titulo="Instituciones y colegas"
+          titulo={
+            <>
+              Instituciones y <mark>colegas</mark>
+            </>
+          }
           margen="escuelas, empresas y colegas"
+          dibujo="encuentro"
         >
           <Instituciones onPedir={onPedirInfo} />
         </Seccion>
 
-        <Seccion id="recursos" titulo="Recursos" margen="para leer con calma">
+        <Seccion
+          id="recursos"
+          titulo={<mark>Recursos</mark>}
+          margen="para leer con calma"
+          dibujo="taza"
+        >
           <Recursos />
         </Seccion>
 
-        <Seccion id="preguntas" titulo="Preguntas frecuentes" margen="lo que más me preguntan">
+        <Seccion
+          id="preguntas"
+          titulo={
+            <>
+              Preguntas <mark>frecuentes</mark>
+            </>
+          }
+          margen="lo que más me preguntan"
+          dibujo="pregunta"
+        >
           <Preguntas />
         </Seccion>
 
@@ -174,7 +245,12 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
           <Crisis titulo="Si estás en riesgo, no esperes." />
         </div>
 
-        <Seccion id="contacto" titulo="Escríbeme" margen="te respondo el mismo día">
+        <Seccion
+          id="contacto"
+          titulo={<mark>Escríbeme</mark>}
+          margen="te respondo el mismo día"
+          dibujo="sobre"
+        >
           <p className="p-entrada">{CONTACTO_INTRO}</p>
           <Contacto temaInicial={temaContacto} onPrivacidad={onPrivacidad} />
         </Seccion>

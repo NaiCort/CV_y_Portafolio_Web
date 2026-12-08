@@ -36,9 +36,15 @@ export default function SelectorTema({ tema, onCambiar }) {
               type="button"
               aria-pressed={t.id === tema}
               aria-label={`Tema ${t.nombre}`}
-              onClick={() => {
+              onClick={(e) => {
+                // El velo se abre desde la paleta (el botón plegado), que sigue en su lugar; si no
+                // se ve, desde la opción tocada.
+                const paleta = e.currentTarget
+                  .closest(".p-temas")
+                  ?.querySelector(".demo-tema-pliegue")
+                const origen = paleta?.offsetWidth ? paleta : e.currentTarget
                 pliegue.cerrar()
-                onCambiar(t.id)
+                onCambiar(t.id, origen)
               }}
             >
               <span style={{ background: t.color }} />

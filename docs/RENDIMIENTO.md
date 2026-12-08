@@ -69,6 +69,22 @@ Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió f
 - Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
 - **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
+## Mediciones de V4.10.12
+
+Psicólogo, sobre Edge, una medición por tema tras la primera parte (no toca la portada): Sala con luz 2.57 s, Neblina 2.35 s y Cuaderno 2.55 s, con CLS 0.000, 0.053 y 0.000, dentro de lo medido en V4.10.11.
+
+**Segunda parte** (retrato 4:3 en Sala, grano, gradación, dibujos de Cuaderno). Se midió con la máquina en una hora lenta, alternando con la compilación de la primera parte. Siete corridas por tema:
+
+| Tema | Primera parte (mediana) | Segunda parte (mediana) | CLS |
+| --- | --- | --- | --- |
+| Sala con luz | 2.70 s (2.58 a 3.18) | 2.84 s (2.65 a 3.04) | 0.000 |
+| Cuaderno | 2.94 s (2.80 a 3.29) | 3.00 s (2.81 a 3.37) | 0.000 |
+| Neblina (3 corridas) | 2.76 s | 2.69 s | 0.053 |
+
+- Las diferencias quedan dentro del ruido: cada lado gana en unas corridas y pierde en otras.
+- Para descartar el grano y la gradación de Sala, se midió una variante sin ellos. Salió más lenta en las cuatro corridas (2.85 a 3.05 s contra 2.63 a 2.93 s), así que no son la causa y se quedan.
+- El CSS de la demo sube 4.2 KB sin comprimir (grano y ondas en línea) y su JavaScript 2.9 KB (los dibujos). Ninguno entra en el código inicial. El velo nuevo anima `clip-path`, `opacity`, `transform` y, en Neblina, `mask-position` (repinta durante 450 ms solo al cambiar de tema).
+
 ## Mediciones de V4.10.11
 
 Psicólogo, sobre Edge, en sus tres temas. Cuatro mediciones por tema, alternando la rama con una compilación de V4.12.8 (la base, sin esta entrega) en la misma máquina y la misma hora.
