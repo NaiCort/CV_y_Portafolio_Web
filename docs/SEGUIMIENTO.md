@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.7 (Brío con la lista fija, V4.10.10), en la rama `claude/brio-v4.10.10`, a la espera de su pull request. `main` tiene hasta V4.12.6 (#103) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.8 (notas para retomar Celosía), en la rama `claude/notas-celosia-v4.12.8`, a la espera de su pull request. `main` tiene hasta V4.10.10, Brío (#104) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -90,6 +90,7 @@ Las completas están en `CLAUDE.md`.
 | V4.12.4 | Speed Insights una sola vez: fuera el componente que agregó Vercel en el pull request #99 |
 | V4.12.6 | Rutas con nombre en Speed Insights: cada página con la suya y las de parte variable agrupadas, en lugar de «Unknown» |
 | V4.12.5 | Arreglos pequeños: respaldos medidos en Brío (Clases sin el salto de 0.27), texto legible en la Carta de Patio 12, títulos sin saltos en Origen y Planes, Speed Insights sin navegadores automatizados |
+| V4.12.8 | Notas para retomar la mejora visual de Celosía (`MEJORA_CELOSIA.md`) y el orden de la vuelta de mejoras (DEC-043) |
 | V4.10.10 (4.12.7) | Brío con la lista fija: selector de tema en el encabezado, reserva con cupo, aviso y política en una línea, clase en el pase, pantalla encendida, visitas del mes en discos, disco con CSS, mapa compartido y Créditos sin salto |
 
 | Parte | Estado |
@@ -97,9 +98,9 @@ Las completas están en `CLAUDE.md`.
 | CV y cotizador | Cerrados; el cotizador recibe su ajuste final en V4.11 |
 | Psicólogo | Entregado en V4.10, integrado |
 | Patio 12 | Entregado en V4.10.6, integrado (pull request #93) |
-| Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para después (investigación del 7/12/2026) |
+| Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para su turno en la vuelta de mejoras, con todo lo investigado en `MEJORA_CELOSIA.md` |
 | Ladera | Entregada en V4.10.9 (versión 4.12.2), integrada (pull request #98) |
-| Brío | Entregado en V4.10.10 (versión 4.12.7), a la espera de su pull request |
+| Brío | Entregado en V4.10.10 (versión 4.12.7), integrado (pull request #104) |
 | Rosales y Vértice | Pendiente, con extras (sección 7) |
 | Cotejo | Pendiente, con un extra (sección 7) |
 | Revista | Cerrada en V4.7.21; falta decidir si lleva «Cotiza un sitio como este» |
@@ -148,29 +149,31 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 ## 7. Lo que falta, en orden
 
 1. **Ian:**
-   - abrir el pull request de Brío (`claude/brio-v4.10.10`) y revisar el selector de tema en el encabezado (DEC-042);
+   - abrir el pull request de estas notas (`claude/notas-celosia-v4.12.8`);
+   - decidir qué extensiones de Blender se instalan y si se instala su servidor MCP oficial (`MEJORA_CELOSIA.md`, 3.3 y 3.4);
    - probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn (las tarjetas de V4.12.1 ya están publicadas);
    - decidir si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender;
    - decidir si Brío lleva la versión instalable del pase (PWA, con `vite-plugin-pwa`, dependencia nueva);
    - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
 2. **Brío en un teléfono real:** la pantalla encendida, la vibración y el giro del disco en Safari.
-3. **Taller:**
-   - la lista fija;
-   - portada de 2.77 s a 2.5 s o menos;
-   - transición al cambiar entre Rosales y Vértice;
-   - mapa compartido.
-4. **Cotejo:** la lista fija, y un fondo de cuadrícula tipo hoja de Excel (idea de Ian).
-5. **Revista:** decidir si lleva el enlace al cotizador.
-6. **V4.11, cotizador final:**
+3. **Vuelta de mejoras, una demo a la vez (DEC-043):** Psicólogo, Patio 12, Ladera, Brío, Rosales y Vértice, Cotejo, Revista, Celosía y, al final, el CV y portafolio.
+   - Cada entrega aplica lo investigado el 7/12/2026 para esa demo (estructura, diseño, animación y lo que aporten los sitios de referencia) e incluye **el encabezado que sigue a la pantalla** donde hoy se pierde al bajar: Psicólogo (sus tres temas), Ladera, Brío, Taller, Cotejo y Celosía.
+   - La investigación está fuera del repositorio, en `_analisis/Investigacion-mejoras-2026-12-07/` de la carpeta de Ian: un documento por demo (`04` a `11`, y `02` para el CV), más `13` (encabezado y movimiento), `14` (sitios de referencia) y `15` (herramientas de Blender). Releer el de la demo y los tres comunes antes de empezarla.
+   - **Siguiente:** Psicólogo, como V4.10.11 (versión 4.12.9).
+   - **Taller** suma su lista fija: portada de 2.77 s a 2.5 s o menos, transición al cambiar entre Rosales y Vértice y mapa compartido.
+   - **Cotejo** suma su lista fija y el fondo de cuadrícula tipo hoja de Excel (idea de Ian).
+   - **Revista:** decidir si lleva el enlace al cotizador.
+   - **Celosía:** todo lo investigado, con las herramientas de Blender, está en `MEJORA_CELOSIA.md`.
+4. **V4.11, cotizador final** (su lugar frente a la vuelta de mejoras lo decide Ian):
    - un desplegable explicativo por opción, con una maqueta antes para que Ian apruebe el tono;
    - la pregunta de hospedaje;
    - el dominio del cliente;
    - el plan de mantenimiento y el correo;
    - el precio de la función «Recorrido 360°» (DEC-037);
    - los precios vigentes, confirmados.
-7. **Después de V4.11:** versión en inglés, LinkedIn y `npm audit`.
-8. **Al final de todo:**
+5. **Después de V4.11:** versión en inglés, LinkedIn y `npm audit`.
+6. **Al final de todo:**
    - domicilio y revisión legal del aviso de privacidad;
    - Vercel Pro antes de recibir solicitudes reales.
 

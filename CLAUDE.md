@@ -162,6 +162,9 @@ recorrido y medidos aparte en el presupuesto, DEC-035), plan de pagos, apartado 
 Panoramas CC0 de Poly Haven presentados como «interior de referencia» (DEC-036). Ficha en
 `docs/FICHA_INMOBILIARIA.md`; leerla antes de tocar `src/giros/inmobiliaria/`. Pruebas de navegador
 en `npm run test:browser:inmobiliaria`. Sin consejos de inversión: el plan de pagos es un ejemplo.
+Su mejora visual (renders nuevos en Blender, entorno real, estudio de sol, puesta en escena y
+herramientas de Blender 5.3) está investigada en `docs/MEJORA_CELOSIA.md`: leerla antes de retomarla,
+en su turno de la vuelta de mejoras (DEC-043).
 
 ## Utilidades comunes (V4.12.1)
 

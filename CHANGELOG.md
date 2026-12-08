@@ -1,3 +1,10 @@
+# V4.12.8 · 7 de diciembre de 2026 · Notas para retomar Celosía y orden de mejoras
+
+- **Pedido de Ian (7/12/2026):** antes de empezar la vuelta de mejoras con Psicólogo, dejar en el repositorio lo investigado sobre Celosía y sobre Blender, para retomarlo cuando le toque.
+- **`docs/MEJORA_CELOSIA.md`:** diagnóstico frente a Paraíso del Urubó, mejoras por capas (renders, puesta en escena, carga y funciones), ideas de los sitios de referencia, herramientas de Blender 5.3 (lo que ya trae, recursos CC0, extensiones con versión y tamaño, servidor MCP oficial, IA 3D y salida a la web) y el orden para retomarla.
+- **DEC-043:** una demo a la vez, en este orden: Psicólogo, Patio 12, Ladera, Brío, Rosales y Vértice, Cotejo, Revista, Celosía y, al final, el CV y portafolio. El encabezado que sigue a la pantalla va dentro de cada entrega.
+- Sin cambios en el sitio. Prueba nueva: `tests/v4128-notas-celosia.test.js`.
+
 # V4.10.10 · versión 4.12.7 · 7 de diciembre de 2026 · Brío con la lista fija
 
 - **Pedido de Ian (7/12/2026):** la entrega de Brío con la lista fija de V4.10 y las mejoras de la investigación del mismo día, sin la versión instalable por ahora.
