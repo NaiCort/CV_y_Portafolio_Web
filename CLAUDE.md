@@ -202,6 +202,9 @@ presupuesto ni las suites. Si se cambia qué se envía, `/privacidad` se actuali
 No se agrega `<SpeedInsights />` en `App.jsx`, aunque lo proponga Vercel (pasó en el pull request #99):
 `tests/v4124-speed-insights.test.js` lo impide. Desde V4.12.5 no se carga en navegadores automatizados
 (`navigator.webdriver`, Lighthouse): las suites, Unlighthouse y `audit:cwv` no cuentan como visitas.
+Desde V4.12.6 la carga vive en `src/lib/medicionReal.js`, que da a cada página su ruta con nombre.
+Una ruta nueva con parámetro (`path="x/:id"`) necesita su plantilla en `PLANTILLAS`; la prueba
+`v4126-rutas-medicion` lo exige.
 
 ## Estado de Gimnasio
 

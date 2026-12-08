@@ -19,7 +19,7 @@ else createRoot(raiz).render(app)
 // Vercel Speed Insights (V4.12.3): solo en las compilaciones de Vercel (vite.config.js define
 // __SPEED_INSIGHTS__). En local, en las pruebas y en la vista previa el bloque desaparece al
 // compilar. Se carga después de la página, cuando el navegador está libre, para no competir con
-// la carga que mide. A Vercel solo va la ruta, sin parámetros ni fragmento.
+// la carga que mide. Lo que se envía y la ruta con nombre (V4.12.6) están en src/lib/medicionReal.js.
 // Desde V4.12.5 tampoco se carga en navegadores automatizados (Playwright, Lighthouse,
 // Unlighthouse): sus visitas no son de personas y ensuciaban las cifras de campo.
 if (
@@ -28,14 +28,7 @@ if (
   !/Lighthouse|HeadlessChrome|PageSpeed/i.test(navigator.userAgent)
 ) {
   const iniciarMediciones = () =>
-    import("@vercel/speed-insights").then(({ injectSpeedInsights }) =>
-      injectSpeedInsights(
-        {
-          beforeSend: (evento) => ({ ...evento, url: evento.url.split(/[?#]/)[0] }),
-        },
-        __SPEED_INSIGHTS_CONFIG__,
-      ),
-    )
+    import("./lib/medicionReal.js").then((m) => m.iniciarMediciones(__SPEED_INSIGHTS_CONFIG__))
   const alQuedarLibre = () =>
     "requestIdleCallback" in window
       ? window.requestIdleCallback(iniciarMediciones, { timeout: 4000 })
