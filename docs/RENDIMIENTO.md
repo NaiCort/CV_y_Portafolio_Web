@@ -69,6 +69,17 @@ Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió f
 - Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
 - **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
+## Mediciones de V4.10.13
+
+Cuatro corridas alternadas de `scripts/cwv.mjs` contra V4.10.12, cada versión servida en su propio puerto.
+
+| Página | V4.10.12 (mediana) | V4.10.13 (mediana) | CLS | Elemento principal |
+| --- | --- | --- | --- | --- |
+| `/restaurante` | 2.42 s (2.41 a 2.43) | 2.455 s (2.45 a 2.47) | 0.000 | Foto de la pasta |
+| `/restaurante/carta` | 2.08 s (2.06 a 2.10) | 2.06 s (2.05 a 2.11) | 0.000 | Título |
+
+En Inicio, V4.10.13 salió entre 0.02 y 0.06 s más lenta en las cuatro corridas: la portada compacta del teléfono no cambia lo que se descarga, así que la diferencia está dentro del ruido de la máquina. En la Carta no hay diferencia. El código inicial no cambió (93.4 y 85.6 KB). `content-visibility: auto` en los grupos de la carta no cambia la carga medida, porque el elemento principal es el título; ayuda al bajar por la página en un teléfono lento, que no se midió.
+
 ## Mediciones de V4.10.12
 
 Psicólogo, sobre Edge, una medición por tema tras la primera parte (no toca la portada): Sala con luz 2.57 s, Neblina 2.35 s y Cuaderno 2.55 s, con CLS 0.000, 0.053 y 0.000, dentro de lo medido en V4.10.11.

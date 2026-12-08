@@ -452,7 +452,7 @@
 .r-menu-tag {
   display: inline-block;
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--r-tinta-media);
   padding: 1px 8px;
   background: var(--r-salvia);
@@ -843,7 +843,7 @@
   transition: none;
 }
 .r-time > small {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
 }
 .r-time[aria-pressed="true"] {
@@ -1109,27 +1109,69 @@
 }
 
 /* V4.2.1: carta fotográfica y visita por modalidad. */
+/* V4.10.13: barra de servicio compacta. Local y modalidad son dos chips de 44 px en una línea; en
+   el teléfono solo quedan ellos (el perfil y el seguimiento van al menú). */
 .r-service-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  padding: 8px clamp(20px, 4vw, 64px);
+  gap: 8px 18px;
+  padding: 6px clamp(20px, 4vw, 64px);
   background: var(--r-arena);
   border-bottom: 1px solid var(--r-linea);
   font-size: 13px;
 }
-.r-service-bar > span {
-  font-weight: 600;
+.r-service-chips {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
 }
-.r-service-bar > div {
+.r-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 10px 4px 12px;
+  border: 1px solid var(--r-linea-fuerte);
+  border-radius: var(--r-radio);
+  background: var(--r-papel);
+  color: var(--r-tinta);
+  text-align: left;
+  transition: border-color 160ms ease-out;
+}
+.r-chip:hover {
+  border-color: var(--r-tinta);
+}
+.r-chip > svg {
+  flex-shrink: 0;
+}
+.r-chip > svg:last-child {
+  color: var(--r-suave);
+}
+.r-chip-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.r-chip-text small {
+  font-size: 12px;
+  color: var(--r-suave);
+}
+.r-chip-text strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.r-service-extra {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
 }
-.r-service-bar .r-text-button {
-  font-size: 12px;
+.r-service-extra .r-text-button {
+  font-size: 13px;
 }
 .r-storage-note {
   padding: 12px 24px;
@@ -1323,7 +1365,7 @@
 }
 .r-modifier small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--r-suave);
 }
 .r-modifier select {
@@ -1432,7 +1474,7 @@
   margin-block: 15px;
 }
 .r-delivery-summary small {
-  font-size: 11px;
+  font-size: 12px;
 }
 .r-receipt-id {
   font-size: 12px;
@@ -1445,7 +1487,7 @@
 }
 .r-receipt small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 4px;
 }
 .r-receipt li > span {
@@ -1605,7 +1647,7 @@
 }
 .r-menu-number {
   display: block;
-  font: 11px/1.5 var(--r-letra-texto);
+  font: 12px/1.5 var(--r-letra-texto);
   letter-spacing: 0.1em;
   color: var(--r-oxido);
   margin-bottom: 7px;
@@ -1621,7 +1663,7 @@
   background: #203b2eea;
   color: var(--r-papel);
   border-radius: 2px;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .r-point-trigger {
@@ -1660,7 +1702,7 @@
 }
 .r-choice small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 5px;
   color: var(--r-suave);
 }
@@ -1713,7 +1755,7 @@
   white-space: nowrap;
 }
 .r-config-price small {
-  font: 11px/1.5 var(--r-letra-texto);
+  font: 12px/1.5 var(--r-letra-texto);
   color: var(--r-suave);
 }
 .r-tracking-steps {
@@ -1725,6 +1767,7 @@
   gap: 9px;
 }
 .r-tracking-steps li {
+  position: relative;
   display: grid;
   align-content: start;
   justify-items: start;
@@ -1732,7 +1775,7 @@
   padding-top: 12px;
   border-top: 2px solid #b6c1b9;
   color: var(--r-suave);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .r-tracking-steps li > span {
@@ -1744,8 +1787,43 @@
   border: 1px solid var(--r-tenue);
 }
 .r-tracking-steps .is-done {
-  border-color: var(--r-tinta);
   color: var(--r-tinta);
+}
+/* V4.10.13: el trazo de cada etapa se dibuja de izquierda a derecha cuando se alcanza (una
+   transición, así que no corre al abrir el panel con la etapa ya cumplida). */
+.r-tracking-steps li::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--r-tinta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.r-tracking-steps .is-done::before {
+  transform: scaleX(1);
+}
+/* La palomita de una etapa recién cumplida entra con un pequeño rebote (overshoot). */
+.r-tracking-steps .is-new > span {
+  animation: r-palomea 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 300ms both;
+}
+@keyframes r-palomea {
+  from {
+    transform: scale(0.4);
+  }
+}
+/* El plato que vuela al pedido (components/vuelo.js): solo transform y opacity. */
+.r-vuelo {
+  position: fixed;
+  z-index: 80;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
 }
 .r-tracking-steps .is-done > span {
   background: var(--r-tinta);
@@ -1759,7 +1837,7 @@
   padding-block: 12px;
 }
 .r-eta-grid p {
-  font-size: 10px;
+  font-size: 12px;
 }
 .r-eta-grid strong {
   display: block;
@@ -1811,7 +1889,7 @@
 }
 .r-point-list small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--r-suave);
 }
 .r-point-list button > svg {
@@ -1819,7 +1897,7 @@
   flex-shrink: 0;
 }
 .r-point-number {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--r-oxido);
   font-variant-numeric: tabular-nums;
 }
@@ -1841,7 +1919,7 @@
   color: var(--r-suave);
   margin: 8px 0 20px;
   overflow-wrap: anywhere;
-  font-size: 11px !important;
+  font-size: 12px !important;
 }
 .r-map-block {
   margin-block: 20px;
@@ -1891,13 +1969,13 @@
 }
 .r-map-caption {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--r-suave);
   line-height: 1.6;
 }
 .r-map-credit {
   margin-top: 8px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--r-suave);
 }
@@ -1932,7 +2010,7 @@
 }
 .r-map-canvas .maplibregl-ctrl-attrib {
   color: #1c2920;
-  font-size: 10px;
+  font-size: 12px;
   background: #fffffff0;
 }
 .r-map-canvas .maplibregl-ctrl button {
@@ -2084,31 +2162,38 @@
   border-radius: 0;
   padding: 22px 8px;
 }
-.r-home-service h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-.r-active-local {
-  display: flex;
-  gap: 10px;
+/* V4.10.13: «¿Lo de la vez pasada?», el último pedido del perfil de ejemplo, antes de las
+   modalidades. Ficha de pizarrón: fondo salvia, filete, sin sombra. */
+.r-repeat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 14px 18px;
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  border: 1px solid var(--r-linea-fuerte);
+  border-radius: var(--r-radio);
+  background: var(--r-salvia);
 }
-.r-active-local > svg {
-  flex-shrink: 0;
+.r-repeat h3 {
+  margin: 0 0 4px;
+  font-size: 21px;
 }
-.r-active-local small {
-  display: block;
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 1.4;
+.r-repeat p {
+  margin: 0;
+  font-size: 14px;
   color: var(--r-suave);
 }
-.r-active-local strong {
-  font-size: 13px;
+@media (max-width: 639px) {
+  .r-repeat {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .r-repeat .r-button {
+    grid-column: 1 / -1;
+  }
 }
-.r-mode-label {
-  font-size: 12px;
-  align-self: center;
+.r-home-service h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 .r-carta-page {
   padding-top: 50px;
@@ -2158,9 +2243,11 @@
     0 0 0 44px #203b2e08;
   pointer-events: none;
 }
+/* V4.10.13: ningún texto de Patio 12 baja de 12 px (impeccable marcaba 31 avisos en la Carta) y el
+   espaciado de las postales baja de 0.08em a 0.04em. */
 .r-local-postcard > span {
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   line-height: 1.5;
   position: relative;
   z-index: 1;
@@ -2469,24 +2556,80 @@
 @media (max-width: 639px) {
   .r-service-bar {
     padding-inline: 16px;
-    gap: 6px;
   }
-  .r-service-bar > div {
-    column-gap: 15px;
-  }
-  .r-active-local {
-    gap: 8px;
+  .r-service-chips {
     width: 100%;
-    justify-content: flex-start;
   }
-  .r-active-local > .r-text-button {
-    margin-left: auto;
+  .r-service-chips .r-chip:first-child {
+    flex: 1 1 auto;
   }
-  .r-mode-label {
-    flex-basis: auto;
+  /* La modalidad es corta y se lee completa; si falta espacio, se abrevia el local. */
+  .r-service-chips .r-chip:last-child {
+    flex: 0 0 auto;
   }
-  .r-service-bar .r-text-button {
-    font-size: 11px;
+  .r-chip {
+    gap: 6px;
+    padding: 4px 8px 4px 10px;
+  }
+  .r-chip-text strong {
+    font-size: 13px;
+  }
+  .r-chip-text small,
+  .r-service-extra {
+    display: none;
+  }
+  /* V4.10.13: primera pantalla del teléfono. Encabezado de 64 px, portada más compacta, los dos
+     botones lado a lado y sin repetir el local (ya está en su chip): la foto asoma antes del
+     pliegue. */
+  .restaurant-root {
+    --r-alto-nav: 64px;
+  }
+  .r-carta-content .r-menu-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .r-carta-content .r-menu-tools .r-search {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .r-carta-content .r-menu-tools .r-diet-filter {
+    min-width: 0;
+  }
+  .r-diet-filter select {
+    width: 100%;
+    min-width: 0;
+  }
+  .r-nav {
+    min-height: 64px;
+    padding-block: 8px;
+  }
+  .r-brand small {
+    margin-top: 5px;
+  }
+  .r-hero-copy {
+    padding: 28px 20px 24px;
+  }
+  .r-hero h1 {
+    margin-bottom: 16px;
+  }
+  .r-hero-actions {
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 20px 0 22px;
+  }
+  .r-hero-actions > * {
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+  /* A 320 px no caben lado a lado: bajan a dos renglones en vez de desbordar la página. */
+  @media (max-width: 359px) {
+    .r-hero-actions {
+      flex-wrap: wrap;
+    }
+  }
+  .r-hero-facts p:nth-child(2) {
+    display: none;
   }
   .r-home-service .r-section-head {
     margin-bottom: 18px;
@@ -2667,6 +2810,7 @@
   .r-menu-results,
   .r-gallery-image,
   .r-cart-updated,
+  .r-tracking-steps .is-new > span,
   .r-notice-card,
   .r-hero-photo > img,
   .r-hero-seal {
@@ -2681,6 +2825,9 @@
   }
   [data-entra].r-espera {
     transform: none;
+  }
+  .r-tracking-steps li::before {
+    transition: none;
   }
   .r-food-photo:hover img,
   .r-menu-item:hover .r-gallery-frame img,
@@ -2716,6 +2863,84 @@
 }
 .r-sidebar-mobile.r-field {
   margin: 0;
+}
+/* V4.10.13: píldoras de categoría pegadas bajo el encabezado (teléfono y tableta). Se deslizan
+   de lado sin barra visible; la activa va en tinta, como en la lista lateral. */
+.r-category-chips {
+  position: sticky;
+  top: calc(44px + var(--r-alto-nav, 88px) - 1px);
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  margin: 0 -20px;
+  padding: 10px 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background: var(--r-crema);
+  border-bottom: 1px solid var(--r-linea);
+}
+.r-category-chips::-webkit-scrollbar {
+  display: none;
+}
+.r-category-chips button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--r-linea-fuerte);
+  border-radius: 999px;
+  background: var(--r-papel);
+  font-size: 14px;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+.r-category-chips button[aria-pressed="true"] {
+  border-color: var(--r-tinta);
+  background: var(--r-tinta);
+  color: var(--r-papel);
+}
+.r-category-chips button[aria-pressed="true"] .r-category-count {
+  color: inherit;
+}
+.r-carta-page .r-browse-content {
+  scroll-margin-top: calc(44px + var(--r-alto-nav, 88px) + 76px);
+}
+/* Aviso del filtro «Evitar» y líneas de puntos entre el plato y su precio, como en el pizarrón. */
+.r-avoid-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--r-oxido);
+  background: var(--r-papel);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--r-suave);
+}
+.r-carta-content .r-item-title {
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+.r-carta-content .r-item-title::after {
+  content: "";
+  order: 1;
+  flex: 1 1 12px;
+  min-width: 12px;
+  margin-inline: 2px;
+  border-bottom: 2px dotted var(--r-linea-fuerte);
+  transform: translateY(-0.3em);
+}
+.r-carta-content .r-item-title strong {
+  order: 2;
+}
+/* La carta completa tiene 28 platos con foto: el navegador no dibuja las categorías que aún no se
+   ven. `auto` recuerda el alto real una vez dibujadas, para que el desplazamiento no salte. */
+.r-carta-content .r-menu-group {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
 }
 .r-sidebar-note {
   font-size: 12px;
@@ -2799,7 +3024,7 @@
   overflow-wrap: anywhere;
 }
 .r-menu-group-head > span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--r-suave);
 }
 .r-region-intro {
@@ -2881,7 +3106,7 @@
 }
 .r-geo-nav button > span:last-child,
 .r-category-count {
-  font-size: 11px;
+  font-size: 12px;
   flex: 0 0 auto;
 }
 .r-geo-nav .r-country-button {
@@ -2900,7 +3125,7 @@
   gap: 4px;
 }
 .r-sidebar-subheading {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   color: var(--r-suave);
   padding: 5px 12px 10px;
@@ -2953,7 +3178,7 @@
   margin-bottom: 14px;
 }
 .r-state-group > h3 > span {
-  font: 11px/1.5 var(--r-letra-texto);
+  font: 12px/1.5 var(--r-letra-texto);
   letter-spacing: 0;
   white-space: nowrap;
   color: var(--r-suave);
@@ -3044,6 +3269,9 @@
     display: block;
   }
   .r-sidebar-mobile {
+    display: none;
+  }
+  .r-category-chips {
     display: none;
   }
   .r-dish-grid {

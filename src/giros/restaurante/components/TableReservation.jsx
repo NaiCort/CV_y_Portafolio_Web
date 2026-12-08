@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { Check } from "lucide-react"
 import Modal from "../../../components/shared/Modal"
-import { reservationTimes, upcomingDates } from "../data/reservation"
+import BotonCalendario from "../../../components/BotonCalendario"
+import { instantInZone, OCCASIONS, reservationTimes, upcomingDates } from "../data/reservation"
 import { DEFAULT_POINT, localLabel, pointOrDefault } from "../data/locations"
 import PatioSeal from "./PatioSeal"
 
@@ -12,6 +13,7 @@ export default function TableReservation({ onClose, pointId = DEFAULT_POINT, onC
   const [party, setParty] = useState("2")
   const [time, setTime] = useState("")
   const [name, setName] = useState("Alex Demo")
+  const [occasion, setOccasion] = useState("")
   const [step, setStep] = useState(1)
   const timer = useRef(null)
   const heading = useRef(null)
@@ -25,6 +27,7 @@ export default function TableReservation({ onClose, pointId = DEFAULT_POINT, onC
     setParty("2")
     setTime("")
     setName("Alex Demo")
+    setOccasion("")
     setStep(1)
   }
   const submit = () => {
@@ -68,7 +71,23 @@ export default function TableReservation({ onClose, pointId = DEFAULT_POINT, onC
               {party} personas · {dateLabel} · {time}
             </strong>
           </p>
-          <p>A nombre de {name.trim()}.</p>
+          <p>
+            A nombre de {name.trim()}
+            {occasion ? ` · ${occasion}` : ""}.
+          </p>
+          <BotonCalendario
+            className="r-secondary-button r-full"
+            nombre="reserva-patio-12"
+            evento={{
+              marca: "Patio 12",
+              id: `reserva-${point.id}-${date}-${time.replace(":", "")}`,
+              titulo: `Mesa para ${party} en Patio 12 (ejemplo)`,
+              inicio: instantInZone(date, time, point.timeZone),
+              minutos: 90,
+              lugar: `Patio 12 · ${localLabel(point.id)} (local ficticio)`,
+              descripcion: `Reserva de ejemplo a nombre de ${name.trim()}${occasion ? `, ${occasion.toLowerCase()}` : ""}. No es una reserva real.`,
+            }}
+          />
           <p className="r-demo-note">
             No se reservó una mesa ni se transmitieron datos. Las fechas y la disponibilidad sirven
             para probar el recorrido.
@@ -185,6 +204,15 @@ export default function TableReservation({ onClose, pointId = DEFAULT_POINT, onC
                   Escribe un nombre ficticio de al menos dos caracteres.
                 </p>
               )}
+              <label className="r-field">
+                Ocasión (opcional)
+                <select value={occasion} onChange={(event) => setOccasion(event.target.value)}>
+                  <option value="">Ninguna en especial</option>
+                  {OCCASIONS.map((label) => (
+                    <option key={label}>{label}</option>
+                  ))}
+                </select>
+              </label>
               <button
                 type="button"
                 className="r-button r-full"

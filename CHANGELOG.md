@@ -1,3 +1,14 @@
+# V4.10.13 · versión 4.12.11 · 8 de diciembre de 2026 · Patio 12: la comida primero, «Pedir lo mismo» y el plato que vuela al pedido
+
+- **Segunda demo de la vuelta de mejoras (DEC-043),** con lo investigado el 7/12/2026 para Patio 12. Rama `claude/patio12-v4.10.13`, sobre la tercera parte de Psicólogo.
+- **Primera pantalla del teléfono:** la barra de servicio son dos chips (local y modalidad) en una línea; «Mi perfil · demo» y «Mi seguimiento» pasan al menú; portada compacta, con la foto de la pasta dentro de la primera pantalla a 390 × 844 px. Ningún texto baja de 12 px.
+- **La carta:** categorías en chips fijos debajo de 1000 px, filtro «Evitar» (leche, huevo o trigo) con aviso de contacto cruzado y sus fuentes (DEC-045, `docs/INVESTIGACION_PATIO12.md`), líneas de puntos entre el plato y su precio, y `content-visibility: auto` en los grupos.
+- **«Pedir lo mismo»:** con el perfil de ejemplo, Inicio ofrece el último pedido terminado y lo vuelve a poner en el pedido.
+- **Reserva:** ocasión opcional y «Agregar a mi calendario» (`.ics`) con la hora del local convertida según su zona.
+- **Movimiento:** la foto del plato vuela en arco hasta «Pedido» (técnica FLIP con la Web Animations API) y el contador salta al aterrizar; en el seguimiento, el trazo de cada etapa se dibuja y la palomita nueva entra con un rebote leve. Con movimiento reducido, nada de eso.
+- **Revisión de fotos:** 40 de 45 coinciden con su plato; las otras cinco esperan la decisión de Ian.
+- Pruebas nuevas: `tests/v41013-patio.test.jsx` (12) y pasos nuevos en `verify-restaurante-v424.mjs` (el vuelo). Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
+
 # V4.10.12 · versión 4.12.10 · 8 de diciembre de 2026 · Psicólogo: respiración con fuente y cambio de tema en tres tiempos
 
 - **Pedido de Ian (8/12/2026):** que «Respira conmigo» sea lo más legítimo posible, que el cambio de tema deje de ser plano y que los tiempos tengan fundamento. La investigación, con fuentes, está en `docs/INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md` (DEC-045).

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
-import { ArrowUpRight, Clock, MapPin } from "lucide-react"
+import { ArrowUpRight, Clock, MapPin, RotateCcw } from "lucide-react"
 import { FEATURED, money } from "../data/menu"
+import { findProduct } from "../data/order"
 import { localLabel, POINTS, pointOrDefault } from "../data/locations"
 import { useRestaurant } from "../state/context"
 import PatioSeal from "../components/PatioSeal"
@@ -9,9 +10,22 @@ import LocationCard from "../components/LocationCard"
 import { FOTO_PORTADA } from "../portada"
 import { FOTO_LOCAL, fotoResponsiva, TAMANOS } from "../data/fotos"
 
-export default function Inicio({ onChoose, onMode, onReserve, onLocalOrder, onLocalReserve }) {
+export default function Inicio({
+  onChoose,
+  onMode,
+  onReserve,
+  onLocalOrder,
+  onLocalReserve,
+  onRepeat,
+}) {
   const { state } = useRestaurant()
   const point = pointOrDefault(state.pointId)
+  // V4.10.13: «Pedir lo mismo». El perfil de ejemplo guarda los pedidos terminados; el último se
+  // ofrece aquí, con lo que llevaba y cuánto costó (investigación 05, §4.2).
+  const last = state.profile.member ? state.profile.history[0] : null
+  const lastSummary = last?.rows
+    .map((row) => `${findProduct(row.productId)?.name || "Producto"} × ${row.quantity}`)
+    .join(", ")
   return (
     <>
       <section className="r-hero" id="inicio">
@@ -87,6 +101,20 @@ export default function Inicio({ onChoose, onMode, onReserve, onLocalOrder, onLo
             Puedes cambiar de local desde la barra superior.
           </p>
         </div>
+        {last && (
+          <div className="r-repeat">
+            <RotateCcw size={22} aria-hidden="true" />
+            <div>
+              <h3>¿Lo de la vez pasada?</h3>
+              <p>
+                {lastSummary} · {money(last.quote?.total ?? 0)} MXN
+              </p>
+            </div>
+            <button type="button" className="r-button" onClick={() => onRepeat(last)}>
+              Pedir lo mismo
+            </button>
+          </div>
+        )}
         <ServiceOptions onSelect={onMode} />
         <button type="button" className="r-text-button" onClick={() => onReserve()}>
           Reservar para otra fecha <ArrowUpRight size={16} aria-hidden="true" />

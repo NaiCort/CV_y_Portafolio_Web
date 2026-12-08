@@ -204,7 +204,9 @@ await suite("restaurante", async ({ run, base, output }) => {
     async ({ page }) => {
       await page.goto(`${base}/restaurante`)
       await button(page, "A domicilio").click()
-      await button(page, "Mi perfil · demo").click()
+      // V4.10.13: en el teléfono, «Mi perfil · demo» vive en el menú.
+      await button(page, "Abrir menú").click()
+      await button(dialog(page), "Mi perfil · demo").click()
       await dialog(page).getByRole("checkbox", { name: "Usar perfil de ejemplo" }).check()
       await close(page)
       await button(page.locator(".r-menu-list"), "Elegir Hamburguesa Patio").click()

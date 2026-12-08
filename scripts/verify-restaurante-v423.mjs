@@ -172,7 +172,7 @@ await suite("restaurante-v423", async ({ run, base, output }) => {
       await button(page, "Reservar aquí").click()
       assert((await dialog(page).innerText()).includes("Tijuana · Morelos"))
       await close(page)
-      await button(page, "Cambiar local").click()
+      await button(page, "Local simulado CDMX · Chapultepec, cambiar local").click()
       assert(
         (await dialog(page).innerText()).includes(
           "Tu pedido confirmado pertenece a CDMX · Chapultepec",

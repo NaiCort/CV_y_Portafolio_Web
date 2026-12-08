@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.10 (V4.10.12, Psicólogo: respiración con fuente y cambio de tema en tres tiempos), en la rama `claude/psicologo-v4.10.12`, que sale de `main` y espera su pull request. `main` tiene hasta V4.10.11, Psicólogo con el encabezado que acompaña (#106) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.11 (V4.10.13, Patio 12: la comida primero, «Pedir lo mismo» y el plato que vuela al pedido), en la rama `claude/patio12-v4.10.13`, que sale de `claude/psicologo-v4.10.12`. La tercera parte de Psicólogo (43ec70e) no entró en #107 y necesita su propio pull request. `main` tiene hasta V4.10.11, Psicólogo con el encabezado que acompaña (#106) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -91,6 +91,7 @@ Las completas están en `CLAUDE.md`.
 | V4.12.6 | Rutas con nombre en Speed Insights: cada página con la suya y las de parte variable agrupadas, en lugar de «Unknown» |
 | V4.12.5 | Arreglos pequeños: respaldos medidos en Brío (Clases sin el salto de 0.27), texto legible en la Carta de Patio 12, títulos sin saltos en Origen y Planes, Speed Insights sin navegadores automatizados |
 | V4.12.8 | Notas para retomar la mejora visual de Celosía (`MEJORA_CELOSIA.md`) y el orden de la vuelta de mejoras (DEC-043) |
+| V4.10.13 (4.12.11) | Patio 12: barra de servicio en dos chips y comida en la primera pantalla del teléfono, categorías en chips fijos, filtro «Evitar» con fuentes, líneas de puntos, «Pedir lo mismo», ocasión y `.ics` en la reserva, plato que vuela al pedido y trazo del seguimiento |
 | V4.10.12 (4.12.10) | Psicólogo: «Respira conmigo» con dos ritmos documentados (exhalación larga y cuadrada) y aviso de seguridad, cambio de tema en tres tiempos con revelado circular, lámpara de Neblina fuera del párrafo; grano, ondas y retrato 4:3 en Sala, bruma en Neblina, dibujos de línea y marcatexto en la palabra clave en Cuaderno, palomita al confirmar |
 | V4.10.11 (4.12.9) | Psicólogo: encabezado que acompaña al bajar (DEC-044), selector en el encabezado, «Agenda» en la primera pantalla del teléfono, cómo se paga en Honorarios, foto de Neblina que se despeja, marcatexto en los títulos de Cuaderno y Respira con curva senoidal |
 | V4.10.10 (4.12.7) | Brío con la lista fija: selector de tema en el encabezado, reserva con cupo, aviso y política en una línea, clase en el pase, pantalla encendida, visitas del mes en discos, disco con CSS, mapa compartido y Créditos sin salto |
@@ -99,7 +100,7 @@ Las completas están en `CLAUDE.md`.
 | --- | --- |
 | CV y cotizador | Cerrados; el cotizador recibe su ajuste final en V4.11 |
 | Psicólogo | Entregado en V4.10, integrado; primera de la vuelta de mejoras en V4.10.11 (versión 4.12.9, integrada en #106); V4.10.12 (versión 4.12.10) a la espera de su pull request |
-| Patio 12 | Entregado en V4.10.6, integrado (pull request #93) |
+| Patio 12 | Entregado en V4.10.6, integrado (pull request #93); mejora de la vuelta en V4.10.13 (versión 4.12.11), a la espera de su pull request |
 | Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para su turno en la vuelta de mejoras, con todo lo investigado en `MEJORA_CELOSIA.md` |
 | Ladera | Entregada en V4.10.9 (versión 4.12.2), integrada (pull request #98) |
 | Brío | Entregado en V4.10.10 (versión 4.12.7), integrado (pull request #104) |
@@ -164,7 +165,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - La investigación está fuera del repositorio, en `_analisis/Investigacion-mejoras-2026-12-07/` de la carpeta de Ian: un documento por demo (`04` a `11`, y `02` para el CV), más `13` (encabezado y movimiento), `14` (sitios de referencia) y `15` (herramientas de Blender). Releer el de la demo y los tres comunes antes de empezarla.
    - **Psicólogo:** entregado en V4.10.11 (versión 4.12.9). La portada de Cuaderno sigue sobre 2.5 s en el laboratorio de Edge (2.75 a 3.02 s con la precarga de fuentes), igual que V4.10.5 medida hoy; no es un retroceso (`RENDIMIENTO.md`, V4.10.11). Queda una opción: aligerar Caveat y Literata a los caracteres que usa la demo, con `fonttools` (sin costo, pero hay que instalarlo; Ian decide). Antes, confirmar con Speed Insights si en teléfonos reales `/psicologo` pasa de 2.5 s.
    - **Psicólogo, segunda entrega:** V4.10.12 (versión 4.12.10), respiración con fuente y cambio de tema en tres tiempos (DEC-045), más todo lo que quedaba sin decisión de Ian: texturas, ondas y retrato 4:3 en Sala; bruma en Neblina; dibujos de línea, marcatexto en la palabra clave y nota que se asienta en Cuaderno; palomita al confirmar y anillo de foco. Luego, lo que Ian aprobó: el arco que se abre en Sala, ilustraciones en «Cómo trabajo» junto a las fotos (sin reemplazarlas) y las fuentes de Cuaderno recortadas con `fonttools` (de 101 a 56 KB). Psicólogo queda terminado.
-   - **Siguiente:** Patio 12, como V4.10.13 (versión 4.12.11). El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js`.
+   - **Patio 12:** V4.10.13 (versión 4.12.11), todo lo de la investigación 05 que no necesitaba decisión (`ESTADO_V4.10.13.md`). Esperan a Ian: el modo «Comida corrida» y cambiar las cinco fotos que no coinciden con su plato. Quedan para otra vuelta: «Va bien con…», el tiempo estimado por local y el reacomodo de la carta.
+   - **Siguiente:** Ladera. El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).
    - **Taller** suma su lista fija: portada de 2.77 s a 2.5 s o menos, transición al cambiar entre Rosales y Vértice y mapa compartido.
    - **Cotejo** suma su lista fija y el fondo de cuadrícula tipo hoja de Excel (idea de Ian).

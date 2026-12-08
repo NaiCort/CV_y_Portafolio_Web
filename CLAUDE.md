@@ -159,7 +159,10 @@ mayúsculas ni numeración decorativa, aviso de privacidad de ejemplo, «Cotiza 
 (`patio-12`), colores y tipografías como variables, fotos en el tamaño justo y movimiento «servir la
 mesa». Su estado y su contador llegan con su ruta (`RestauranteRuta.jsx`), no con el paquete común.
 Pruebas de navegador en `npm run test:browser:restaurante` (y `:v423`, `:v424`, `:v425`). Ian la
-integró (pull request #93).
+integró (pull request #93). En V4.10.13 (versión 4.12.11), segunda de la vuelta de mejoras: barra de
+servicio en dos chips y comida en la primera pantalla del teléfono, categorías en chips fijos, filtro
+«Evitar» con aviso de contacto cruzado (fuentes en `docs/INVESTIGACION_PATIO12.md`), «Pedir lo
+mismo», ocasión y `.ics` en la reserva, y el plato que vuela al pedido (`components/vuelo.js`).
 
 ## Estado de Celosía
 

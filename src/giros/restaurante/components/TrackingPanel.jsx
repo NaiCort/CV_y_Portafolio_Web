@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { Check, UtensilsCrossed } from "lucide-react"
 import Modal from "../../../components/shared/Modal"
@@ -108,6 +109,8 @@ export default function TrackingPanel({ onClose, onMenu, onProfile, embedded = f
       : ["En preparación", "Pedido listo", "Visita finalizada"]
   const activeStep =
     order?.status === "preparing" ? 0 : ["ready", "delivering"].includes(order?.status) ? 1 : 2
+  // V4.10.13: solo las etapas que se completan con el panel abierto estrenan su palomita.
+  const [firstStep] = useState(activeStep)
   const Surface = embedded ? PanelSurface : Modal
   const Heading = embedded ? "h2" : "h3"
   return (
@@ -193,7 +196,13 @@ export default function TrackingPanel({ onClose, onMenu, onProfile, embedded = f
             {steps.map((label, index) => (
               <li
                 key={label}
-                className={index <= activeStep ? "is-done" : ""}
+                className={
+                  index <= activeStep
+                    ? index < activeStep && index >= firstStep
+                      ? "is-done is-new"
+                      : "is-done"
+                    : ""
+                }
                 aria-current={index === activeStep ? "step" : undefined}
               >
                 <span>{index < activeStep ? "✓" : index + 1}</span>
