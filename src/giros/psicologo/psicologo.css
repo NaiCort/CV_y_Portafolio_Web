@@ -855,9 +855,9 @@
   font-weight: 400 !important;
   font-size: 0.95rem;
 }
-.psi input:not([type="checkbox"]),
+.psi input:not([type="checkbox"], [type="radio"]),
 .psi select,
-.p-modal input:not([type="checkbox"]),
+.p-modal input:not([type="checkbox"], [type="radio"]),
 .p-modal select {
   width: 100%;
   min-height: 48px;
@@ -1180,13 +1180,70 @@
     transform var(--p-dur, 0s) cubic-bezier(0.37, 0, 0.63, 1),
     opacity var(--p-dur, 0s) cubic-bezier(0.37, 0, 0.63, 1);
 }
-.p-respira-figura[data-fase="inhala"] .p-respira-disco {
+.p-respira-figura[data-fase="inhala"] .p-respira-disco,
+.p-respira-figura[data-fase="sostiene"] .p-respira-disco {
   opacity: 1;
   transform: scale(1);
 }
-.p-respira-figura[data-fase="exhala"] .p-respira-disco {
+.p-respira-figura[data-fase="exhala"] .p-respira-disco,
+.p-respira-figura[data-fase="pausa"] .p-respira-disco {
   opacity: 0.55;
   transform: scale(0.14);
+}
+/* V4.10.12: al sostener y en la pausa, el disco no se mueve; el anillo se marca para que se vea
+   que el tiempo corre. */
+.p-respira-anillo {
+  transition:
+    border-color 300ms ease-out,
+    box-shadow 300ms ease-out;
+}
+.p-respira-figura:is([data-fase="sostiene"], [data-fase="pausa"]) .p-respira-anillo {
+  border-color: currentColor;
+  box-shadow: 0 0 0 3px var(--p-disco);
+}
+/* Elección del ritmo (V4.10.12): dos opciones en línea, bloqueadas mientras corre. */
+.p-respira-ritmos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.p-respira-ritmos legend {
+  padding: 0;
+  font-weight: 600;
+}
+.p-respira-ritmos label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.p-respira-ritmos input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--p-acento, currentColor);
+}
+.p-respira-ritmos label > span {
+  white-space: nowrap;
+}
+.p-respira-ritmos small {
+  color: var(--p-suave);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+.p-respira-ritmos:disabled label {
+  cursor: default;
+  opacity: 0.6;
+}
+.p-respira-aviso {
+  max-width: 34em;
+  margin: 1rem 0 0;
+  color: var(--p-suave);
+  font-size: 0.9rem;
 }
 .p-respira-centro {
   position: relative;
@@ -1264,26 +1321,39 @@
   animation: p-entra 240ms ease-out both;
 }
 
-/* ---------- Cambio de tema (V4.10.5, PsicologoApp.jsx) ---------- */
+/* ---------- Cambio de tema (V4.10.5; coreografía de V4.10.12, PsicologoApp.jsx) ----------
+   Cubre: revelado circular desde la paleta, 450 ms con curva de entrada y salida suaves.
+   Sostiene: 300 ms quieto; el nombre entra con «tracking in» (las letras se juntan).
+   Descubre: 450 ms, distinto en cada tema. Tiempos y fuentes en
+   docs/INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md. */
 .psi-velo {
   position: fixed;
   inset: 44px 0 0;
   z-index: 65;
   display: grid;
   place-items: center;
-  animation: p-velo-cubre 260ms ease-out both;
-}
-.psi-velo[data-fase="descubre"] {
-  animation: p-velo-descubre 300ms ease-out both;
+  animation: p-velo-cubre 450ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 .psi-velo-nombre {
-  animation: p-entra 260ms ease-out both;
+  animation: p-velo-nombre 360ms cubic-bezier(0.2, 0, 0, 1) 150ms both;
 }
-.psi-velo[data-fase="descubre"] .psi-velo-nombre {
-  animation: none;
+@keyframes p-velo-cubre {
+  from {
+    clip-path: circle(0 at var(--velo-x, 100%) var(--velo-y, 0));
+  }
+  to {
+    clip-path: circle(var(--velo-r, 150vmax) at var(--velo-x, 100%) var(--velo-y, 0));
+  }
+}
+@keyframes p-velo-nombre {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: 0.12em;
+  }
 }
 .psi-velo-sala {
-  background: #f7f4ee;
+  background: radial-gradient(circle at var(--velo-x, 100%) var(--velo-y, 0), #fffaf1, #f7f4ee 55%);
   color: #2e3a2c;
   font:
     400 clamp(2rem, 5vw, 3rem) / 1 "Psi Fraunces",
@@ -1301,7 +1371,7 @@
     sans-serif;
 }
 .psi-velo-cuaderno {
-  background: #f6f5f4;
+  background: repeating-linear-gradient(#f6f5f4 0 31px, #dde4ec 31px 32px);
   color: #2f2f33;
   font:
     600 clamp(2rem, 5vw, 3rem) / 1 "Psi Literata",
@@ -1309,14 +1379,65 @@
     Georgia,
     serif;
 }
-@keyframes p-velo-cubre {
-  from {
+/* Sala: la luz se aclara (fundido con el nombre que crece apenas). */
+.psi-velo-sala[data-fase="descubre"] {
+  animation: p-velo-aclara 450ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.psi-velo-sala[data-fase="descubre"] .psi-velo-nombre {
+  animation: p-velo-nombre-crece 450ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+/* Neblina: la bruma se levanta de abajo hacia arriba (máscara con borde difuso de media pantalla;
+   la curva arranca despacio para que se vea subir). */
+.psi-velo-neblina[data-fase="descubre"] {
+  mask-image: linear-gradient(#000 40%, transparent 60%);
+  mask-size: 100% 250%;
+  mask-repeat: no-repeat;
+  animation: p-velo-bruma 450ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.psi-velo-neblina[data-fase="descubre"] .psi-velo-nombre {
+  animation: p-velo-nombre-difumina 450ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+/* Cuaderno: la hoja rayada se va hacia arriba, como al pasar la página de un bloc. */
+.psi-velo-cuaderno[data-fase="descubre"] {
+  transform-origin: 0 0;
+  box-shadow: 0 16px 32px #2f2f3329;
+  animation: p-velo-hoja 450ms cubic-bezier(0.3, 0, 0.8, 0.15) both;
+}
+.psi-velo[data-fase="descubre"] .psi-velo-nombre {
+  animation-delay: 0ms;
+}
+.psi-velo-cuaderno[data-fase="descubre"] .psi-velo-nombre {
+  animation: none;
+}
+@keyframes p-velo-aclara {
+  to {
     opacity: 0;
   }
 }
-@keyframes p-velo-descubre {
+@keyframes p-velo-nombre-crece {
   to {
     opacity: 0;
+    transform: scale(1.05);
+  }
+}
+@keyframes p-velo-bruma {
+  from {
+    mask-position: 0 0;
+  }
+  to {
+    mask-position: 0 100%;
+  }
+}
+@keyframes p-velo-nombre-difumina {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-16px);
+  }
+}
+@keyframes p-velo-hoja {
+  to {
+    transform: translateY(-105%) rotate(-3deg);
   }
 }
 
@@ -1679,6 +1800,7 @@
   margin-top: 96px;
   padding: 96px 0;
   isolation: isolate;
+  overflow: clip;
 }
 .psi-neblina .p-respira-fondo {
   position: absolute;
@@ -1688,6 +1810,23 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.55;
+}
+/* V4.10.12: en pantallas anchas la lámpara de la foto quedaba detrás del párrafo. La foto se
+   amplía desde la izquierda para que la lámpara solo asome en el borde derecho. */
+@media (min-width: 900px) {
+  .psi-neblina .p-respira-fondo {
+    transform: scale(1.5);
+    transform-origin: 0 40%;
+  }
+  .psi-neblina .p-respira-texto > p {
+    max-width: 30em;
+  }
+}
+/* En pantallas angostas la foto se recorta a lo alto: se muestra la parte izquierda, solo muro. */
+@media (max-width: 899px) {
+  .psi-neblina .p-respira-fondo {
+    object-position: 12% 50%;
+  }
 }
 .psi-neblina .p-respira-pausa + .p-seccion {
   padding-top: 96px;
@@ -2228,7 +2367,7 @@
     transform: none;
     transition: opacity var(--p-dur, 0s) linear;
   }
-  .p-respira-figura[data-fase="exhala"] .p-respira-disco {
+  .p-respira-figura:is([data-fase="exhala"], [data-fase="pausa"]) .p-respira-disco {
     opacity: 0.2;
   }
 }

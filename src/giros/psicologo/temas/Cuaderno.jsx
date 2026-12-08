@@ -146,8 +146,8 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
             <div className="p-cuerpo">
               <Respira titulo="Respira conmigo">
                 <p>
-                  Sigue la línea: sube mientras inhalas 4 segundos y baja mientras exhalas 6. Tú lo
-                  empiezas y lo detienes. No sustituye la terapia.
+                  Sigue la mancha: crece cuando inhalas, se queda quieta cuando sostienes y se
+                  encoge cuando exhalas. Tú la empiezas y la detienes. No sustituye la terapia.
                 </p>
               </Respira>
             </div>

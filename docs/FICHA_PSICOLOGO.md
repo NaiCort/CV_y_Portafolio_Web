@@ -50,11 +50,11 @@
 - **Movimiento** (ampliado en V4.10.5, pedido de Ian):
   - entradas con fundido desde escala 0.95, de 240 ms con ease-out, una vez por sección;
   - **portada al cargar:** el título y el párrafo de entrada están quietos desde el primer cuadro; botones, nota y cédula entran escalonados (300 ms, 70 ms entre uno y otro) y la foto hace el gesto de su tema. Esta carga no funde el título, el párrafo ni las fotos: el navegador no da por pintado un elemento que se funde hasta que termina de aparecer, y eso retrasaría la carga del elemento principal (`RENDIMIENTO.md`);
-  - **cambio de tema:** como cada tema tiene su estructura, un velo con el color y el nombre del tema nuevo cubre la página (260 ms), la página vuelve arriba y el velo se retira (300 ms). Así no se disparan solas las animaciones de más abajo. Pulsar el tema activo no hace nada;
+  - **cambio de tema:** como cada tema tiene su estructura, un velo con el color y el nombre del tema nuevo cubre la página, la página vuelve arriba y el velo se retira. Así no se disparan solas las animaciones de más abajo. Pulsar el tema activo no hace nada. Desde V4.10.12 son tres tiempos (1.2 s, DEC-045): el velo se abre en círculo desde la paleta (450 ms) y el nombre entra con sus letras juntándose; sostiene 300 ms mientras se monta el tema nuevo; y se despide según el tema (450 ms): en Sala la luz se aclara, en Neblina la bruma se levanta de abajo hacia arriba y en Cuaderno la hoja rayada se va hacia arriba;
   - **preguntas y notas:** se abren con suavidad (250 ms) y su flecha gira (200 ms);
   - **agenda:** cada paso entra desde escala 0.95 (240 ms);
   - **botones:** ceden a escala 0.97 al presionarlos (150 ms);
-  - **«Respira conmigo»:** un anillo fijo y un disco que, antes de empezar, es invisible y diminuto. Al inhalar crece hasta llenar el anillo (4 s); al exhalar se encoge hasta casi desaparecer (6 s); al terminar o detener se encoge del todo y se apaga (0.9 s). Cada tema le da su color y su forma;
+  - **«Respira conmigo»:** un anillo fijo y un disco que, antes de empezar, es invisible y diminuto. Al inhalar crece hasta llenar el anillo; al exhalar se encoge hasta casi desaparecer; al terminar o detener se encoge del todo y se apaga (0.9 s). Cada tema le da su color y su forma. Desde V4.10.12 hay dos ritmos (DEC-045, fuentes en `INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md`): «Exhalación larga», predeterminado (4 y 6 s, seis veces), y «Cuadrada» (inhala, sostén, exhala y pausa, 4 s cada uno, cuatro veces). Al sostener y en la pausa el disco se queda quieto y el anillo se marca. Debajo del botón va el aviso «Por la nariz si puedes y sin forzar: si te mareas o te falta el aire, cambia a la exhalación larga o vuelve a tu respiración normal.»;
   - **con movimiento reducido:** solo fundidos. No hay velo (el tema cambia y la página sube de inmediato), las fotos no se mueven y el disco de «Respira conmigo» no cambia de tamaño: se aclara y se oscurece al mismo ritmo;
   - nada se mueve solo: lo largo y lento solo existe en «Respira conmigo», a petición. Desde V4.10.11 el disco sigue una curva senoidal (`cubic-bezier(0.37, 0, 0.63, 1)`), más parecida a una respiración que la de antes.
 - **Llamada comercial real** al final (`ComercialCTA`), con un segundo enlace: «Cotiza un sitio como este», que lleva al cotizador con el identificador del tema.
@@ -144,6 +144,7 @@
   - cada sección «se despeja» al entrar: fundido y desenfoque de 6 px a 0, en 280 ms;
   - al cargar, la foto de la portada se despeja: de desenfoque de 8 px y poco color a nítida, en 300 ms;
   - la foto de cada pausa se despeja mientras entra en pantalla (desenfoque de 6 px a 0), ligada al desplazamiento y sin JavaScript (V4.10.11);
+  - en «Un minuto para ti», la lámpara de la foto no queda detrás del párrafo (V4.10.12): desde 900 px la foto se amplía 1.5 veces desde la izquierda y la lámpara asoma en el borde derecho; en lo angosto se muestra la parte izquierda, solo muro;
   - con movimiento reducido, solo fundido;
   - en «Respira conmigo», un disco de bruma azul lago (`#C5D9DE`) dentro de un anillo.
 - **Densidad:** baja (amplios márgenes, honorarios en tabla, nada de tarjetas dentro de secciones).

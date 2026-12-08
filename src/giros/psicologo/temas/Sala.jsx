@@ -117,10 +117,7 @@ export default function Sala({ onAgendar, onPrivacidad, onPedirInfo, temaContact
         <section className="p-seccion" aria-labelledby="respira-titulo">
           <div className="p-wrap" data-entra="">
             <Respira>
-              <p>
-                Un ejercicio breve que tú inicias y detienes: inhala 4 segundos y exhala 6. No
-                sustituye la terapia.
-              </p>
+              <p>Un ejercicio breve que tú eliges, inicias y detienes. No sustituye la terapia.</p>
             </Respira>
           </div>
         </section>

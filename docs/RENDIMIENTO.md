@@ -69,6 +69,10 @@ Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió f
 - Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
 - **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
+## Mediciones de V4.10.12
+
+Psicólogo, sobre Edge, una medición por tema (la entrega no toca la portada): Sala con luz 2.57 s, Neblina 2.35 s y Cuaderno 2.55 s, con CLS 0.000, 0.053 y 0.000, dentro de lo medido en V4.10.11. El velo nuevo anima `clip-path`, `opacity`, `transform` y, en Neblina, `mask-position` (repinta durante 450 ms solo al cambiar de tema).
+
 ## Mediciones de V4.10.11
 
 Psicólogo, sobre Edge, en sus tres temas. Cuatro mediciones por tema, alternando la rama con una compilación de V4.12.8 (la base, sin esta entrega) en la misma máquina y la misma hora.
