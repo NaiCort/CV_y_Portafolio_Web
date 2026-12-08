@@ -151,7 +151,7 @@ Cuenta regresiva de ofertas (y menos una que se reinicia sola, como la de Gymbox
 urgencia falsa, rojo y negro de plantilla, neón, brillos y manchas de luz, degradados
 decorativos, cuerpos de banco de imágenes como portada, etiqueta sobre el título,
 numeración 01–05 decorativa, tres tarjetas iguales con ícono arriba, filas de
-palomitas en los planes, carruseles automáticos, emojis, imágenes generadas con IA.
+palomitas en los planes, carruseles automáticos, emojis, imágenes generadas con IA cuando hay una foto real que sirve (DEC-041).
 
 ## Páginas previstas
 

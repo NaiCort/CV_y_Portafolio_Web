@@ -14,6 +14,111 @@
   font-display: swap;
 }
 
+/* Respaldos medidos (V4.12.5), como en Ladera: mientras llegan Anybody y Public Sans, el texto ocupa
+   casi lo mismo y la página no salta. En Clases, el video de la cabecera bajaba al llegar Anybody
+   (CLS 0.27 en Lighthouse). Medidas en Edge con Windows (una frase de 140 caracteres a 100 px):
+   - Anybody 850 mide, frente a Arial Black, casi lo mismo que su font-stretch (71.3 % a 70 %,
+     101.9 % a 100 %, 153.1 % a 150 %); Arial Black no se estrecha, así que cada tramo de
+     font-stretch tiene su propio size-adjust. Los pesos 800 y 900 quedan a ±2.5 %;
+   - Public Sans mide 102.2 % de Arial en los párrafos (99.5 % en negritas).
+   Android no tiene Arial Black ni Arial: cae en sans-serif sin ajuste, como antes. */
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 50% 62%;
+  size-adjust: 56%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 63% 72%;
+  size-adjust: 71.3%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 73% 77%;
+  size-adjust: 76.4%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 78% 82%;
+  size-adjust: 81.5%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 83% 87%;
+  size-adjust: 86.6%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 88% 95%;
+  size-adjust: 91.7%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 96% 105%;
+  size-adjust: 101.9%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 106% 110%;
+  size-adjust: 112.2%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 111% 115%;
+  size-adjust: 114.2%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 116% 130%;
+  size-adjust: 122.4%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 131% 145%;
+  size-adjust: 142.8%;
+}
+@font-face {
+  font-family: "Brio Titulo Respaldo";
+  src: local("Arial Black"), local("Arial-Black");
+  font-weight: 100 900;
+  font-stretch: 146% 150%;
+  size-adjust: 153.1%;
+}
+@font-face {
+  font-family: "Brio Texto Respaldo";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  font-weight: 100 549;
+  size-adjust: 102.2%;
+}
+@font-face {
+  font-family: "Brio Texto Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 550 900;
+  size-adjust: 99.5%;
+}
+
 /* Ficha de identidad: docs/FICHA_GIMNASIO.md. Tema Cobalto (predeterminado). */
 .brio-root {
   --b-fondo: #ece8e1;
@@ -35,8 +140,8 @@
   --b-planes-fondo: #ece8e1;
   --b-planes-tinta: #16171a;
   --b-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --b-titulo: "Brio Titulo", "Arial Black", sans-serif;
-  --b-texto: "Brio Texto", system-ui, sans-serif;
+  --b-titulo: "Brio Titulo", "Brio Titulo Respaldo", "Arial Black", sans-serif;
+  --b-texto: "Brio Texto", "Brio Texto Respaldo", system-ui, sans-serif;
   min-height: 100dvh;
   padding-top: 44px;
   overflow-x: clip;
@@ -878,7 +983,7 @@
   justify-content: space-between;
   gap: 12px;
 }
-.b-plan-cabeza h3 {
+.b-plan-cabeza :is(h2, h3) {
   font: 850 1.875rem/1 var(--b-titulo);
   font-stretch: 112%;
 }
@@ -1145,8 +1250,8 @@
 /* Panel de reserva. El diálogo se monta fuera de .brio-root: lleva sus propias variables, y el
    tema llega por <html data-brio-tema>. */
 .b-modal {
-  --b-texto: "Brio Texto", system-ui, sans-serif;
-  --b-titulo: "Brio Titulo", "Arial Black", sans-serif;
+  --b-texto: "Brio Texto", "Brio Texto Respaldo", system-ui, sans-serif;
+  --b-titulo: "Brio Titulo", "Brio Titulo Respaldo", "Arial Black", sans-serif;
   --b-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --b-modal-acento: #1f47c9;
   border-color: #d3cec4;

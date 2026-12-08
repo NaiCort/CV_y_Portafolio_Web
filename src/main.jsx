@@ -20,7 +20,13 @@ else createRoot(raiz).render(app)
 // __SPEED_INSIGHTS__). En local, en las pruebas y en la vista previa el bloque desaparece al
 // compilar. Se carga después de la página, cuando el navegador está libre, para no competir con
 // la carga que mide. A Vercel solo va la ruta, sin parámetros ni fragmento.
-if (__SPEED_INSIGHTS__) {
+// Desde V4.12.5 tampoco se carga en navegadores automatizados (Playwright, Lighthouse,
+// Unlighthouse): sus visitas no son de personas y ensuciaban las cifras de campo.
+if (
+  __SPEED_INSIGHTS__ &&
+  !navigator.webdriver &&
+  !/Lighthouse|HeadlessChrome|PageSpeed/i.test(navigator.userAgent)
+) {
   const iniciarMediciones = () =>
     import("@vercel/speed-insights").then(({ injectSpeedInsights }) =>
       injectSpeedInsights(

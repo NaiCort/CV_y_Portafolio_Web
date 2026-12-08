@@ -200,7 +200,8 @@ Vercel Speed Insights (DEC-040) solo entra en las compilaciones de Vercel: `vite
 ruta sin parámetros. En local, en las pruebas y en la vista previa no existe, así que no altera el
 presupuesto ni las suites. Si se cambia qué se envía, `/privacidad` se actualiza en la misma entrega.
 No se agrega `<SpeedInsights />` en `App.jsx`, aunque lo proponga Vercel (pasó en el pull request #99):
-`tests/v4124-speed-insights.test.js` lo impide.
+`tests/v4124-speed-insights.test.js` lo impide. Desde V4.12.5 no se carga en navegadores automatizados
+(`navigator.webdriver`, Lighthouse): las suites, Unlighthouse y `audit:cwv` no cuentan como visitas.
 
 ## Estado de Gimnasio
 

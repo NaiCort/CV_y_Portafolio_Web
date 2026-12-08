@@ -26,7 +26,8 @@ describe("V4.12.4: Speed Insights, una sola vez y fuera del código inicial", ()
     const main = readFileSync("src/main.jsx", "utf8")
     expect(main).not.toMatch(/^import .*@vercel\/speed-insights/m)
     expect(main).toContain('import("@vercel/speed-insights")')
-    expect(main).toContain("if (__SPEED_INSIGHTS__)")
+    // Desde V4.12.5 la condición sigue con el filtro de navegadores automatizados.
+    expect(main).toMatch(/if \(\s*__SPEED_INSIGHTS__ &&/)
     expect(main).toContain("split(/[?#]/)[0]")
   })
 

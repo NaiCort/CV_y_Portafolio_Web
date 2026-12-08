@@ -1,7 +1,10 @@
 import ContourMap from "./ContourMap"
 import { metros, pesos, puntos } from "../data/lotes"
 
-export default function LoteSheet({ lote, headingId }) {
+// nivel: el título es h3 bajo una sección con h2 (Inicio) y h2 cuando la ficha cuelga del h1 de la
+// página (Origen, V4.12.5), para no saltar niveles.
+export default function LoteSheet({ lote, headingId, nivel = 3 }) {
+  const Titulo = `h${nivel}`
   const rows = [
     ["Productor", lote.productor],
     ["Finca", `${lote.finca}, ${lote.municipio}`],
@@ -17,9 +20,9 @@ export default function LoteSheet({ lote, headingId }) {
     <article className="l-sheet" style={{ "--lote": lote.color }} aria-labelledby={headingId}>
       <ContourMap lote={lote} className="l-sheet-map" />
       <div className="l-sheet-body">
-        <h3 id={headingId} className="l-sheet-title">
+        <Titulo id={headingId} className="l-sheet-title">
           {lote.nombre}
-        </h3>
+        </Titulo>
         <dl className="l-sheet-data">
           {rows.map(([label, value]) => (
             <div key={label}>

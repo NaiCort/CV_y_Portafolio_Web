@@ -138,7 +138,7 @@ con su propio dibujo y su texto, no tarjetas decorativas.
 Amarillo y negro de franjas de peligro, llamas y cromo, autos deportivos de banco de
 imágenes, llaves cruzadas como logotipo, cupones con cuenta regresiva, urgencia falsa,
 etiqueta sobre el título, numeración 01–05 decorativa, tres tarjetas iguales con ícono
-arriba, degradados, brillos, emojis, imágenes generadas con IA.
+arriba, degradados, brillos, emojis, imágenes generadas con IA cuando hay una foto real que sirve (DEC-041).
 
 ## Páginas previstas
 
