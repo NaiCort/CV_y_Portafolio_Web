@@ -1,7 +1,9 @@
 import { existsSync, readFileSync } from "node:fs"
+import { MemoryRouter } from "react-router-dom"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import PsicologoApp from "../src/giros/psicologo/PsicologoApp"
 import Respira from "../src/giros/psicologo/components/Respira"
-import { advance, button, click, render } from "./helpers"
+import { advance, button, click, enter, render } from "./helpers"
 
 // V4.10.12: «Respira conmigo» con dos ritmos documentados, cambio de tema en tres tiempos y la
 // lámpara de Neblina fuera del párrafo.
@@ -98,5 +100,76 @@ describe("V4.10.12: lámpara de Neblina fuera del párrafo", () => {
     expect(css).toMatch(
       /@media \(max-width: 899px\) \{\s*\.psi-neblina \.p-respira-fondo \{\s*object-position: 12% 50%;/,
     )
+  })
+})
+
+// Segunda parte de V4.10.12: lo que quedaba de Psicólogo sin decisión de Ian.
+describe("V4.10.12: Cuaderno con dibujos y marcatexto en la palabra clave", () => {
+  it("cada sección marca una sola palabra clave y lleva su dibujo al margen", async () => {
+    localStorage.setItem("demo-psicologo-theme", "cuaderno")
+    await render(
+      <MemoryRouter>
+        <PsicologoApp />
+      </MemoryRouter>,
+    )
+    const secciones = [...document.querySelectorAll(".psi-cuaderno .p-seccion")]
+    const conTitulo = secciones.filter((s) => s.querySelector("h2"))
+    expect(conTitulo.length).toBeGreaterThanOrEqual(11)
+    for (const s of conTitulo) {
+      expect(s.querySelectorAll("h2 mark")).toHaveLength(1)
+      const dibujo = s.querySelector(".p-margen .p-dibujo")
+      expect(dibujo).not.toBeNull()
+      expect(dibujo.getAttribute("aria-hidden")).toBe("true")
+      for (const trazo of dibujo.querySelectorAll("path"))
+        expect(trazo.getAttribute("pathLength")).toBe("1")
+    }
+    expect(document.querySelector("#honorarios-titulo mark").textContent).toBe("Honorarios")
+  })
+
+  it("el CSS traza el dibujo solo al entrar y deja todo quieto con movimiento reducido", () => {
+    expect(css).toMatch(
+      /\.psi-cuaderno \.p-visto \.p-dibujo path \{\s*transition: stroke-dashoffset/,
+    )
+    expect(css).toMatch(/\.psi-cuaderno \.p-seccion h2 mark \{[^}]*box-decoration-break: clone/)
+    const reducido = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"))
+    expect(reducido).toMatch(
+      /\[data-entra\]:not\(\.p-visto\) \.p-dibujo path \{\s*stroke-dashoffset: 0;/,
+    )
+    expect(reducido).toMatch(
+      /\[data-entra\]:not\(\.p-visto\) \.p-adhesiva \{\s*transform: rotate\(-1\.5deg\);/,
+    )
+  })
+})
+
+describe("V4.10.12: Sala, Neblina y detalles comunes", () => {
+  it("Sala: grano de papel, bordes en onda y retrato 4:3 en el teléfono", () => {
+    expect(css).toMatch(/--p-grano: url\("data:image\/svg\+xml,[^"]*feTurbulence/)
+    expect(css).toMatch(/\.psi-sala \.p-papel:not\(#recursos\)::before \{\s*top: -47px;/)
+    expect(css).toMatch(/\.psi-sala \.p-arco img \{\s*aspect-ratio: 4 \/ 3;/)
+  })
+
+  it("Neblina: la foto de cada pausa se funde arriba y el disco de Respira es bruma", () => {
+    expect(css).toMatch(
+      /\.psi-neblina \.p-pausa img \{[^}]*mask-image: linear-gradient\(transparent, #000 22%\)/,
+    )
+    expect(css).toMatch(/\.psi-neblina \.p-respira-disco \{\s*filter: blur\(14px\);/)
+  })
+
+  it("la confirmación del formulario traza una palomita y escribe WhatsApp con mayúscula", async () => {
+    vi.useFakeTimers()
+    localStorage.setItem("demo-psicologo-theme", "sala")
+    await render(
+      <MemoryRouter>
+        <PsicologoApp />
+      </MemoryRouter>,
+    )
+    const contacto = document.querySelector("#contacto")
+    await enter(contacto.querySelector("input[autocomplete='given-name']"), "Ana")
+    await enter(contacto.querySelector("input[type='tel'], input[inputmode='tel']"), "2281234567")
+    await click(contacto.querySelector(".p-check input"))
+    await click(button("Enviar", contacto))
+    await advance(1000)
+    expect(contacto.querySelector(".p-palomita")).not.toBeNull()
+    expect(contacto.querySelector(".p-resultado").textContent).toMatch(/por WhatsApp sobre/)
   })
 })

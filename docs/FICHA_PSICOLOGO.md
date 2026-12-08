@@ -54,6 +54,8 @@
   - **preguntas y notas:** se abren con suavidad (250 ms) y su flecha gira (200 ms);
   - **agenda:** cada paso entra desde escala 0.95 (240 ms);
   - **botones:** ceden a escala 0.97 al presionarlos (150 ms);
+  - **formulario:** al confirmar, la tarjeta entra y traza una palomita (V4.10.12);
+  - **foco del teclado:** el anillo llega desde un poco más afuera y se ajusta en 120 ms (V4.10.12);
   - **«Respira conmigo»:** un anillo fijo y un disco que, antes de empezar, es invisible y diminuto. Al inhalar crece hasta llenar el anillo; al exhalar se encoge hasta casi desaparecer; al terminar o detener se encoge del todo y se apaga (0.9 s). Cada tema le da su color y su forma. Desde V4.10.12 hay dos ritmos (DEC-045, fuentes en `INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md`): «Exhalación larga», predeterminado (4 y 6 s, seis veces), y «Cuadrada» (inhala, sostén, exhala y pausa, 4 s cada uno, cuatro veces). Al sostener y en la pausa el disco se queda quieto y el anillo se marca. Debajo del botón va el aviso «Por la nariz si puedes y sin forzar: si te mareas o te falta el aire, cambia a la exhalación larga o vuelve a tu respiración normal.»;
   - **con movimiento reducido:** solo fundidos. No hay velo (el tema cambia y la página sube de inmediato), las fotos no se mueven y el disco de «Respira conmigo» no cambia de tamaño: se aclara y se oscurece al mismo ritmo;
   - nada se mueve solo: lo largo y lento solo existe en «Respira conmigo», a petición. Desde V4.10.11 el disco sigue una curva senoidal (`cubic-bezier(0.37, 0, 0.63, 1)`), más parecida a una respiración que la de antes.
@@ -73,6 +75,12 @@
 ## Sala con luz
 
 - **Idea:** un consultorio con luz de tarde. Cálido y editorial, como una revista literaria impresa en papel crema.
+- **Desde V4.10.12:**
+  - grano de papel casi invisible (`feTurbulence`) y bandas de papel con borde en onda;
+  - fotos un poco más cálidas;
+  - retrato 4:3 en el teléfono;
+  - la foto de «Tu primera sesión» se descubre de abajo hacia arriba;
+  - el disco de Respira es una luz cálida con halo.
 - **Paleta:**
 
   | Papel | Hex | Uso |
@@ -121,6 +129,7 @@
 ## Neblina
 
 - **Idea:** la niebla de Xalapa. Sereno, local y casi monocromo. La foto hace el trabajo emocional y la interfaz queda limpia entre las fotos.
+- **Desde V4.10.12:** el borde de arriba de cada foto de pausa se funde con la página, y el disco de Respira es bruma (difuso al exhalar, nítido al inhalar).
 - **Paleta:**
 
   | Papel | Hex | Uso |
@@ -192,7 +201,9 @@
   - sin sombras en tarjetas; la polaroid y la nota adhesiva llevan una sombra mínima porque son papel encima del papel.
 - **Movimiento:**
   - casi nulo;
-  - el subrayado de marcatexto se traza al entrar, en 300 ms; desde V4.10.11 también el título de cada sección lleva el suyo, en ocre claro (`#EFD089`);
+  - el subrayado de marcatexto se traza al entrar, en 300 ms; desde V4.10.11 también el título de cada sección lleva el suyo, en ocre claro (`#EFD089`), y desde V4.10.12 solo sobre la palabra clave (`<mark>`);
+  - un dibujo de línea por sección bajo la nota al margen (V4.10.12, `components/Dibujo.jsx`), en la tinta del margen, que se traza al entrar; no se muestra en el teléfono;
+  - la nota adhesiva se asienta con un rebote leve al entrar y la foto de la mesa se descubre de izquierda a derecha (V4.10.12);
   - las notas al margen «se escriben» de izquierda a derecha al entrar su sección (300 ms);
   - al cargar, la polaroid se acomoda en su giro de 2° desde escala 0.95 (300 ms);
   - con movimiento reducido no se traza ni se escribe nada: solo fundidos;

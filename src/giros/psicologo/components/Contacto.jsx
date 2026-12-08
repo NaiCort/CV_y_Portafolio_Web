@@ -69,10 +69,17 @@ export default function Contacto({ temaInicial, onPrivacidad }) {
       <div className="p-contacto-form">
         {estado === "resultado" ? (
           <div className="p-confirmacion">
+            <svg className="p-palomita" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path d="M24 4a20 20 0 1 1 0 40a20 20 0 1 1 0-40" pathLength="1" />
+              <path d="M15 25l6 6 12-13" pathLength="1" />
+            </svg>
             <p ref={resultado} tabIndex={-1} role="status" className="p-resultado">
               Gracias, {nombre.trim()}. Valeria te respondería por{" "}
-              {medioElegido.nombre.toLowerCase()} sobre «{asunto}». Es una simulación: no se envió
-              ni se guardó nada.
+              {/* «WhatsApp» es nombre propio; «llamada» y «correo», no. */}
+              {medioElegido.nombre === "WhatsApp"
+                ? "WhatsApp"
+                : medioElegido.nombre.toLowerCase()}{" "}
+              sobre «{asunto}». Es una simulación: no se envió ni se guardó nada.
             </p>
             <button type="button" className="p-btn p-btn-s" onClick={otro}>
               Escribir otro mensaje

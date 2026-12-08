@@ -1,6 +1,6 @@
 # Estado de V4.10.12 · Psicólogo
 
-8 de diciembre de 2026. Segunda entrega de Psicólogo en la vuelta de mejoras (DEC-043), a pedido de Ian: que «Respira conmigo» sea lo más legítimo posible, que el cambio de tema deje de ser plano y que los tiempos de transición y de retención tengan fundamento. Rama `claude/psicologo-v4.10.12`, que sale de `main` (con V4.10.11 integrada, #106).
+8 de diciembre de 2026. Segunda entrega de Psicólogo, en dos partes en la vuelta de mejoras (DEC-043), a pedido de Ian: que «Respira conmigo» sea lo más legítimo posible, que el cambio de tema deje de ser plano y que los tiempos de transición y de retención tengan fundamento. Rama `claude/psicologo-v4.10.12`, que sale de `main` (con V4.10.11 integrada, #106).
 
 **Versión:** el paquete pasa a 4.12.10. Patio 12 pasa a V4.10.13.
 
@@ -43,27 +43,66 @@
 - En «Un minuto para ti», a 1440 px la lámpara de la foto quedaba detrás de «Tú decides cuándo…». La auditoría de encimados no lo detecta porque la foto es un fondo.
 - Desde 900 px la foto se amplía 1.5 veces desde la izquierda y la lámpara asoma en el borde derecho; el párrafo llega hasta 30em. En lo angosto se muestra la parte izquierda de la foto, solo muro. Revisado en capturas a 390, 1024 y 1440 px.
 
-### Lo que queda para otra entrega de Psicólogo
+### Segunda parte: lo que quedaba sin decisión de Ian («Terminar Psicólogo», 8/12/2026)
 
-- **Sin decisión de Ian:**
-  - retrato de Sala más bajo en el teléfono;
-  - textura de papel y divisores orgánicos en Sala;
-  - borde difuso en las fotos de Neblina;
-  - ilustraciones de línea y marcatexto en la palabra clave en Cuaderno;
-  - `text-wrap: pretty`;
-  - entradas con `clip-path`;
-  - confirmación del formulario y anillo de foco por tema.
+**Sala con luz**
+
+- **Retrato más bajo en el teléfono:** 4:3 en lugar de cuadrado. El arco sigue siendo medio círculo (`border-radius: 50% 50% 20px 20px / 66.7% 66.7% 20px 20px`). A 390 px, el título y «Agenda una llamada de 15 minutos» quedan en la primera pantalla.
+- **Grano de papel:** ruido fractal de SVG (`feTurbulence`) en un mosaico de 160 px, casi invisible (opacidad de 0 a 0.1 según el ruido). Va en el fondo de la página y en las bandas de papel.
+- **Divisores orgánicos:** las bandas de papel («¿Te suena…?») ya no tienen esquinas redondeadas arriba. Llevan una onda arriba y otra abajo (`::before` y `::after` con un SVG estirado).
+- **Gradación de color:** las fotos un poco más cálidas (`sepia(0.08) saturate(1.05)`), para que se vean de la misma casa.
+- **Foto de «Tu primera sesión»:** se descubre de abajo hacia arriba al entrar la banda (revelado con `clip-path`, 700 ms).
+- **Respira:** el disco es una luz cálida con halo que crece y se encoge con él.
+
+**Neblina**
+
+- **Fotos de las pausas:** el borde de arriba se funde con la página (`mask-image`), como si salieran de la bruma.
+- **Respira:** el disco es bruma: difuso (14 px) en reposo y al exhalar, nítido al inhalar y al sostener.
+- Las curvas de nivel ya existían (V4.10.5), así que no se agregaron otras.
+
+**Cuaderno**
+
+- **Marcatexto solo en la palabra clave** (`<mark>`), como se marca un apunte: «¿Te suena **esto**?», «Cómo **trabajo**», «Así es tu **primera sesión**». Si la palabra se parte en dos líneas, cada una lleva su trazo (`box-decoration-break: clone`).
+- **Un dibujo de línea por sección**, bajo la nota al margen (`components/Dibujo.jsx`): globos de conversación, un camino con banderín, un libro, un recibo, un calendario, una computadora, viento, dos trazos que se encuentran, una taza, un signo de interrogación y un sobre.
+  - Se trazan al entrar la sección, un trazo tras otro (600 ms cada uno, 120 ms entre el inicio de uno y el del siguiente).
+  - Son decorativos (`aria-hidden`) y no se muestran en el teléfono, donde la nota al margen pasa debajo del título.
+  - La investigación de diseño los pedía desde V4.10.2.
+- **La nota adhesiva «se pega»:** llega levantada y girada y se asienta con un rebote leve (`cubic-bezier(0.34, 1.56, 0.64, 1)`).
+- **Foto de la mesa:** se descubre de izquierda a derecha, como la nota al margen.
+
+**En los tres temas**
+
+- **Confirmación del formulario:** entra con suavidad y traza una palomita (primero el círculo, luego la marca).
+  - Arreglo de paso: decía «por whatsapp» en minúsculas; ahora dice «por WhatsApp».
+- **Anillo de foco:** llega desde un poco más afuera y se ajusta en 120 ms, con el color de cada tema.
+- `text-wrap: pretty` ya estaba en párrafos y listas (y `balance` en los títulos), así que no hizo falta.
+
+**Con movimiento reducido,** todo lo nuevo aparece quieto y completo:
+- los dibujos ya trazados;
+- la nota en su lugar;
+- las fotos descubiertas;
+- la palomita dibujada;
+- el foco sin animación.
+
+### Lo que queda de Psicólogo
+
 - **Esperan a Ian:** ilustraciones en lugar de fotos de personas, el arco que se abre en Sala e instalar `fonttools`.
+- **Para después:** prerenderizar `/psicologo` (se estimó entre 0.3 y 0.6 s menos en la portada). Toca el proceso de compilación de todas las demos, así que conviene hacerlo aparte.
 
 ## Pruebas y documentos
 
-- `tests/v41012-psicologo.test.jsx`, 7 pruebas:
+- `tests/v41012-psicologo.test.jsx`, 12 pruebas:
   - los dos ritmos con sus fases, tiempos y vueltas;
   - el bloqueo mientras corre y el aviso;
   - los tres tiempos del velo y la despedida de cada tema;
-  - la foto de Neblina en los dos anchos.
+  - la foto de Neblina en los dos anchos;
+  - una palabra marcada y un dibujo por sección en Cuaderno;
+  - el grano, las ondas y el retrato 4:3 de Sala;
+  - la bruma de Neblina;
+  - la palomita y «WhatsApp» en la confirmación.
 - `scripts/verify-psicologo.mjs`, en «Velo, respiración y mapa»:
   - las fases del velo llegan en orden (cubre, sostiene y descubre);
   - el círculo nace en el centro de la paleta;
-  - con el ritmo cuadrado, el disco se queda lleno al sostener y la elección queda bloqueada.
+  - con el ritmo cuadrado, el disco se queda lleno al sostener y la elección queda bloqueada;
+  - en «Subrayado de Cuaderno al entrar», el trazo va en la palabra marcada y el dibujo del margen está sin trazar antes de entrar y trazado después.
 - Documentos actualizados: `DECISIONES.md` (DEC-045), `FICHA_PSICOLOGO.md`, `TRAZABILIDAD.md` (RF-P14 y RF-P15), `RENDIMIENTO.md`, `SEGUIMIENTO.md`, `CLAUDE.md`, `README.md` y `CHANGELOG.md`.

@@ -143,7 +143,8 @@ de mejoras: encabezado que acompaña al bajar (DEC-044, `src/hooks/useEncabezado
 reutilizan las demás demos), selector de tema dentro de él, «Agenda» en la primera pantalla del
 teléfono, cómo se paga en Honorarios y movimiento ligado al desplazamiento en Neblina y Cuaderno.
 En V4.10.12 (versión 4.12.10): «Respira conmigo» con dos ritmos con fuente (exhalación larga 4-6 y
-cuadrada 4-4-4-4) y cambio de tema en tres tiempos (DEC-045). Todo dato de salud, dinero o ley que
+cuadrada 4-4-4-4), cambio de tema en tres tiempos (DEC-045), grano y ondas en Sala, bruma en
+Neblina y dibujos de línea (`components/Dibujo.jsx`) con marcatexto en la palabra clave en Cuaderno. Todo dato de salud, dinero o ley que
 muestre una demo cita su fuente (`docs/INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md` es el modelo).
 
 ## Estado de Restaurante

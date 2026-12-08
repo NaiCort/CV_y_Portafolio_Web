@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import useEncabezadoAlBajar from "../../../hooks/useEncabezadoAlBajar"
 import { Menu, X } from "lucide-react"
 import Modal from "../../../components/shared/Modal"
+import Dibujo from "./Dibujo"
 import { CREDITOS, CRISIS, NAV, PERSONA, PREGUNTAS, RECURSOS, RESENAS } from "../data/consultorio"
 
 // Piezas comunes de la landing (V4.10.2). Cada tema las acomoda a su manera; el texto es el mismo.
@@ -305,11 +306,25 @@ export function Pie({ onPrivacidad }) {
 }
 
 // Envuelve una sección con su título; `margen` es la nota al margen (solo en Cuaderno).
-export function Seccion({ id, titulo, margen, className = "", children, sinTitulo = false }) {
+// `dibujo` (V4.10.12, solo Cuaderno): nombre de un dibujo de línea de `Dibujo.jsx`, bajo la nota.
+export function Seccion({
+  id,
+  titulo,
+  margen,
+  dibujo,
+  className = "",
+  children,
+  sinTitulo = false,
+}) {
   return (
     <section id={id} className={`p-seccion ${className}`} aria-labelledby={`${id}-titulo`}>
       <div className="p-wrap p-seccion-in" data-entra="">
-        {margen && <p className="p-margen">{margen}</p>}
+        {margen && (
+          <p className="p-margen">
+            {margen}
+            {dibujo && <Dibujo nombre={dibujo} />}
+          </p>
+        )}
         <div className="p-cuerpo">
           <h2 id={`${id}-titulo`} className={sinTitulo ? "p-oculto" : undefined}>
             {titulo}

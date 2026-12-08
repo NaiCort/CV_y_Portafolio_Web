@@ -185,6 +185,17 @@
   outline: 3px solid var(--p-foco);
   outline-offset: 3px;
 }
+/* V4.10.12: el anillo de foco llega desde un poco más afuera y se ajusta (120 ms), en el color de
+   cada tema. Con movimiento reducido aparece quieto. */
+.psi :focus-visible {
+  animation: p-foco-entra 120ms ease-out;
+}
+@keyframes p-foco-entra {
+  from {
+    outline-offset: 8px;
+    outline-color: transparent;
+  }
+}
 .psi [tabindex="-1"]:focus {
   outline: none;
 }
@@ -933,6 +944,36 @@
   border: 1px solid var(--p-linea);
   border-radius: var(--p-radio);
   background: var(--p-tarjeta);
+  animation: p-entra 240ms ease-out both;
+}
+/* V4.10.12: una palomita que se traza al confirmar (círculo y luego la marca). */
+.p-palomita {
+  width: 44px;
+  height: 44px;
+  color: var(--p-acento);
+}
+.psi-cuaderno .p-palomita {
+  color: var(--p-texto);
+}
+.p-palomita path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: p-traza 420ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.p-palomita path + path {
+  animation-delay: 300ms;
+}
+@keyframes p-traza {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 .p-resultado {
   font-size: 1.1rem;
@@ -1465,11 +1506,36 @@
   color: var(--p-suave);
   font-size: 0.85rem;
 }
+/* V4.10.12: grano de papel muy tenue (ruido fractal de SVG, «feTurbulence», en mosaico de 160 px;
+   se dibuja una vez y se repite) y bordes orgánicos en las bandas de papel: una onda arriba y otra
+   abajo en lugar de esquinas redondeadas. */
+.psi-sala {
+  --p-grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .2 0 0 0 0 .15 .14 0 0 0 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-image: var(--p-grano);
+}
 .psi-sala .p-papel {
+  position: relative;
   margin-top: 96px;
   padding-bottom: 96px;
-  border-radius: 40px 40px 0 0;
-  background: #efe8dd;
+  background: var(--p-grano), #efe8dd;
+}
+.psi-sala .p-papel:not(#recursos)::before,
+.psi-sala .p-papel:not(#recursos)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  background: no-repeat 0 0 / 100% 100%;
+  pointer-events: none;
+}
+.psi-sala .p-papel:not(#recursos)::before {
+  top: -47px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48V30C240 6 480 4 720 20s480 26 720-6v34z' fill='%23efe8dd'/%3E%3C/svg%3E");
+}
+.psi-sala .p-papel:not(#recursos)::after {
+  bottom: -1px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48V22c260 20 500 22 760 6s460-24 680-8v28z' fill='%23f7f4ee'/%3E%3C/svg%3E");
 }
 .psi-sala .p-papel + .p-seccion {
   padding-top: 96px;
@@ -1504,6 +1570,12 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 24px;
+  /* V4.10.12: se descubre de abajo hacia arriba al entrar la banda («clip-path reveal»). */
+  clip-path: inset(0 round 24px);
+  transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
+}
+.p-entradas .psi-sala [data-entra]:not(.p-visto) .p-banda-foto {
+  clip-path: inset(100% 0 0 round 24px);
 }
 .psi-sala .p-banda .p-btn-claro:hover {
   background: #fff;
@@ -1514,6 +1586,16 @@
 .psi-sala .p-respira-figura {
   --p-anillo: #8f4a2b66;
   --p-disco: #eec0a6;
+}
+/* V4.10.12: gradación de color de las fotos de Sala, un poco más cálida, para que las cuatro se
+   vean de la misma casa. */
+.psi-sala main img {
+  filter: sepia(0.08) saturate(1.05);
+}
+/* V4.10.12: en Sala el disco es una luz cálida; su halo crece y se encoge con él. */
+.psi-sala .p-respira-disco {
+  background: radial-gradient(circle at 50% 38%, #fbe3d1, #eec0a6 70%);
+  box-shadow: 0 0 48px 18px #eec0a680;
 }
 .psi-sala .p-crisis-numero {
   color: #fff;
@@ -1728,6 +1810,8 @@
   height: clamp(280px, 42vw, 520px);
   object-fit: cover;
   filter: saturate(0.75);
+  /* V4.10.12: el borde de arriba se funde con la página, como si la foto saliera de la bruma. */
+  mask-image: linear-gradient(transparent, #000 22%);
 }
 /* V4.10.11: la foto de cada pausa se despeja mientras entra en pantalla, ligada al desplazamiento y
    sin JavaScript. No se mueve: solo gana nitidez. Con movimiento reducido o sin soporte, nítida. */
@@ -1834,6 +1918,17 @@
 .psi-neblina .p-respira-figura {
   --p-anillo: #2f5f6e66;
   --p-disco: #c5d9de;
+}
+/* V4.10.12: en Neblina el disco es bruma: difuso en reposo y al exhalar, nítido al inhalar. */
+.psi-neblina .p-respira-disco {
+  filter: blur(14px);
+  transition:
+    transform var(--p-dur, 0s) cubic-bezier(0.37, 0, 0.63, 1),
+    opacity var(--p-dur, 0s) cubic-bezier(0.37, 0, 0.63, 1),
+    filter var(--p-dur, 0s) cubic-bezier(0.37, 0, 0.63, 1);
+}
+.psi-neblina .p-respira-figura:is([data-fase="inhala"], [data-fase="sostiene"]) .p-respira-disco {
+  filter: blur(1px);
 }
 .psi-neblina .p-respira-centro {
   font-weight: 500;
@@ -1953,14 +2048,55 @@
   stroke-dashoffset: 1;
 }
 /* V4.10.11: el título de cada sección lleva un trazo de marcatexto claro que se traza al entrar
-   (300 ms). Uno por título, como pide la ficha; el ocre fuerte sigue siendo del botón y del h1. */
-.psi-cuaderno .p-seccion h2 {
-  width: fit-content;
+   (300 ms). Uno por título, como pide la ficha; el ocre fuerte sigue siendo del botón y del h1.
+   V4.10.12: solo sobre la palabra clave (`<mark>`), como se marca un apunte. Si se parte en dos
+   líneas, cada una lleva su trazo («box-decoration-break: clone»). */
+.psi-cuaderno .p-seccion h2 mark {
   background: linear-gradient(#efd089, #efd089) no-repeat 0 88% / 100% 0.32em;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   transition: background-size 300ms ease-out;
 }
-.p-entradas .psi-cuaderno [data-entra]:not(.p-visto) h2 {
+.p-entradas .psi-cuaderno [data-entra]:not(.p-visto) h2 mark {
   background-size: 0% 0.32em;
+}
+/* V4.10.12: un dibujo de línea por sección bajo la nota al margen; se traza al entrar, un trazo
+   tras otro (600 ms cada uno, 120 ms entre el inicio de uno y el siguiente). */
+.psi-cuaderno .p-dibujo {
+  display: block;
+  width: 104px;
+  height: auto;
+  margin: 16px 0 0 auto;
+  overflow: visible;
+}
+.psi-cuaderno .p-dibujo path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+/* La transición solo existe al entrar: al cargar, los trazos se esconden sin animarse al revés. */
+.psi-cuaderno .p-visto .p-dibujo path {
+  transition: stroke-dashoffset 600ms cubic-bezier(0.65, 0, 0.35, 1)
+    calc(300ms + var(--p-orden, 0) * 120ms);
+}
+.p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-dibujo path {
+  stroke-dashoffset: 1;
+}
+/* V4.10.12: la nota adhesiva «se pega» al entrar: llega un poco levantada y girada y se asienta
+   con un leve rebote (curva que se pasa de 1 y vuelve). */
+.psi-cuaderno .p-adhesiva {
+  transition:
+    transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1) 250ms,
+    box-shadow 450ms ease-out 250ms;
+}
+.p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-adhesiva {
+  transform: translateY(-10px) rotate(-6deg) scale(1.04);
+  box-shadow: 0 18px 28px #0000001f;
 }
 .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-margen {
   clip-path: inset(0 100% 0 0);
@@ -2077,6 +2213,12 @@
   margin-top: 32px;
   border-radius: var(--p-radio);
   transform: rotate(-1deg);
+  /* V4.10.12: se descubre de izquierda a derecha, como la nota al margen. */
+  clip-path: inset(0);
+  transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1) 200ms;
+}
+.p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-foto-mesa {
+  clip-path: inset(0 100% 0 0);
 }
 .psi-cuaderno .p-recurso {
   padding: 20px;
@@ -2190,9 +2332,12 @@
   .psi-sala .p-arco {
     order: -1;
   }
+  /* V4.10.12: más bajo en el teléfono (4:3 en lugar de cuadrado), para que el título suba. El arco
+     sigue siendo medio círculo: radio horizontal de la mitad del ancho y el mismo en vertical. */
   .psi-sala .p-arco img {
-    aspect-ratio: 1;
-    border-radius: 200px 200px 20px 20px;
+    aspect-ratio: 4 / 3;
+    object-position: center 22%;
+    border-radius: 50% 50% 20px 20px / 66.7% 66.7% 20px 20px;
   }
   .psi-sala .p-papel,
   .psi-sala .p-banda {
@@ -2206,8 +2351,12 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .psi-sala .p-papel {
-    border-radius: 28px 28px 0 0;
+  .psi-sala .p-papel:not(#recursos)::before,
+  .psi-sala .p-papel:not(#recursos)::after {
+    height: 28px;
+  }
+  .psi-sala .p-papel:not(#recursos)::before {
+    top: -27px;
   }
   .psi-sala .p-papel + .p-seccion {
     padding-top: 64px;
@@ -2274,6 +2423,9 @@
     border: 0;
     text-align: left;
   }
+  .psi-cuaderno .p-dibujo {
+    display: none;
+  }
   .psi-cuaderno .p-portada-in .p-margen {
     order: 3;
   }
@@ -2333,11 +2485,30 @@
   .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-subrayado path {
     stroke-dashoffset: 0;
   }
-  .psi-cuaderno .p-seccion h2 {
+  .psi-cuaderno .p-seccion h2 mark,
+  .psi-cuaderno .p-visto .p-dibujo path,
+  .psi-cuaderno .p-adhesiva,
+  .psi-sala .p-banda-foto,
+  .psi-cuaderno .p-foto-mesa {
     transition: none;
   }
-  .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) h2 {
+  .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) h2 mark {
     background-size: 100% 0.32em;
+  }
+  .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-dibujo path {
+    stroke-dashoffset: 0;
+  }
+  .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-adhesiva {
+    transform: rotate(-1.5deg);
+    box-shadow: 0 6px 14px #00000014;
+  }
+  .p-entradas [data-entra]:not(.p-visto) :is(.p-banda-foto, .p-foto-mesa) {
+    clip-path: none;
+  }
+  .p-palomita path,
+  .p-confirmacion,
+  .psi :focus-visible {
+    animation: none;
   }
   /* V4.10.5: con movimiento reducido, solo fundidos. */
   .p-portada-carga > :not(h1, .p-entrada),

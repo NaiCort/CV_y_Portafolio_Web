@@ -437,10 +437,18 @@ await suite("psicologo", async ({ run, base }) => {
         await page.goto(`${base}/psicologo`)
         await page.locator(".psi-cuaderno main h1").waitFor()
         await page.waitForTimeout(400)
+        // V4.10.12: el trazo va en la palabra clave (`mark`) y el dibujo del margen se traza.
         const h2 = page.locator("#honorarios-titulo")
-        const trazo = () => h2.evaluate((n) => getComputedStyle(n).backgroundSize)
-        if (movimiento === "no-preference")
+        const trazo = () => h2.locator("mark").evaluate((n) => getComputedStyle(n).backgroundSize)
+        const dibujo = () =>
+          page
+            .locator("#honorarios .p-dibujo path")
+            .first()
+            .evaluate((n) => parseFloat(getComputedStyle(n).strokeDashoffset))
+        if (movimiento === "no-preference") {
           assert.match(await trazo(), /^0%/, "Sin trazo antes de entrar")
+          assert.equal(await dibujo(), 1, "Dibujo sin trazar antes de entrar")
+        }
         await h2.scrollIntoViewIfNeeded()
         await page.waitForFunction(() =>
           document
@@ -448,8 +456,9 @@ await suite("psicologo", async ({ run, base }) => {
             .closest("[data-entra]")
             .classList.contains("p-visto"),
         )
-        await page.waitForTimeout(450)
+        await page.waitForTimeout(1000)
         assert.match(await trazo(), /^100%/, "Trazo completo al entrar")
+        assert.equal(await dibujo(), 0, "Dibujo trazado al entrar")
         await audit(page)
       },
     )
