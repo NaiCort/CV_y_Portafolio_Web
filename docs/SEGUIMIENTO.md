@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.4 (Speed Insights una sola vez). `main` tiene V4.12.1 (#97), V4.10.9 (#98), V4.12.3 (#100) y el pull request #99 de Vercel, que duplicó Speed Insights y rompió el presupuesto. V4.12.4 lo corrige, en la rama `claude/speed-insights-v4.12.4`, a la espera de su pull request · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.5 (arreglos pequeños de la revisión con herramientas nuevas), en la rama `claude/arreglos-v4.12.5`, a la espera de su pull request. `main` tiene hasta V4.12.4 (#101) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -88,6 +88,7 @@ Las completas están en `CLAUDE.md`.
 | V4.10.9 (4.12.2) | Ladera con la lista fija: lo de hoy en la barra, comparar lotes, bolsa para recoger, pantalla encendida en Prepara, cata en el calendario, respaldos medidos y portada de 3.9 a 2.4 s |
 | V4.12.3 | React 19.3 y Vercel Speed Insights solo en Vercel (DEC-040); `/privacidad` lo explica |
 | V4.12.4 | Speed Insights una sola vez: fuera el componente que agregó Vercel en el pull request #99 |
+| V4.12.5 | Arreglos pequeños: respaldos medidos en Brío (Clases sin el salto de 0.27), texto legible en la Carta de Patio 12, títulos sin saltos en Origen y Planes, Speed Insights sin navegadores automatizados |
 
 | Parte | Estado |
 | --- | --- |
@@ -123,6 +124,7 @@ Todas, con fecha y fuente, en `DECISIONES.md`.
 - **DEC-038:** entrega común V4.12.1 antes de Ladera.
 - **DEC-039:** Ladera se llama V4.10.9, pero el paquete pasa a 4.12.2.
 - **DEC-040:** Vercel Speed Insights mide la carga con visitantes reales, solo en Vercel; sin Umami.
+- **DEC-041:** las imágenes generadas con IA no están prohibidas; primero, fotos reales que ya existen, porque ahorran trabajo y tiempo.
 
 ## 6. Lista fija de cada entrega de V4.10
 
@@ -149,7 +151,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - decidir si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender;
    - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
-2. **Brío:** la lista fija, y pasar su mapa al motor compartido.
+2. **Brío:** la lista fija, y pasar su mapa al motor compartido. Los respaldos de tipografía ya entraron en V4.12.5.
 3. **Taller:**
    - la lista fija;
    - portada de 2.77 s a 2.5 s o menos;
@@ -214,3 +216,6 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 - **Siluetas que se enciman:** al tocar debe ganar la cara que se ve. Se dibujan al final las más cercanas a la cámara.
 - **Las pruebas también leen los documentos:** `v4108-seguimiento` pide «versión X» en este archivo. Después de tocar documentos, volver a correr `npm test` antes del commit (V4.12.4 llegó al pull request sin hacerlo).
 - **Un pull request que pasa solo puede fallar junto a otro:** el #99 de Vercel pasó sobre el `main` anterior y rompió el presupuesto al integrarse después del #100.
+- **El elemento que marca Lighthouse es el que se mueve, no la causa:** en Clases de Brío marcaba el video, que ya tenía su espacio reservado; lo empujaba un párrafo que cambiaba de renglones al llegar la tipografía. Se encuentra retrasando las fuentes y comparando posiciones.
+- **Un detector de contraste puede medir contra el color equivocado de un degradado:** antes de cambiar colores, fotografiar el fondo real detrás del texto (Rubor, V4.12.5).
+- **No pedir decenas de rutas al sitio publicado:** después de 34, Vercel respondió con un desafío anti-bots. Las mediciones masivas van contra la vista previa local.

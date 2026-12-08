@@ -99,7 +99,7 @@ con tintas por altura (cartografía, no degradado decorativo).
 
 Modo oscuro, vidrio, brillos y manchas de luz, etiqueta sobre el título, palabra en
 cursiva como acento, tarjetas iguales con ícono, borde de color en un lado, cifras de
-relleno, imágenes generadas con IA, carruseles automáticos, granos o tazas como
+relleno, imágenes generadas con IA cuando hay una foto real que sirve (DEC-041), carruseles automáticos, granos o tazas como
 ilustración decorativa, emojis, monoespaciada como adorno.
 
 ## Páginas

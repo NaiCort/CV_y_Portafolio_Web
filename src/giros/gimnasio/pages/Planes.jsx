@@ -52,7 +52,7 @@ export default function Planes() {
           Tres membresías mes a mes, todas en las cinco sucursales. Precios de ejemplo con IVA; esta
           demo no cobra.
         </p>
-        <TablaPlanes tituloId="b-titulo" />
+        <TablaPlanes tituloId="b-titulo" nivel={2} />
         <p className="b-sin-cobros">
           <strong>Lo que no cobramos:</strong> inscripción, mantenimiento anual, anualidades ni
           penalización por cancelar. Pagas el mes de tu plan y nada más.

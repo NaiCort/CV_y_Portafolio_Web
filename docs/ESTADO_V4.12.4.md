@@ -19,9 +19,8 @@ Al activar Speed Insights, Vercel abrió por su cuenta el pull request #99, «In
 ## Implementado, verificado y desplegado
 
 - Implementado y verificado en pruebas: sí (ver [VALIDACION_V4.12.4.md](VALIDACION_V4.12.4.md)).
-- Desplegado en producción: no; espera su pull request.
+- Desplegado en producción: sí, integrado en el pull request #101 (7/12/2026). El script de Speed Insights carga una sola vez en el sitio publicado.
 
 ## Pendiente
 
-- **Ian:** abrir el pull request de `claude/speed-insights-v4.12.4` pronto, porque `main` no pasa el presupuesto mientras tanto. El sitio publicado funciona; solo falla esa revisión.
 - **Sin comprobar:** el envío de las mediciones. En el sitio publicado el script carga (`/_vercel/speed-insights/script.js` responde 200) y la consola no muestra errores, pero Edge automatizado no registró ningún envío. Después de integrar, conviene abrir el sitio en un teléfono y revisar en unas horas la pestaña Speed Insights del panel de Vercel.

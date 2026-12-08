@@ -68,7 +68,7 @@ Un solo tema. La torre tiene su propia escena y no se rehace por paleta.
   - Por cada vista se exporta la silueta de cada piso, proyectada desde la cámara. Así el piso se puede señalar y tocar sobre la imagen.
 - **Recorridos 360°:** panoramas de interiores de Poly Haven, con licencia CC0. La ficha los presenta como **«interior de referencia»**: no son el departamento de Celosía. Se registran en `public/inmobiliaria/medios-origen.json` con autor, licencia y huella, y se acreditan en `/inmobiliaria/creditos`.
 - **Planos:** SVG generado desde los datos de cada tipo de departamento. No son imágenes, así que cambian con el estado y se leen también como lista.
-- **Sin** fotos de banco con personas, renders generados con IA ni vistas falsas de Xalapa.
+- **Sin** fotos de banco con personas ni vistas falsas de Xalapa. Imágenes generadas con IA solo donde no sirvan una foto real ni el render propio (DEC-041).
 
 ## Forma, sombras y densidad
 
@@ -108,7 +108,7 @@ Un solo tema. La torre tiene su propia escena y no se rehace por paleta.
 - Tres tarjetas iguales con ícono arriba.
 - Carruseles automáticos y torre que gira sola.
 - Emojis.
-- Imágenes generadas con IA.
+- Imágenes generadas con IA cuando sirven una foto real o el render propio (DEC-041).
 - Promesas de plusvalía o de rendimiento como inversión: sería consejo financiero, y la demo no lo da.
 
 ## Páginas previstas

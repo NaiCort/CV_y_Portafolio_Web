@@ -123,8 +123,9 @@
 .r-brand small {
   display: block;
   font-family: var(--r-letra-texto);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  /* 12 px desde V4.12.5: a 10 px quedaba por debajo de lo legible en el teléfono. */
+  font-size: 12px;
+  letter-spacing: 0.1em;
   margin-top: 8px;
   line-height: 1;
 }
@@ -1200,7 +1201,8 @@
 }
 .r-menu-item .r-card-nutrients {
   margin-top: 8px;
-  font-size: 11px;
+  /* 13 px desde V4.12.5: a 11 px los nutrimentos se leían mal en el teléfono. */
+  font-size: 13px;
   line-height: 1.6;
 }
 .r-gallery {

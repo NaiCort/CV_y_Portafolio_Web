@@ -1,3 +1,13 @@
+# V4.12.5 · 7 de diciembre de 2026 · Arreglos pequeños de la revisión con herramientas nuevas
+
+- **Pedido de Ian (7/12/2026):** revisar qué aportan las herramientas instaladas ese día y preparar ya, aparte de Brío, los arreglos pequeños que encontraron (Unlighthouse en 74 rutas, impeccable en 19).
+- **Brío sin saltos al cargar:** respaldos medidos para Anybody (uno por tramo de anchura, frente a Arial Black) y Public Sans (frente a Arial). En Clases, el video de la cabecera bajaba 28 px al llegar las tipografías: CLS de 0.27 a 0.001 y rendimiento de 80 a 94. La portada baja de 0.064 a 0.005 y Socio de 0.056 a 0.034.
+- **Patio 12, texto legible:** los nutrimentos de la Carta pasan de 11 a 13 px y «cocina de barrio» de 10 a 12 px. impeccable pasa de 31 avisos a 2.
+- **Títulos sin saltos:** las fichas de finca en Origen (Ladera) y las tarjetas de plan en Planes (Brío) son `h2` bajo el `h1`; en Inicio siguen siendo `h3`. Accesibilidad 100 en las dos páginas.
+- **Speed Insights sin visitas automáticas:** no se carga con Playwright, Lighthouse ni otros navegadores automatizados.
+- **Rubor sin cambio:** el contraste de 3.3:1 que marcó impeccable se midió contra el rojo del centro del degradado; detrás de las etiquetas es de 4.95:1 o más.
+- **DEC-041:** las imágenes generadas con IA no están prohibidas; se prefieren fotos reales existentes porque ahorran trabajo y tiempo (Ian, 7/12/2026). Las cuatro fichas que las prohibían lo dicen así.
+
 # V4.12.4 · 7 de diciembre de 2026 · Speed Insights una sola vez
 
 - **Revisión pedida por Ian (7/12/2026)** después de integrar V4.12.1 (#97), V4.10.9 (#98) y V4.12.3 (#100). Después de #100 entró el pull request #99, que abrió el propio Vercel al activar Speed Insights: agregaba `<SpeedInsights />` en `src/App.jsx`.

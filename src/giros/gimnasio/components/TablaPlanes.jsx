@@ -4,7 +4,10 @@ import { FILAS, PLANES } from "../data/planes"
 const pesos = (n) => `$${n.toLocaleString("en-US")}`
 
 // Comparador de membresías: tabla en pantallas anchas y una tarjeta por plan en el teléfono.
-export default function TablaPlanes({ tituloId }) {
+// nivel: h3 bajo el h2 de Planes en Inicio; h2 en la página Planes, que solo tiene el h1 encima
+// (V4.12.5).
+export default function TablaPlanes({ tituloId, nivel = 3 }) {
+  const Titulo = `h${nivel}`
   return (
     <>
       <div className="b-tabla-marco" tabIndex={0} role="region" aria-labelledby={tituloId}>
@@ -67,7 +70,7 @@ export default function TablaPlanes({ tituloId }) {
         {PLANES.map((p) => (
           <li key={p.id} className={p.destacado ? "is-on" : ""}>
             <div className="b-plan-cabeza">
-              <h3>{p.nombre}</h3>
+              <Titulo>{p.nombre}</Titulo>
               <p className="b-num">
                 {pesos(p.precio)} <small>MXN al mes</small>
               </p>

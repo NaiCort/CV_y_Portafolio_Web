@@ -59,7 +59,7 @@ export default function Origen({ onChoose, onPrivacy }) {
           className="l-section l-origin-lot"
           aria-label={`Lote ${lote.nombre}`}
         >
-          <LoteSheet lote={lote} headingId={`${lote.id}-titulo`} />
+          <LoteSheet lote={lote} headingId={`${lote.id}-titulo`} nivel={2} />
           <div className="l-actions">
             <button
               type="button"
