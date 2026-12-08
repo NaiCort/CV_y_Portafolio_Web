@@ -138,7 +138,10 @@ formularios. Cada tema se cotiza con su identificador (`psicologo-sala`, `psicol
 con un disco que nace, crece, se encoge y se apaga; portada animada, plegables suaves y mapa sin
 advertencias (`src/lib/estiloMapa.js`). Leer `docs/FICHA_PSICOLOGO.md` antes de tocar
 `src/giros/psicologo/`. Pruebas de navegador en `npm run test:browser`. Ian revisó la vista previa e
-integró V4.10.5 (pull request #91, 26/11/2026).
+integró V4.10.5 (pull request #91, 26/11/2026). En V4.10.11 (versión 4.12.9), primera de la vuelta
+de mejoras: encabezado que acompaña al bajar (DEC-044, `src/hooks/useEncabezadoAlBajar.js`, que
+reutilizan las demás demos), selector de tema dentro de él, «Agenda» en la primera pantalla del
+teléfono, cómo se paga en Honorarios y movimiento ligado al desplazamiento en Neblina y Cuaderno.
 
 ## Estado de Restaurante
 

@@ -142,6 +142,9 @@ export const SERVICIOS = [
 ]
 
 export const HONORARIOS = {
+  // V4.10.11: cómo se paga, antes de que la persona lo tenga que preguntar.
+  incluye:
+    "Pagas sesión por sesión: no hay paquetes ni pagos por adelantado, y cada sesión lleva su recibo.",
   enLinea: "En línea cuesta lo mismo que en el consultorio.",
   social: {
     titulo: "Precio social",

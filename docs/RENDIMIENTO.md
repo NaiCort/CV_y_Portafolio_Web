@@ -69,6 +69,22 @@ Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió f
 - Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
 - **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
+## Mediciones de V4.10.11
+
+Psicólogo, sobre Edge, en sus tres temas. Cuatro mediciones por tema, alternando la rama con una compilación de V4.12.8 (la base, sin esta entrega) en la misma máquina y la misma hora.
+
+| Tema de `/psicologo` | V4.12.8 | V4.10.11 | CLS (V4.12.8 → V4.10.11) |
+| --- | --- | --- | --- |
+| Sala con luz | 2.10 a 2.63 s | 2.09 a 2.72 s | 0.000 → 0.000 |
+| Neblina | 2.32 a 2.36 s | 2.32 a 2.78 s (tres de cuatro en 2.35 s o menos) | 0.053 → 0.053 |
+| Cuaderno | 2.69 a 3.12 s | 2.70 a 3.21 s | 0.035 → 0.033 |
+
+- **El encabezado que acompaña no agrega saltos:** es `sticky` desde el primer cuadro y en Neblina se superpone a la foto con un margen negativo fijo en el CSS, así que la página no se recoloca al bajar.
+- **Neblina sigue en 0.053,** como en V4.10.5: el salto no es del encabezado.
+- **Las dos versiones varían igual** (hasta 0.6 s entre corridas): la diferencia es ruido de medición.
+- **Para revisar:** Cuaderno pasa de la meta de 2.5 s en las dos versiones; en V4.10.5 medía 1.89 a 2.00 s. Su elemento principal es la polaroid (a veces el párrafo de entrada). No es de esta entrega; queda en `SEGUIMIENTO.md`.
+- **Encimados:** 0 casos en los tres temas.
+
 ## Mediciones de V4.10.10
 
 Brío, sobre Edge, en sus once rutas y en los dos temas (`DEMO_STORAGE=brio-tema-v1=distrito` para Distrito, que nunca se había medido). Una medición por ruta y tema; la portada, tres más por lado contra `main`.

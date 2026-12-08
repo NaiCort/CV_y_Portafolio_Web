@@ -216,6 +216,11 @@
   color: var(--p-suave);
   font-size: 1.2rem;
 }
+.p-incluye {
+  max-width: 40em;
+  margin: 1.5rem 0 0.75rem;
+  font-weight: 500;
+}
 .p-nota {
   max-width: 40em;
   margin-top: 1rem;
@@ -1172,8 +1177,8 @@
   opacity: 0;
   transform: scale(0.04);
   transition:
-    transform var(--p-dur, 0s) ease-in-out,
-    opacity var(--p-dur, 0s) ease-in-out;
+    transform var(--p-dur, 0s) cubic-bezier(0.37, 0, 0.63, 1),
+    opacity var(--p-dur, 0s) cubic-bezier(0.37, 0, 0.63, 1);
 }
 .p-respira-figura[data-fase="inhala"] .p-respira-disco {
   opacity: 1;
@@ -1603,6 +1608,25 @@
   object-fit: cover;
   filter: saturate(0.75);
 }
+/* V4.10.11: la foto de cada pausa se despeja mientras entra en pantalla, ligada al desplazamiento y
+   sin JavaScript. No se mueve: solo gana nitidez. Con movimiento reducido o sin soporte, nítida. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .psi-neblina .p-pausa img {
+      animation: p-pausa-despeja linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+@keyframes p-pausa-despeja {
+  from {
+    filter: saturate(0.75) blur(6px);
+  }
+  to {
+    filter: saturate(0.75) blur(0);
+  }
+}
 .psi-neblina .p-pausa-texto {
   position: absolute;
   left: 0;
@@ -1788,6 +1812,16 @@
 }
 .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-subrayado path {
   stroke-dashoffset: 1;
+}
+/* V4.10.11: el título de cada sección lleva un trazo de marcatexto claro que se traza al entrar
+   (300 ms). Uno por título, como pide la ficha; el ocre fuerte sigue siendo del botón y del h1. */
+.psi-cuaderno .p-seccion h2 {
+  width: fit-content;
+  background: linear-gradient(#efd089, #efd089) no-repeat 0 88% / 100% 0.32em;
+  transition: background-size 300ms ease-out;
+}
+.p-entradas .psi-cuaderno [data-entra]:not(.p-visto) h2 {
+  background-size: 0% 0.32em;
 }
 .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-margen {
   clip-path: inset(0 100% 0 0);
@@ -2159,6 +2193,12 @@
   }
   .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-subrayado path {
     stroke-dashoffset: 0;
+  }
+  .psi-cuaderno .p-seccion h2 {
+    transition: none;
+  }
+  .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) h2 {
+    background-size: 100% 0.32em;
   }
   /* V4.10.5: con movimiento reducido, solo fundidos. */
   .p-portada-carga > :not(h1, .p-entrada),
