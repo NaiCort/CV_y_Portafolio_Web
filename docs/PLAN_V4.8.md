@@ -57,6 +57,7 @@ Cada etapa lleva su propia versión menor (decisión de Ian del 25/11/2026): V4.
    - Brío;
    - Rosales y Vértice;
    - Cotejo. Idea de Ian (22/11/2026): llevar a Cotejo el fondo de cuadrícula que tuvo el CV en V4.8.3 (parecido a una hoja de Excel), que encaja con la contabilidad.
+   - Desde el 7/12/2026 (DEC-043), una vuelta de mejoras por demo en este orden: Psicólogo, Patio 12, Ladera, Brío, Rosales y Vértice, Cotejo, Revista, Celosía y, al final, el CV y portafolio. Taller y Cotejo reciben en ella su lista fija; Celosía, lo de `docs/MEJORA_CELOSIA.md`.
 
    En cada demo se quitan las aclaraciones repetidas o no pedidas (decisión de Ian del 23/11/2026), conservando los avisos de simulación que pide el principio rector. Cada demo recibe su botón «Contratar un sitio como este» con su identificador estable, y el cotizador se ajusta con ella.
 

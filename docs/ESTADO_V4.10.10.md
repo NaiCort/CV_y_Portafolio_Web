@@ -87,7 +87,7 @@ Cupo, lista de espera y `.ics` ya existían; se completan:
 ## Implementado, verificado y desplegado
 
 - Implementado y verificado en pruebas: sí (ver [VALIDACION_V4.10.10.md](VALIDACION_V4.10.10.md)).
-- Desplegado en producción: no; espera el pull request de Ian.
+- Desplegado en producción: sí, integrado en `main` con el pull request #104 (7/12/2026).
 
 ## Pendiente
 
