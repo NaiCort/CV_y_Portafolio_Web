@@ -1,4 +1,4 @@
-// Dibujos de línea de Cuaderno (V4.10.12): uno por sección, al margen, bajo la nota a mano. La
+// Dibujos de línea (V4.10.12). En Cuaderno, uno por sección, al margen, bajo la nota a mano. La
 // investigación de diseño los pedía desde V4.10.2 y no se habían hecho. Son trazos simples en el
 // color de la tinta del margen; cada trazo usa `pathLength="1"` para dibujarse al entrar la sección
 // (ver `.p-dibujo` en psicologo.css). Decorativos: ocultos a los lectores de pantalla.
@@ -71,13 +71,52 @@ const TRAZOS = {
   pregunta: ["M42 26c0-12 10-20 22-20s20 8 20 18c0 14-18 14-18 30v6", "M66 76v.5"],
   // Escríbeme: un sobre.
   sobre: ["M18 20h84v52H18Z", "M18 20l42 32 42-32", "M18 72l30-26M102 72 72 46"],
+
+  // Ilustraciones de «Cómo trabajo» en Sala y Neblina (V4.10.12), junto a las fotos, no en su lugar.
+  // En la sesión: dos sillones frente a frente y una mesita con una planta.
+  sillones: [
+    "M18 30c-5 0-8 3-8 8v28h28",
+    "M10 52h24c5 0 8 3 8 8v6",
+    "M14 66v10M38 66v10",
+    "M102 30c5 0 8 3 8 8v28H82",
+    "M110 52H86c-5 0-8 3-8 8v6",
+    "M106 66v10M82 66v10",
+    "M52 62h16M60 62v14M54 76h12",
+    "M60 62c0-9 4-13 10-15-1 8-4 12-10 15ZM60 62c0-7-3-11-8-12 0 6 3 10 8 12Z",
+  ],
+  // Entre sesiones: una libreta con una tarea marcada y un lápiz.
+  libreta: [
+    "M30 12h44c3 0 5 2 5 5v61H35c-3 0-5-2-5-5Z",
+    "M30 24h-5M30 36h-5M30 48h-5M30 60h-5",
+    "M42 28h26M42 40h26M42 52h16",
+    "M42 64l4 4 9-9",
+    "M98 24l8 8-30 30-11 3 3-11Z",
+    "M94 28l8 8",
+  ],
+  // A lo largo del proceso: un sendero que sube hacia el sol.
+  sendero: [
+    "M6 54c18-7 36-8 54-3s38 5 54-2",
+    "M24 86c18-4 30-10 28-18s8-12 20-14",
+    "M44 88c12-5 24-11 24-19s10-11 18-13",
+    "M96 24m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0",
+    "M96 8v-4M112 24h4M107 13l3-3M85 13l-3-3",
+  ],
 }
 
-export default function Dibujo({ nombre }) {
+// Manchas de fondo de Sala, una por ilustración: formas orgánicas que no repiten el círculo.
+const FONDOS = {
+  sillones: "M58 10c22-2 46 8 50 30s-12 42-40 44S14 78 12 54 36 12 58 10Z",
+  libreta: "M62 8c24 2 40 18 38 40s-20 38-44 36S18 66 20 42 38 6 62 8Z",
+  sendero: "M54 12c26-4 52 6 54 30s-18 40-46 42S12 70 14 48 28 16 54 12Z",
+}
+
+// `fondo`: dibuja antes la mancha de color (solo la muestra Sala).
+export default function Dibujo({ nombre, className = "p-dibujo", fondo = false }) {
   const trazos = TRAZOS[nombre]
   if (!trazos) return null
   return (
-    <svg className="p-dibujo" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+      {fondo && FONDOS[nombre] && <path className="p-ilus-fondo" d={FONDOS[nombre]} />}
       {trazos.map((d, i) => (
         <path key={i} d={d} pathLength="1" style={{ "--p-orden": i }} />
       ))}

@@ -6,8 +6,8 @@
 // retrato pesa 43 KB: pedirlo antes le quitaba ancho de banda al código y la portada se dibujaba
 // más tarde (mediciones en docs/RENDIMIENTO.md).
 //
-// `fuentes` solo en Cuaderno (V4.10.11): sus dos fuentes pesan 100 KB y llegaban cuando la portada
-// ya estaba dibujada; al cambiar de letra el texto saltaba (CLS 0.033) y la polaroid contaba como
+// `fuentes` solo en Cuaderno (V4.10.11): sus dos fuentes pesaban 100 KB (56 KB desde V4.10.12,
+// recortadas con fonttools) y llegaban cuando la portada ya estaba dibujada; al cambiar de letra el texto saltaba (CLS 0.033) y la polaroid contaba como
 // elemento principal hasta ese momento. Pedidas al entrar, llegan antes del primer dibujo: sin salto
 // y unos 0.15 s antes. En Sala (38 KB) no hace falta.
 import { readTheme } from "../../utils/themeStorage"

@@ -9,7 +9,12 @@
   - Neblina: fotos de las pausas que salen de la bruma y Respira como bruma que se aclara al inhalar.
   - Cuaderno: marcatexto solo en la palabra clave, un dibujo de línea por sección que se traza al entrar, nota adhesiva que se asienta con un rebote y foto que se descubre.
   - En los tres: palomita trazada al confirmar el formulario (y «WhatsApp» con mayúscula) y anillo de foco que se ajusta.
-- Pruebas nuevas: `tests/v41012-psicologo.test.jsx` (12) y más pasos en «Velo, respiración y mapa» y «Subrayado de Cuaderno al entrar». Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
+- **Lo que Ian aprobó (8/12/2026):**
+  - Sala: el arco del retrato se abre al bajar (animación ligada al desplazamiento) y se cierra al volver arriba. En Firefox o con movimiento reducido queda quieto.
+  - Sala y Neblina: una ilustración por paso en «Cómo trabajo» (sillones, libreta y sendero), con el estilo de cada tema. Las fotos de personas se quedan.
+  - Cuaderno: Literata y Caveat recortadas con `fonttools`, de 101 KB a 56 KB entre las dos.
+- Psicólogo queda terminado. El prerenderizado se hará al final de la vuelta de mejoras, para todas las demos a la vez.
+- Pruebas nuevas: `tests/v41012-psicologo.test.jsx` (15), más pasos en «Velo, respiración y mapa» y «Subrayado de Cuaderno al entrar», y el escenario «Arco e ilustraciones de Sala». Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
 
 # V4.10.11 · versión 4.12.9 · 8 de diciembre de 2026 · Psicólogo: encabezado que acompaña y movimiento al bajar
 

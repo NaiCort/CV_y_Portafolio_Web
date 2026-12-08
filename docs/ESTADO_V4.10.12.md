@@ -1,6 +1,6 @@
 # Estado de V4.10.12 · Psicólogo
 
-8 de diciembre de 2026. Segunda entrega de Psicólogo, en dos partes en la vuelta de mejoras (DEC-043), a pedido de Ian: que «Respira conmigo» sea lo más legítimo posible, que el cambio de tema deje de ser plano y que los tiempos de transición y de retención tengan fundamento. Rama `claude/psicologo-v4.10.12`, que sale de `main` (con V4.10.11 integrada, #106).
+8 de diciembre de 2026. Segunda entrega de Psicólogo, en tres partes en la vuelta de mejoras (DEC-043), a pedido de Ian: que «Respira conmigo» sea lo más legítimo posible, que el cambio de tema deje de ser plano y que los tiempos de transición y de retención tengan fundamento. Rama `claude/psicologo-v4.10.12`, que sale de `main` (con V4.10.11 integrada, #106).
 
 **Versión:** el paquete pasa a 4.12.10. Patio 12 pasa a V4.10.13.
 
@@ -84,14 +84,47 @@
 - la palomita dibujada;
 - el foco sin animación.
 
+### Tercera parte: lo que Ian aprobó (8/12/2026)
+
+Respuesta de Ian: «Podemos meter ilustraciones y mantener imágenes de personas reales al mismo tiempo, pero no vamos a reemplazar una por la otra. En cuanto al arco e instalar fonttools, puedes hacerlo.»
+
+**El arco que se abre (Sala con luz)**
+
+- Referencia: la portada de Sundets Klinker (`14_Sitios_de_referencia.md`), donde la foto empieza en arco y crece al bajar.
+- Aquí es una animación ligada al desplazamiento («scroll-driven animation», `animation-timeline: scroll(root)`). En los primeros 60vh de la página, el medio círculo de arriba se aplana hasta esquinas de 24 px y el retrato crece un 4 % desde abajo, como una ventana que se abre. Al volver arriba se cierra.
+- Se anima la propiedad `scale` y no `transform`, para no pisar el gesto de carga («p-asienta»). No hay fundido, así que el retrato sigue contando como elemento principal desde el primer cuadro.
+- Solo con `@supports (animation-timeline: scroll())` y sin movimiento reducido. En Firefox, que todavía no lo tiene, el arco queda quieto, como antes.
+
+**Ilustraciones junto a las fotos (Sala y Neblina)**
+
+- Las fotos de personas siguen todas en su lugar. Se suman tres ilustraciones pequeñas («spot illustrations») en «Cómo trabajo», la sección que era solo texto:
+  - dos sillones frente a frente con una planta («En la sesión»);
+  - una libreta con una tarea marcada y un lápiz («Entre sesiones»);
+  - un sendero que sube hacia el sol («A lo largo del proceso»).
+- Es el mismo dibujo (`components/Dibujo.jsx`), con el estilo de cada tema:
+  - **Sala:** una mancha durazno detrás (`--p-destacada`), con forma orgánica distinta en cada una, y el trazo en terracota. La mancha entra con un rebote leve y luego se trazan las líneas.
+  - **Neblina:** línea fina azul petróleo, sin mancha, que se pierde hacia abajo en la bruma (`mask-image`). Se traza más despacio, con curva suave.
+  - **Cuaderno** no las muestra: ya tiene un dibujo al margen en cada sección.
+- Van dentro del `dt` de cada paso, ocultas a los lectores de pantalla, para que la lista de definiciones siga siendo válida. Cada paso empieza 150 ms (Sala) o 200 ms (Neblina) después del anterior.
+- Con movimiento reducido aparecen dibujadas y quietas.
+
+**Fuentes de Cuaderno recortadas con `fonttools`**
+
+- `fonttools` 4.69.1 (con `brotli` 1.2.1 para el formato WOFF2) quedó instalado en el Python de la máquina. Sin costo. No es una dependencia del proyecto: solo se usó para generar los dos archivos.
+- **Literata:** grosor limitado a 400–700 (`fontTools.varLib.instancer`), solo el latín del español y su puntuación, y sin las funciones tipográficas que la demo no usa (fracciones, cifras proporcionales). De 52.5 KB a 32.7 KB.
+- **Caveat:** los mismos caracteres y sin sus alternativas contextuales (`calt`), que cambian la forma de una letra según sus vecinas. Revisado lado a lado: la diferencia solo se nota en letras repetidas («ll», «mmm») y no se ve al tamaño de las notas al margen. De 48.8 KB a 24.6 KB.
+- Entre las dos: de 101 KB a 56 KB. Los nombres de archivo no cambian, así que la precarga de `portadas.js` sigue igual. Las métricas son las mismas, así que los respaldos medidos (`size-adjust`) siguen valiendo.
+- Las dos fuentes tienen licencia SIL Open Font License sin nombre reservado, así que la versión recortada puede conservar su nombre.
+- En el laboratorio, la carga de Cuaderno casi no cambia (mediana de 2.36 a 2.35 s): la portada la marca el retrato. Lo que se gana son 44 KB menos de descarga en cada visita con Cuaderno (`RENDIMIENTO.md`).
+
 ### Lo que queda de Psicólogo
 
-- **Esperan a Ian:** ilustraciones en lugar de fotos de personas, el arco que se abre en Sala e instalar `fonttools`.
-- **Para después:** prerenderizar `/psicologo` (se estimó entre 0.3 y 0.6 s menos en la portada). Toca el proceso de compilación de todas las demos, así que conviene hacerlo aparte.
+- **Al final de la vuelta de mejoras, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar `/psicologo` (se estimó entre 0.3 y 0.6 s menos en la portada). Toca el proceso de compilación de todas las demos.
+- Psicólogo queda terminado. Sigue Patio 12, como V4.10.13 (versión 4.12.11).
 
 ## Pruebas y documentos
 
-- `tests/v41012-psicologo.test.jsx`, 12 pruebas:
+- `tests/v41012-psicologo.test.jsx`, 15 pruebas:
   - los dos ritmos con sus fases, tiempos y vueltas;
   - el bloqueo mientras corre y el aviso;
   - los tres tiempos del velo y la despedida de cada tema;
@@ -99,10 +132,16 @@
   - una palabra marcada y un dibujo por sección en Cuaderno;
   - el grano, las ondas y el retrato 4:3 de Sala;
   - la bruma de Neblina;
-  - la palomita y «WhatsApp» en la confirmación.
+  - la palomita y «WhatsApp» en la confirmación;
+  - el arco que se abre, solo donde el navegador puede y sin movimiento reducido;
+  - una ilustración por paso de «Cómo trabajo» en los tres temas, decorativa y dentro del término;
+  - el peso de las dos fuentes recortadas y el grosor de 400 a 700 de Literata.
 - `scripts/verify-psicologo.mjs`, en «Velo, respiración y mapa»:
   - las fases del velo llegan en orden (cubre, sostiene y descubre);
   - el círculo nace en el centro de la paleta;
   - con el ritmo cuadrado, el disco se queda lleno al sostener y la elección queda bloqueada;
   - en «Subrayado de Cuaderno al entrar», el trazo va en la palabra marcada y el dibujo del margen está sin trazar antes de entrar y trazado después.
+- Escenario nuevo, «Arco e ilustraciones de Sala», con y sin movimiento reducido:
+  - el arco mide 260 px de radio arriba y 24 px después de bajar (con movimiento reducido sigue en 260);
+  - las ilustraciones de «Cómo trabajo» están sin trazar antes de entrar y trazadas después, con su mancha visible.
 - Documentos actualizados: `DECISIONES.md` (DEC-045), `FICHA_PSICOLOGO.md`, `TRAZABILIDAD.md` (RF-P14 y RF-P15), `RENDIMIENTO.md`, `SEGUIMIENTO.md`, `CLAUDE.md`, `README.md` y `CHANGELOG.md`.
