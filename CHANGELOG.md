@@ -1,3 +1,11 @@
+# V4.12.6 · 7 de diciembre de 2026 · Rutas con nombre en Speed Insights
+
+- **Pedido de Ian (7/12/2026):** llegaron las primeras mediciones de Speed Insights (teléfono, puntuación 100), pero todas en la ruta «Unknown». Ian pidió que cada página tenga la suya.
+- **`src/lib/medicionReal.js`:** carga Speed Insights con la ruta de la página y la cambia en cada navegación, también con «atrás» y «adelante». Las páginas con una parte variable cuentan juntas: todos los departamentos de Celosía son `/inmobiliaria/depa/[id]`, y así los artículos, números, láminas, locales y productos.
+- **Lo que se aprendió del script de Vercel:** ignora la ruta que devuelve `beforeSend` (se cambia con `setRoute`), y ya descarta por su cuenta los navegadores con `webdriver` o «Headless».
+- **Prueba nueva:** `tests/v4126-rutas-medicion.test.js` falla si se agrega una ruta con parámetro sin su plantilla.
+- Comprobado de punta a punta con el script real de Vercel y los envíos interceptados. El código inicial no cambia (93.3 y 85.5 KB).
+
 # V4.12.5 · 7 de diciembre de 2026 · Arreglos pequeños de la revisión con herramientas nuevas
 
 - **Pedido de Ian (7/12/2026):** revisar qué aportan las herramientas instaladas ese día y preparar ya, aparte de Brío, los arreglos pequeños que encontraron (Unlighthouse en 74 rutas, impeccable en 19).

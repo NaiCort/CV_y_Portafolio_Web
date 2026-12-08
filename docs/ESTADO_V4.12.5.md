@@ -35,11 +35,10 @@ Medidos en Edge con Windows, sobre el texto de la página:
 ## Implementado, verificado y desplegado
 
 - Implementado y verificado en pruebas: sí (ver [VALIDACION_V4.12.5.md](VALIDACION_V4.12.5.md)).
-- Desplegado en producción: no; espera su pull request.
+- Desplegado en producción: sí, integrado en el pull request #102 (7/12/2026). En el sitio publicado, Clases de Brío se mueve 0.0007 con las tipografías retrasadas 3 s.
 
 ## Pendiente
 
-- **Ian:** abrir el pull request de `claude/arreglos-v4.12.5`.
 - **Patio 12, Carta: CLS 0.056**, que ya estaba en `main`. El botón «Cambiar local de la carta» pasa de dos renglones a uno al llegar la tipografía y mueve lo de abajo. Está por debajo de 0.1; va con la próxima revisión de Patio 12.
 - **Brío, Socio: CLS 0.034** (antes 0.056). «Área de socio» cabe en un renglón con el respaldo y no con Anybody: queda justo en el límite del ancho. También está por debajo de 0.1.
 - **Sin comprobar:** que Speed Insights reciba mediciones de visitantes reales. Se ve en el panel de Vercel unas horas después de integrar.
