@@ -37,7 +37,7 @@ function Subrayado({ children }) {
   )
 }
 
-export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaContacto }) {
+export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaContacto, selector }) {
   const [antes, marcado, despues] = PORTADA.titulo.cuaderno
   return (
     <div className="psi psi-cuaderno">
@@ -48,6 +48,7 @@ export default function Cuaderno({ onAgendar, onPrivacidad, onPedirInfo, temaCon
           </>
         }
         onAgendar={() => onAgendar("llamada")}
+        selector={selector}
       />
       <main id="contenido" tabIndex={-1}>
         <section id="inicio" className="p-portada" aria-labelledby="inicio-titulo">

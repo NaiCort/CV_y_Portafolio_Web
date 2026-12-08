@@ -1,4 +1,5 @@
-import { useEffect, useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
+import useEncabezadoAlBajar from "../../../hooks/useEncabezadoAlBajar"
 import { Menu, X } from "lucide-react"
 import Modal from "../../../components/shared/Modal"
 import { CREDITOS, CRISIS, NAV, PERSONA, PREGUNTAS, RECURSOS, RESENAS } from "../data/consultorio"
@@ -156,31 +157,91 @@ export function AvisoPrivacidad({ tema, onClose }) {
   )
 }
 
-export function Cabecera({ marca, onAgendar, accionCorta = "Agenda una llamada" }) {
+// Sección visible en este momento, para marcar su enlace en el menú (V4.10.11). La línea de
+// observación está un poco por debajo del encabezado; sin IntersectionObserver no se marca nada.
+function useSeccionActiva(ids) {
+  const [activa, setActiva] = useState(null)
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined
+    const visibles = new Set()
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((e) =>
+          e.isIntersecting ? visibles.add(e.target.id) : visibles.delete(e.target.id),
+        )
+        setActiva(ids.find((id) => visibles.has(id)) ?? null)
+      },
+      { rootMargin: "-30% 0px -60% 0px" },
+    )
+    ids.forEach((id) => {
+      const nodo = document.getElementById(id)
+      if (nodo) observador.observe(nodo)
+    })
+    return () => observador.disconnect()
+  }, [ids])
+  return activa
+}
+
+const ANCLAS = NAV.map(([ancla]) => ancla)
+
+// Encabezado de los tres temas. Desde V4.10.11 acompaña al bajar (sticky bajo la barra de demo; en
+// el teléfono se esconde al bajar y vuelve al subir, src/hooks/useEncabezadoAlBajar.js), lleva el
+// selector de tema y marca la sección visible con una línea que se desliza al enlace nuevo. En el
+// teléfono, «Agenda» es el único botón relleno y el resto va en el menú.
+export function Cabecera({ marca, onAgendar, selector, accionCorta = "Agenda una llamada" }) {
   const [abierto, setAbierto] = useState(false)
   const id = useId()
+  const ref = useEncabezadoAlBajar({ menuAbierto: abierto })
+  const activa = useSeccionActiva(ANCLAS)
+  const nav = useRef(null)
+  const [linea, setLinea] = useState(null)
   useEffect(() => {
     if (!abierto) return undefined
     const cerrar = (e) => e.key === "Escape" && setAbierto(false)
     window.addEventListener("keydown", cerrar)
     return () => window.removeEventListener("keydown", cerrar)
   }, [abierto])
+  useEffect(() => {
+    const enlace = activa && nav.current?.querySelector(`a[href="#${activa}"]`)
+    setLinea(enlace ? { x: enlace.offsetLeft, w: enlace.offsetWidth } : null)
+  }, [activa])
   return (
-    <header className="p-cabecera">
+    <header className="p-cabecera" ref={ref}>
       <div className="p-wrap p-cabecera-in">
         <a className="p-marca" href="#inicio">
           {marca}
         </a>
-        <nav className="p-nav" aria-label="Secciones">
+        <nav
+          className="p-nav"
+          aria-label="Secciones"
+          ref={nav}
+          style={
+            linea ? { "--p-linea-x": `${linea.x}px`, "--p-linea-w": `${linea.w}px` } : undefined
+          }
+          data-linea={linea ? "" : undefined}
+        >
           {NAV.map(([ancla, texto]) => (
-            <a key={ancla} href={`#${ancla}`}>
+            <a
+              key={ancla}
+              href={`#${ancla}`}
+              aria-current={activa === ancla ? "location" : undefined}
+            >
               {texto}
             </a>
           ))}
         </nav>
-        <button type="button" className="p-btn p-btn-p p-cabecera-cta" onClick={onAgendar}>
-          {accionCorta}
+        <button
+          type="button"
+          className="p-btn p-btn-p p-cabecera-cta"
+          aria-label={accionCorta}
+          onClick={onAgendar}
+        >
+          <span className="p-cta-larga">{accionCorta}</span>
+          <span className="p-cta-corta" aria-hidden="true">
+            Agenda
+          </span>
         </button>
+        {selector}
         <button
           type="button"
           className="p-menu-boton"
@@ -194,7 +255,12 @@ export function Cabecera({ marca, onAgendar, accionCorta = "Agenda una llamada" 
       </div>
       <nav id={id} className="p-menu-movil" hidden={!abierto} aria-label="Secciones (menú)">
         {NAV.map(([ancla, texto]) => (
-          <a key={ancla} href={`#${ancla}`} onClick={() => setAbierto(false)}>
+          <a
+            key={ancla}
+            href={`#${ancla}`}
+            aria-current={activa === ancla ? "location" : undefined}
+            onClick={() => setAbierto(false)}
+          >
             {texto}
           </a>
         ))}

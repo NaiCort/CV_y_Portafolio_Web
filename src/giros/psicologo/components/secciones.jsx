@@ -143,6 +143,7 @@ export function Honorarios({ forma }) {
   return (
     <>
       {servicios}
+      <p className="p-incluye">{HONORARIOS.incluye}</p>
       <p className="p-entrada">
         {HONORARIOS.enLinea} {HONORARIOS.llamada}
       </p>

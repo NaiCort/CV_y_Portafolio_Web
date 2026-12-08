@@ -13,10 +13,17 @@
 - **Una landing de una sola página** para Valeria Romero, psicóloga ficticia en Xalapa.
   - El contenido vive en un solo archivo (`src/giros/psicologo/data/consultorio.js`).
   - Cada tema decide el orden, la composición y la piel; las palabras, precios y datos son los mismos.
-- **Se cambia de tema** con el selector flotante, como antes.
+- **Se cambia de tema** con el botón de la paleta, dentro del encabezado (V4.10.11; antes flotaba abajo a la derecha y tapaba el párrafo de entrada en el teléfono).
   - Se recuerda en el navegador.
   - Cada tema tiene su identificador para el cotizador: `psicologo-sala`, `psicologo-neblina` y `psicologo-cuaderno`.
 - **Una sola acción principal:** «Agenda una llamada de 15 minutos». El color de acento solo va en ella.
+  - Desde V4.10.11 está en la primera pantalla también en el teléfono: el botón del encabezado dice «Agenda» a 520 px o menos y su nombre accesible sigue siendo «Agenda una llamada».
+- **Encabezado que acompaña** (V4.10.11, DEC-044):
+  - se queda pegado bajo la barra de demo, con el fondo sólido de su tema;
+  - en el teléfono se esconde al bajar y vuelve en cuanto la persona sube; con el menú abierto o el foco del teclado dentro, no se va;
+  - una línea bajo el enlace marca la sección que se está leyendo (240 ms; quieta con movimiento reducido);
+  - las anclas dejan el título debajo del encabezado;
+  - en Neblina es transparente sobre la foto de la portada y se vuelve sólido al terminarla, ligado al desplazamiento.
 - **Agenda simulada**, con los cinco estados:
   1. elegir llamada previa o primera sesión;
   2. modalidad, zona horaria si es en línea, horario y datos de contacto;
@@ -39,6 +46,7 @@
 - **Fotos y fuentes:**
   - fotos ilustrativas de Unsplash, servidas desde el sitio en WebP; el pie de la foto dice que la persona no es Valeria;
   - fuentes servidas desde `public/psicologo/fuentes/`, con fuentes de respaldo medidas (`size-adjust`).
+  - al entrar directo con Cuaderno se precargan sus dos fuentes, Literata y Caveat (V4.10.11), para que el texto no salte al cambiar de letra.
 - **Movimiento** (ampliado en V4.10.5, pedido de Ian):
   - entradas con fundido desde escala 0.95, de 240 ms con ease-out, una vez por sección;
   - **portada al cargar:** el título y el párrafo de entrada están quietos desde el primer cuadro; botones, nota y cédula entran escalonados (300 ms, 70 ms entre uno y otro) y la foto hace el gesto de su tema. Esta carga no funde el título, el párrafo ni las fotos: el navegador no da por pintado un elemento que se funde hasta que termina de aparecer, y eso retrasaría la carga del elemento principal (`RENDIMIENTO.md`);
@@ -48,7 +56,7 @@
   - **botones:** ceden a escala 0.97 al presionarlos (150 ms);
   - **«Respira conmigo»:** un anillo fijo y un disco que, antes de empezar, es invisible y diminuto. Al inhalar crece hasta llenar el anillo (4 s); al exhalar se encoge hasta casi desaparecer (6 s); al terminar o detener se encoge del todo y se apaga (0.9 s). Cada tema le da su color y su forma;
   - **con movimiento reducido:** solo fundidos. No hay velo (el tema cambia y la página sube de inmediato), las fotos no se mueven y el disco de «Respira conmigo» no cambia de tamaño: se aclara y se oscurece al mismo ritmo;
-  - nada se mueve solo: lo largo y lento solo existe en «Respira conmigo», a petición.
+  - nada se mueve solo: lo largo y lento solo existe en «Respira conmigo», a petición. Desde V4.10.11 el disco sigue una curva senoidal (`cubic-bezier(0.37, 0, 0.63, 1)`), más parecida a una respiración que la de antes.
 - **Llamada comercial real** al final (`ComercialCTA`), con un segundo enlace: «Cotiza un sitio como este», que lleva al cotizador con el identificador del tema.
 - **Prohibido en los tres:**
   - Inter;
@@ -135,6 +143,7 @@
 - **Movimiento:**
   - cada sección «se despeja» al entrar: fundido y desenfoque de 6 px a 0, en 280 ms;
   - al cargar, la foto de la portada se despeja: de desenfoque de 8 px y poco color a nítida, en 300 ms;
+  - la foto de cada pausa se despeja mientras entra en pantalla (desenfoque de 6 px a 0), ligada al desplazamiento y sin JavaScript (V4.10.11);
   - con movimiento reducido, solo fundido;
   - en «Respira conmigo», un disco de bruma azul lago (`#C5D9DE`) dentro de un anillo.
 - **Densidad:** baja (amplios márgenes, honorarios en tabla, nada de tarjetas dentro de secciones).
@@ -182,7 +191,7 @@
   - sin sombras en tarjetas; la polaroid y la nota adhesiva llevan una sombra mínima porque son papel encima del papel.
 - **Movimiento:**
   - casi nulo;
-  - el subrayado de marcatexto se traza al entrar, en 300 ms;
+  - el subrayado de marcatexto se traza al entrar, en 300 ms; desde V4.10.11 también el título de cada sección lleva el suyo, en ocre claro (`#EFD089`);
   - las notas al margen «se escriben» de izquierda a derecha al entrar su sección (300 ms);
   - al cargar, la polaroid se acomoda en su giro de 2° desde escala 0.95 (300 ms);
   - con movimiento reducido no se traza ni se escribe nada: solo fundidos;
@@ -219,7 +228,7 @@
 | Persona | Valeria Romero: licenciada en Psicología por la Universidad Veracruzana y maestra en Psicoterapia Cognitivo-Conductual. Cédula 0000000, ficticia. Ocho años de práctica |
 | Enfoque | Terapia cognitivo-conductual y de aceptación y compromiso, explicada sin jerga |
 | Motivos | Ansiedad, duelo, autoestima y exigencia, pareja, estrés laboral, cambios de vida |
-| Honorarios | Individual 650 MXN (50 min); adolescentes 650 MXN (50 min); pareja 1,100 MXN (75 min); en línea, igual que presencial; precio social 400 MXN con cupo limitado; llamada previa de 15 minutos sin costo |
+| Honorarios | Individual 650 MXN (50 min); adolescentes 650 MXN (50 min); pareja 1,100 MXN (75 min); en línea, igual que presencial; precio social 400 MXN con cupo limitado; llamada previa de 15 minutos sin costo; se paga sesión por sesión, sin paquetes ni pagos por adelantado, con recibo de cada sesión (V4.10.11) |
 | Políticas | Cancelación con 24 horas; factura deducible pagando con tarjeta o transferencia; reembolso de seguro con factura e informe |
 | Instituciones y colegas | Talleres para escuelas, charlas para empresas, supervisión e intervisión para colegas, y canalización |
 | Recursos | Tres notas breves: cuando la ansiedad sube de golpe; el duelo no tiene calendario; cuándo buscar terapia |

@@ -69,6 +69,28 @@ Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió f
 - Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
 - **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
+## Mediciones de V4.10.11
+
+Psicólogo, sobre Edge, en sus tres temas. Cuatro mediciones por tema, alternando la rama con una compilación de V4.12.8 (la base, sin esta entrega) en la misma máquina y la misma hora.
+
+| Tema de `/psicologo` | V4.12.8 | V4.10.11 | CLS (V4.12.8 → V4.10.11) |
+| --- | --- | --- | --- |
+| Sala con luz | 2.10 a 2.63 s | 2.09 a 2.72 s | 0.000 → 0.000 |
+| Neblina | 2.32 a 2.36 s | 2.32 a 2.78 s (tres de cuatro en 2.35 s o menos) | 0.053 → 0.053 |
+| Cuaderno | 2.69 a 3.12 s | 2.70 a 3.21 s | 0.035 → 0.033 (0.000 con la precarga de fuentes, abajo) |
+
+- **El encabezado que acompaña no agrega saltos:** es `sticky` desde el primer cuadro y en Neblina se superpone a la foto con un margen negativo fijo en el CSS, así que la página no se recoloca al bajar.
+- **Neblina sigue en 0.053,** como en V4.10.5: el salto no es del encabezado.
+- **Las dos versiones varían igual** (hasta 0.6 s entre corridas): la diferencia es ruido de medición.
+- **Cuaderno, revisado:**
+  - **No es un retroceso.** V4.10.5 compilada y medida hoy, alternando con esta rama sobre Edge, da lo mismo: 2.87 a 3.44 s contra 2.85 a 3.54 s. Los 1.89 a 2.00 s de V4.10.5 se midieron con el Chromium de Playwright; desde V4.12.0 se mide con Edge. Por eso las comparaciones valen solo entre compilaciones medidas juntas.
+  - **Cómo se comprobó:** `vite preview --outDir` sirve cada compilación en su puerto y las corridas se alternan. Con la configuración de hoy, una compilación vieja sirve la portada prerenderizada del CV en `/psicologo` (no tiene `dist/compartir/psicologo.html`); hay que copiarle `app.html` ahí o la medición es del CV (daba 1.25 s).
+  - **Lo que marca el tiempo:** el retrato está descargado hacia 2.1 s, pero el navegador lo registra como elemento principal en el cuadro en que llegan Literata y Caveat (100 KB entre las dos, pedidas por el CSS hacia 1.8 a 2.1 s). Sin las fuentes, la portada termina hacia 2.3 s con el párrafo de entrada.
+  - **No ayudó:** quitar el gesto de la polaroid (y el de la foto de Sala) y decodificar la foto sin `async`. Una precarga agregada desde la prueba no cuenta: el navegador la descarta.
+  - **Se aplicó la precarga de las dos fuentes** al entrar con Cuaderno (`fuentes` en `portadas.js`). Cuatro corridas alternadas, más tarde y con la máquina más lenta: 2.92 a 3.09 s sin ella y 2.75 a 3.02 s con ella (menor en las cuatro); CLS de 0.033 a 0.000, porque las fuentes llegan antes del primer dibujo. Sala y Neblina no cambian.
+  - **Queda como opción:** aligerar Caveat (48 KB) y Literata (52 KB) a los caracteres que usa la demo, con `fonttools`. No está instalado.
+- **Encimados:** 0 casos en los tres temas.
+
 ## Mediciones de V4.10.10
 
 Brío, sobre Edge, en sus once rutas y en los dos temas (`DEMO_STORAGE=brio-tema-v1=distrito` para Distrito, que nunca se había medido). Una medición por ruta y tema; la portada, tres más por lado contra `main`.

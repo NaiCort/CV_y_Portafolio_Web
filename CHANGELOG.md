@@ -1,3 +1,14 @@
+# V4.10.11 · versión 4.12.9 · 8 de diciembre de 2026 · Psicólogo: encabezado que acompaña y movimiento al bajar
+
+- **Primera demo de la vuelta de mejoras (DEC-043),** con lo investigado el 7/12/2026 para Psicólogo, el encabezado y los sitios de referencia.
+- **Encabezado que acompaña (DEC-044):** pegado bajo la barra de demo en los tres temas; en el teléfono se esconde al bajar y vuelve al subir (`useEncabezadoAlBajar`, reutilizable). Las anclas dejan el título visible, el menú marca la sección que se lee y, en Neblina, pasa de transparente a sólido al terminar la portada, sin JavaScript.
+- **Selector de tema en el encabezado:** flotando, tapaba el párrafo de entrada en el teléfono. **«Agenda»** en la primera pantalla del teléfono.
+- **Honorarios:** «Pagas sesión por sesión: no hay paquetes ni pagos por adelantado, y cada sesión lleva su recibo.»
+- **Movimiento:** la foto de cada pausa de Neblina se despeja al entrar; en Cuaderno, cada título de sección lleva su trazo de marcatexto; «Respira conmigo» con curva senoidal. Todo con versión reducida.
+- **Carga:** igual que antes en Sala y Neblina, medida contra V4.12.8 en la misma máquina; Neblina sigue en CLS 0.053.
+- **Cuaderno precarga sus dos fuentes al entrar** (100 KB): el texto ya no salta al cambiar de letra (CLS de 0.033 a 0.000) y la portada termina unos 0.15 s antes. Sigue sobre 2.5 s en el laboratorio de Edge, igual que V4.10.5 medida hoy: los 2.0 s anotados entonces se midieron con el Chromium de Playwright. No hay retroceso en el código.
+- Pruebas nuevas: `tests/v41011-psicologo.test.jsx` (7) y cuatro escenarios más en `scripts/verify-psicologo.mjs`. Sin dependencias nuevas; el código inicial sube 0.1 KB por la precarga de fuentes (93.4 y 85.6 KB, dentro del presupuesto de 94 y 86 KB).
+
 # V4.12.8 · 7 de diciembre de 2026 · Notas para retomar Celosía y orden de mejoras
 
 - **Pedido de Ian (7/12/2026):** antes de empezar la vuelta de mejoras con Psicólogo, dejar en el repositorio lo investigado sobre Celosía y sobre Blender, para retomarlo cuando le toque.

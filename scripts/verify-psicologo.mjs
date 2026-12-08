@@ -27,7 +27,8 @@ const audit = async (page) => {
     document
       .querySelector(".psi-raiz")
       .getAnimations({ subtree: true })
-      .every((a) => a.playState !== "running"),
+      // V4.10.11: las ligadas al desplazamiento (cabecera de Neblina) siempre «corren»; no se esperan.
+      .every((a) => a.playState !== "running" || !(a.timeline instanceof DocumentTimeline)),
   )
   await page.waitForTimeout(320)
   await auditar(page)
@@ -173,6 +174,8 @@ await suite("psicologo", async ({ run, base }) => {
         // V4.10.5: el cambio de tema vuelve arriba aunque se esté al final de la página.
         if (tema !== activo)
           await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+        // V4.10.11: el selector vive plegado en la cabecera a cualquier ancho.
+        await abrirTemas(page)
         await page.getByRole("button", { name: `Tema ${nombre}` }).click()
         await page.locator(`.psi-${tema}`).waitFor()
         if (tema !== activo) await page.waitForFunction(() => window.scrollY === 0)
@@ -248,6 +251,7 @@ await suite("psicologo", async ({ run, base }) => {
 
       // Velo con el nombre del tema nuevo y vuelta arriba.
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+      await abrirTemas(page)
       await page.getByRole("button", { name: "Tema Neblina" }).click()
       await page.locator(".psi-velo", { hasText: "Neblina" }).waitFor()
       await page.locator(".psi-velo").waitFor({ state: "detached" })
@@ -273,4 +277,150 @@ await suite("psicologo", async ({ run, base }) => {
       assert.equal((await disco()).opacidad, 0, "Se apaga al detener")
     },
   )
+
+  // V4.10.11: la cabecera acompaña al bajar en los tres temas. En el escritorio siempre se ve; en el
+  // teléfono se esconde al bajar y vuelve al subir. Las anclas quedan debajo de ella, el enlace de la
+  // sección visible se marca y en Neblina pasa de transparente a sólida al terminar la portada.
+  const conTema = (page, tema) =>
+    page.addInitScript((v) => localStorage.setItem("demo-psicologo-theme", v), tema)
+  const bajarA = (page, y) =>
+    page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y)
+  const cabecera = (page) =>
+    page.evaluate(() => {
+      const c = document.querySelector(".p-cabecera")
+      const r = c.getBoundingClientRect()
+      return {
+        top: Math.round(r.top),
+        bottom: Math.round(r.bottom),
+        oculta: c.hasAttribute("data-oculto"),
+        fondo: getComputedStyle(c).backgroundColor,
+      }
+    })
+  for (const [tema, nombre] of TEMAS)
+    await run(
+      `Cabecera que acompaña · ${nombre} · escritorio`,
+      { viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" },
+      async ({ page }) => {
+        await conTema(page, tema)
+        await page.goto(`${base}/psicologo`)
+        await page.locator(`.psi-${tema} main h1`).waitFor()
+        if (tema === "neblina")
+          assert.equal(
+            (await cabecera(page)).fondo,
+            "rgba(0, 0, 0, 0)",
+            "Transparente sobre la foto",
+          )
+        await bajarA(page, 1400)
+        await page.waitForTimeout(350)
+        let c = await cabecera(page)
+        assert.equal(c.top, 44, "Pegada bajo la barra de demo")
+        assert.equal(c.oculta, false, "En el escritorio no se esconde")
+        assert.notEqual(c.fondo, "rgba(0, 0, 0, 0)", "Fondo sólido al bajar")
+        assert(await page.locator(".p-cabecera .demo-tema-pliegue").isVisible(), "Selector a mano")
+        // Ancla: el título queda debajo de la cabecera y su enlace se marca.
+        await page.locator(".p-nav").getByRole("link", { name: "Honorarios" }).click()
+        await page.waitForFunction(
+          () =>
+            document.querySelector('.p-nav a[href="#honorarios"]').getAttribute("aria-current") ===
+            "location",
+        )
+        await page.waitForTimeout(900)
+        c = await cabecera(page)
+        const titulo = await page.locator("#honorarios-titulo").boundingBox()
+        assert(titulo.y >= c.bottom, `El título no queda tapado (${titulo.y} < ${c.bottom})`)
+        assert.equal(await page.locator('.p-nav a[aria-current="location"]').count(), 1)
+        await audit(page)
+      },
+    )
+
+  await run(
+    "Cabecera en el teléfono: se esconde al bajar y vuelve al subir",
+    { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+    async ({ page }) => {
+      await page.goto(`${base}/psicologo`)
+      await page.locator("main h1").waitFor()
+      // La acción principal está en la primera pantalla, dentro de la cabecera.
+      const agenda = page.locator(".p-cabecera-cta")
+      assert(await agenda.isVisible(), "«Agenda» visible al llegar")
+      assert.equal(await agenda.getAttribute("aria-label"), "Agenda una llamada")
+      await bajarA(page, 1500)
+      await page.waitForFunction(() => document.querySelector(".p-cabecera[data-oculto]"))
+      await page.waitForTimeout(300)
+      assert((await cabecera(page)).bottom <= 44, "Escondida bajo la barra de demo")
+      await bajarA(page, 1450)
+      await page.waitForFunction(() => !document.querySelector(".p-cabecera[data-oculto]"))
+      await page.waitForTimeout(300)
+      assert.equal((await cabecera(page)).top, 44, "Vuelve al subir")
+      // Con el menú abierto no se esconde.
+      await page.getByRole("button", { name: "Abrir el menú" }).click()
+      await bajarA(page, 2200)
+      await page.waitForTimeout(300)
+      assert.equal((await cabecera(page)).oculta, false, "Con el menú abierto se queda")
+      await page.locator(".p-menu-movil").getByRole("link", { name: "Preguntas" }).click()
+      await page.waitForTimeout(1000)
+      const titulo = await page.locator("#preguntas-titulo").boundingBox()
+      assert(titulo.y >= 44, "El título no queda bajo la barra de demo")
+      await bounds(page)
+    },
+  )
+
+  // V4.10.11: movimiento al bajar. La foto de cada pausa de Neblina se despeja ligada al
+  // desplazamiento; en Cuaderno el título de sección se subraya al entrar; Respira usa una curva
+  // senoidal; y Honorarios dice cómo se paga. Con movimiento reducido, todo queda quieto y legible.
+  for (const movimiento of ["no-preference", "reduce"])
+    await run(
+      `Movimiento al bajar · ${movimiento}`,
+      { viewport: { width: 1280, height: 900 }, reducedMotion: movimiento },
+      async ({ page }) => {
+        await conTema(page, "neblina")
+        await page.goto(`${base}/psicologo`)
+        await page.locator(".psi-neblina main h1").waitFor()
+        const foto = page.locator(".psi-neblina .p-pausa img").first()
+        await foto.scrollIntoViewIfNeeded()
+        await page.evaluate(() => window.scrollBy({ top: -500, behavior: "instant" }))
+        await page.waitForTimeout(200)
+        const filtro = () => foto.evaluate((n) => getComputedStyle(n).filter)
+        if (movimiento === "reduce") assert.equal(await filtro(), "saturate(0.75)")
+        else assert.match(await filtro(), /blur\((?!0px)/, "Borrosa al asomarse")
+        await foto.evaluate((n) => n.scrollIntoView({ block: "center", behavior: "instant" }))
+        await page.waitForTimeout(200)
+        assert.match(await filtro(), /saturate\(0\.75\)( blur\(0px\))?$/, "Nítida en el centro")
+        assert.match(
+          await page
+            .locator(".p-respira-disco")
+            .first()
+            .evaluate((n) => getComputedStyle(n).transitionTimingFunction),
+          movimiento === "reduce" ? /^linear/ : /^cubic-bezier\(0\.37, 0, 0\.63, 1\)/,
+        )
+        await page.locator("#honorarios .p-incluye").scrollIntoViewIfNeeded()
+        assert.match(await page.locator("#honorarios .p-incluye").innerText(), /sesión por sesión/)
+
+        await audit(page)
+      },
+    )
+  for (const movimiento of ["no-preference", "reduce"])
+    await run(
+      `Subrayado de Cuaderno al entrar · ${movimiento}`,
+      { viewport: { width: 1280, height: 900 }, reducedMotion: movimiento },
+      async ({ page }) => {
+        await conTema(page, "cuaderno")
+        await page.goto(`${base}/psicologo`)
+        await page.locator(".psi-cuaderno main h1").waitFor()
+        await page.waitForTimeout(400)
+        const h2 = page.locator("#honorarios-titulo")
+        const trazo = () => h2.evaluate((n) => getComputedStyle(n).backgroundSize)
+        if (movimiento === "no-preference")
+          assert.match(await trazo(), /^0%/, "Sin trazo antes de entrar")
+        await h2.scrollIntoViewIfNeeded()
+        await page.waitForFunction(() =>
+          document
+            .querySelector("#honorarios-titulo")
+            .closest("[data-entra]")
+            .classList.contains("p-visto"),
+        )
+        await page.waitForTimeout(450)
+        assert.match(await trazo(), /^100%/, "Trazo completo al entrar")
+        await audit(page)
+      },
+    )
 })
