@@ -47,13 +47,18 @@
 
 ## Carga
 
-- Igual que V4.12.8, medida en la misma máquina alternando las dos compilaciones (`RENDIMIENTO.md`). Sin casos encimados en ningún tema.
+- Sala y Neblina, igual que V4.12.8, medidas en la misma máquina alternando las compilaciones (`RENDIMIENTO.md`). Sin casos encimados en ningún tema.
 - **Neblina:** CLS 0.053, el mismo de V4.10.5; el encabezado no agrega saltos.
-- **Pendiente aparte:** Cuaderno mide 2.7 a 3.2 s en las dos versiones, sobre la meta de 2.5 s (en V4.10.5 medía 2.0 s). Queda en `SEGUIMIENTO.md`.
+- **Cuaderno, revisado a pedido de Ian («Revisar Cuaderno», 8/12/2026):**
+  - **No es un retroceso:** V4.10.5 compilada y medida hoy, alternando con esta rama, da lo mismo (2.87 a 3.44 s contra 2.85 a 3.54 s). Los 2.0 s de V4.10.5 se midieron con el Chromium de Playwright; desde V4.12.0 se mide con Edge.
+  - **Lo que marca el tiempo es la llegada de las fuentes:** el retrato está descargado hacia 2.1 s, pero el navegador lo registra como elemento principal en el cuadro en que llegan Literata y Caveat (100 KB, pedidas por el CSS hacia 1.8 a 2.1 s). Sin ellas, la portada termina hacia 2.3 s con el párrafo de entrada.
+  - **Se probó y no ayudó:** quitar el gesto de la polaroid y de la foto de Sala, y decodificar la foto sin `async`.
+  - **Se aplicó:** precargar las dos fuentes al entrar con Cuaderno (`fuentes` en `portadas.js`). Llegan antes del primer dibujo: CLS de 0.033 a 0.000 y unos 0.15 s menos (cuatro de cuatro corridas). Sigue sobre 2.5 s en el laboratorio.
+  - **Queda como opción:** aligerar las dos fuentes a los caracteres que usa la demo, con `fonttools` (hay que instalarlo).
 
 ## Pruebas y documentos
 
-- `tests/v41011-psicologo.test.jsx`: 5 pruebas del gancho (se esconde y vuelve en el teléfono, se queda con el menú abierto, siempre se ve en lo ancho), del encabezado con su selector y «Agenda», y de la línea de Honorarios.
+- `tests/v41011-psicologo.test.jsx`: 7 pruebas: del gancho (se esconde y vuelve en el teléfono, se queda con el menú abierto, siempre se ve en lo ancho), de la precarga de fuentes de Cuaderno (las mismas de `@font-face`, y ninguna en los otros temas), del encabezado con su selector y «Agenda», y de la línea de Honorarios.
 - `scripts/verify-psicologo.mjs`:
   - el cambio de tema abre primero el selector plegado;
   - «Cabecera que acompaña» en los tres temas a 1280 px: pegada a 44 px, sólida, con el selector, y el enlace de Honorarios marcado con su título debajo del encabezado;

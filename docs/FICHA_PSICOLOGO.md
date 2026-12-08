@@ -46,6 +46,7 @@
 - **Fotos y fuentes:**
   - fotos ilustrativas de Unsplash, servidas desde el sitio en WebP; el pie de la foto dice que la persona no es Valeria;
   - fuentes servidas desde `public/psicologo/fuentes/`, con fuentes de respaldo medidas (`size-adjust`).
+  - al entrar directo con Cuaderno se precargan sus dos fuentes, Literata y Caveat (V4.10.11), para que el texto no salte al cambiar de letra.
 - **Movimiento** (ampliado en V4.10.5, pedido de Ian):
   - entradas con fundido desde escala 0.95, de 240 ms con ease-out, una vez por sección;
   - **portada al cargar:** el título y el párrafo de entrada están quietos desde el primer cuadro; botones, nota y cédula entran escalonados (300 ms, 70 ms entre uno y otro) y la foto hace el gesto de su tema. Esta carga no funde el título, el párrafo ni las fotos: el navegador no da por pintado un elemento que se funde hasta que termina de aparecer, y eso retrasaría la carga del elemento principal (`RENDIMIENTO.md`);

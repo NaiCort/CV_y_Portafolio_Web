@@ -4,6 +4,8 @@ import { MemoryRouter } from "react-router-dom"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import PsicologoApp from "../src/giros/psicologo/PsicologoApp"
 import { HONORARIOS } from "../src/giros/psicologo/data/consultorio"
+import { PORTADAS, archivoFuente } from "../src/giros/psicologo/portadas"
+import { precargarPortada } from "../src/rutasDemo"
 import useEncabezadoAlBajar from "../src/hooks/useEncabezadoAlBajar"
 import { button, click, render } from "./helpers"
 
@@ -102,5 +104,33 @@ describe("V4.10.11: encabezado de Psicólogo", () => {
     )
     expect(document.querySelector("#honorarios .p-incluye").textContent).toBe(HONORARIOS.incluye)
     expect(HONORARIOS.incluye).toMatch(/sin paquetes|no hay paquetes/)
+  })
+})
+
+describe("V4.10.11: fuentes de Cuaderno precargadas", () => {
+  const fuentes = () => [...document.head.querySelectorAll('link[rel="preload"][as="font"]')]
+  afterEach(() => fuentes().forEach((l) => l.remove()))
+
+  it("al entrar a /psicologo con Cuaderno pide sus dos fuentes, las mismas de @font-face", () => {
+    localStorage.setItem("demo-psicologo-theme", "cuaderno")
+    precargarPortada("/psicologo")
+    const enlaces = fuentes()
+    expect(enlaces.map((l) => l.getAttribute("href"))).toEqual(
+      PORTADAS.cuaderno.fuentes.map(archivoFuente),
+    )
+    for (const enlace of enlaces) {
+      expect(enlace.getAttribute("crossorigin")).toBe("")
+      expect(enlace.getAttribute("type")).toBe("font/woff2")
+      expect(css).toContain(`url("${enlace.getAttribute("href")}")`)
+    }
+  })
+
+  it("no pide fuentes con Sala ni con Neblina", () => {
+    for (const tema of ["sala", "neblina"]) {
+      localStorage.setItem("demo-psicologo-theme", tema)
+      precargarPortada("/psicologo")
+    }
+    expect(fuentes()).toHaveLength(0)
+    document.head.querySelectorAll('link[rel="preload"]').forEach((l) => l.remove())
   })
 })
