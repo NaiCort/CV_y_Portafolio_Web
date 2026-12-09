@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.11 (V4.10.13, Patio 12: la comida primero, «Pedir lo mismo» y el plato que vuela al pedido), en la rama `claude/patio12-v4.10.13`, que sale de `claude/psicologo-v4.10.12`. La tercera parte de Psicólogo (43ec70e) no entró en #107 y necesita su propio pull request. `main` tiene hasta V4.10.11, Psicólogo con el encabezado que acompaña (#106) · Digital Development Handbook 1.4.0 publicado y 1.5.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.14 (V4.12.14, guía para continuar), en la rama `claude/continuar-v4.12.14`. `main` tiene hasta V4.10.15, Ladera en su segunda vuelta (#110 y #111), y en GitHub solo existe `main` · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -151,31 +151,33 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 
 ## 7. Lo que falta, en orden
 
+**La guía detallada para continuar está en [CONTINUAR.md](CONTINUAR.md)** (V4.12.14): lo hecho del 6 al 8 de diciembre, el plan de cada demo que falta con sus técnicas y lo demás pendiente. Las mejoras de las demos van antes que todo lo demás (DEC-046).
+
 1. **Ian:**
-   - abrir el pull request de las notas (`claude/notas-celosia-v4.12.8`) y, después, el de Psicólogo (`claude/psicologo-v4.10.11`), que sale de la rama de las notas;
+   - abrir el pull request de `claude/continuar-v4.12.14` y el del Handbook 1.6.0;
    - decidir qué extensiones de Blender se instalan y si se instala su servidor MCP oficial (`MEJORA_CELOSIA.md`, 3.3 y 3.4);
    - probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn (las tarjetas de V4.12.1 ya están publicadas);
-   - ~~decidir si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender~~ (sí, V4.10.15);
    - decidir si Brío lleva la versión instalable del pase (PWA, con `vite-plugin-pwa`, dependencia nueva);
-   - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
 2. **Brío en un teléfono real:** la pantalla encendida, la vibración y el giro del disco en Safari.
 3. **Vuelta de mejoras, una demo a la vez (DEC-043):** Psicólogo, Patio 12, Ladera, Brío, Rosales y Vértice, Cotejo, Revista, Celosía y, al final, el CV y portafolio.
    - Cada entrega aplica lo investigado el 7/12/2026 para esa demo (estructura, diseño, animación y lo que aporten los sitios de referencia) e incluye **el encabezado que sigue a la pantalla** donde hoy se pierde al bajar: Psicólogo (sus tres temas), Ladera, Brío, Taller, Cotejo y Celosía.
-   - La investigación está fuera del repositorio, en `_analisis/Investigacion-mejoras-2026-12-07/` de la carpeta de Ian: un documento por demo (`04` a `11`, y `02` para el CV), más `13` (encabezado y movimiento), `14` (sitios de referencia) y `15` (herramientas de Blender). Releer el de la demo y los tres comunes antes de empezarla.
+   - La investigación está en `docs/investigacion-2026-12/` desde V4.12.14 (antes solo en `_analisis/Investigacion-mejoras-2026-12-07/` de la carpeta de Ian, donde siguen las capturas): un documento por demo (`04` a `11`, y `02` para el CV), más `13` (encabezado y movimiento), `14` (sitios de referencia) y `15` (herramientas de Blender). Releer el de la demo y los tres comunes antes de empezarla.
    - **Psicólogo:** entregado en V4.10.11 (versión 4.12.9). La portada de Cuaderno sigue sobre 2.5 s en el laboratorio de Edge (2.75 a 3.02 s con la precarga de fuentes), igual que V4.10.5 medida hoy; no es un retroceso (`RENDIMIENTO.md`, V4.10.11). Queda una opción: aligerar Caveat y Literata a los caracteres que usa la demo, con `fonttools` (sin costo, pero hay que instalarlo; Ian decide). Antes, confirmar con Speed Insights si en teléfonos reales `/psicologo` pasa de 2.5 s.
    - **Psicólogo, segunda entrega:** V4.10.12 (versión 4.12.10), respiración con fuente y cambio de tema en tres tiempos (DEC-045), más todo lo que quedaba sin decisión de Ian: texturas, ondas y retrato 4:3 en Sala; bruma en Neblina; dibujos de línea, marcatexto en la palabra clave y nota que se asienta en Cuaderno; palomita al confirmar y anillo de foco. Luego, lo que Ian aprobó: el arco que se abre en Sala, ilustraciones en «Cómo trabajo» junto a las fotos (sin reemplazarlas) y las fuentes de Cuaderno recortadas con `fonttools` (de 101 a 56 KB). Psicólogo queda terminado.
    - **Patio 12:** V4.10.13 (versión 4.12.11), todo lo de la investigación 05 que no necesitaba decisión (`ESTADO_V4.10.13.md`). Las cinco fotos que no coincidían con su plato se reemplazaron con su permiso, y se agregó el modo «Comida corrida» (menú del día de Xalapa y modo dueño en vivo). Quedan para otra vuelta: «Va bien con…», el tiempo estimado por local y el reacomodo de la carta.
    - **Patio 12, tercera entrega:** V4.10.14 (versión 4.12.12), lista en `claude/patio12-fotos` para que Ian abra el pull request. Las fotos de la carta llenan su marco (antes quedaban con franjas), y las cinco mejoras de diseño y movimiento aprobadas: color mientras carga, grano de papel, fotos que se destapan al bajar, reacomodo FLIP y la foto que viaja al diálogo (`ESTADO_V4.10.14.md`).
    - **Patio 12, tercera entrega:** integrada (pull request #109).
    - **Ladera, segunda entrega:** V4.10.15 (versión 4.12.13), lista en `claude/ladera-v4.10.15` para que Ian abra el pull request. Toda la lista de la investigación 17: encabezado e índice fijos, vuelo al pedido, elemento compartido, corte del método con tono opcional, relieve real, fotos de Xalapa, bolsa en Blender y fuentes recortadas (`ESTADO_V4.10.15.md`).
-   - **Siguiente:** Brío. El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js`.
+   - **Ladera, segunda entrega:** integrada (pull requests #110 y #111).
+   - **Siguiente:** Brío, segunda vuelta (`CONTINUAR.md`, 2.3). El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js` y `alInicio` de `CafeApp.jsx`.
+   - **Después de Brío:** Rosales y Vértice, Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).
    - **Taller** suma su lista fija: portada de 2.77 s a 2.5 s o menos, transición al cambiar entre Rosales y Vértice y mapa compartido.
    - **Cotejo** suma su lista fija y el fondo de cuadrícula tipo hoja de Excel (idea de Ian).
    - **Revista:** decidir si lleva el enlace al cotizador.
    - **Celosía:** todo lo investigado, con las herramientas de Blender, está en `MEJORA_CELOSIA.md`.
-4. **V4.11, cotizador final** (su lugar frente a la vuelta de mejoras lo decide Ian):
+4. **V4.11, cotizador final**, después de la vuelta de mejoras (DEC-046):
    - un desplegable explicativo por opción, con una maqueta antes para que Ian apruebe el tono;
    - la pregunta de hospedaje;
    - el dominio del cliente;

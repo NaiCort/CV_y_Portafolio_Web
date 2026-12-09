@@ -1,3 +1,13 @@
+# V4.12.14 · 8 de diciembre de 2026 · Guía para continuar
+
+- **Pedido de Ian (8/12/2026):** revisar todo lo conversado del 6 al 8 de diciembre, registrar lo hecho y lo pendiente, investigar cómo mejorar las demos que faltan y dejar instrucciones para continuar. No cambia nada visible en el sitio.
+- **`docs/CONTINUAR.md`:** lo hecho (versiones y pull requests, y lo hecho fuera del repositorio), la receta de cada entrega, las piezas que se reutilizan, el plan de Brío (segunda vuelta), Rosales y Vértice, Cotejo, Revista, Celosía y el CV con sus técnicas por nombre, y lo demás pendiente en orden.
+- **`docs/investigacion-2026-12/`:** los 18 documentos de la investigación de mejoras (00 a 17), que antes solo estaban en la carpeta de Ian.
+- **DEC-046:** las mejoras de las demos se terminan antes que el prerender, V4.11, el inglés y LinkedIn.
+- **Investigación nueva:** colores de los testigos según ISO 2575 para el Taller (la autoprueba de focos al dar contacto queda sin confirmar) y el riesgo de CLS al animar el ancho de una fuente variable, para Brío.
+- **`SEGUIMIENTO.md`, `CLAUDE.md` y el índice** apuntan a la guía; prueba `tests/v41214-continuar.test.js`.
+- **Prueba de V4.10.15 sin depender de los finales de línea:** `tests/v41015-ladera.test.jsx` fallaba en copias de Windows con CRLF.
+
 # V4.10.15 · versión 4.12.13 · 8 de diciembre de 2026 · Ladera: segunda vuelta, con terreno real
 
 - **Toda la lista de la investigación 17** (aprobada por Ian):
