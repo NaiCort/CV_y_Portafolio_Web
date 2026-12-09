@@ -85,6 +85,7 @@ El cambio a variables se comprobó con 18 capturas (9 escenas a 390 y 1280 px, c
 - **«Agregar al pedido»:** el diálogo se cierra y el aviso de éxito, con su palomita, se asienta; el contador del pedido da un salto (V4.2.4).
   - Desde V4.10.13, una copia de la foto vuela en arco hasta el botón «Pedido» (técnica FLIP con la Web Animations API, 520 ms), como un plato que se sirve, y el contador salta al aterrizar.
 - **Seguimiento (V4.10.13):** el trazo de cada etapa se dibuja al alcanzarla y la palomita nueva entra con un rebote leve. Lo ya cumplido al abrir el panel está quieto.
+- **Comida corrida (V4.10.13):** el sello «Se acabó» se estampa con un rebote leve y el comprobante se asienta al apartar.
 - **Plegables** (nutrientes, recibos, QR): se abren con suavidad en Chrome y Edge 131 o posterior.
 - **Botones:** ceden un poco al presionarlos.
 - **Modo reducido:** solo fundidos o nada; el contador del pedido y los avisos cambian sin animación, sin vuelo ni trazos.
@@ -123,10 +124,11 @@ Antes de V4.10.6 había hasta tres patrones vigilados en una misma pantalla. Lo 
 
 ## Páginas
 
-Inicio, La carta, Locales, ficha de cada local, Conócenos, Tu pedido y Seguimiento, más los diálogos de modalidad, local, personalización, reserva, perfil de ejemplo, WhatsApp de ejemplo y privacidad.
+Inicio, La carta, Locales, ficha de cada local, Menú del día y Modo dueño (V4.10.13), Conócenos, Tu pedido y Seguimiento, más los diálogos de modalidad, local, personalización, reserva, perfil de ejemplo, WhatsApp de ejemplo y privacidad.
 
 Desde V4.10.13:
 - en el teléfono, la barra de servicio son dos chips (local y modalidad), y «Mi perfil · demo» y «Mi seguimiento» viven en el menú;
 - la carta tiene categorías en chips fijos debajo de 1000 px y el filtro «Evitar»;
 - Inicio ofrece «Pedir lo mismo» con el perfil de ejemplo;
-- la reserva admite una ocasión y se agrega al calendario (`.ics`).
+- la reserva admite una ocasión y se agrega al calendario (`.ics`);
+- **comida corrida de Xalapa:** «Menú del día» (pizarrón verde de gis con marco de madera, líneas de puntos, sello «Se acabó» y comprobante tipo ticket con borde perforado) y «Modo dueño» simulado. Guarda en `patio12-menu-del-dia-v1`, aparte del pedido, y vuelve al menú base al cambiar el día.

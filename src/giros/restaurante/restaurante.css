@@ -3301,3 +3301,470 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* V4.10.13: comida corrida (Menú del día) y modo dueño. El menú es un pizarrón de fonda: verde
+   oscuro con polvo de gis, marco de madera, líneas de puntos y un sello «Se acabó» que entra con un
+   rebote leve. El apartado es un ticket con el borde perforado (mask). */
+.r-dia-kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r-oxido);
+}
+.r-dia-aviso {
+  max-width: 650px;
+  margin: 12px 0;
+  padding: 12px 16px;
+  font-size: 15px;
+  background: var(--r-amarillo-claro);
+  border-left: 4px solid var(--r-amarillo);
+  border-radius: var(--r-radio-chico);
+}
+.r-dia-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+  margin-top: 28px;
+}
+@media (max-width: 899px) {
+  .r-dia-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.r-pizarron {
+  --gis: #f3efe2;
+  --gis-tenue: #c9cfbf;
+  padding: clamp(18px, 4vw, 40px);
+  color: var(--gis);
+  background:
+    radial-gradient(120% 80% at 20% 10%, #ffffff12, transparent 60%),
+    radial-gradient(90% 70% at 85% 90%, #ffffff0d, transparent 55%), #22362c;
+  border: clamp(6px, 1.4vw, 10px) solid #7a5a3a;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px #00000040,
+    inset 0 0 40px #00000059,
+    0 18px 40px -24px #203b2e99;
+}
+.r-pizarron-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 2px dashed #f3efe259;
+}
+.r-dia .r-pizarron-cabeza h2 {
+  display: grid;
+  margin: 0;
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  letter-spacing: -0.02em;
+  color: var(--gis);
+}
+.r-pizarron-cabeza h2 small {
+  font-family: var(--r-letra-texto);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-amarillo);
+}
+.r-pizarron-precio {
+  display: grid;
+  justify-items: end;
+  margin: 0;
+  line-height: 1.1;
+}
+.r-pizarron-precio strong {
+  font-family: var(--r-letra-titulo);
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  color: var(--r-amarillo);
+}
+.r-pizarron-precio span {
+  font-size: 13px;
+  color: var(--gis-tenue);
+}
+@media (max-width: 599px) {
+  .r-pizarron-precio {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+}
+.r-pizarron-tiempo {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+.r-pizarron-tiempo legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-amarillo);
+}
+.r-pizarron-opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-inline: -10px;
+  padding: 6px 10px;
+  border-radius: var(--r-radio);
+  cursor: pointer;
+  font-family: var(--r-letra-titulo);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  line-height: 1.3;
+  transition: background-color 160ms;
+}
+.r-pizarron-opcion:hover:not(.is-out) {
+  background: #ffffff0f;
+}
+.r-pizarron-opcion.is-elegida {
+  background: #edd0681f;
+  box-shadow: inset 3px 0 0 var(--r-amarillo);
+}
+.r-pizarron-opcion input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--r-amarillo);
+}
+.r-pizarron-opcion input:focus-visible {
+  outline: 3px solid var(--r-amarillo);
+  outline-offset: 3px;
+}
+.r-pizarron-nombre {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.r-pizarron-puntos {
+  flex: 1 1 24px;
+  min-width: 12px;
+  border-bottom: 2px dotted #f3efe24d;
+  transform: translateY(6px);
+}
+.r-pizarron-dato {
+  flex: none;
+  font-family: var(--r-letra-texto);
+  font-size: 13px;
+  color: var(--gis-tenue);
+}
+.r-pizarron-dato.is-pocas {
+  font-weight: 600;
+  color: var(--r-amarillo);
+}
+.r-pizarron-opcion.is-out {
+  cursor: not-allowed;
+}
+.r-pizarron-opcion.is-out .r-pizarron-nombre {
+  color: #aeb8aa;
+  text-decoration: line-through 2px;
+}
+.r-sello {
+  flex: none;
+  padding: 2px 8px;
+  border: 2px solid #f0a08a;
+  border-radius: var(--r-radio-chico);
+  color: #f6b6a4;
+  font-family: var(--r-letra-texto);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  animation: r-sella 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes r-sella {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(1.9);
+  }
+}
+.r-pizarron-incluye {
+  margin: 8px 0 0;
+  padding-top: 16px;
+  border-top: 2px dashed #f3efe259;
+  font-size: 15px;
+}
+.r-dia-pedido,
+.r-ticket {
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: var(--r-radio);
+}
+.r-dia-pedido {
+  background: var(--r-papel);
+  border: 1px solid var(--r-linea);
+}
+.r-dia .r-dia-pedido h2,
+.r-dia .r-ticket h2 {
+  margin: 0 0 14px;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+.r-dia-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.r-dia-cantidad > span {
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 600;
+}
+.r-dia-cantidad button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--r-tinta);
+  background: var(--r-papel);
+  border: 1px solid var(--r-tinta);
+  border-radius: var(--r-radio-chico);
+}
+.r-dia-cantidad button:disabled {
+  color: var(--r-tenue);
+  border-color: var(--r-linea-fuerte);
+  cursor: not-allowed;
+}
+.r-dia-cantidad output {
+  min-width: 2ch;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+.r-dia-como {
+  display: grid;
+  gap: 10px;
+}
+.r-dia .r-time-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+.r-dia .r-time {
+  min-height: 48px;
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid var(--r-tenue);
+  border-radius: var(--r-radio-chico);
+}
+.r-dia-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 18px 0 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--r-tenue);
+}
+.r-dia-total strong {
+  font-family: var(--r-letra-titulo);
+  font-size: 1.6rem;
+}
+.r-dia-dueno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 28px;
+  color: var(--r-suave);
+}
+.r-dia-enlace {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.r-ticket {
+  background: var(--r-amarillo-claro);
+  -webkit-mask: radial-gradient(circle at 11px 0, transparent 7px, #000 7.5px) 0 0 / 22px 100%
+    repeat-x;
+  mask: radial-gradient(circle at 11px 0, transparent 7px, #000 7.5px) 0 0 / 22px 100% repeat-x;
+  animation: r-ticket 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes r-ticket {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-1deg);
+  }
+}
+.r-ticket-marca {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--r-oxido);
+}
+.r-dia .r-ticket h2 {
+  font-size: 2.4rem;
+}
+.r-ticket dl {
+  display: grid;
+  margin: 0 0 16px;
+}
+.r-ticket dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 15px;
+  border-bottom: 1px dashed var(--r-linea-fuerte);
+}
+.r-ticket dt {
+  color: var(--r-suave);
+}
+.r-ticket dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.r-ticket .r-ticket-total {
+  font-size: 17px;
+}
+.r-ticket-entregado {
+  font-weight: 600;
+  color: var(--r-tinta-media);
+}
+.r-dueno-volver {
+  margin-bottom: 8px;
+  padding-inline: 0;
+}
+.r-dueno-aviso {
+  min-height: 1.6em;
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: var(--r-tinta-media);
+}
+.r-dueno-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
+.r-dueno-bloque {
+  min-width: 0;
+  padding: 20px;
+  background: var(--r-papel);
+  border: 1px solid var(--r-linea);
+  border-radius: var(--r-radio);
+}
+.r-dueno .r-dueno-bloque h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+}
+.r-dueno-bloque h2 span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-family: var(--r-letra-texto);
+  font-size: 14px;
+  vertical-align: middle;
+  background: var(--r-amarillo);
+  border-radius: 99px;
+}
+.r-dueno-lista {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.r-dueno-lista li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--r-linea);
+}
+.r-dueno-lista .r-field {
+  margin: 0;
+}
+.r-dueno-lista li.is-out input {
+  color: var(--r-suave);
+  text-decoration: line-through;
+}
+.r-dueno-acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.r-dueno-acciones .r-dia-cantidad {
+  margin-right: auto;
+}
+.r-dueno-agotar {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--r-tinta);
+  background: var(--r-papel);
+  border: 1px solid var(--r-tinta);
+  border-radius: 99px;
+}
+.r-dueno-agotar[aria-pressed="true"] {
+  color: var(--r-papel);
+  background: var(--r-oxido);
+  border-color: var(--r-oxido);
+}
+.r-dueno-apartados .r-dueno-agotar[aria-pressed="true"] {
+  background: var(--r-tinta);
+  border-color: var(--r-tinta);
+}
+.r-dueno-quitar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--r-suave);
+  background: var(--r-papel);
+  border: 1px solid var(--r-linea-fuerte);
+  border-radius: var(--r-radio-chico);
+}
+.r-dueno-apartados ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-dueno-apartados li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--r-linea);
+}
+.r-dueno-apartados li p {
+  margin: 0;
+  font-size: 14px;
+}
+.r-dueno-apartados li p span,
+.r-dueno-apartados li.is-entregado p {
+  color: var(--r-suave);
+}
+.r-dueno-reinicio {
+  margin-top: 24px;
+}
+.r-dueno-reinicio p {
+  max-width: 560px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-sello,
+  .r-ticket {
+    animation: none;
+  }
+}

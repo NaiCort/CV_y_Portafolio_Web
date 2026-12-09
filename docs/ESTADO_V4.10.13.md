@@ -54,6 +54,27 @@
   - tacos de hongos (botella con marca visible).
 - **Reemplazadas el 8/12/2026, con permiso de Ian:** cuatro fotos de Wikimedia Commons y una de Pexels, con su versión de 480 px. La cerveza se recortó arriba para quitar a una persona desenfocada. Fuentes, licencias y criterio en `INVESTIGACION_PATIO12.md` (sección 4); registro en `fotos-origen-v4.10.13.json`; créditos de la carta actualizados.
 
+### Comida corrida: el menú del día de Xalapa (investigación 05, §5)
+
+Pedido de Ian del 8/12/2026: «Sí, agrégalo». Es un modo de la misma demo, no una demo nueva, y solo existe en el local de Xalapa · Centro.
+
+- **Menú del día** (`/restaurante/menu-del-dia`, en el menú principal):
+  - un pizarrón con sopa, arroz o espagueti y guisado a elegir, más agua y postre, por un precio fijo de ejemplo ($95);
+  - el menú cambia por día de la semana, de martes a domingo, según la hora de Xalapa. El lunes el local descansa: se muestra el menú del martes y lo apartado es para mañana;
+  - los guisados con pocas porciones dicen «Quedan N»; los agotados se tachan y reciben el sello «Se acabó»;
+  - el cliente pide para llevar o aparta para una hora (de 14:00 a 16:30). El comprobante muestra código, platillos, hora, local y «pagas al recoger», y se puede cancelar. Va aparte del carrito de la carta;
+  - si el local elegido no es Xalapa, un aviso dice que la comida corrida solo se sirve allí.
+- **Modo dueño** (`/restaurante/menu-del-dia/dueno`, simulado y sin contraseña, con el aviso de que un sitio real pediría entrar):
+  - cambia precio, nombres, agua y postre;
+  - por cada platillo: marcar «Se acabó», sumar o restar porciones, y quitarlo; puede agregar guisados (hasta cinco);
+  - ve la lista de apartados y marca cada uno como entregado;
+  - puede volver al menú base del día sin perder los apartados;
+  - cada cambio se guarda en el acto y se anuncia («Guardado. La página del menú ya lo muestra.»).
+- **En vivo entre pestañas:** el menú vive en `localStorage` (`patio12-menu-del-dia-v1`), como fuente única. La página del cliente escucha el evento `storage`: si el dueño marca «se acabó» en otra pestaña, el platillo se tacha sin recargar; si era el elegido, se suelta y un aviso lo dice.
+- **Al cambiar el día** vuelve el menú base. «Borrar mis datos» también borra el menú del día, y el aviso de privacidad lo menciona.
+- **Movimiento:** el sello «Se acabó» se estampa con un rebote leve (escala 1.9 a 1, `cubic-bezier(0.34, 1.56, 0.64, 1)`), y el comprobante se asienta. Con movimiento reducido, nada se mueve.
+- Platillos de fonda inventados para la demo, sin afirmaciones de salud ni de alérgenos (DEC-045). La ficha de Xalapa enlaza al menú del día.
+
 ## Lo que encontró la revisión
 
 - **Capturas de página completa en blanco:** la página usa `scroll-behavior: smooth`, así que `scrollTo` no llegaba a disparar las entradas. No era un fallo del sitio; el script de capturas ahora baja con la rueda.
@@ -65,12 +86,15 @@
 - **Nombres de los chips:** el texto oculto dejaba «Chapultepec , cambiar local», con un espacio suelto, y el nombre cambiaba con el ancho. Ahora es fijo.
 - **Desborde a 320 px:** dos suites fallaban porque un botón tapaba a otro. En Inicio, los dos botones de la portada lado a lado medían 355 px; en la Carta, la lista «Evitar» no bajaba de 160 px dentro de la rejilla de dos columnas. Ahora los botones bajan de línea debajo de 360 px, la lista se ajusta a su columna y el chip de modalidad se ve entero.
 - **Encimados falsos en la Carta:** con `content-visibility: auto`, la herramienta medía los grupos lejanos sin dibujar. `scripts/encimados.mjs` ahora dibuja todo antes de medir.
+- **Comida corrida:**
+  - axe midió el botón «Se acabó» del modo dueño a mitad de su transición de color (contraste 2.71). La prueba espera a que terminen las transiciones antes de medir; el color final pasa;
+  - a 390 px, el botón de quitar bajaba solo a otra línea: ahora va junto al nombre;
+  - el precio del pizarrón quedaba mal alineado en el teléfono: ahora va en una línea;
+  - el encabezado mostraba otro local (CDMX): se agregó el aviso de que la comida corrida solo está en Xalapa.
 - **Filtro sin resultados:** «Postres» sin leche dejaba la lista vacía con el mensaje genérico; ahora explica por qué.
 
 ## No incluido
 
-- **Necesita la decisión de Ian:**
-  - modo «Comida corrida» (un solo local con menú del día).
 - **Para otra vuelta:**
   - combinaciones sugeridas («Va bien con…»);
   - tiempo estimado por local y por hora;

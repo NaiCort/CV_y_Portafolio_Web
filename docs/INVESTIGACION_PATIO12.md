@@ -73,3 +73,7 @@ Lo que se tomó de ellas en esta entrega:
 - «Pedir lo mismo»;
 - el filtro por alérgeno;
 - la ocasión y el `.ics` en la reserva.
+
+## 6. Comida corrida (investigación 05, §5)
+
+Construida en V4.10.13 con el visto bueno de Ian. Los platillos son de fonda veracruzana, inventados para la demo; el precio ($95) y las porciones son de ejemplo. El menú no afirma nada de salud, nutrición ni alérgenos, así que no hay datos que citar (DEC-045); solo se marca «Vegetariano» en los guisados sin carne de la receta de ejemplo. Los horarios para apartar (14:00 a 16:30) no se comparan con la hora real, igual que la reserva.

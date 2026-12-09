@@ -36,6 +36,9 @@ import Carta from "./pages/Carta"
 import Locales from "./pages/Locales"
 import LocalDetalle from "./pages/LocalDetalle"
 import Conocenos from "./pages/Conocenos"
+import MenuDelDia from "./pages/MenuDelDia"
+import MenuDueno from "./pages/MenuDueno"
+import { borrarMenuDelDia } from "./hooks/useMenuDelDia"
 import ServiceChoice from "./components/ServiceChoice"
 import LocalPicker from "./components/LocalPicker"
 import ItemPicker from "./components/ItemPicker"
@@ -52,6 +55,7 @@ const LINKS = [
   ["/restaurante", "Inicio"],
   ["/restaurante/carta", "La carta"],
   ["/restaurante/locales", "Locales"],
+  ["/restaurante/menu-del-dia", "Menú del día"],
   ["/restaurante/conocenos", "Conócenos"],
 ]
 function RestaurantGuide() {
@@ -82,6 +86,11 @@ function RestaurantGuide() {
         <li>
           Pedido y Seguimiento tienen sus propias páginas. El mismo pedido, contador y perfil se
           conservan al navegar o recargar; la visita caduca a las seis horas.
+        </li>
+        <li>
+          Menú del día es la comida corrida del local de Xalapa: un menú a precio fijo que cambia
+          cada día, con «se acabó» en vivo. El modo dueño lo edita; ábrelos en dos pestañas para
+          verlo. El apartado va aparte del carrito de la carta.
         </li>
         <li>
           El mapa y la ubicación son opcionales. Los QR contienen únicamente punto y mesa; no
@@ -164,6 +173,14 @@ export default function RestauranteApp() {
       "Locales",
       `${POINTS.length} locales simulados de Patio 12 en México y Estados Unidos, con mapa, filtros por país y estado, reserva y pedido.`,
     ],
+    "/restaurante/menu-del-dia": [
+      "Menú del día",
+      "Comida corrida de Patio 12 en Xalapa: menú del día a precio fijo, «se acabó» en vivo y apartado para llevar. Restaurante ficticio con precios de ejemplo.",
+    ],
+    "/restaurante/menu-del-dia/dueno": [
+      "Modo dueño",
+      "Modo dueño simulado de la comida corrida de Patio 12: el menú del día se actualiza desde el teléfono y se ve en vivo.",
+    ],
     "/restaurante/conocenos": [
       "Conócenos",
       "La idea detrás de Patio 12, sus valores y un equipo de ejemplo. Restaurante ficticio, demo de Ian Aldana Martínez.",
@@ -205,6 +222,7 @@ export default function RestauranteApp() {
   // Borra lo que la demo guarda en este navegador (perfil de ejemplo y aviso de privacidad).
   const borrarDatos = () => {
     dispatch({ type: "reset" })
+    borrarMenuDelDia()
     close()
     setNotice(null)
     navigate("/restaurante")
@@ -526,6 +544,8 @@ export default function RestauranteApp() {
               }
             />
             <Route path="conocenos" element={<Conocenos />} />
+            <Route path="menu-del-dia" element={<MenuDelDia />} />
+            <Route path="menu-del-dia/dueno" element={<MenuDueno />} />
             <Route
               path="pedido"
               element={

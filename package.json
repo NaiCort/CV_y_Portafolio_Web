@@ -15,6 +15,7 @@
     "test:browser:restaurante:v423": "node scripts/verify-restaurante-v423.mjs",
     "test:browser:restaurante:v424": "node scripts/verify-restaurante-v424.mjs",
     "test:browser:restaurante:v425": "node scripts/verify-restaurante-v425.mjs",
+    "test:browser:restaurante:menu": "node scripts/verify-restaurante-menu-dia.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:browser:cafe": "node scripts/verify-cafe.mjs",
