@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.15 (V4.10.16, Brío en su segunda vuelta), en la rama `claude/brio-v4.10.16`. `main` tiene hasta V4.12.14, la guía para continuar (#112) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.16 (V4.10.17, Brío en su tercera vuelta), en la rama `claude/brio-v4.10.17`. `main` tiene hasta V4.10.16, la segunda vuelta de Brío (#113) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -171,6 +171,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Ladera, segunda entrega:** V4.10.15 (versión 4.12.13), lista en `claude/ladera-v4.10.15` para que Ian abra el pull request. Toda la lista de la investigación 17: encabezado e índice fijos, vuelo al pedido, elemento compartido, corte del método con tono opcional, relieve real, fotos de Xalapa, bolsa en Blender y fuentes recortadas (`ESTADO_V4.10.15.md`).
    - **Ladera, segunda entrega:** integrada (pull requests #110 y #111).
    - **Brío, segunda vuelta:** V4.10.16 (versión 4.12.15), lista en `claude/brio-v4.10.16` para que Ian abra el pull request. Encabezado que acompaña, enlaces que vuelven arriba (hook común `useAlInicio`), tipografía cinética, el pase que crece de tarjeta a sección, aforo tipo odómetro, de la clase a la reserva con elemento compartido, vuelo del mapa, imagen divisoria con escala ligada al desplazamiento y Anybody recortada (`ESTADO_V4.10.16.md`).
+   - **Brío, segunda vuelta:** integrada (pull request #113).
+   - **Brío, tercera vuelta:** V4.10.17 (versión 4.12.16), lista en `claude/brio-v4.10.17` para que Ian abra el pull request. Lo aprobado del análisis de 20 sitios de gimnasios: una página por sucursal, «¿Qué te trae a Brío?», planear la visita con pase de día, quién es quién, planes sin letra chica y para dos, y el próximo evento. Además, el título con sus dos líneas a la par y el disco que se gira a mano (`ESTADO_V4.10.17.md`).
    - **Siguiente:** Rosales y Vértice (`CONTINUAR.md`, 2.3). El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js` y `src/hooks/useAlInicio.js`.
    - **Después:** Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).

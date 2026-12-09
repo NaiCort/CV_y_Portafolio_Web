@@ -32,7 +32,8 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.10.13 y V4.10.14 | 4.12.11–4.12.12 | **Patio 12**: comida corrida, fotos que llenan su marco, FLIP, el plato que vuela al pedido | #108 y #109 |
 | V4.10.15 | 4.12.13 | **Ladera, segunda vuelta**: encabezado e índice fijos, relieve real, corte del método con tono, bolsa en Blender, fuentes recortadas, y los enlaces del encabezado que vuelven arriba en la misma página | #110 y #111 |
 | V4.12.14 | 4.12.14 | Esta guía, la investigación dentro del repositorio y DEC-046 | #112 |
-| V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | Pendiente |
+| V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | #113 |
+| V4.10.17 | 4.12.16 | **Brío, tercera vuelta**: página por sucursal, «¿Qué te trae?», planear la visita, quién es quién, planes para dos, evento, título a la par y disco que se gira a mano | Pendiente |
 
 `main` está en `cf2539c`. Solo existe la rama `main` en GitHub.
 
@@ -45,7 +46,7 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 
 ## 2. Prioridad 1: terminar la vuelta de mejoras (DEC-043 y DEC-046)
 
-Quedan, en este orden: **Rosales y Vértice → Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
+Quedan, en este orden: **Rosales y Vértice → Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16 y V4.10.17). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
 
 ### 2.1 Receta de cada entrega
 
@@ -108,6 +109,8 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
 ### 2.3 Plan por demo
 
 #### Brío, segunda vuelta (`/gimnasio`) · entregada en V4.10.16
+
+**Tercera vuelta, V4.10.17:** lo aprobado del análisis de 20 sitios (`investigacion-2026-12/18_Brio_tercera_vuelta.md`) y los dos pendientes (título a la par y disco que se gira a mano). Detalle en `ESTADO_V4.10.17.md`. Piezas nuevas reutilizables: `viajarCon` (elemento compartido hacia otra página), `lib/giro.js` (giro a mano con inercia) y `PlaneaVisita.jsx` (plan para el calendario sin datos personales).
 
 **Hecho en V4.10.16:** todo lo de abajo salvo la PWA (`ESTADO_V4.10.16.md`). Para D3 se descargó, con permiso de Ian, una foto de Commons más grande: las de Brío medían 960 px o menos.
 
