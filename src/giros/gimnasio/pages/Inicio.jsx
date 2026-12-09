@@ -6,7 +6,9 @@ import PaseQR from "../components/PaseQR"
 import Clip from "../components/Clip"
 import AforoDelDia from "../components/AforoDelDia"
 import Odometro from "../components/Odometro"
-import { viajarALaReserva } from "../components/reservaCompartida"
+import { viajarALaReserva, viajarCon, visible } from "../components/reservaCompartida"
+import Evento from "../components/Evento"
+import QueTeTrae from "../components/QueTeTrae"
 import TablaPlanes from "../components/TablaPlanes"
 import { SUCURSALES, findSucursal, horarioTexto } from "../data/sucursales"
 import { CATEGORIAS, HORARIO, findCategoria } from "../data/clases"
@@ -70,6 +72,7 @@ function Aforo({ ahora }) {
 function Sucursales({ ahora }) {
   const [elegida, setElegida] = useState("centro")
   const lista = useRef(null)
+  const navegar = useNavigate()
   // Si se elige desde el mapa, la fila abierta se lleva a la vista dentro de la lista, sin
   // mover la página. En el teléfono la lista no se desplaza sola y esto no hace nada.
   useEffect(() => {
@@ -163,6 +166,29 @@ function Sucursales({ ahora }) {
                     <p className="b-suc-ref">
                       Referencia en el mapa: {item.referencia.nombre}. Ahí no hay ningún gimnasio.
                     </p>
+                    {/* V4.10.17: cada sucursal tiene su página. El nombre viaja de la lista al
+                        título (elemento compartido, View Transitions). */}
+                    <Link
+                      className="b-btn b-suc-ir"
+                      to={`/gimnasio/sucursales/${item.id}`}
+                      onClick={(e) => {
+                        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+                          return
+                        e.preventDefault()
+                        // En el teléfono la ficha es larga y el nombre puede haber quedado arriba,
+                        // fuera de la pantalla: entonces viaja el propio enlace.
+                        const nombre = e.currentTarget.closest("li").querySelector("strong")
+                        viajarCon(
+                          visible(nombre) ? nombre : e.currentTarget,
+                          "b-sucursal",
+                          () => navegar(`/gimnasio/sucursales/${item.id}`),
+                          ".b-sucursal-cabeza h1",
+                        )
+                      }}
+                    >
+                      Todo sobre {item.nombre}
+                      <span aria-hidden="true"> →</span>
+                    </Link>
                   </div>
                 </li>
               )
@@ -383,7 +409,13 @@ export default function Inicio() {
           <section id="clases" aria-labelledby="clases-titulo">
             <Clases ahora={ahora} />
           </section>
+          <section id="evento" className="b-evento-seccion" aria-label="Próximo evento">
+            <Evento ahora={ahora} />
+          </section>
         </div>
+      </section>
+      <section id="que-te-trae" aria-labelledby="que-trae-titulo">
+        <QueTeTrae />
       </section>
       {/* El pase crece de tarjeta a sección (card expansion, V4.10.16; referencia Fitonist): la
           franja del socio entra como una tarjeta oscura con orillas redondas y se abre a todo lo

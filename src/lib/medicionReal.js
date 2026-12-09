@@ -12,6 +12,7 @@ import { injectSpeedInsights } from "@vercel/speed-insights"
 // agrega una ruta con parámetro que no esté aquí.
 export const PLANTILLAS = [
   [/^\/gimnasio\/tienda\/[^/]+$/, "/gimnasio/tienda/[id]"],
+  [/^\/gimnasio\/sucursales\/[^/]+$/, "/gimnasio/sucursales/[id]"],
   [/^\/inmobiliaria\/piso\/[^/]+$/, "/inmobiliaria/piso/[n]"],
   [/^\/inmobiliaria\/depa\/[^/]+$/, "/inmobiliaria/depa/[id]"],
   [/^\/restaurante\/locales\/[^/]+$/, "/restaurante/locales/[pointId]"],

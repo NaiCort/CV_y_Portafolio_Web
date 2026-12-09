@@ -1,15 +1,46 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
-import { FILAS, PLANES } from "../data/planes"
+import { FILAS, PLANES, SIN_LETRA_CHICA } from "../data/planes"
 
 const pesos = (n) => `$${n.toLocaleString("en-US")}`
 
 // Comparador de membresías: tabla en pantallas anchas y una tarjeta por plan en el teléfono.
 // nivel: h3 bajo el h2 de Planes en Inicio; h2 en la página Planes, que solo tiene el h1 encima
 // (V4.12.5).
-export default function TablaPlanes({ tituloId, nivel = 3 }) {
+//
+// V4.10.17 (referencias Red One y Smart Fit): precio para una o dos personas, y la letra chica a la
+// vista, en ceros, debajo de la tabla. `letraChica` se apaga en Planes, que ya la dice en un párrafo.
+export default function TablaPlanes({ tituloId, nivel = 3, letraChica = true }) {
   const Titulo = `h${nivel}`
+  const [pareja, setPareja] = useState(false)
+  const precio = (p) => (pareja ? p.pareja : p.precio)
+  const cadaQuien = (p) => (
+    <small className="b-pareja-total">cada quien · {pesos(p.pareja * 2)} entre los dos</small>
+  )
   return (
     <>
+      <fieldset className="b-chips b-personas">
+        <legend>Precio para</legend>
+        {[
+          [false, "Una persona"],
+          [true, "Dos personas"],
+        ].map(([valor, nombre]) => (
+          <label key={nombre} className="b-chip">
+            <input
+              type="radio"
+              name={`personas-${tituloId}`}
+              checked={pareja === valor}
+              onChange={() => setPareja(valor)}
+            />
+            <span>{nombre}</span>
+          </label>
+        ))}
+      </fieldset>
+      <p className="b-nota b-personas-nota" aria-live="polite">
+        {pareja
+          ? "Dos personas que se dan de alta juntas en el mismo plan pagan unos 15 % menos cada una. Si una cancela, la otra vuelve al precio normal en su siguiente renovación. El alta en línea es individual: en recepción vinculan las dos membresías."
+          : "Precio por persona, mes a mes."}
+      </p>
       <div className="b-tabla-marco" tabIndex={0} role="region" aria-labelledby={tituloId}>
         <table>
           <caption className="b-oculto">Comparación de membresías, al mes con IVA</caption>
@@ -26,10 +57,13 @@ export default function TablaPlanes({ tituloId, nivel = 3 }) {
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Al mes, IVA incluido</th>
+              <th scope="row">
+                {pareja ? "Al mes cada quien, IVA incluido" : "Al mes, IVA incluido"}
+              </th>
               {PLANES.map((p) => (
                 <td key={p.id} className={`b-precio b-num${p.destacado ? " is-on" : ""}`}>
-                  {pesos(p.precio)} <small>MXN</small>
+                  {pesos(precio(p))} <small>MXN</small>
+                  {pareja && cadaQuien(p)}
                 </td>
               ))}
             </tr>
@@ -72,7 +106,8 @@ export default function TablaPlanes({ tituloId, nivel = 3 }) {
             <div className="b-plan-cabeza">
               <Titulo>{p.nombre}</Titulo>
               <p className="b-num">
-                {pesos(p.precio)} <small>MXN al mes</small>
+                {pesos(precio(p))} <small>MXN al mes</small>
+                {pareja && cadaQuien(p)}
               </p>
             </div>
             <p className="b-plan-lema">{p.lema}</p>
@@ -93,6 +128,16 @@ export default function TablaPlanes({ tituloId, nivel = 3 }) {
           </li>
         ))}
       </ol>
+      {letraChica && (
+        <dl className="b-letra-chica">
+          {SIN_LETRA_CHICA.map(([concepto, valor]) => (
+            <div key={concepto}>
+              <dt>{concepto}</dt>
+              <dd className="b-num">{valor}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </>
   )
 }

@@ -12,7 +12,7 @@ const puede = () =>
   typeof document.startViewTransition === "function" &&
   !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
 
-const visible = (elemento) => {
+export const visible = (elemento) => {
   const caja = elemento?.getBoundingClientRect()
   return Boolean(caja?.width) && caja.bottom > 0 && caja.top < window.innerHeight
 }
@@ -66,15 +66,21 @@ function esperarA(selector, limite = 1500) {
   })
 }
 
-export function viajarALaReserva(tarjeta, navegar) {
-  if (!puede() || !visible(tarjeta)) return navegar()
-  tarjeta.style.viewTransitionName = NOMBRE
+// Viaje entre rutas con un elemento compartido: `origen` lleva `nombre` en la foto de antes y el
+// elemento de `destino` (que lo lleva en gimnasio.css) en la de después. Desde V4.10.17 lo usan la
+// tarjeta de clase hacia la reserva y el nombre de la sucursal hacia su página.
+export function viajarCon(origen, nombre, navegar, destino) {
+  if (!puede() || !visible(origen)) return navegar()
+  origen.style.viewTransitionName = nombre
   const transicion = document.startViewTransition(async () => {
-    tarjeta.style.viewTransitionName = ""
+    origen.style.viewTransitionName = ""
     flushSync(navegar)
-    await esperarA(".b-modal-reserva[open]")
+    await esperarA(destino)
   })
   transicion.finished.finally(() => {
-    tarjeta.style.viewTransitionName = ""
+    origen.style.viewTransitionName = ""
   })
 }
+
+export const viajarALaReserva = (tarjeta, navegar) =>
+  viajarCon(tarjeta, NOMBRE, navegar, ".b-modal-reserva[open]")

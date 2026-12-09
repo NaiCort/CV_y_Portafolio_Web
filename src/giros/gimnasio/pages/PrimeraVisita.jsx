@@ -14,6 +14,46 @@ function tramoTexto(sucursal, fecha) {
   return `Suele estar concurrida; la hora menos llena es a las ${menos.hora}:00`
 }
 
+// Quién es quién (V4.10.17; referencia Smart Fit, «Ubica a nuestro equipo»): el equipo se reconoce
+// por la playera, igual en las cinco sucursales. El color de los coaches de piso es el del disco: cambia
+// con el tema.
+const EQUIPO = [
+  {
+    id: "recepcion",
+    rol: "Recepción",
+    playera: "Playera blanca",
+    texto:
+      "Tu pase, el locker de día, los pagos y los pedidos de la tienda. Si es tu primera vez, empieza aquí.",
+  },
+  {
+    id: "piso",
+    rol: "Coaches de piso",
+    playera: "Playera del color del disco",
+    texto:
+      "Recorren pesas y cardio. Te enseñan a usar una máquina o te corrigen un movimiento, sin costo y sin cita.",
+  },
+  {
+    id: "clase",
+    rol: "Coaches de clase",
+    playera: "Playera negra con su nombre en la espalda",
+    texto: "Dan las clases del horario. Llega cinco minutos antes y dile si es tu primera clase.",
+  },
+  {
+    id: "encargado",
+    rol: "Encargada o encargado de turno",
+    playera: "Playera gris",
+    texto: "Si algo no funciona o recepción no pudo resolverlo, búscalos a ellos.",
+  },
+]
+
+function Playera({ tono }) {
+  return (
+    <svg className={`b-playera is-${tono}`} viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M22 8 12 12 4 24l8 5 4-5v34h32V24l4 5 8-5-8-12-10-4c-2 5-6 7-10 7s-8-2-10-7Z" />
+    </svg>
+  )
+}
+
 // Un miércoles y un sábado próximos sirven de referencia para la curva de aforo.
 function proximo(ahora, dia) {
   const f = new Date(ahora)
@@ -102,6 +142,25 @@ export default function PrimeraVisita({ ahora }) {
           </p>
         </section>
       </div>
+
+      <section className="b-quien" aria-labelledby="b-quien-titulo">
+        <h2 id="b-quien-titulo" className="b-d b-media">
+          Quién es quién
+        </h2>
+        <p>En las cinco sucursales el equipo se reconoce por la playera.</p>
+        <ul>
+          {EQUIPO.map((r) => (
+            <li key={r.id}>
+              <Playera tono={r.id} />
+              <div>
+                <h3>{r.rol}</h3>
+                <p className="b-quien-playera">{r.playera}</p>
+                <p>{r.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="b-tranquilas" aria-labelledby="b-tranquilas-titulo">
         <h2 id="b-tranquilas-titulo" className="b-d b-media">

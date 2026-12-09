@@ -19,6 +19,8 @@ import Tienda from "./pages/Tienda"
 import Producto from "./pages/Producto"
 import Carrito from "./pages/Carrito"
 import PrimeraVisita from "./pages/PrimeraVisita"
+import Sucursal from "./pages/Sucursal"
+import { findSucursal } from "./data/sucursales"
 import { findProducto } from "./data/tienda"
 import { nombrePaquete } from "./data/coaches"
 import { TIENDA_KEY, cargarTienda, cuentas, guardarTienda, tiendaReducer } from "./lib/tienda"
@@ -143,6 +145,15 @@ function GuiaBrio() {
           inventados.
         </li>
         <li>
+          Cada sucursal tiene su página: horario de la semana, aforo de hoy, espacios, próximas
+          clases, coaches, precios y las sucursales cercanas. «Planea tu visita» arma un plan para
+          tu calendario sin pedir datos; no aparta nada. Las distancias son en línea recta.
+        </li>
+        <li>
+          «¿Qué te trae a Brío?», en la portada, recomienda clases, coaches, plan y un primer paso
+          según tu objetivo. El disco de la portada se gira con el ratón o el dedo.
+        </li>
+        <li>
           Coaches presenta a seis coaches inventados (sin fotos: nadie de los videos es coach de
           Brío). La evaluación gratuita se agenda con coach, sucursal, día y hora; es una por
           persona y no pide datos de salud.
@@ -175,11 +186,17 @@ export default function GimnasioApp() {
     return () => clearTimeout(timer)
   }, [aviso])
   const ruta = pathname.replace(/\/+$/, "")
+  // Página de cada sucursal (V4.10.17): /gimnasio/sucursales/centro.
+  const sucursal = ruta.startsWith("/gimnasio/sucursales/") && findSucursal(ruta.slice(21))
   const titulo =
-    TITULOS[ruta] || (ruta.startsWith("/gimnasio/tienda/") && findProducto(ruta.slice(17))?.nombre)
+    TITULOS[ruta] ||
+    (sucursal && `Sucursal ${sucursal.nombre}`) ||
+    (ruta.startsWith("/gimnasio/tienda/") && findProducto(ruta.slice(17))?.nombre)
   usePageMetadata(
     `${titulo || "Página no encontrada"} — Brío, club de entrenamiento · Demo de Ian Aldana Martínez`,
     DESCRIPCIONES[ruta] ||
+      (sucursal &&
+        `Brío ${sucursal.nombre}: horario, aforo de hoy, espacios, clases, precios y cómo llegar. Sucursal ficticia. ${PORTAFOLIO}`) ||
       (ruta.startsWith("/gimnasio/tienda/")
         ? DESCRIPCIONES["/gimnasio/tienda"]
         : DESCRIPCIONES["/gimnasio"]),
@@ -408,6 +425,7 @@ export default function GimnasioApp() {
               }
             />
             <Route path="primera-visita" element={<PrimeraVisita ahora={ahora} />} />
+            <Route path="sucursales/:id" element={<Sucursal ahora={ahora} />} />
             <Route path="creditos" element={<Creditos />} />
             <Route path="*" element={<Navigate to="/gimnasio" replace />} />
           </Routes>

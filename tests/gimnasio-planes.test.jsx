@@ -24,7 +24,8 @@ describe("Página de Planes", () => {
       const enlaces = [...document.querySelectorAll(`a[href="/gimnasio/alta?plan=${p.id}"]`)]
       expect(enlaces.length, p.id).toBe(2)
     }
-    expect(document.querySelectorAll(".b-preguntas details")).toHaveLength(9)
+    // V4.10.17: diez preguntas, con la del pase de un día.
+    expect(document.querySelectorAll(".b-preguntas details")).toHaveLength(10)
     expect(document.querySelector(".b-sin-cobros").textContent).toContain("mantenimiento anual")
     expect(document.body.textContent).toContain("¿Qué pasa si cierra una sucursal?")
     // Opiniones de ejemplo, declaradas como inventadas y sin calificaciones.
