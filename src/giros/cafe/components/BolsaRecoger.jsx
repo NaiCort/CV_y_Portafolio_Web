@@ -83,6 +83,22 @@ export default function BolsaRecoger({ onPrivacy }) {
           tostamos el viernes y te espera en la barra el sábado. Pagas al recoger, lo mismo que una
           bolsa suelta. Sin envíos: es para quien pasa por aquí.
         </p>
+        {/* V4.10.15: render propio en Blender (no es foto ni imagen generada); la etiqueta lleva el
+            relieve real del lote elegido. scripts/bolsa-ladera.blend.py y docs/RECURSOS_CAFE.md. */}
+        <figure className="l-bag-foto">
+          <img
+            key={lote.id}
+            src={`/cafe/bolsa/bolsa-${lote.id}-720.webp`}
+            srcSet={`/cafe/bolsa/bolsa-${lote.id}-360.webp 360w, /cafe/bolsa/bolsa-${lote.id}-720.webp 720w`}
+            sizes="(min-width: 960px) 320px, 240px"
+            width="720"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            alt={`Bolsa de 250 g de ${lote.nombre} en papel kraft, con el relieve de ${lote.municipio} en la etiqueta.`}
+          />
+          <figcaption>Render hecho en Blender para la demo; no es una foto.</figcaption>
+        </figure>
       </div>
 
       {paso === "inicial" && (

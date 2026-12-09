@@ -11,6 +11,7 @@ export default function Prepara({ onChoose }) {
   const [guiaId, setGuiaId] = useState(GUIAS[0].id)
   const guia = GUIAS.find((item) => item.id === guiaId)
   const [tazasPorGuia, setTazasPorGuia] = useState({})
+  const [sonido, setSonido] = useState(false)
   const tazas = tazasPorGuia[guia.id] ?? guia.tazas.base
   const setTazas = (value) => setTazasPorGuia((previous) => ({ ...previous, [guia.id]: value }))
   const receta = scaled(guia, tazas)
@@ -99,7 +100,13 @@ export default function Prepara({ onChoose }) {
               Comprar {LOTE_SEMANA.nombre} molido para {guia.nombre}
             </button>
           </div>
-          <BrewTimer key={`${guia.id}-${tazas}`} guia={guia} receta={receta} />
+          <BrewTimer
+            key={`${guia.id}-${tazas}`}
+            guia={guia}
+            receta={receta}
+            sonido={sonido}
+            onSonido={setSonido}
+          />
         </div>
       </section>
     </>

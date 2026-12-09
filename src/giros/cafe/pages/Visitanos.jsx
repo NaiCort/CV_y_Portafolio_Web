@@ -285,7 +285,7 @@ export default function Visitanos({ visitas, onCanjear, onWhatsApp, onPrivacy })
           local no existe.
         </p>
         <Foto
-          id="ventana"
+          id="cofre"
           priority
           className="l-head-photo l-head-photo-tall"
           sizes={PORTADAS["/cafe/visitanos"].sizes}

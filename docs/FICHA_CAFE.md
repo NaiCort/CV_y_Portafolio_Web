@@ -51,17 +51,21 @@ junto al nombre): Durazno `#E3A07A`, Ciruela `#6B3A5B`, Miel `#C9952F`, Pizarra 
 - **Texto:** Source Serif 4, 400.
 - **Navegación, botones, etiquetas y cifras:** Archivo (ancho normal; condensada solo en
   el logotipo). Cifras tabulares en precios, horas y altitudes.
-- Ambas servidas desde el sitio, licencia OFL.
+- Ambas servidas desde el sitio, licencia OFL. Desde V4.10.15, recortadas con fontTools a los
+  caracteres de Ladera y a los pesos que usa (Archivo 400 a 800 y anchura 62 a 100 %; Source
+  Serif 4, 400 a 700): de 212 a 122 KB.
 - **Respaldos (V4.10.9):** Arial y Georgia ajustadas con `size-adjust` a lo medido sobre el
   texto de Ladera, con una cara por peso, otra para la condensada y otra para los párrafos de
   entrada; Roboto, Noto Sans y Noto Serif en Android. Las cifras están en `RENDIMIENTO.md`.
 
 ## Fotografía
 
-Once fotos de Wikimedia Commons (CC0, CC BY, CC BY-SA y dominio público), reducidas a
+Fotos de Wikimedia Commons (CC0, CC BY, CC BY-SA y dominio público), reducidas a
 1280 y 640 px en WebP, con autor, licencia y huella en `public/cafe/fotos/fotos-origen.json`
-y créditos en `/cafe/creditos`. Ilustran el ambiente; no se presentan como Ladera ni como
-lugares de Xalapa. La foto principal y las de encabezado cargan con prioridad.
+y créditos en `/cafe/creditos`. Desde V4.10.15 las de lugar son de Xalapa (el tostador del
+centro, un balcón, el Cofre de Perote desde una calle, una cortadora de café); muestran la
+ciudad, no a Ladera, que es ficticio. La foto principal y las de encabezado cargan con prioridad.
+La bolsa de «Tu bolsa para recoger» es un render propio en Blender, rotulado como tal.
 
 ## Forma, sombras y densidad
 
@@ -79,6 +83,9 @@ lugares de Xalapa. La foto principal y las de encabezado cargan con prioridad.
   se mueve sin fundirse.
 - **Cinta del día** en cereza: se desplaza despacio, se puede detener, y con movimiento
   reducido queda quieta y sin botón.
+- **V4.10.15:** el pedido recibe el vuelo de una marca del color del lote; la etiqueta del lote
+  crece hasta su ficha; el relieve viaja de Inicio a Origen; el corte del método sigue al
+  temporizador (el dibujo es el dato del paso). Todo con versión reducida.
 - Temporizador real, vapor solo en «tu pedido está listo», 200 ms con ease-out en la
   interfaz, 120 ms al presionar, leve acercamiento (1.02) de las fotos de «Lo que más se
   pide» al pasar el puntero.
@@ -93,7 +100,9 @@ lugares de Xalapa. La foto principal y las de encabezado cargan con prioridad.
 ## Patrones vigilados permitidos con motivo
 
 Fondo cálido, serif expresiva en títulos, cinta deslizante con contenido real y relieve
-con tintas por altura (cartografía, no degradado decorativo).
+con tintas por altura (cartografía, no degradado decorativo; desde V4.10.15, terreno real).
+El corte del V60, la Chemex, la prensa y la moka en Prepara en casa (V4.10.15): no es una taza
+de adorno sino la guía del paso, aprobada por Ian.
 
 ## Patrones prohibidos
 

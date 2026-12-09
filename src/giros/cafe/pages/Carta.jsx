@@ -1,9 +1,27 @@
+import { useEffect, useRef } from "react"
 import { Plus } from "lucide-react"
+import useSeccionVisible from "../../../hooks/useSeccionVisible"
 import Foto from "../components/Foto"
 import { CATEGORIAS, alergenosTexto } from "../data/carta"
 import { LOTE_SEMANA, pesos } from "../data/lotes"
 
+const SECCIONES = CATEGORIAS.map((categoria) => categoria.id)
+
 export default function Carta({ onChoose }) {
+  // V4.10.15: el índice de la carta se queda bajo el encabezado y marca la sección en pantalla.
+  const visible = useSeccionVisible(SECCIONES)
+  const indice = useRef(null)
+  // En el teléfono el índice se desliza a lo ancho: el enlace de la sección activa se mantiene a la
+  // vista sin mover la página.
+  useEffect(() => {
+    const fila = indice.current
+    const enlace = fila?.querySelector("[aria-current]")
+    if (!enlace || fila.scrollWidth <= fila.clientWidth) return
+    fila.scrollTo({
+      left: enlace.offsetLeft - 24,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    })
+  }, [visible])
   return (
     <>
       <section className="l-page-head" aria-labelledby="l-carta-titulo">
@@ -17,16 +35,22 @@ export default function Carta({ onChoose }) {
         <div className="l-head-photos">
           <Foto id="espresso" priority sizes="(min-width: 960px) 40vw, 100vw" />
           <Foto id="goteo" sizes="(min-width: 960px) 30vw, 50vw" />
-          <Foto id="tostador" sizes="(min-width: 960px) 30vw, 50vw" />
+          <Foto id="granos" sizes="(min-width: 960px) 30vw, 50vw" />
         </div>
-        <nav className="l-jump" aria-label="Secciones de la carta">
+      </section>
+      <nav className="l-jump" aria-label="Secciones de la carta">
+        <div ref={indice} className="l-jump-in">
           {CATEGORIAS.map((categoria) => (
-            <a key={categoria.id} href={`#${categoria.id}`}>
+            <a
+              key={categoria.id}
+              href={`#${categoria.id}`}
+              aria-current={visible === categoria.id ? "location" : undefined}
+            >
               {categoria.nombre}
             </a>
           ))}
-        </nav>
-      </section>
+        </div>
+      </nav>
       {CATEGORIAS.map((categoria) => (
         <section
           key={categoria.id}

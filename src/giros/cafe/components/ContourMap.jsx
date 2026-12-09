@@ -1,9 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react"
-import { contourLines } from "../lib/contour"
+import { useEffect, useRef, useState } from "react"
+import { TAMANOS, useRelieve } from "../data/relieves"
 import { metros } from "../data/lotes"
 
-// Escala de tueste: del grano verde en lo bajo al tostado oscuro en lo alto.
-// La cima lleva el color del lote (o la cereza en la portada).
+// V4.10.15: relieve real. Las curvas salen del terreno de verdad cerca del pueblo de cada lote
+// (mosaicos de elevación abiertos; scripts/relieves-ladera.py las calcula una sola vez). La finca es
+// ficticia: el cuadro marca un punto de esa ladera con la altitud del lote. Antes eran curvas
+// generadas con una semilla y las cuatro se parecían.
+// Escala de tueste: del grano verde en lo bajo al tostado oscuro en lo alto. La curva de la altitud
+// del lote se dibuja gruesa, con su color (o la cereza en la portada). Una franja de color
+// no servía: en terreno plano, como el de Teocelo, cubría medio mapa.
 const TUESTE = [
   "#E3E0C4",
   "#E8D3A8",
@@ -18,27 +23,37 @@ const DARK_FROM = 5
 
 export default function ContourMap({
   lote,
+  relieve: nombre = lote.id,
   summit = lote.color,
-  width = 600,
-  height = 440,
-  step = 50,
   className = "",
   slice = false,
-  seed = lote.seed,
+  finca = true,
 }) {
-  const lines = useMemo(
-    () => contourLines({ seed, altitude: lote.altitud, width, height, step }),
-    [seed, lote.altitud, width, height, step],
-  )
+  const relieve = useRelieve(nombre)
+  const { width, height } = TAMANOS[nombre === "portada" ? "portada" : "lote"]
+  const lines = relieve?.lines || []
+  const pueblo = relieve?.pueblo || lote.municipio
   const [relieveRef, esperando] = useEsperaHastaVerse()
   const last = lines.length - 1
-  const tint = (index) =>
-    index === last
-      ? summit
-      : TUESTE[Math.min(TUESTE.length - 1, Math.floor((index / last) * TUESTE.length))]
-  const dark = (index) => index === last || Math.floor((index / last) * TUESTE.length) >= DARK_FROM
+  const paso = lines.length > 1 ? lines[1].level - lines[0].level : 25
+  // La curva exacta a la altitud del lote viene calculada (pasa por el cuadro de la finca); si no,
+  // la más cercana de las de cada 25 metros.
+  const cercana =
+    relieve?.propia ||
+    lines.reduce(
+      (mejor, line) =>
+        !mejor || Math.abs(line.level - lote.altitud) < Math.abs(mejor.level - lote.altitud)
+          ? line
+          : mejor,
+      null,
+    )
+  const propia = (line) => line === cercana
+  const tono = (index) => Math.min(TUESTE.length - 1, Math.floor((index / last) * TUESTE.length))
+  const tint = (index) => TUESTE[tono(index)]
+  const dark = (index) => tono(index) >= DARK_FROM
   // Respaldo sin animation-timeline: el relieve completo se colorea en menos de 1.2 s.
   const stagger = Math.min(0.05, 0.6 / Math.max(1, last))
+  const punto = relieve?.finca
   return (
     <svg
       ref={relieveRef}
@@ -46,7 +61,11 @@ export default function ContourMap({
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio={slice ? "xMidYMid slice" : "xMidYMid meet"}
       role="img"
-      aria-label={`Relieve ilustrativo de ${lote.finca}: una curva cada ${step} metros hasta ${metros(lote.altitud)}`}
+      aria-label={`Relieve real de la zona de ${pueblo}, una curva cada ${paso} metros. ${
+        finca && punto
+          ? `El cuadro marca dónde estaría ${lote.finca}, a ${metros(lote.altitud)}; la finca es ficticia.`
+          : `La línea de color sigue los ${metros(lote.altitud)} de ${lote.finca}, que es ficticia.`
+      }`}
     >
       <rect width={width} height={height} fill={TUESTE[0]} />
       {lines.map((line, index) => (
@@ -56,19 +75,41 @@ export default function ContourMap({
           style={{ "--i": last ? index / last : 1, "--d": `${(index * stagger).toFixed(3)}s` }}
           d={line.d}
           fill={tint(index)}
+          fillRule="evenodd"
           stroke="#2A1E19"
           strokeOpacity={0.28}
           strokeWidth={1}
           vectorEffect="non-scaling-stroke"
         />
       ))}
+      {cercana && (
+        // Contorno de tinta debajo, para que la línea se vea aunque el color del lote se parezca
+        // al tueste de alrededor.
+        <path
+          className="l-contour-band"
+          style={{ "--i": 1, "--d": `${(lines.length * stagger).toFixed(3)}s` }}
+          d={cercana.d}
+          fill="none"
+          stroke="#2A1E19"
+          strokeWidth={6}
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      )}
+      {cercana && (
+        <path
+          className="l-contour-band l-contour-propia"
+          style={{ "--i": 1, "--d": `${(lines.length * stagger).toFixed(3)}s` }}
+          d={cercana.d}
+          fill="none"
+          stroke={summit}
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      )}
       {lines.map((line, index) =>
-        line.level % 200 === 0 &&
-        index < last &&
-        line.label.x > 24 &&
-        line.label.x < width - 70 &&
-        line.label.y > 20 &&
-        line.label.y < height - 12 ? (
+        line.level % 100 === 0 && line.label && !propia(line) ? (
           <text
             key={line.level}
             x={line.label.x}
@@ -78,6 +119,14 @@ export default function ContourMap({
             {metros(line.level)}
           </text>
         ) : null,
+      )}
+      {finca && punto && (
+        <g className="l-finca" transform={`translate(${punto.x} ${punto.y})`}>
+          <rect x={-8} y={-8} width={16} height={16} fill={summit} />
+          <text x={14} y={5} className="l-contour-label l-finca-label">
+            {metros(lote.altitud)} · finca ficticia
+          </text>
+        </g>
       )}
     </svg>
   )

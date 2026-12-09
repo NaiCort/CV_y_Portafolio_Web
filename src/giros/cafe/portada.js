@@ -17,13 +17,13 @@ export const srcsetFoto = ({ src, w, h, intermedios = [] }) => {
 
 export const PORTADAS = {
   "/cafe": {
-    src: "/cafe/fotos/interior.webp",
+    src: "/cafe/fotos/portada.webp",
     w: 1280,
-    h: 853,
+    h: 960,
     intermedios: [1200],
     sizes: "(min-width: 960px) 55vw, 100vw",
   },
-  "/cafe/visitanos": { src: "/cafe/fotos/ventana.webp", w: 1042, h: 1280, sizes: "100vw" },
+  "/cafe/visitanos": { src: "/cafe/fotos/cofre.webp", w: 1280, h: 957, sizes: "100vw" },
 }
 
 // Sin `href`: un navegador que no entienda `imagesrcset` no baja nada en lugar de bajar la versión

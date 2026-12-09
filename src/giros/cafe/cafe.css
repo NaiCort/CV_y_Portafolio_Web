@@ -1,16 +1,20 @@
+/* V4.10.15: fuentes recortadas con fontTools a lo que Ladera usa: latín básico y Latin-1 más
+   comillas, rayas y puntos suspensivos; sin hinting; y ejes limitados (Archivo, peso 400-800 y
+   anchura 62-100 %; Source Serif 4, peso 400-700, tamaño óptico completo). De 212 a 122 KB entre
+   las dos (docs/RECURSOS_CAFE.md). */
 @font-face {
   font-family: "Ladera Sans";
-  src: url("/cafe/archivo-latin.woff2") format("woff2-variations");
+  src: url("/cafe/archivo-ladera.woff2") format("woff2-variations");
   font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 400 800;
+  font-stretch: 62% 100%;
   font-display: swap;
 }
 @font-face {
   font-family: "Ladera Serif";
-  src: url("/cafe/source-serif-4-latin.woff2") format("woff2-variations");
+  src: url("/cafe/source-serif-4-ladera.woff2") format("woff2-variations");
   font-style: normal;
-  font-weight: 200 900;
+  font-weight: 400 700;
   font-display: swap;
 }
 
@@ -170,7 +174,6 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: 18px 24px;
-  border-bottom: 1px solid var(--l-line);
 }
 .l-brand {
   display: inline-flex;
@@ -564,13 +567,41 @@ main#contenido:focus {
 .l-page-head h1 {
   font-size: clamp(3rem, 8vw, 5.5rem);
 }
+/* Índice de la carta (V4.10.15): se queda bajo el encabezado y marca la sección en pantalla. En el
+   teléfono se desliza a lo ancho, con el borde desvanecido como pista. */
 .l-jump {
+  position: sticky;
+  top: calc(44px + var(--l-encabezado));
+  z-index: 40;
+  background: var(--l-paper);
+  border-bottom: 1px solid var(--l-line);
+  transition: translate 200ms ease-out;
+}
+.ladera-root:has(.l-header-bar[data-oculto]) .l-jump {
+  translate: 0 calc(-1 * var(--l-encabezado));
+  transition-timing-function: ease-in;
+}
+.l-jump-in {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 28px;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
   font-family: var(--l-sans);
   font-weight: 500;
+}
+.l-jump a {
+  flex: none;
+  padding: 14px 0 12px;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.l-jump a[aria-current] {
+  border-bottom-color: var(--l-ink);
 }
 .l-menu-section {
   display: grid;
@@ -1056,12 +1087,22 @@ main#contenido:focus {
     row-gap: 6px;
     padding-bottom: 8px;
   }
+  /* V4.10.15: «Visítanos» ya no se corta en seco; el borde se desvanece para avisar que la fila se
+     desliza, y el relleno final deja leer el último enlace completo. */
   .l-header nav {
     order: 3;
-    width: 100%;
+    width: calc(100% + 24px);
     margin-left: 0;
+    margin-right: -24px;
+    padding-right: 40px;
     gap: 20px;
     overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  .l-jump-in {
+    padding-right: 40px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
   }
   .l-header nav a {
     padding: 10px 0;
@@ -1292,7 +1333,10 @@ main#contenido:focus {
   color: var(--l-muted);
 }
 .l-timer-water strong {
+  display: block;
   color: var(--l-ink);
+  /* V4.10.15: más chica que el reloj; antes heredaba su tamaño y partía «150 g» en el teléfono. */
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
 }
 .l-timer-bar {
   position: relative;
@@ -1342,6 +1386,93 @@ main#contenido:focus {
 .l-timer .l-actions {
   margin-top: 20px;
 }
+/* V4.10.15 · corte del método sincronizado con el reloj */
+.l-timer-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(112px, 168px);
+  align-items: start;
+  gap: 16px;
+}
+.l-corte {
+  margin: 0;
+}
+.l-corte svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.l-corte figcaption {
+  margin-top: 6px;
+  font-family: var(--l-sans);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--l-muted);
+}
+.l-corte-linea {
+  fill: none;
+  stroke: var(--l-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.l-corte-madera {
+  fill: #b9875a;
+}
+.l-corte-fina {
+  stroke-width: 0.75;
+  opacity: 0.6;
+}
+.l-corte-nivel {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 250ms linear;
+}
+.l-corte-chorro {
+  stroke: #9fb9bf;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.l-corte-gota {
+  stroke: #5a3422;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+  animation: l-gota 900ms linear infinite;
+}
+.l-corte-sale {
+  fill: none;
+  stroke: #5a3422;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.l-corte-fuego {
+  transition: opacity 250ms;
+}
+@keyframes l-gota {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.l-timer-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-family: var(--l-sans);
+  font-size: 0.9rem;
+  color: var(--l-muted);
+  background: none;
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-radius);
+  cursor: pointer;
+}
+.l-timer-sound[aria-pressed="true"] {
+  color: var(--l-ink);
+  border-color: var(--l-ink);
+}
 .l-timer-done {
   margin-top: 20px;
 }
@@ -1363,8 +1494,13 @@ main#contenido:focus {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .l-timer-bar span {
+  .l-timer-bar span,
+  .l-corte-nivel,
+  .l-corte-fuego {
     transition: none;
+  }
+  .l-corte-gota {
+    animation: none;
   }
 }
 
@@ -1725,6 +1861,10 @@ main#contenido:focus {
   }
 }
 @media (max-width: 959px) {
+  /* V4.10.15: la foto va pegada a la navegación, sin la franja vacía de 56 px. */
+  .l-hero {
+    padding-top: 0;
+  }
   .l-hero-photo {
     order: -1;
     aspect-ratio: 4 / 3;
@@ -1986,6 +2126,39 @@ main#contenido:focus {
   max-width: 52ch;
   margin-top: 14px;
 }
+/* V4.10.15 · bolsa en Blender; cambia con el lote elegido. */
+.l-bag-foto {
+  max-width: 240px;
+  margin: 20px 0 0;
+}
+.l-bag-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: l-bolsa-entra 240ms var(--l-ease);
+}
+.l-bag-foto figcaption {
+  margin-top: 4px;
+  font-family: var(--l-sans);
+  font-size: 0.82rem;
+  color: var(--l-muted);
+}
+@keyframes l-bolsa-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (min-width: 960px) {
+  .l-bag-foto {
+    max-width: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .l-bag-foto img {
+    animation: none;
+  }
+}
 .l-bag-panel {
   max-width: 600px;
   padding: 24px;
@@ -2043,5 +2216,195 @@ main#contenido:focus {
   .l-bag {
     grid-template-columns: 1fr 1.2fr;
     align-items: start;
+  }
+}
+
+/* Encabezado que acompaña al bajar (V4.10.15, DEC-044, src/hooks/useEncabezadoAlBajar.js). Sticky
+   bajo la barra de demo (44 px), con fondo de papel sólido: la ficha prohíbe el vidrio. En el
+   teléfono se esconde al bajar y vuelve al subir; «Pedido» siempre a un toque. */
+.ladera-root {
+  --l-encabezado: 81px;
+}
+:root:has(.ladera-root) {
+  scroll-padding-top: 190px;
+}
+.l-header-bar {
+  position: sticky;
+  top: 44px;
+  z-index: 50;
+  background: var(--l-paper);
+  border-bottom: 1px solid var(--l-line);
+  transition: translate 200ms ease-out;
+}
+.l-header-bar[data-oculto] {
+  translate: 0 -100%;
+  transition-timing-function: ease-in;
+}
+@media (max-width: 640px) {
+  :root:has(.ladera-root) {
+    scroll-padding-top: 112px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .l-header-bar,
+  .l-jump {
+    transition: none;
+  }
+}
+
+/* Origen con ritmo (V4.10.15): en lo ancho, las fichas alternan de lado (relieve a la izquierda y
+   luego a la derecha), para que cuatro fichas seguidas no se lean como una sola repetida. */
+@media (min-width: 960px) {
+  .l-origin-lot-flip .l-sheet-map {
+    order: 2;
+    border-right: 0;
+    border-left: 1px solid var(--l-line);
+  }
+  .l-origin-lot-flip .l-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* Vuelo al pedido (V4.10.15, components/vuelo.js): la marca cuadrada del lote. Vive en <body>, fuera
+   de .ladera-root, por eso no usa variables. */
+.l-vuelo {
+  position: fixed;
+  z-index: 70;
+  width: 16px;
+  height: 16px;
+  outline: 2px solid #fffbf5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Elementos compartidos (V4.10.15): la etiqueta de Inicio crece hasta «Lo de hoy en la barra»
+   y el relieve viaja de Inicio a su ficha en Origen (los dos en fichaCompartida.js). Mismo ritmo que el resto de Ladera: 420 ms con la curva de la casa. */
+.ladera-modal .l-hoy {
+  view-transition-name: l-hoy;
+}
+::view-transition-group(l-hoy),
+::view-transition-group(l-relieve) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+::view-transition-old(l-hoy),
+::view-transition-new(l-hoy) {
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Relieve real (V4.10.15). La finca ficticia: un cuadro del color del lote con borde de papel. */
+.l-finca rect {
+  stroke: var(--l-ink);
+  stroke-width: 2px;
+}
+.l-finca-label,
+.l-mapa-pueblo text,
+.l-mapa-cofre text {
+  paint-order: stroke;
+  stroke: var(--l-paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.l-finca-label {
+  fill: var(--l-ink);
+}
+
+/* Mapa de origen (V4.10.15, components/MapaOrigen.jsx) */
+.l-mapa {
+  display: grid;
+  gap: 32px;
+}
+.l-mapa-texto p {
+  max-width: 46ch;
+}
+.l-mapa-lotes {
+  display: grid;
+  gap: 2px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--l-sans);
+}
+.l-mapa-lotes a {
+  display: grid;
+  grid-template-columns: 16px auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--l-line);
+  text-decoration: none;
+}
+.l-mapa-lotes a:hover strong {
+  text-decoration: underline;
+}
+.l-mapa-lotes .l-num {
+  justify-self: end;
+  color: var(--l-muted);
+}
+.l-mapa-cuadro {
+  width: 14px;
+  height: 14px;
+  background: var(--lote);
+}
+.l-mapa-nota {
+  font-family: var(--l-sans);
+  font-size: 0.85rem;
+  color: var(--l-muted);
+}
+.l-mapa-svg {
+  border-radius: var(--l-radius);
+  max-height: 88vh;
+}
+.l-mapa-pueblo circle {
+  fill: var(--l-ink);
+  stroke: var(--l-paper);
+  stroke-width: 2px;
+}
+.l-mapa-pueblo text,
+.l-mapa-cofre text {
+  font-family: var(--l-sans);
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--l-ink);
+}
+.l-mapa-cofre path {
+  fill: var(--l-ink);
+}
+.l-mapa-finca {
+  stroke: var(--l-ink);
+  stroke-width: 2px;
+}
+@media (min-width: 960px) {
+  .l-mapa {
+    grid-template-columns: 5fr 6fr;
+    align-items: start;
+  }
+  .l-mapa-texto {
+    position: sticky;
+    top: calc(44px + var(--l-encabezado) + 32px);
+  }
+}
+/* En el teléfono el mapa se dibuja a la mitad de su tamaño: los rótulos crecen para leerse a ~13 px. */
+@media (max-width: 640px) {
+  .l-mapa-pueblo text,
+  .l-mapa-cofre text {
+    font-size: 26px;
+  }
+  .l-mapa-svg .l-contour-label {
+    font-size: 22px;
+  }
+  .l-mapa-pueblo circle {
+    r: 6px;
+  }
+  .l-sheet-map .l-contour-label {
+    font-size: 22px;
   }
 }

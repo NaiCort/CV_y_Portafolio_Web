@@ -1,50 +1,5 @@
 [
  {
-  "archivo": "interior.webp",
-  "titulo": "File:Newark-on-Trent, Interior of 'Cherizena Coffee Shop', 23-24 Stodman Street - geograph.org.uk - 7846323.jpg",
-  "autor": "Michael Garlick",
-  "licencia": "CC BY-SA 2.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Newark-on-Trent,_Interior_of_%27Cherizena_Coffee_Shop%27,_23-24_Stodman_Street_-_geograph.org.uk_-_7846323.jpg",
-  "descarga": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Newark-on-Trent%2C_Interior_of_%27Cherizena_Coffee_Shop%27%2C_23-24_Stodman_Street_-_geograph.org.uk_-_7846323.jpg/1280px-Newark-on-Trent%2C_Interior_of_%27Cherizena_Coffee_Shop%27%2C_23-24_Stodman_Street_-_geograph.org.uk_-_7846323.jpg",
-  "ancho": 1280,
-  "alto": 853,
-  "sha256": "11ebb56ce0258c9442dae8145c95366f26bbe765125088a70c21fa5ece929a0f"
- },
- {
-  "archivo": "interior-1200.webp",
-  "derivada_de": "interior.webp",
-  "proceso": "V4.10.9: tamaño intermedio para teléfonos de pantalla 3x; ffmpeg, escala lanczos a 1200 px y WebP calidad 66",
-  "titulo": "File:Newark-on-Trent, Interior of 'Cherizena Coffee Shop', 23-24 Stodman Street - geograph.org.uk - 7846323.jpg",
-  "autor": "Michael Garlick",
-  "licencia": "CC BY-SA 2.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Newark-on-Trent,_Interior_of_%27Cherizena_Coffee_Shop%27,_23-24_Stodman_Street_-_geograph.org.uk_-_7846323.jpg",
-  "ancho": 1200,
-  "alto": 800,
-  "sha256": "34cd9d4fba9fdfd5e0135996dd19790dba95408f2382392cfd85010980bd676e"
- },
- {
-  "archivo": "ventana.webp",
-  "titulo": "File:Window in a cafe in San Gimignano (02182)2.jpg",
-  "autor": "Rhododendrites",
-  "licencia": "CC BY-SA 4.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Window_in_a_cafe_in_San_Gimignano_(02182)2.jpg",
-  "descarga": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg/1280px-Window_in_a_cafe_in_San_Gimignano_%2802182%292.jpg",
-  "ancho": 1042,
-  "alto": 1280,
-  "sha256": "ca5077550143871f510e09c07b91139ae793085f1f2cf5a8133d7b3cb1dbe5d9"
- },
- {
-  "archivo": "salon.webp",
-  "titulo": "File:Cafe interior - geograph.org.uk - 4801991.jpg",
-  "autor": "Bob Harvey",
-  "licencia": "CC BY-SA 2.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Cafe_interior_-_geograph.org.uk_-_4801991.jpg",
-  "descarga": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Cafe_interior_-_geograph.org.uk_-_4801991.jpg/1280px-Cafe_interior_-_geograph.org.uk_-_4801991.jpg",
-  "ancho": 1280,
-  "alto": 960,
-  "sha256": "66ed458190fa5d03407860bf4ef8a88b3f875c45692332ab674083158cde2f77"
- },
- {
   "archivo": "latte.webp",
   "titulo": "File:Latte art 3.jpg",
   "autor": "Kim Sanso",
@@ -111,17 +66,6 @@
   "sha256": "70058aa23b5b0ac3e66ba7bc4fe85485703c3019e9d300d4c979b117b5826305"
  },
  {
-  "archivo": "tostador.webp",
-  "titulo": "File:Caffè roasting.jpg",
-  "autor": "MarcoMotti123",
-  "licencia": "CC BY-SA 4.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Caff%C3%A8_roasting.jpg",
-  "descarga": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Caff%C3%A8_roasting.jpg/1280px-Caff%C3%A8_roasting.jpg",
-  "ancho": 1280,
-  "alto": 720,
-  "sha256": "0a92110a87ed1de8d5502dad494e44569716635482faa5c2bae7b92212e83e53"
- },
- {
   "archivo": "tuestes.webp",
   "titulo": "File:Roasting Coffee Progression.png",
   "autor": "Nachotacl",
@@ -131,5 +75,137 @@
   "ancho": 1280,
   "alto": 960,
   "sha256": "d3104df589fa8ad3318e810a3e137e203eff8355276bf56e64c40a2422cd2daa"
+ },
+ {
+  "archivo": "portada.webp",
+  "titulo": "File:Tostador de café en el centro de Xalapa 03.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_03.jpg",
+  "descarga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_03.jpg/3840px-Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ancho": 1280,
+  "alto": 960,
+  "sha256": "f1f2b0889c7acb7c5eedff8a2f422aa3ec16663819c6d2afd698113b78e15acf",
+  "proceso": "V4.10.15: Pillow, escala lanczos a 1280 px de lado mayor y WebP calidad 70"
+ },
+ {
+  "archivo": "portada-640.webp",
+  "derivada_de": "portada.webp",
+  "proceso": "V4.10.15: Pillow, escala lanczos y WebP calidad 70",
+  "titulo": "File:Tostador de café en el centro de Xalapa 03.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_03.jpg",
+  "ancho": 640,
+  "alto": 480,
+  "sha256": "a0f458f375426ef46af9868ec04f2a3539ed1d1dcc5185bb654496b1e6cd4207"
+ },
+ {
+  "archivo": "portada-1200.webp",
+  "derivada_de": "portada.webp",
+  "proceso": "V4.10.15: Pillow, escala lanczos y WebP calidad 70",
+  "titulo": "File:Tostador de café en el centro de Xalapa 03.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_03.jpg",
+  "ancho": 1200,
+  "alto": 900,
+  "sha256": "7655017a342a3a72b67164e8fad7cbf2a90e2b8853391d8bf35687996223ce80"
+ },
+ {
+  "archivo": "granos.webp",
+  "titulo": "File:Tostador de café en el centro de Xalapa 02.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_02.jpg",
+  "descarga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_02.jpg/1920px-Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ancho": 960,
+  "alto": 1280,
+  "sha256": "3496a3c22a85148ed766e9482f6d3d71bccda276ae0ee78f9b0aa658fc81311e",
+  "proceso": "V4.10.15: Pillow, escala lanczos a 1280 px de lado mayor y WebP calidad 70"
+ },
+ {
+  "archivo": "granos-640.webp",
+  "derivada_de": "granos.webp",
+  "proceso": "V4.10.15: Pillow, escala lanczos y WebP calidad 70",
+  "titulo": "File:Tostador de café en el centro de Xalapa 02.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_02.jpg",
+  "ancho": 480,
+  "alto": 640,
+  "sha256": "c288837c474de7ba13d1ae2d8daad3c8944a532f7c94033099fe046bbb285887"
+ },
+ {
+  "archivo": "balcon.webp",
+  "titulo": "File:Balcon en Xalapa.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Balcon_en_Xalapa.jpg",
+  "descarga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Balcon_en_Xalapa.jpg/1920px-Balcon_en_Xalapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ancho": 960,
+  "alto": 1280,
+  "sha256": "5a345976e465d96d0bbd8c7982141182e89ead8a06b73135847ee552f0fb0f6d",
+  "proceso": "V4.10.15: Pillow, escala lanczos a 1280 px de lado mayor y WebP calidad 70"
+ },
+ {
+  "archivo": "balcon-640.webp",
+  "derivada_de": "balcon.webp",
+  "proceso": "V4.10.15: Pillow, escala lanczos y WebP calidad 70",
+  "titulo": "File:Balcon en Xalapa.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Balcon_en_Xalapa.jpg",
+  "ancho": 480,
+  "alto": 640,
+  "sha256": "242e8743eb8da682a86bc00e9536217df56a3ba14257e39996c9fee628a6d7bd"
+ },
+ {
+  "archivo": "cofre.webp",
+  "titulo": "File:Cofre de Perote desde calle de Xalapa.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cofre_de_Perote_desde_calle_de_Xalapa.jpg",
+  "descarga": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Cofre_de_Perote_desde_calle_de_Xalapa.jpg/3840px-Cofre_de_Perote_desde_calle_de_Xalapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "ancho": 1280,
+  "alto": 957,
+  "sha256": "1d4e949410f45851045d60f7cd91b7e27b37c581f23697d37c85495a84cb1afd",
+  "proceso": "V4.10.15: Pillow, escala lanczos a 1280 px de lado mayor y WebP calidad 70"
+ },
+ {
+  "archivo": "cofre-640.webp",
+  "derivada_de": "cofre.webp",
+  "proceso": "V4.10.15: Pillow, escala lanczos y WebP calidad 70",
+  "titulo": "File:Cofre de Perote desde calle de Xalapa.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cofre_de_Perote_desde_calle_de_Xalapa.jpg",
+  "ancho": 640,
+  "alto": 479,
+  "sha256": "5ec9a2f754d2e6ca735b816fd374ebb923beb3330a9d67e742be0c87bdc94ecb"
+ },
+ {
+  "archivo": "cosecha.webp",
+  "titulo": "File:Cortadores de café en Xalapa 02.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cortadores_de_caf%C3%A9_en_Xalapa_02.jpg",
+  "descarga": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Cortadores_de_caf%C3%A9_en_Xalapa_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "ancho": 1280,
+  "alto": 960,
+  "sha256": "8e6257964961f75c2419ccb457aea99c3e63f8b6602451e6db2f77c9444cc192",
+  "proceso": "V4.10.15: Pillow, escala lanczos a 1280 px de lado mayor y WebP calidad 70"
+ },
+ {
+  "archivo": "cosecha-640.webp",
+  "derivada_de": "cosecha.webp",
+  "proceso": "V4.10.15: Pillow, escala lanczos y WebP calidad 70",
+  "titulo": "File:Cortadores de café en Xalapa 02.jpg",
+  "autor": "Koffermejia",
+  "licencia": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cortadores_de_caf%C3%A9_en_Xalapa_02.jpg",
+  "ancho": 640,
+  "alto": 480,
+  "sha256": "3d453826bc2a1e62ab6794dbd02a9ab56115cde510569736df0003619c9d7d4b"
  }
 ]

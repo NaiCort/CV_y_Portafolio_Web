@@ -1,3 +1,17 @@
+# V4.10.15 · versión 4.12.13 · 8 de diciembre de 2026 · Ladera: segunda vuelta, con terreno real
+
+- **Toda la lista de la investigación 17** (aprobada por Ian):
+  - encabezado que acompaña al bajar e índice de la carta fijo que marca la sección visible (`hooks/useSeccionVisible.js`);
+  - borde desvanecido en la navegación del teléfono y fichas de Origen que alternan lado;
+  - vuelo al pedido (FLIP, `components/vuelo.js`) y transiciones de elemento compartido: la etiqueta del lote hasta su ficha corta, y el relieve de Inicio hasta su ficha en Origen (`components/fichaCompartida.js`);
+  - corte del V60, la Chemex, la prensa y la moka sincronizado con el temporizador (`components/CortePreparacion.jsx`, `curvaPreparacion` en `state/guia.js`) y tono opcional en cada paso con Web Audio, apagado de inicio (`components/sonido.js`);
+  - relieve real en cada ficha y mapa de la región con los pueblos y el Cofre de Perote, desde los mosaicos de elevación abiertos de AWS (`scripts/relieves-ladera.py`, `data/relieves/`); se retira el relieve generativo;
+  - cinco fotos reales de Xalapa en Commons en lugar de las de Inglaterra e Italia;
+  - la bolsa renderizada en Blender, con el relieve del lote en la etiqueta (`public/cafe/bolsa/`);
+  - fuentes recortadas con fontTools: de 212 a 122 KB.
+
+  Con movimiento reducido, nada vuela ni gotea. Prueba nueva: `npm run test:browser:cafe:v41015`. Detalle en `docs/ESTADO_V4.10.15.md`.
+
 # V4.10.14 · versión 4.12.12 · 8 de diciembre de 2026 · Patio 12: fotos que llenan su marco, y una carta que se mueve como servida
 
 - **Cinco mejoras de diseño y movimiento** (aprobadas por Ian), de las investigaciones 12 a 14:

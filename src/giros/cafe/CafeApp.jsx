@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from "react"
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react"
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom"
 import { ShoppingBag } from "lucide-react"
 import DemoBanner from "../../components/shared/DemoBanner"
@@ -7,6 +7,7 @@ import WhatsAppPreview from "../../components/shared/WhatsAppPreview"
 import WaterMark from "../../components/WaterMark"
 import useFavicon from "../../hooks/useFavicon"
 import usePageMetadata from "../../hooks/usePageMetadata"
+import useEncabezadoAlBajar from "../../hooks/useEncabezadoAlBajar"
 import Inicio from "./pages/Inicio"
 import Carta from "./pages/Carta"
 import Pedido from "./pages/Pedido"
@@ -19,6 +20,8 @@ import Privacidad from "./components/Privacidad"
 import { BOLSA_KEY } from "./state/bolsa"
 import { CATA_KEY } from "./state/cata"
 import { findItem } from "./data/carta"
+import { LOTES } from "./data/lotes"
+import { medirCentro, volarAlPedido } from "./components/vuelo"
 import { cartCount, load, reducer, save } from "./state/pedido"
 import "./cafe.css"
 
@@ -70,9 +73,10 @@ function CafeGuide() {
           reales y el parque es una referencia geográfica, no un establecimiento.
         </li>
         <li>
-          Las curvas de nivel son ilustrativas: muestran la finca vista desde arriba, con una línea
-          cada 50 metros hasta la altitud del lote; los colores son un guiño al tueste, no el
-          terreno real de una finca.
+          Las curvas de nivel son reales: salen de un modelo de elevación abierto (INEGI y USGS)
+          alrededor del pueblo de cada lote, una línea cada 25 metros. La finca es ficticia: el
+          cuadro marca un punto de esa ladera a la altitud del lote. Los colores son un guiño al
+          tueste.
         </li>
         <li>
           La carta permite armar un pedido para recoger: leche, shots, azúcar y lote del filtrado.
@@ -109,6 +113,8 @@ export default function CafeApp() {
   const [choosing, setChoosing] = useState(null)
   const [notice, setNotice] = useState(null)
   const [privacy, setPrivacy] = useState(false)
+  // V4.10.15: el encabezado acompaña al bajar (DEC-044); en el teléfono se esconde al bajar.
+  const encabezado = useEncabezadoAlBajar()
   const openPrivacy = () => setPrivacy(true)
   const borrar = () => {
     try {
@@ -128,6 +134,17 @@ export default function CafeApp() {
   useEffect(() => {
     save(storage(), state)
   }, [state])
+  // La altura del encabezado (cambia en el teléfono, donde la navegación baja a su propio renglón)
+  // la usa el índice de la carta para quedar justo debajo.
+  useEffect(() => {
+    const barra = encabezado.current
+    if (!barra || typeof ResizeObserver === "undefined") return undefined
+    const medir = () =>
+      barra.parentElement.style.setProperty("--l-encabezado", `${barra.offsetHeight}px`)
+    const observador = new ResizeObserver(medir)
+    observador.observe(barra)
+    return () => observador.disconnect()
+  }, [encabezado])
   useEffect(() => {
     if (!notice) return undefined
     const timer = setTimeout(() => setNotice(null), 6000)
@@ -146,11 +163,17 @@ export default function CafeApp() {
     setChoosing({ item, initialConfig })
   }
   const add = (line) => {
+    // V4.10.15: el botón «Agregar» se mide antes de cerrar el diálogo; la marca vuela al contador
+    // cuando la página ya recuperó su lugar (vuelo.js).
+    const desde = medirCentro(document.querySelector(".ladera-modal form button[type='submit']"))
+    const item = findItem(line.itemId)
+    const color = LOTES.find((lote) => lote.id === (line.config?.lote || item.lote))?.color
     dispatch({ type: "add", ...line })
     setChoosing(null)
+    requestAnimationFrame(() => volarAlPedido(desde, color))
     setNotice({
       id: Date.now(),
-      text: `${findItem(line.itemId).nombre} agregado a tu pedido.`,
+      text: `${item.nombre} agregado a tu pedido.`,
       link: true,
     })
   }
@@ -160,11 +183,18 @@ export default function CafeApp() {
     `${title || "Página no encontrada"} — Ladera, café de altura · Demo de Ian Aldana Martínez`,
     DESCRIPTIONS[ruta] || DESCRIPTIONS["/cafe"],
   )
-  useEffect(() => {
+  // V4.10.15: useLayoutEffect y no useEffect, para que la página ya esté en su lugar cuando React
+  // toma la foto de «después» de una transición de vista (el relieve que viaja entre Inicio y Origen).
+  // Al llegar de otra página el salto al ancla es instantáneo (la transición de vista ya hace el
+  // viaje); dentro de la misma página conserva el desplazamiento suave.
+  const rutaAnterior = useRef(pathname)
+  useLayoutEffect(() => {
+    const otraPagina = rutaAnterior.current !== pathname
+    rutaAnterior.current = pathname
     if (document.querySelector("dialog[open]")) return
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
     if (target) {
-      target.scrollIntoView({ block: "start" })
+      target.scrollIntoView({ block: "start", behavior: otraPagina ? "instant" : "auto" })
       const heading = target.querySelector("h2, h3")
       heading?.setAttribute("tabindex", "-1")
       heading?.focus({ preventScroll: true })
@@ -176,32 +206,34 @@ export default function CafeApp() {
         Saltar al contenido
       </a>
       <DemoBanner guide={<CafeGuide />} />
-      <header className="l-header">
-        <Link className="l-brand" to="/cafe" aria-label="Ladera, inicio">
-          <svg viewBox="0 0 32 20" aria-hidden="true">
-            <path d="M1 19 C8 15 11 6 16 4 C21 6 24 15 31 19" />
-            <path d="M8 19 C12 16 14 11 16 10 C18 11 20 16 24 19" />
-          </svg>
-          <span>ladera</span>
-        </Link>
-        <nav aria-label="Navegación de la demo">
-          {PAGES.map(([to, label]) => (
-            <NavLink key={to} to={to} end>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-        <button
-          type="button"
-          className="l-cart"
-          aria-label={active ? "Ver el estado de tu pedido" : `Ver pedido, ${count} productos`}
-          onClick={() => navigate("/cafe/pedido")}
-        >
-          <ShoppingBag size={18} aria-hidden="true" />
-          <span className="l-cart-label">{active ? "En barra" : "Pedido"}</span>
-          {!active && <span className="l-cart-count l-num">{count}</span>}
-        </button>
-      </header>
+      <div ref={encabezado} className="l-header-bar">
+        <header className="l-header">
+          <Link className="l-brand" to="/cafe" aria-label="Ladera, inicio">
+            <svg viewBox="0 0 32 20" aria-hidden="true">
+              <path d="M1 19 C8 15 11 6 16 4 C21 6 24 15 31 19" />
+              <path d="M8 19 C12 16 14 11 16 10 C18 11 20 16 24 19" />
+            </svg>
+            <span>ladera</span>
+          </Link>
+          <nav aria-label="Navegación de la demo">
+            {PAGES.map(([to, label]) => (
+              <NavLink key={to} to={to} end>
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="l-cart"
+            aria-label={active ? "Ver el estado de tu pedido" : `Ver pedido, ${count} productos`}
+            onClick={() => navigate("/cafe/pedido")}
+          >
+            <ShoppingBag size={18} aria-hidden="true" />
+            <span className="l-cart-label">{active ? "En barra" : "Pedido"}</span>
+            {!active && <span className="l-cart-count l-num">{count}</span>}
+          </button>
+        </header>
+      </div>
       <main id="contenido" tabIndex={-1}>
         <Routes>
           <Route

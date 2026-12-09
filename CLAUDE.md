@@ -215,8 +215,14 @@ investigación del 7/12/2026: «Lo de hoy en la barra», comparar dos lotes, bol
 cata en el calendario, sello del pedido y relieve ligado al desplazamiento sin framer-motion.
 Respaldos medidos por peso y anchura en `cafe.css`; Inicio y Visítanos llevan la precarga de su
 foto en el HTML (`dist/compartir/cafe-inicio.html` y `cafe-visitanos.html`). Rama
-`claude/ladera-v4.10.9`, apilada sobre la de V4.12.1. Sin decidir: sonido opcional en Prepara y
-bolsa renderizada con Blender.
+`claude/ladera-v4.10.9`, apilada sobre la de V4.12.1.
+
+**V4.10.15 (versión 4.12.13):** encabezado que acompaña e índice de la carta con *scroll spy*,
+vuelo al pedido, transiciones de elemento compartido (`components/fichaCompartida.js`), corte del
+método sincronizado con el temporizador y tono opcional, relieve real (`scripts/relieves-ladera.py`,
+un JSON por relieve cargado aparte en `data/relieves/`; atribución INEGI, SRTM y GMTED2010), fotos
+de Xalapa, bolsa en Blender (`scripts/bolsa-ladera*.py`) y fuentes recortadas con fontTools
+(`npm run test:browser:cafe:v41015`). Las fincas siguen siendo ficticias; pueblos y terreno, reales.
 
 ## Medición con visitantes reales (V4.12.3)
 
