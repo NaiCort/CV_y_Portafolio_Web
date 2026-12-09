@@ -1,7 +1,7 @@
 # V4.10.15 · versión 4.12.13 · 8 de diciembre de 2026 · Ladera: segunda vuelta, con terreno real
 
 - **Toda la lista de la investigación 17** (aprobada por Ian):
-  - encabezado que acompaña al bajar e índice de la carta fijo que marca la sección visible (`hooks/useSeccionVisible.js`);
+  - encabezado que acompaña al bajar e índice de la carta fijo que marca la sección visible (`hooks/useSeccionVisible.js`); el enlace de la página en la que ya estás sube a su inicio;
   - borde desvanecido en la navegación del teléfono y fichas de Origen que alternan lado;
   - vuelo al pedido (FLIP, `components/vuelo.js`) y transiciones de elemento compartido: la etiqueta del lote hasta su ficha corta, y el relieve de Inicio hasta su ficha en Origen (`components/fichaCompartida.js`);
   - corte del V60, la Chemex, la prensa y la moka sincronizado con el temporizador (`components/CortePreparacion.jsx`, `curvaPreparacion` en `state/guia.js`) y tono opcional en cada paso con Web Audio, apagado de inicio (`components/sonido.js`);

@@ -188,6 +188,15 @@ export default function CafeApp() {
   // Al llegar de otra página el salto al ancla es instantáneo (la transición de vista ya hace el
   // viaje); dentro de la misma página conserva el desplazamiento suave.
   const rutaAnterior = useRef(pathname)
+  // V4.10.15: el enlace de la página en la que ya estás la lleva a su inicio, como en cualquier
+  // sitio. React Router no lo trata como cambio de ruta, así que aquí se sube a mano: suave, o
+  // instantáneo con movimiento reducido, y el foco vuelve al título de la página.
+  const alInicio = (destino) => {
+    if (pathname.replace(/\/$/, "") !== destino) return
+    const reducido = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({ top: 0, left: 0, behavior: reducido ? "instant" : "smooth" })
+    document.querySelector("#contenido h1")?.focus({ preventScroll: true })
+  }
   useLayoutEffect(() => {
     const otraPagina = rutaAnterior.current !== pathname
     rutaAnterior.current = pathname
@@ -208,7 +217,12 @@ export default function CafeApp() {
       <DemoBanner guide={<CafeGuide />} />
       <div ref={encabezado} className="l-header-bar">
         <header className="l-header">
-          <Link className="l-brand" to="/cafe" aria-label="Ladera, inicio">
+          <Link
+            className="l-brand"
+            to="/cafe"
+            aria-label="Ladera, inicio"
+            onClick={() => alInicio("/cafe")}
+          >
             <svg viewBox="0 0 32 20" aria-hidden="true">
               <path d="M1 19 C8 15 11 6 16 4 C21 6 24 15 31 19" />
               <path d="M8 19 C12 16 14 11 16 10 C18 11 20 16 24 19" />
@@ -217,7 +231,7 @@ export default function CafeApp() {
           </Link>
           <nav aria-label="Navegación de la demo">
             {PAGES.map(([to, label]) => (
-              <NavLink key={to} to={to} end>
+              <NavLink key={to} to={to} end onClick={() => alInicio(to)}>
                 {label}
               </NavLink>
             ))}
@@ -226,7 +240,10 @@ export default function CafeApp() {
             type="button"
             className="l-cart"
             aria-label={active ? "Ver el estado de tu pedido" : `Ver pedido, ${count} productos`}
-            onClick={() => navigate("/cafe/pedido")}
+            onClick={() => {
+              alInicio("/cafe/pedido")
+              navigate("/cafe/pedido")
+            }}
           >
             <ShoppingBag size={18} aria-hidden="true" />
             <span className="l-cart-label">{active ? "En barra" : "Pedido"}</span>
