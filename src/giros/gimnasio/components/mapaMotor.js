@@ -61,13 +61,13 @@ export function crearMapa(contenedor, { sucursales, elegida, onElegir, onListo, 
       marcar(id)
       const s = sucursales.find((item) => item.id === id)
       if (!s) return
-      // Centra la sucursal elegida; acerca un poco si el mapa está muy alejado.
+      // Centra la sucursal elegida; acerca un poco si el mapa está muy alejado. Desde V4.10.16 es un
+      // vuelo (flyTo: aleja, cruza y acerca) de 800 ms, para que se lea el recorrido entre dos
+      // sucursales; con movimiento reducido, salto directo sin animación.
+      const destino = { center: s.coordenadas, zoom: Math.max(map.getZoom(), 13.5) }
       const quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-      map.easeTo({
-        center: s.coordenadas,
-        zoom: Math.max(map.getZoom(), 13.5),
-        duration: quieto ? 0 : 400,
-      })
+      if (quieto) map.jumpTo(destino)
+      else map.flyTo({ ...destino, duration: 800, essential: false })
     },
     destruir: quitar,
   }

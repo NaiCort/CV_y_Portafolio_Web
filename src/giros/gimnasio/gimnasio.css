@@ -1,8 +1,11 @@
+/* Anybody recortada con fontTools (V4.10.16): los caracteres del español, sin hinting y con el peso de
+   400 a 900, conservando el eje de anchura completo (50–150 %), que usan la portada y la tipografía
+   cinética. De 57 a 35 KB. Nombre nuevo, porque las fuentes se sirven como inmutables. */
 @font-face {
   font-family: "Brio Titulo";
-  src: url("/gimnasio/anybody-latin.woff2") format("woff2-variations");
+  src: url("/gimnasio/anybody-es.woff2") format("woff2-variations");
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
   font-stretch: 50% 150%;
   font-display: swap;
 }
@@ -203,6 +206,8 @@
   --b-planes-fondo: var(--b-gis);
   --b-planes-tinta: var(--b-hule);
   --b-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  /* ease-out-expo (V4.10.16): el arquetipo enérgico de la investigación 13 para lo nuevo. */
+  --b-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --b-titulo: "Brio Titulo", "Brio Titulo Respaldo", "Arial Black", sans-serif;
   --b-texto: "Brio Texto", "Brio Texto Respaldo", system-ui, sans-serif;
   min-height: 100dvh;
@@ -326,6 +331,39 @@
   color: var(--b-sobre-acento);
 }
 
+/* Encabezado que acompaña (V4.10.16, DEC-044): franja a todo lo ancho, fija bajo la barra de demo
+   (44 px), con el fondo del tema. La línea de abajo aparece solo cuando la página ya bajó
+   (data-despegado), para que la portada siga limpia. En el teléfono, useEncabezadoAlBajar la oculta
+   al bajar (data-oculto) y la regresa al subir: sale con ease-in y entra con la curva de Brío. */
+.b-header-bar {
+  position: sticky;
+  top: 44px;
+  z-index: 50;
+  background: var(--b-fondo);
+  box-shadow: 0 1px 0 transparent;
+  transition:
+    translate 220ms var(--b-ease),
+    box-shadow 200ms var(--b-ease),
+    background-color 240ms var(--b-ease);
+}
+.b-header-bar[data-despegado] {
+  box-shadow: 0 1px 0 var(--b-linea);
+}
+.b-header-bar[data-oculto] {
+  translate: 0 -100%;
+  transition-timing-function: ease-in;
+  transition-duration: 180ms;
+}
+/* Las anclas quedan bajo el encabezado: barra de demo (44) + encabezado (76, o 64 en el teléfono) +
+   12 px de aire. Antes cada sección llevaba 56 px de margen por su cuenta. */
+:root:has(.brio-root) {
+  scroll-padding-top: 132px;
+}
+@media (max-width: 640px) {
+  :root:has(.brio-root) {
+    scroll-padding-top: 120px;
+  }
+}
 /* Encabezado */
 .b-header {
   display: flex;
@@ -385,6 +423,33 @@
 .b-hero h1 .b-estrecha {
   font-stretch: 55%;
   font-size: 1.27em;
+}
+/* Tipografía cinética (kinetic typography, V4.10.16): al bajar, «Entrena» se comprime por el eje de
+   anchura de Anybody, de 112 % (extendida, la portada) a 62 % (angosta, como «en las cinco.»), en los
+   primeros 180 px de desplazamiento, mientras sigue a la vista bajo el encabezado, sin JavaScript
+   (animation-timeline: scroll()). Solo se comprime:
+   estirarla a 150 % no cabe en el teléfono. Cada renglón es un bloque de ancho fijo con
+   contain: layout, así que el cambio de anchura no mueve nada alrededor (sin CLS). En reposo, sin
+   soporte o con movimiento reducido, queda en 112 %. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .b-hero h1 span {
+      contain: layout;
+    }
+    .b-hero h1 .b-ancha {
+      animation: b-comprime linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 180px;
+    }
+  }
+}
+@keyframes b-comprime {
+  from {
+    font-stretch: 112%;
+  }
+  to {
+    font-stretch: 62%;
+  }
 }
 .b-hero-texto {
   max-width: 470px;
@@ -503,6 +568,38 @@
 }
 .b-barra.is-alta i {
   background: var(--b-acento);
+}
+
+/* Odómetro del aforo (V4.10.16, components/Odometro.jsx): cada dígito es una ventana de una línea con
+   un dígito invisible que le da ancho y línea base; encima corre la tira 0–9 y la ventana la recorta
+   con clip-path (overflow cambiaría la línea base). 200 ms con ease-out-expo, el arquetipo enérgico. */
+.b-odometro-cifras {
+  white-space: nowrap;
+}
+.b-odometro-ventana {
+  position: relative;
+  display: inline-block;
+  line-height: 1.25em;
+  clip-path: inset(0);
+}
+.b-odometro-ventana::after {
+  content: attr(data-d);
+  visibility: hidden;
+}
+.b-odometro-tira {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: 0 calc(var(--b-digito) * -1.25em);
+  transition: translate 200ms var(--b-ease-expo);
+}
+.b-odometro-tira::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block;
+  white-space: pre;
+}
+.b-odometro-signo::before {
+  content: attr(data-signo);
 }
 
 /* Franja oscura: sucursales y clases */
@@ -739,6 +836,55 @@
 }
 .brio-root[data-tema="distrito"] .b-socio h2 span {
   color: var(--b-oscuro-acento);
+}
+/* El pase crece de tarjeta a sección (card expansion, V4.10.16; referencia Fitonist en la
+   investigación 14). La franja del socio es oscura en los dos temas y entra como una tarjeta: orillas
+   recortadas y redondas que se abren a todo lo ancho entre que asoma y que cubre el 40 % de su
+   recorrido (animation-timeline: view()). Es clip-path: no cambia el tamaño de nada, así que no mueve
+   la página. Sin soporte o con movimiento reducido, la franja ya está abierta. */
+.b-socio-banda {
+  --b-tinta: var(--b-oscuro-texto);
+  --b-suave: var(--b-oscuro-suave);
+  --b-linea: var(--b-oscuro-linea);
+  margin-top: clamp(48px, 7vw, 96px);
+  background: var(--b-oscuro);
+  color: var(--b-tinta);
+}
+.b-socio-banda .b-socio h2 span {
+  color: var(--b-oscuro-acento);
+}
+.b-socio-banda .b-btn {
+  color: var(--b-oscuro-texto);
+}
+.b-socio-banda .b-btn-p,
+.brio-root .b-socio-banda a.b-btn-p {
+  color: var(--b-sobre-acento);
+}
+.brio-root .b-socio-banda :focus-visible {
+  outline-color: var(--b-oscuro-acento);
+}
+/* Sobre la franja oscura, el cuerpo del teléfono se distingue por un filo de 1 px. */
+.b-socio-banda .b-telefono {
+  box-shadow:
+    0 0 0 1px var(--b-oscuro-linea),
+    0 40px 80px -40px var(--b-negro);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .b-socio-banda {
+      animation: b-pase-crece linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes b-pase-crece {
+  from {
+    clip-path: inset(0 clamp(8px, calc(4vw - 8px), 64px) round clamp(24px, 4vw, 52px));
+  }
+  to {
+    clip-path: inset(0 0 round 0px);
+  }
 }
 .b-socio-lista {
   margin-bottom: 30px;
@@ -1054,9 +1200,12 @@
   padding: 0;
   list-style: none;
 }
+/* Las tarjetas se apilan bajo el encabezado (V4.10.16): 44 de la barra de demo + 64 del encabezado del
+   teléfono + 12. Altura fija aunque el encabezado se oculte al bajar: si siguiera al encabezado, las
+   tarjetas se moverían cada vez que aparece, también bajo el dedo. */
 .b-planes-movil li {
   position: sticky;
-  top: 56px;
+  top: 120px;
   margin-bottom: 18px;
   padding: 20px 18px 8px;
   border: 1px solid var(--b-linea);
@@ -2373,9 +2522,10 @@ a.b-producto:hover .b-producto-nombre {
   gap: 40px;
   align-items: start;
 }
+/* Bajo el encabezado fijo del escritorio: 44 + 76 + 20 px (V4.10.16). */
 .b-producto-picto-grande {
   position: sticky;
-  top: 24px;
+  top: 140px;
   border-radius: var(--b-r-xxxl);
 }
 .b-ficha-texto {
@@ -2520,7 +2670,7 @@ a.b-producto:hover .b-producto-nombre {
 }
 .b-pagar {
   position: sticky;
-  top: 24px;
+  top: 140px;
 }
 .b-cuentas {
   display: grid;
@@ -2789,7 +2939,7 @@ html[data-brio-tema="distrito"] {
   color-scheme: dark;
 }
 .brio-root section[id] {
-  scroll-margin-top: 56px;
+  scroll-margin-top: 0;
 }
 .brio-root :is(.b-btn, .b-chip, .b-inline, .b-clase-tarjeta, .b-producto, .b-acordeon button) {
   touch-action: manipulation;
@@ -3364,4 +3514,41 @@ html[data-brio-tema="distrito"] {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* De la clase a la reserva (V4.10.16, components/reservaCompartida.js): la fila del horario, o la
+   tarjeta de Inicio, se convierte en la ventana de reserva con la API de View Transitions. 250 ms con
+   ease-out-expo, el techo del arquetipo enérgico; el contenido se funde dentro de la caja que crece.
+   Los pseudoelementos cuelgan de <html>, fuera de .brio-root: por eso la curva va escrita. */
+.b-modal-reserva {
+  view-transition-name: b-reserva;
+}
+::view-transition-group(b-reserva) {
+  animation-duration: 250ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(b-reserva),
+::view-transition-new(b-reserva) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 200ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(b-reserva),
+  ::view-transition-old(b-reserva),
+  ::view-transition-new(b-reserva) {
+    animation: none !important;
+  }
+}
+
+/* Con una ventana abierta, el encabezado fijo se queda en su lugar (V4.10.16). El diálogo compartido
+   bloquea el desplazamiento con overflow: hidden en <body>; como <html> ya tiene overflow-x: clip, el
+   body se vuelve su propio marco de desplazamiento y `sticky` deja de seguir a la página: el
+   encabezado se iba de la vista detrás del velo. En Brío el bloqueo pasa a <html>, que conserva la
+   posición, y el body queda visible. */
+:root:has(dialog.b-modal[open]) {
+  overflow: hidden;
+}
+:root:has(dialog.b-modal[open]) body {
+  overflow: visible !important;
 }

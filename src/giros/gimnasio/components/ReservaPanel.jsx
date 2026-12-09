@@ -50,7 +50,12 @@ export default function ReservaPanel({
     }, 800)
   }
   return (
-    <Modal title={hecha ? "Listo" : titulo} onClose={onCerrar} className="b-modal" radius={22}>
+    <Modal
+      title={hecha ? "Listo" : titulo}
+      onClose={onCerrar}
+      className="b-modal b-modal-reserva"
+      radius={22}
+    >
       {hecha ? (
         <div className="b-reserva-hecha" role="status">
           <p className="b-reserva-codigo b-num">{hecha.id}</p>

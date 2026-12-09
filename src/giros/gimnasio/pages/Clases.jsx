@@ -11,6 +11,7 @@ import { MEDIOS } from "../data/medios"
 import { cuandoTexto, lugaresLibres, proximasClases } from "../lib/horario"
 import { DIAS_DE_RESERVA, POLITICA_RESERVA } from "../lib/reservas"
 import { sesionPorId } from "../lib/reservas"
+import { abrirDesde, cerrarHacia, filaDe } from "../components/reservaCompartida"
 
 const DIA = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]
 const hora = (f) => `${f.getHours()}:${String(f.getMinutes()).padStart(2, "0")}`
@@ -252,7 +253,11 @@ export default function Clases({
             const libres = lugaresLibres(s)
             const mia = reservada(s)
             return (
-              <li key={s.id} className={empezo ? "is-pasada" : ""}>
+              <li
+                key={s.id}
+                className={empezo ? "is-pasada" : ""}
+                data-sesion={`${s.id}@${s.fecha.toISOString()}`}
+              >
                 <span className="b-sesion-hora b-num">{hora(s.fecha)}</span>
                 <span className="b-sesion-info">
                   <strong>{cat.nombre}</strong>
@@ -280,7 +285,7 @@ export default function Clases({
                     type="button"
                     className={libres === 0 ? "b-btn" : "b-btn b-btn-p"}
                     aria-label={`${libres === 0 ? "Avísame si se libera" : "Reservar"}: ${cat.nombre} a las ${hora(s.fecha)}`}
-                    onClick={() => setAbierta(s)}
+                    onClick={(e) => abrirDesde(e.currentTarget.closest("li"), () => setAbierta(s))}
                   >
                     {libres === 0 ? "Avísame si se libera" : "Reservar"}
                   </button>
@@ -306,7 +311,7 @@ export default function Clases({
           nombrePrevio={reservas.at(-1)?.nombre || ""}
           prueba={modoPrueba && !pruebaPrevia}
           onReservar={onReservar}
-          onCerrar={() => setAbierta(null)}
+          onCerrar={() => cerrarHacia(filaDe(abierta), () => setAbierta(null))}
         />
       )}
     </>

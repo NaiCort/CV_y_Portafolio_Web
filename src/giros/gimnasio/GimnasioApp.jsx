@@ -6,6 +6,8 @@ import ComercialCTA from "../../components/shared/ComercialCTA"
 import WaterMark from "../../components/WaterMark"
 import useFavicon from "../../hooks/useFavicon"
 import usePageMetadata from "../../hooks/usePageMetadata"
+import useEncabezadoAlBajar from "../../hooks/useEncabezadoAlBajar"
+import useAlInicio from "../../hooks/useAlInicio"
 import Inicio from "./pages/Inicio"
 import Creditos from "./pages/Creditos"
 import Clases from "./pages/Clases"
@@ -209,6 +211,8 @@ export default function GimnasioApp() {
   // Menú del teléfono: se cierra solo al cambiar de página.
   const [menuEn, setMenuEn] = useState(null)
   const menuAbierto = menuEn === pathname + hash
+  const encabezado = useEncabezadoAlBajar({ menuAbierto })
+  const alInicio = useAlInicio()
   // Reservas simuladas, guardadas en este navegador.
   const [reservas, setReservas] = useState(() => cargar(storage()))
   const reservasRef = useRef(reservas)
@@ -254,63 +258,93 @@ export default function GimnasioApp() {
           Saltar al contenido
         </a>
         <DemoBanner guide={<GuiaBrio />} />
-        <header className="b-header b-wrap">
-          <Link className="b-logo" to="/gimnasio" aria-label="Brío, inicio" translate="no">
-            BRÍO
-          </Link>
-          <nav className="b-nav" aria-label="Navegación de la demo">
+        {/* Encabezado que acompaña (V4.10.16, DEC-044): una franja a todo lo ancho, fija bajo la
+            barra de demo. En el teléfono se oculta al bajar y vuelve al subir. El menú del teléfono
+            vive dentro de la franja, para abrirse debajo del encabezado aunque la página ya bajó. */}
+        <div ref={encabezado} className="b-header-bar">
+          <header className="b-header b-wrap">
+            <Link
+              className="b-logo"
+              to="/gimnasio"
+              aria-label="Brío, inicio"
+              translate="no"
+              onClick={() => alInicio("/gimnasio")}
+            >
+              BRÍO
+            </Link>
+            <nav className="b-nav" aria-label="Navegación de la demo">
+              {SECCIONES.map(([to, nombre]) => (
+                <Link
+                  key={to}
+                  to={to}
+                  aria-current={to === pathname ? "page" : undefined}
+                  onClick={() => alInicio(to)}
+                >
+                  {nombre}
+                </Link>
+              ))}
+            </nav>
+            <div className="b-header-acciones">
+              {piezas > 0 && (
+                <Link
+                  className="b-btn b-btn-carrito"
+                  to="/gimnasio/carrito"
+                  aria-current={pathname === "/gimnasio/carrito" ? "page" : undefined}
+                  onClick={() => alInicio("/gimnasio/carrito")}
+                >
+                  <ShoppingBag aria-hidden="true" size={18} strokeWidth={2.25} />
+                  <span className="b-carrito-texto">Carrito</span>
+                  <span className="b-num b-cuenta">{piezas}</span>
+                  <span className="b-oculto">{piezas === 1 ? " artículo" : " artículos"}</span>
+                </Link>
+              )}
+              <Link
+                className="b-btn"
+                to="/gimnasio/socio"
+                onClick={() => alInicio("/gimnasio/socio")}
+              >
+                {socio.sesion ? "Mi perfil" : "Entrar"}
+              </Link>
+              <Link
+                className="b-btn b-btn-p b-btn-reservar"
+                to="/gimnasio/clases"
+                onClick={() => alInicio("/gimnasio/clases")}
+              >
+                Reservar clase
+              </Link>
+              <SelectorTema tema={tema} onCambiar={setTema} />
+              <button
+                type="button"
+                className="b-btn b-btn-menu"
+                aria-expanded={menuAbierto}
+                aria-controls="b-menu-movil"
+                onClick={() => setMenuEn(menuAbierto ? null : pathname + hash)}
+              >
+                <Menu aria-hidden="true" size={18} strokeWidth={2.25} />
+                <span className="b-menu-texto">Menú</span>
+              </button>
+            </div>
+          </header>
+          <nav
+            id="b-menu-movil"
+            className="b-menu-movil b-wrap"
+            aria-label="Menú de la demo"
+            hidden={!menuAbierto}
+            onClick={(e) => {
+              const enlace = e.target.closest("a")
+              if (!enlace) return
+              alInicio(enlace.getAttribute("href"))
+              setMenuEn(null)
+            }}
+          >
             {SECCIONES.map(([to, nombre]) => (
               <Link key={to} to={to} aria-current={to === pathname ? "page" : undefined}>
                 {nombre}
               </Link>
             ))}
+            <Link to="/gimnasio/clases">Reservar clase</Link>
           </nav>
-          <div className="b-header-acciones">
-            {piezas > 0 && (
-              <Link
-                className="b-btn b-btn-carrito"
-                to="/gimnasio/carrito"
-                aria-current={pathname === "/gimnasio/carrito" ? "page" : undefined}
-              >
-                <ShoppingBag aria-hidden="true" size={18} strokeWidth={2.25} />
-                <span className="b-carrito-texto">Carrito</span>
-                <span className="b-num b-cuenta">{piezas}</span>
-                <span className="b-oculto">{piezas === 1 ? " artículo" : " artículos"}</span>
-              </Link>
-            )}
-            <Link className="b-btn" to="/gimnasio/socio">
-              {socio.sesion ? "Mi perfil" : "Entrar"}
-            </Link>
-            <Link className="b-btn b-btn-p b-btn-reservar" to="/gimnasio/clases">
-              Reservar clase
-            </Link>
-            <SelectorTema tema={tema} onCambiar={setTema} />
-            <button
-              type="button"
-              className="b-btn b-btn-menu"
-              aria-expanded={menuAbierto}
-              aria-controls="b-menu-movil"
-              onClick={() => setMenuEn(menuAbierto ? null : pathname + hash)}
-            >
-              <Menu aria-hidden="true" size={18} strokeWidth={2.25} />
-              <span className="b-menu-texto">Menú</span>
-            </button>
-          </div>
-        </header>
-        <nav
-          id="b-menu-movil"
-          className="b-menu-movil b-wrap"
-          aria-label="Menú de la demo"
-          hidden={!menuAbierto}
-          onClick={(e) => e.target.closest("a") && setMenuEn(null)}
-        >
-          {SECCIONES.map(([to, nombre]) => (
-            <Link key={to} to={to} aria-current={to === pathname ? "page" : undefined}>
-              {nombre}
-            </Link>
-          ))}
-          <Link to="/gimnasio/clases">Reservar clase</Link>
-        </nav>
+        </div>
         <main id="contenido" tabIndex={-1}>
           <Routes>
             <Route index element={<Inicio />} />
