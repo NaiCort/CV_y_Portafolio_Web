@@ -109,12 +109,13 @@ describe("V4.10.6: metadatos y patrones vigilados", () => {
 
 describe("V4.10.6: fotos en el tamaño justo", () => {
   it("las fotos grandes ofrecen 480 px y las chicas se quedan como están", () => {
-    expect(fotoResponsiva("/restaurante/queso.webp", TAMANOS.tarjeta)).toEqual({
+    // Desde V4.10.14 también lleva su color mientras carga (style), probado en v41014-patio.
+    expect(fotoResponsiva("/restaurante/queso.webp", TAMANOS.tarjeta)).toMatchObject({
       src: "/restaurante/queso.webp",
       srcSet: "/restaurante/queso-480.webp 480w, /restaurante/queso.webp 1000w",
       sizes: TAMANOS.tarjeta,
     })
-    expect(fotoResponsiva("/restaurante/carta/gorditas.webp", TAMANOS.tarjeta)).toEqual({
+    expect(fotoResponsiva("/restaurante/carta/gorditas.webp", TAMANOS.tarjeta)).toMatchObject({
       src: "/restaurante/carta/gorditas.webp",
     })
   })

@@ -169,6 +169,10 @@ servicio en dos chips y comida en la primera pantalla del teléfono, categorías
 mismo», ocasión y `.ics` en la reserva, el plato que vuela al pedido (`components/vuelo.js`) y la
 comida corrida de Xalapa: «Menú del día» y «Modo dueño» simulado, en vivo entre pestañas con el
 evento `storage` (`data/menuDelDia.js`, `hooks/useMenuDelDia.js`; `npm run test:browser:restaurante:menu`).
+En V4.10.14 (versión 4.12.12): fotos que llenan su marco (`object-fit: cover` y `FOCOS`), color de
+cada foto mientras carga (`COLORES`), grano de papel, fotos que se destapan al bajar, reacomodo FLIP
+(`hooks/useReacomodo.js`) y la foto que viaja de la tarjeta al diálogo con View Transitions
+(`components/fotoCompartida.js`; `npm run test:browser:restaurante:v41014`).
 
 ## Estado de Celosía
 

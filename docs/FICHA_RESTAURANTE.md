@@ -62,6 +62,7 @@ El cambio a variables se comprobó con 18 capturas (9 escenas a 390 y 1280 px, c
 
 - Fotos de Unsplash servidas desde el sitio, con su registro (`fotos-origen-v4.2.*.json` y `RECURSOS_RESTAURANTE.md`).
 - En la carta y en el diálogo del plato, la foto **llena su marco** (`object-fit: cover`), recortada por el centro o por su punto de enfoque (`data/fotos.js`, `FOCOS`). Hasta V4.10.13 era `contain`, que dejaba franjas vacías: las fotos van de 0.54 (vino, vertical) a 1.78 (cochinita) y el marco es 4:3 o cuadrado. En V4.10.14 se revisaron las 48 recortadas en 4:3 y en 1:1; solo el vino y el café necesitaron enfoque propio.
+- Mientras baja, cada foto muestra su color: el promedio del centro de la foto, calculado una vez con Pillow (`COLORES`, V4.10.14).
 - Desde V4.10.6, las fotos pesadas tienen varios tamaños (`srcset`), y la principal de cada página no se funde al cargar.
 - En V4.10.13 se revisaron las 45 fotos contra su plato: cinco no coincidían y se reemplazaron con permiso de Ian (`INVESTIGACION_PATIO12.md`, sección 4; registro `fotos-origen-v4.10.13.json`).
 
@@ -86,9 +87,14 @@ El cambio a variables se comprobó con 18 capturas (9 escenas a 390 y 1280 px, c
   - Desde V4.10.13, una copia de la foto vuela en arco hasta el botón «Pedido» (técnica FLIP con la Web Animations API, 520 ms), como un plato que se sirve, y el contador salta al aterrizar.
 - **Seguimiento (V4.10.13):** el trazo de cada etapa se dibuja al alcanzarla y la palomita nueva entra con un rebote leve. Lo ya cumplido al abrir el panel está quieto.
 - **Comida corrida (V4.10.13):** el sello «Se acabó» se estampa con un rebote leve y el comprobante se asienta al apartar.
+- **Carta (V4.10.14):**
+  - sobre un grano de papel muy suave (`feTurbulence`);
+  - cada foto se destapa de abajo hacia arriba al bajar, como la tapa de un plato (`animation-timeline: view()`; quieta donde no se admite);
+  - al filtrar, los platos que se veían se deslizan a su lugar nuevo y los que llegan aparecen con un fundido (FLIP, `hooks/useReacomodo.js`);
+  - al abrir un plato, su foto crece desde la tarjeta hasta el diálogo y regresa al cerrarlo (View Transitions, `components/fotoCompartida.js`). Si antes hay que elegir cómo pedir, no.
 - **Plegables** (nutrientes, recibos, QR): se abren con suavidad en Chrome y Edge 131 o posterior.
 - **Botones:** ceden un poco al presionarlos.
-- **Modo reducido:** solo fundidos o nada; el contador del pedido y los avisos cambian sin animación, sin vuelo ni trazos.
+- **Modo reducido:** solo fundidos o nada; el contador del pedido y los avisos cambian sin animación, sin vuelo ni trazos, y la carta no se destapa, no se reacomoda y la foto no viaja.
 
 No hay animaciones continuas ni que arranquen solas (regla de V4.2.4).
 

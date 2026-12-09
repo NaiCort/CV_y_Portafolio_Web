@@ -3770,3 +3770,59 @@
     animation: none;
   }
 }
+
+/* V4.10.14: la carta se lee sobre papel. Un grano muy suave (ruido fractal de SVG, feTurbulence) en
+   un mosaico de 240 px, sin archivos de imagen: acompaña a las líneas de puntos entre el plato y su
+   precio, como una carta impresa (idea de Table Tales, investigación 14). */
+.r-page-content:has(> .r-carta-page) {
+  background-color: var(--r-crema);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .23 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 240px;
+}
+
+/* V4.10.14: aparición con recorte (clip-path reveal) ligada al scroll, como la de Evolveify
+   (investigación 14, §3.5). Al bajar por la carta, cada foto se destapa de abajo hacia arriba, como
+   cuando se levanta la tapa de un plato. Solo transforma el recorte; sin JavaScript. Doble guardia:
+   navegadores sin `view()` y movimiento reducido ven la foto quieta. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .r-carta-content .r-menu-item .r-gallery-frame {
+      animation: r-destapa ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes r-destapa {
+  from {
+    clip-path: inset(100% 0 0 0 round var(--r-radio));
+  }
+  to {
+    clip-path: inset(0 round var(--r-radio));
+  }
+}
+
+/* V4.10.14: transición de elemento compartido (components/fotoCompartida.js). Mientras el diálogo
+   del plato está abierto, su foto lleva el nombre `r-plato`; antes de abrir lo lleva la tarjeta. Las
+   dos capturas se recortan a su marco (object-fit) para que la foto no se estire cuando la tarjeta es
+   cuadrada y el diálogo 4:3. */
+.restaurant-modal .r-gallery-frame {
+  view-transition-name: r-plato;
+}
+::view-transition-group(r-plato) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+::view-transition-old(r-plato),
+::view-transition-new(r-plato) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+::view-transition-old(r-plato) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(r-plato) {
+  animation: none;
+}
