@@ -3552,3 +3552,53 @@ html[data-brio-tema="distrito"] {
 :root:has(dialog.b-modal[open]) body {
   overflow: visible !important;
 }
+
+/* Imagen divisoria (V4.10.16, D3; scroll-driven scale, referencia Fenriz). La foto pasa de escala
+   1.2 a 1 mientras su franja entra en pantalla, con una línea de tiempo de vista con nombre: la
+   mide el marco, que no cambia, y no la foto, que se escala. El marco recorta lo que sobra. La foto
+   ya viene en blanco y negro. Con movimiento reducido o sin soporte, queda a escala 1. El alto va
+   con min() y no con aspect-ratio: junto con max-height, aspect-ratio también limita el ancho y la
+   franja no llegaba al borde. */
+.b-divisoria {
+  overflow: clip;
+  height: min(40vw, 560px);
+  margin-top: clamp(48px, 7vw, 96px);
+  background: var(--b-oscuro);
+  view-timeline: --b-divisoria block;
+}
+.b-divisoria img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Los planes empiezan con aire después de la foto, y en Distrito su fondo ya no sube sobre ella. */
+.brio-root .b-divisoria + .b-wrap .b-planes {
+  padding-top: clamp(40px, 6vw, 80px);
+  border-image-outset: 0 100vw 0;
+}
+@media (max-width: 640px) {
+  .b-divisoria {
+    height: 66.67vw;
+  }
+  .b-divisoria img {
+    object-position: 30% 50%;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .b-divisoria img {
+      animation: b-acerca linear both;
+      animation-timeline: --b-divisoria;
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+@keyframes b-acerca {
+  from {
+    scale: 1.2;
+  }
+  to {
+    scale: 1;
+  }
+}

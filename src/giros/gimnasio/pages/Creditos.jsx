@@ -5,6 +5,7 @@ const NOMBRES = {
   combate: "Combate, video",
   ciclo: "Ciclo, video",
   socia: "Perfil de ejemplo",
+  mancuernas: "Imagen divisoria de Inicio",
 }
 
 export default function Creditos() {

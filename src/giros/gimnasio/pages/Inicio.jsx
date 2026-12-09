@@ -422,6 +422,23 @@ export default function Inicio() {
           <Telefono />
         </div>
       </section>
+      {/* Imagen divisoria (scroll-driven scale, V4.10.16; referencia Fenriz): pasa de escala 1.2 a 1
+          mientras entra en pantalla. Es decorativa: una fila de pesas que crecen, antes de los
+          niveles de los planes. */}
+      <div className="b-divisoria">
+        <img
+          src="/gimnasio/fotos/mancuernas-1920.webp"
+          srcSet={[640, 1280, 1920, 2880]
+            .map((w) => `/gimnasio/fotos/mancuernas-${w}.webp ${w}w`)
+            .join(", ")}
+          sizes="100vw"
+          width="1920"
+          height="768"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className="b-wrap">
         <section id="planes" className="b-planes" aria-labelledby="planes-titulo">
           <h2 id="planes-titulo" className="b-d b-ancha">

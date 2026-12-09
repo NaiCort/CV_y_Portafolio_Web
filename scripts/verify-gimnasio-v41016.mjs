@@ -101,6 +101,27 @@ await suite("gimnasio-v41016", async ({ run, base }) => {
         const abierta = await recorte(1500)
         assert.match(abierta, mueve ? /^inset\(0px( 0px)*( round 0px)?\)$/ : /^none$/, abierta)
 
+        // Imagen divisoria: a todo lo ancho, cargada, de escala 1.2 al asomar a 1 ya dentro (sin
+        // escala con movimiento reducido).
+        const divisoria = (desde) =>
+          page.evaluate(async (desde) => {
+            const marco = document.querySelector(".b-divisoria")
+            const img = marco.querySelector("img")
+            const top = marco.getBoundingClientRect().top + window.scrollY
+            window.scrollTo({ top: top - innerHeight + desde, behavior: "instant" })
+            await img.decode()
+            await new Promise((listo) => requestAnimationFrame(listo))
+            return {
+              escala: getComputedStyle(img).scale,
+              ancho: marco.getBoundingClientRect().width,
+              pagina: document.documentElement.clientWidth,
+            }
+          }, desde)
+        const asoma = await divisoria(10)
+        assert.equal(asoma.ancho, asoma.pagina, "la foto va de orilla a orilla")
+        assert.equal(asoma.escala, mueve ? "1.2" : "none")
+        assert.equal((await divisoria(2000)).escala, mueve ? "1" : "none")
+
         if (width === 1440 && mueve) {
           await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
           await page.waitForTimeout(400)

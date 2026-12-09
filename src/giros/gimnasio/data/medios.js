@@ -32,6 +32,14 @@ export const FOTOS = {
     licencia: "CC BY-SA 4.0",
     pagina: "https://commons.wikimedia.org/wiki/File:Fitness_Trainer_at_Starcomplex_Gym.jpg",
   },
+  mancuernas: {
+    alt: "",
+    autor: "Lance Cpl. Jason Jimenez, Cuerpo de Marines de EE. UU.",
+    licencia: "Dominio público",
+    cambios: "Recortada y en blanco y negro.",
+    pagina:
+      "https://commons.wikimedia.org/wiki/File:Marines%27_voices_echo,_prompt_new_gym_hours_150927-M-AI083-067.jpg",
+  },
 }
 
 // Medio de cada disciplina: póster fijo en blanco y negro; el video en color corre solo al

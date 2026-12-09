@@ -183,6 +183,39 @@ describe("V4.10.16: diseño y movimiento", () => {
   })
 })
 
+describe("V4.10.16: imagen divisoria", () => {
+  it("decorativa, diferida, con cuatro anchos y antes de los planes", async () => {
+    await renderBrio("/gimnasio")
+    const img = $(".b-divisoria img")
+    expect(img.getAttribute("alt")).toBe("")
+    expect(img.getAttribute("loading")).toBe("lazy")
+    expect(img.getAttribute("srcset").split(", ")).toHaveLength(4)
+    expect($(".b-divisoria + .b-wrap #planes")).toBeTruthy()
+    for (const w of [640, 1280, 1920, 2880]) {
+      const tam = fs.statSync(path.join(raiz, `public/gimnasio/fotos/mancuernas-${w}.webp`)).size
+      expect(tam, `${w} px`).toBeLessThan(100 * 1024)
+    }
+  })
+
+  it("pasa de escala 1.2 a 1 con una línea de tiempo de vista y queda quieta con movimiento reducido", () => {
+    expect(css).toMatch(/\.b-divisoria \{[^}]*view-timeline: --b-divisoria block;/)
+    expect(css).toMatch(/@keyframes b-acerca \{\s+from \{\s+scale: 1\.2;/)
+    const bloque = css.slice(css.lastIndexOf("@supports (animation-timeline: view())"))
+    expect(bloque).toMatch(/prefers-reduced-motion: no-preference/)
+    expect(bloque).toContain("animation-timeline: --b-divisoria;")
+  })
+
+  it("tiene registro de origen y crédito, en dominio público", async () => {
+    const origen = JSON.parse(leer("public/gimnasio/medios-origen.json"))
+    const foto = origen.find((m) => m.id === "mancuernas")
+    expect(foto.licencia).toBe("Dominio público")
+    expect(foto.pagina).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+    expect(foto.sha256).toMatch(/^[0-9a-f]{64}$/)
+    await renderBrio("/gimnasio/creditos")
+    expect(document.body.textContent).toContain("Imagen divisoria de Inicio")
+  })
+})
+
 describe("V4.10.16: Anybody recortada", () => {
   it("se sirve con nombre nuevo, conserva el eje de anchura y la anterior ya no existe", () => {
     expect(css).toContain('src: url("/gimnasio/anybody-es.woff2") format("woff2-variations");')

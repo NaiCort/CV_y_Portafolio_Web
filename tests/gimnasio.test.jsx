@@ -217,6 +217,6 @@ describe("Inicio de Brío", () => {
     await renderBrio("/gimnasio/creditos")
     expect(document.querySelector("h1").textContent).toBe("Créditos")
     expect(document.body.textContent).toContain("CC BY-SA 4.0")
-    expect(document.querySelectorAll(".b-creditos-lista li")).toHaveLength(4)
+    expect(document.querySelectorAll(".b-creditos-lista li")).toHaveLength(5)
   })
 })
