@@ -28,6 +28,18 @@ await suite("gimnasio", async ({ run, base }) => {
         reducedMotion: width === 1440 ? "no-preference" : "reduce",
       },
       async ({ page }) => {
+        // V4.10.16: cuenta las transiciones de vista en curso hasta que terminan (`finished`).
+        await page.addInitScript(() => {
+          window.__transiciones = 0
+          const original = document.startViewTransition?.bind(document)
+          if (original)
+            document.startViewTransition = (callback) => {
+              const transicion = original(callback)
+              window.__transiciones += 1
+              transicion.finished.finally(() => (window.__transiciones -= 1))
+              return transicion
+            }
+        })
         for (const path of [
           "/gimnasio",
           "/gimnasio/clases",
@@ -115,6 +127,9 @@ await suite("gimnasio", async ({ run, base }) => {
         let d = 0
         while (!(await page.locator(".b-sesiones .b-btn-p").count())) await dias.nth(++d).click()
         await page.locator(".b-sesiones .b-btn-p").first().click()
+        // V4.10.16: la ventana se abre con una transición de vista (250 ms); mientras corre, el
+        // navegador no entrega los clics a la página. Se espera a que termine.
+        await page.waitForFunction(() => !window.__transiciones)
         const libre = dialog(page).locator(".b-lugares-rejilla label:not(.is-ocupado)").first()
         if (await libre.count()) await libre.click()
         await dialog(page).locator("input[name=nombre]").fill("Luis")
