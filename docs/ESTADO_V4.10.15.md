@@ -12,7 +12,8 @@
 2. **Índice de la carta fijo con *scroll spy*** (`src/hooks/useSeccionVisible.js`, IntersectionObserver): se pega bajo el encabezado, marca la sección visible (`aria-current="location"`) y desliza su propia franja para que el enlace activo se vea.
 3. **Navegación del teléfono con borde desvanecido** (*edge fade*, `mask-image`): pista de que la franja se desliza. Fuera la franja vacía sobre la foto principal.
 4. **Origen con ritmo:** las fichas alternan el lado del relieve en pantallas anchas.
-5. **Saltos a una sección desde otra página:** `RoutePosition` de `App.jsx` pasa a `useLayoutEffect`, para que no suba al inicio después del salto al ancla; al llegar de otra página el salto es instantáneo.
+5. **El enlace de la página actual lleva a su inicio** (pedido de Ian tras la entrega): el logotipo, los cinco enlaces y «Pedido» suben al principio de su página aunque ya estés en ella, también desde un ancla (Origen#el-encino → Origen). React Router no lo trata como cambio de ruta, así que `alInicio` en `CafeApp.jsx` sube a mano: suave, o instantáneo con movimiento reducido, y el foco vuelve al título.
+6. **Saltos a una sección desde otra página:** `RoutePosition` de `App.jsx` pasa a `useLayoutEffect`, para que no suba al inicio después del salto al ancla; al llegar de otra página el salto es instantáneo.
 
 ### B. Movimiento (siempre con versión reducida)
 

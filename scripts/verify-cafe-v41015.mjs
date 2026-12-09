@@ -72,6 +72,46 @@ await suite("cafe-v41015", async ({ run, base }) => {
     )
 
     await run(
+      `El enlace de la página actual lleva a su inicio · ${width}px · ${reducedMotion}`,
+      { viewport: { width, height: 900 }, reducedMotion },
+      async ({ page }) => {
+        const arriba = () =>
+          page.waitForFunction(() => window.scrollY === 0, null, { timeout: 3000 })
+        // Baja y sube un poco: en el teléfono el encabezado vuelve al subir.
+        const bajar = async () => {
+          await page.waitForLoadState("networkidle")
+          await page.mouse.move(width / 2, 600)
+          await page.mouse.wheel(0, 1800)
+          await page.waitForFunction(() => window.scrollY > 600)
+          await page.mouse.wheel(0, -150)
+          await page.waitForTimeout(400)
+        }
+        const nav = page.getByRole("navigation", { name: "Navegación de la demo" })
+        await page.goto(`${base}/cafe/carta`)
+        await page.waitForSelector(".l-jump a")
+        await bajar()
+        await nav.getByRole("link", { name: "La carta" }).click()
+        await arriba()
+        assert.equal(await page.evaluate(() => document.activeElement?.tagName), "H1")
+
+        // Desde un ancla de la misma página: Origen#el-encino → Origen, arriba y sin el ancla.
+        await page.goto(`${base}/cafe/origen#el-encino`)
+        await page.waitForFunction(() => window.scrollY > 300)
+        await page.mouse.wheel(0, -150)
+        await page.waitForTimeout(400)
+        await nav.getByRole("link", { name: "Origen" }).click()
+        await arriba()
+        assert.equal(new URL(page.url()).hash, "")
+
+        // El logotipo en Inicio.
+        await page.goto(`${base}/cafe`)
+        await bajar()
+        await page.getByRole("link", { name: "Ladera, inicio" }).click()
+        await arriba()
+      },
+    )
+
+    await run(
       `Corte del método y tono · ${width}px · ${reducedMotion}`,
       { viewport: { width, height: 900 }, reducedMotion },
       async ({ page }) => {

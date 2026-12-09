@@ -12,7 +12,7 @@
 | `npm run build` | Código 0 |
 | `npm run audit:presupuesto` | Código 0: 93.4 de 94 KB en la portada y 85.6 de 86 KB en las demás rutas; la ruta más pesada, 61.0 de 70 KB |
 | `npm run test:browser:cafe` | Código 0: 5 de 5 (recorrido completo de 320 a 1440 px) |
-| `npm run test:browser:cafe:v41015` | Código 0: 6 de 6 (390 px con y sin movimiento, 1440 px). Nueva: fuentes recortadas cargadas y las anteriores no, índice de la carta pegado y con sección marcada, vuelo al pedido solo con movimiento, mapa de la región y ficha con relieve real, bolsa que cambia con el lote, corte sin chorro antes de iniciar y con chorro al verter, goteo quieto con movimiento reducido, tono apagado de inicio y uno al cambiar de paso |
+| `npm run test:browser:cafe:v41015` | Código 0: 9 de 9 (390 px con y sin movimiento, 1440 px). Nueva: el enlace de la página actual sube a su inicio (La carta, Origen desde un ancla y el logotipo en Inicio) con el foco en el título; fuentes recortadas cargadas y las anteriores no, índice de la carta pegado y con sección marcada, vuelo al pedido solo con movimiento, mapa de la región y ficha con relieve real, bolsa que cambia con el lote, corte sin chorro antes de iniciar y con chorro al verter, goteo quieto con movimiento reducido, tono apagado de inicio y uno al cambiar de paso |
 | `node scripts/encimados.mjs /cafe,/cafe/carta,/cafe/origen,/cafe/prepara,/cafe/visitanos,/cafe/creditos` | 0 casos con problemas |
 
 ## Revisión
