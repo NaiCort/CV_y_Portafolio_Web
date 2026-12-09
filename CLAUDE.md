@@ -13,7 +13,9 @@ conversación, manda lo que Ian diga y luego se actualiza este archivo.
 
 **Antes de cualquier pedido, leer `docs/SEGUIMIENTO.md`.** Resume lo hecho, lo decidido, lo que
 falta en orden, las reglas que más se olvidan y las lecciones aprendidas, para no depender de
-conversaciones anteriores. Se actualiza al cerrar cada entrega.
+conversaciones anteriores. Se actualiza al cerrar cada entrega. **Para seguir con la vuelta de mejoras, leer
+después `docs/CONTINUAR.md`** (V4.12.14): plan de cada demo que falta, piezas reutilizables y lo demás pendiente,
+en orden (DEC-046). La investigación de mejoras está en `docs/investigacion-2026-12/`.
 
 ## Metodología: Digital Development Handbook
 

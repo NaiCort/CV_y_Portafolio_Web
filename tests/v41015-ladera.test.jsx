@@ -10,7 +10,10 @@ import { advance, button, click, render } from "./helpers"
 
 // V4.10.15: corte del método sincronizado con el temporizador, tono opcional y fuentes recortadas.
 const raiz = path.resolve(import.meta.dirname, "..")
-const css = fs.readFileSync(path.join(raiz, "src/giros/cafe/cafe.css"), "utf8")
+// Windows working copies use CRLF; normalize so the checks match on every machine.
+const css = fs
+  .readFileSync(path.join(raiz, "src/giros/cafe/cafe.css"), "utf8")
+  .replace(/\r\n/g, "\n")
 const porId = (id) => GUIAS.find((guia) => guia.id === id)
 
 describe("V4.10.15: modelo del corte de preparación", () => {
