@@ -1,12 +1,15 @@
-import { useEffect, useRef, useState } from "react"
-import { Pause, Play, RotateCcw } from "lucide-react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react"
 import usePantallaEncendida from "../../../hooks/usePantallaEncendida"
-import { clock, stepIndex } from "../state/guia"
+import { clock, curvaPreparacion, estadoCorte, stepIndex } from "../state/guia"
+import CortePreparacion from "./CortePreparacion"
+import { encenderSonido, sonarPaso } from "./sonido"
 
 // Temporizador de preparación: cuenta de verdad y marca cada vertido. Se monta de nuevo
 // al cambiar de método o de tazas, así que su estado pertenece a una sola preparación. Mientras
-// corre, la pantalla no se apaga (V4.10.9): las manos están ocupadas con el agua.
-export default function BrewTimer({ guia, receta }) {
+// corre, la pantalla no se apaga (V4.10.9): las manos están ocupadas con el agua. V4.10.15: el
+// corte del método sigue al reloj y, si la persona lo enciende, suena un tono en cada paso.
+export default function BrewTimer({ guia, receta, sonido = false, onSonido }) {
   const [accumulated, setAccumulated] = useState(0)
   const [startedAt, setStartedAt] = useState(null)
   const [now, setNow] = useState(() => Date.now())
@@ -18,6 +21,20 @@ export default function BrewTimer({ guia, receta }) {
   const started = running || accumulated > 0
   const resultRef = useRef(null)
   const pantalla = usePantallaEncendida(running && !done)
+  const cuadros = useMemo(() => curvaPreparacion(guia, receta), [guia, receta])
+  // Antes de iniciar no hay chorro ni fuego: el dibujo muestra lo que hay que tener listo.
+  const corte = started
+    ? estadoCorte(cuadros, elapsed)
+    : { ...cuadros[0], vertiendo: false, fuego: 0 }
+  const pasoAnterior = useRef({ index, done })
+
+  useEffect(() => {
+    const antes = pasoAnterior.current
+    pasoAnterior.current = { index, done }
+    if (!sonido || !started) return
+    if (done && !antes.done) sonarPaso(true)
+    else if (!done && index !== antes.index) sonarPaso()
+  }, [index, done, sonido, started])
 
   useEffect(() => {
     if (!running || done) return undefined
@@ -44,20 +61,23 @@ export default function BrewTimer({ guia, receta }) {
 
   return (
     <div className="l-timer">
-      <div className="l-timer-readout">
-        <span role="timer" aria-label={`Tiempo ${clock(elapsed)} de ${clock(guia.fin)}`}>
-          <strong className="l-num">{clock(elapsed)}</strong>
-          <span className="l-num"> / {clock(guia.fin)}</span>
-        </span>
-        <span className="l-timer-water">
-          {started ? (
-            <>
-              Agua en total: <strong className="l-num">{paso.agua} g</strong>
-            </>
-          ) : (
-            `Ten listos ${receta.cafe} g de café y ${receta.agua} g de agua.`
-          )}
-        </span>
+      <div className="l-timer-head">
+        <div className="l-timer-readout">
+          <span role="timer" aria-label={`Tiempo ${clock(elapsed)} de ${clock(guia.fin)}`}>
+            <strong className="l-num">{clock(elapsed)}</strong>
+            <span className="l-num"> / {clock(guia.fin)}</span>
+          </span>
+          <span className="l-timer-water">
+            {started ? (
+              <>
+                Agua en total: <strong className="l-num">{paso.agua} g</strong>
+              </>
+            ) : (
+              `Ten listos ${receta.cafe} g de café y ${receta.agua} g de agua.`
+            )}
+          </span>
+        </div>
+        <CortePreparacion guia={guia} estado={corte} />
       </div>
       <div className="l-timer-bar" aria-hidden="true">
         <span style={{ transform: `scaleX(${elapsed / guia.fin})` }} />
@@ -117,6 +137,21 @@ export default function BrewTimer({ guia, receta }) {
             </button>
           )}
         </div>
+      )}
+      {onSonido && (
+        <button
+          type="button"
+          className="l-timer-sound"
+          aria-pressed={sonido}
+          onClick={() => onSonido(!sonido && encenderSonido())}
+        >
+          {sonido ? (
+            <Volume2 size={16} aria-hidden="true" />
+          ) : (
+            <VolumeX size={16} aria-hidden="true" />
+          )}
+          Tono en cada paso
+        </button>
       )}
       {pantalla && !done && (
         <p className="l-timer-note">La pantalla se queda encendida mientras corre el tiempo.</p>

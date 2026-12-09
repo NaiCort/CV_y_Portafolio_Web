@@ -9,7 +9,7 @@ export const LOCAL = {
     { dias: "Domingo", horas: "8:30–14:00" },
   ],
   lugar: [
-    "32 lugares, seis junto a la ventana",
+    "32 lugares, seis en el balcón",
     "Internet y enchufes en la barra larga",
     "Música baja, sin televisiones",
     "Planta baja sin escalones y baño accesible",

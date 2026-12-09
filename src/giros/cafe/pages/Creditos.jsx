@@ -15,9 +15,9 @@ export default function Creditos() {
         Créditos
       </h1>
       <p className="l-lead">
-        Las fotografías vienen de Wikimedia Commons y se muestran reducidas, sin otros cambios.
-        Ilustran el ambiente de un café; no muestran a Ladera, que es ficticio, ni lugares de
-        Xalapa.
+        Las fotografías vienen de Wikimedia Commons y se muestran reducidas, sin otros cambios. Las
+        de lugar son de Xalapa: un tostador, un balcón y una calle de la ciudad, y una cortadora de
+        café. No muestran a Ladera, que es ficticio, ni a sus fincas.
       </p>
       <ul className="l-credit-list">
         {Object.entries(FOTOS).map(([id, foto]) => (
@@ -51,8 +51,20 @@ export default function Creditos() {
         ))}
       </ul>
       <p className="l-fiction">
-        Tipografías Archivo y Source Serif 4, con licencia SIL Open Font License 1.1. El relieve de
-        las fincas se genera en el navegador y no reproduce un terreno real.
+        Tipografías Archivo y Source Serif 4, con licencia SIL Open Font License 1.1.
+      </p>
+      <p className="l-fiction">
+        Relieves y mapa de origen: curvas de nivel calculadas de los{" "}
+        <a
+          href="https://registry.opendata.aws/terrain-tiles/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          mosaicos de elevación abiertos de AWS
+        </a>{" "}
+        (Terrain Tiles). Datos de terreno de México: INEGI, Continental relief, 2016; SRTM y
+        GMTED2010, por cortesía del U.S. Geological Survey. El terreno es real; las fincas son
+        ficticias.
       </p>
     </section>
   )

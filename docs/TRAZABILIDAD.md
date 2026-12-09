@@ -130,6 +130,10 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RNF-L05 | Movimiento ligado al desplazamiento con su versión reducida y su respaldo; la foto principal no se funde | `cafe.css` (`l-franja`, `l-trazo`, `l-sello`, `l-asentar`), `components/ContourMap.jsx` | `v4109-ladera.test.jsx`; `verify-cafe.mjs` (cuatro anchos con movimiento reducido) | Aprobado |
 | RNF-L06 | Sin aclaraciones repetidas (DEC-005), conservando el aviso de café ficticio | `pages/Inicio.jsx`, `data/local.js`, `pages/Visitanos.jsx` | `v4109-ladera.test.jsx` | Aprobado |
 | RNF-L07 | Sin textos encimados de 320 a 1440 px | `pages/Creditos.jsx`, `cafe.css` | `npm run audit:encimados` en las siete rutas (V4.10.9) | Aprobado |
+| RF-L08 | V4.10.15: encabezado que acompaña e índice de la carta que marca la sección visible; vuelo al pedido; la etiqueta del lote crece hasta su ficha y el relieve viaja de Inicio a Origen; nada vuela con movimiento reducido | `CafeApp.jsx`, `src/hooks/useSeccionVisible.js`, `components/vuelo.js`, `components/fichaCompartida.js` | `verify-cafe-v41015.mjs` | Aprobado |
+| RF-L09 | V4.10.15: relieve real cerca de cada pueblo, con la curva del lote a su altitud, y mapa de la región; fuente citada y finca ficticia | `scripts/relieves-ladera.py`, `data/relieves/`, `components/ContourMap.jsx`, `components/MapaOrigen.jsx` | `cafe.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
+| RF-L10 | V4.10.15: el corte del método sigue al temporizador y un tono opcional, apagado de inicio, marca cada paso | `components/CortePreparacion.jsx`, `state/guia.js` (`curvaPreparacion`), `components/sonido.js` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
+| RNF-L08 | V4.10.15: fuentes recortadas a lo que usa Ladera y bolsa renderizada ligera, una por lote | `public/cafe/*-ladera.woff2`, `public/cafe/bolsa/`, `scripts/bolsa-ladera*.py` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
 
 ## Brío (V4.10.10)
 

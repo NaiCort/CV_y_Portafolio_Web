@@ -68,7 +68,7 @@ export default function CompararLotes() {
               <td />
               {lotes.map((l) => (
                 <th key={l.id} scope="col" style={{ "--lote": l.color }}>
-                  <ContourMap lote={l} width={320} height={200} className="l-compare-map" />
+                  <ContourMap lote={l} slice className="l-compare-map" />
                   <span>{l.nombre}</span>
                 </th>
               ))}

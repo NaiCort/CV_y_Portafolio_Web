@@ -155,7 +155,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - abrir el pull request de las notas (`claude/notas-celosia-v4.12.8`) y, después, el de Psicólogo (`claude/psicologo-v4.10.11`), que sale de la rama de las notas;
    - decidir qué extensiones de Blender se instalan y si se instala su servidor MCP oficial (`MEJORA_CELOSIA.md`, 3.3 y 3.4);
    - probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn (las tarjetas de V4.12.1 ya están publicadas);
-   - decidir si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender;
+   - ~~decidir si Ladera lleva un sonido opcional en Prepara en casa y una bolsa renderizada con Blender~~ (sí, V4.10.15);
    - decidir si Brío lleva la versión instalable del pase (PWA, con `vite-plugin-pwa`, dependencia nueva);
    - abrir el pull request del Handbook 1.5.0;
    - archivar o borrar `Digital-Development-Handbook-Claude`.
@@ -167,7 +167,9 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Psicólogo, segunda entrega:** V4.10.12 (versión 4.12.10), respiración con fuente y cambio de tema en tres tiempos (DEC-045), más todo lo que quedaba sin decisión de Ian: texturas, ondas y retrato 4:3 en Sala; bruma en Neblina; dibujos de línea, marcatexto en la palabra clave y nota que se asienta en Cuaderno; palomita al confirmar y anillo de foco. Luego, lo que Ian aprobó: el arco que se abre en Sala, ilustraciones en «Cómo trabajo» junto a las fotos (sin reemplazarlas) y las fuentes de Cuaderno recortadas con `fonttools` (de 101 a 56 KB). Psicólogo queda terminado.
    - **Patio 12:** V4.10.13 (versión 4.12.11), todo lo de la investigación 05 que no necesitaba decisión (`ESTADO_V4.10.13.md`). Las cinco fotos que no coincidían con su plato se reemplazaron con su permiso, y se agregó el modo «Comida corrida» (menú del día de Xalapa y modo dueño en vivo). Quedan para otra vuelta: «Va bien con…», el tiempo estimado por local y el reacomodo de la carta.
    - **Patio 12, tercera entrega:** V4.10.14 (versión 4.12.12), lista en `claude/patio12-fotos` para que Ian abra el pull request. Las fotos de la carta llenan su marco (antes quedaban con franjas), y las cinco mejoras de diseño y movimiento aprobadas: color mientras carga, grano de papel, fotos que se destapan al bajar, reacomodo FLIP y la foto que viaja al diálogo (`ESTADO_V4.10.14.md`).
-   - **Siguiente:** Ladera. El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js`.
+   - **Patio 12, tercera entrega:** integrada (pull request #109).
+   - **Ladera, segunda entrega:** V4.10.15 (versión 4.12.13), lista en `claude/ladera-v4.10.15` para que Ian abra el pull request. Toda la lista de la investigación 17: encabezado e índice fijos, vuelo al pedido, elemento compartido, corte del método con tono opcional, relieve real, fotos de Xalapa, bolsa en Blender y fuentes recortadas (`ESTADO_V4.10.15.md`).
+   - **Siguiente:** Brío. El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).
    - **Taller** suma su lista fija: portada de 2.77 s a 2.5 s o menos, transición al cambiar entre Rosales y Vértice y mapa compartido.
    - **Cotejo** suma su lista fija y el fondo de cuadrícula tipo hoja de Excel (idea de Ian).

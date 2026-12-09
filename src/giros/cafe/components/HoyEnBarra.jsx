@@ -5,7 +5,7 @@ import { metros, pesos } from "../data/lotes"
 
 // «Lo de hoy en la barra» (V4.10.9): ficha corta del lote del día, abierta desde la etiqueta de la
 // foto de Inicio. Lleva a pedirlo en filtrado o a su ficha completa en Origen.
-export default function HoyEnBarra({ lote, onClose, onChoose }) {
+export default function HoyEnBarra({ lote, onClose, onSalir = onClose, onChoose }) {
   const v60 = findItem("v60")
   return (
     <Modal title="Lo de hoy en la barra" onClose={onClose} className="ladera-modal" radius={2}>
@@ -29,7 +29,7 @@ export default function HoyEnBarra({ lote, onClose, onChoose }) {
         >
           Pedir un V60 de {lote.nombre}
         </button>
-        <Link className="l-button l-button-line" to={`/cafe/origen#${lote.id}`} onClick={onClose}>
+        <Link className="l-button l-button-line" to={`/cafe/origen#${lote.id}`} onClick={onSalir}>
           Ver su ficha completa
         </Link>
       </div>

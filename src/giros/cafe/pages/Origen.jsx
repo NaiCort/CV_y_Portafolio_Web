@@ -3,6 +3,7 @@ import BolsaRecoger from "../components/BolsaRecoger"
 import CompararLotes from "../components/CompararLotes"
 import Foto from "../components/Foto"
 import LoteSheet from "../components/LoteSheet"
+import MapaOrigen from "../components/MapaOrigen"
 import { findItem } from "../data/carta"
 import { LOTES } from "../data/lotes"
 
@@ -32,9 +33,10 @@ export default function Origen({ onChoose, onPrivacy }) {
           Cuatro fincas de la región cafetalera alrededor de Xalapa. En cada ficha decimos quién
           cultivó el café, a qué altura y cuánto le pagamos por kilo.
         </p>
-        <div className="l-head-photos l-head-photos-two">
-          <Foto id="cerezas" priority sizes="(min-width: 720px) 50vw, 100vw" />
-          <Foto id="secado" priority sizes="(min-width: 720px) 50vw, 100vw" />
+        <div className="l-head-photos">
+          <Foto id="cosecha" priority sizes="(min-width: 960px) 40vw, 100vw" />
+          <Foto id="cerezas" sizes="(min-width: 960px) 30vw, 50vw" />
+          <Foto id="secado" sizes="(min-width: 960px) 30vw, 50vw" />
         </div>
         <figure className="l-profile-figure">
           <div
@@ -52,11 +54,13 @@ export default function Origen({ onChoose, onPrivacy }) {
         </figure>
       </section>
 
-      {LOTES.map((lote) => (
+      <MapaOrigen />
+
+      {LOTES.map((lote, index) => (
         <section
           key={lote.id}
           id={lote.id}
-          className="l-section l-origin-lot"
+          className={`l-section l-origin-lot${index % 2 ? " l-origin-lot-flip" : ""}`}
           aria-label={`Lote ${lote.nombre}`}
         >
           <LoteSheet lote={lote} headingId={`${lote.id}-titulo`} nivel={2} />

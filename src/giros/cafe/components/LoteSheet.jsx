@@ -18,7 +18,7 @@ export default function LoteSheet({ lote, headingId, nivel = 3 }) {
   ]
   return (
     <article className="l-sheet" style={{ "--lote": lote.color }} aria-labelledby={headingId}>
-      <ContourMap lote={lote} className="l-sheet-map" />
+      <ContourMap lote={lote} slice className="l-sheet-map" />
       <div className="l-sheet-body">
         <Titulo id={headingId} className="l-sheet-title">
           {lote.nombre}

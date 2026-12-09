@@ -1,6 +1,8 @@
 // Guías de preparación en casa. Las cantidades son para la porción base y se escalan
 // con el número de tazas; `agua` en cada paso es el total acumulado en la jarra (gramos)
-// y `{agua}` en el texto se sustituye por esa cantidad ya escalada.
+// y `{agua}` en el texto se sustituye por esa cantidad ya escalada. `corte` (V4.10.15) describe el
+// diagrama del método: los segundos son los de sus pasos y `drenado` es la fracción del líquido
+// libre que cae cada segundo (el filtro de Chemex es más grueso y drena más despacio).
 
 export const GUIAS = [
   {
@@ -13,6 +15,11 @@ export const GUIAS = [
     agua: 250,
     temperatura: 93,
     grano: "Media fina, como sal de mesa",
+    corte: {
+      tipo: "gotero",
+      drenado: 0.035,
+      nota: "El café en el cono y lo que ya cayó a la jarra.",
+    },
     pasos: [
       { at: 0, agua: 45, texto: "Moja el café con {agua} g de agua y deja que suelte el gas." },
       { at: 45, agua: 150, texto: "Vierte en círculos lentos desde el centro." },
@@ -31,6 +38,11 @@ export const GUIAS = [
     agua: 500,
     temperatura: 94,
     grano: "Media gruesa, como azúcar morena",
+    corte: {
+      tipo: "gotero",
+      drenado: 0.022,
+      nota: "Arriba, el filtro; abajo, el café que ya bajó.",
+    },
     pasos: [
       { at: 0, agua: 60, texto: "Moja el café con {agua} g de agua y espera." },
       { at: 45, agua: 250, texto: "Vierte en espiral hasta la mitad del agua." },
@@ -49,6 +61,12 @@ export const GUIAS = [
     agua: 300,
     temperatura: 95,
     grano: "Gruesa, como sal de grano",
+    corte: {
+      tipo: "prensa",
+      capa: 240,
+      presion: 270,
+      nota: "La capa de café flota hasta que la rompes.",
+    },
     pasos: [
       { at: 0, agua: 300, texto: "Vierte toda el agua de una vez y tapa sin presionar." },
       { at: 240, agua: 300, texto: "Rompe la capa de arriba con una cuchara y retira la espuma." },
@@ -66,6 +84,12 @@ export const GUIAS = [
     agua: 150,
     temperatura: null,
     grano: "Fina, pero no tanto como para espresso",
+    corte: {
+      tipo: "moka",
+      sube: 150,
+      fuego: [150, 210],
+      nota: "El agua de la base sube al depósito de arriba.",
+    },
     pasos: [
       {
         at: 0,

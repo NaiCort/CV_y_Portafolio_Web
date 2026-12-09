@@ -1,36 +1,56 @@
 // Fotografías de Ladera: Wikimedia Commons, servidas desde public/cafe/fotos.
 // Procedencia, licencia y huella en public/cafe/fotos/fotos-origen.json.
+// V4.10.15: las fotos de lugar son de Xalapa (antes, de Inglaterra e Italia). No muestran a Ladera,
+// que es ficticio: el tostador, el balcón y la calle son de otros negocios y vecinos de la ciudad.
 
 export const FOTOS = {
-  interior: {
-    src: "/cafe/fotos/interior.webp",
-    w: 1280,
-    h: 853,
-    intermedios: [1200],
-    alt: "Interior de una cafetería con vigas de madera, repisas con plantas y mesas junto a la barra",
-    autor: "Michael Garlick",
-    licencia: "CC BY-SA 2.0",
-    pagina:
-      "https://commons.wikimedia.org/wiki/File:Newark-on-Trent,_Interior_of_%27Cherizena_Coffee_Shop%27,_23-24_Stodman_Street_-_geograph.org.uk_-_7846323.jpg",
-  },
-  ventana: {
-    src: "/cafe/fotos/ventana.webp",
-    w: 1042,
-    h: 1280,
-    alt: "Ventana abierta de una cafetería con macetas y vista a colinas con bruma",
-    autor: "Rhododendrites",
-    licencia: "CC BY-SA 4.0",
-    pagina:
-      "https://commons.wikimedia.org/wiki/File:Window_in_a_cafe_in_San_Gimignano_(02182)2.jpg",
-  },
-  salon: {
-    src: "/cafe/fotos/salon.webp",
+  portada: {
+    src: "/cafe/fotos/portada.webp",
     w: 1280,
     h: 960,
-    alt: "Salón con mesas de madera, chimenea y luz de ventana",
-    autor: "Bob Harvey",
-    licencia: "CC BY-SA 2.0",
-    pagina: "https://commons.wikimedia.org/wiki/File:Cafe_interior_-_geograph.org.uk_-_4801991.jpg",
+    intermedios: [1200],
+    alt: "Tostador verde con café recién tostado girando en la bandeja de enfriado, en el centro de Xalapa",
+    autor: "Koffermejia",
+    licencia: "CC0",
+    pagina:
+      "https://commons.wikimedia.org/wiki/File:Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_03.jpg",
+  },
+  balcon: {
+    src: "/cafe/fotos/balcon.webp",
+    w: 960,
+    h: 1280,
+    alt: "Balcón de un café en Xalapa con mesas altas, bancos y macetas sobre la calle",
+    autor: "Koffermejia",
+    licencia: "CC BY-SA 4.0",
+    pagina: "https://commons.wikimedia.org/wiki/File:Balcon_en_Xalapa.jpg",
+  },
+  cofre: {
+    src: "/cafe/fotos/cofre.webp",
+    w: 1280,
+    h: 957,
+    alt: "Calle empedrada de Xalapa al amanecer con el Cofre de Perote al fondo",
+    autor: "Koffermejia",
+    licencia: "CC BY-SA 4.0",
+    pagina: "https://commons.wikimedia.org/wiki/File:Cofre_de_Perote_desde_calle_de_Xalapa.jpg",
+  },
+  cosecha: {
+    src: "/cafe/fotos/cosecha.webp",
+    w: 1280,
+    h: 960,
+    alt: "Cortadora de café recoge cerezas de un cafeto en Xalapa, con su canasta a la cintura",
+    autor: "Koffermejia",
+    licencia: "CC0",
+    pagina: "https://commons.wikimedia.org/wiki/File:Cortadores_de_caf%C3%A9_en_Xalapa_02.jpg",
+  },
+  granos: {
+    src: "/cafe/fotos/granos.webp",
+    w: 960,
+    h: 1280,
+    alt: "Café recién tostado en la bandeja de un tostador en el centro de Xalapa",
+    autor: "Koffermejia",
+    licencia: "CC0",
+    pagina:
+      "https://commons.wikimedia.org/wiki/File:Tostador_de_caf%C3%A9_en_el_centro_de_Xalapa_02.jpg",
   },
   latte: {
     src: "/cafe/fotos/latte.webp",
@@ -88,15 +108,6 @@ export const FOTOS = {
     licencia: "Public domain",
     pagina:
       "https://commons.wikimedia.org/wiki/File:Coffee-cherries-green-coffee-tarrazu-costa-rica.jpg",
-  },
-  tostador: {
-    src: "/cafe/fotos/tostador.webp",
-    w: 1280,
-    h: 720,
-    alt: "Granos dentro del tambor de un tostador mientras giran",
-    autor: "MarcoMotti123",
-    licencia: "CC BY-SA 4.0",
-    pagina: "https://commons.wikimedia.org/wiki/File:Caff%C3%A8_roasting.jpg",
   },
   tuestes: {
     src: "/cafe/fotos/tuestes.webp",

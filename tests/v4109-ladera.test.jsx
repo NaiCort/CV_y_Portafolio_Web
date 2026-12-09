@@ -115,22 +115,23 @@ describe("V4.10.9: lista fija", () => {
 
 describe("V4.10.9: carga de la foto principal", () => {
   it("la foto de Inicio tiene un tamaño intermedio de 1200 px, registrado con su huella", () => {
-    expect(srcsetFoto(FOTOS.interior)).toBe(
-      "/cafe/fotos/interior-640.webp 640w, /cafe/fotos/interior-1200.webp 1200w, /cafe/fotos/interior.webp 1280w",
+    // V4.10.15: la foto de Inicio es el tostador de Xalapa (antes, un café de Inglaterra).
+    expect(srcsetFoto(FOTOS.portada)).toBe(
+      "/cafe/fotos/portada-640.webp 640w, /cafe/fotos/portada-1200.webp 1200w, /cafe/fotos/portada.webp 1280w",
     )
     const origen = JSON.parse(
       fs.readFileSync(path.join(raiz, "public/cafe/fotos/fotos-origen.json"), "utf8"),
     )
-    const registro = origen.find((o) => o.archivo === "interior-1200.webp")
-    const archivo = fs.readFileSync(path.join(raiz, "public/cafe/fotos/interior-1200.webp"))
+    const registro = origen.find((o) => o.archivo === "portada-1200.webp")
+    const archivo = fs.readFileSync(path.join(raiz, "public/cafe/fotos/portada-1200.webp"))
     expect(registro.sha256).toBe(createHash("sha256").update(archivo).digest("hex"))
-    expect(registro.derivada_de).toBe("interior.webp")
+    expect(registro.derivada_de).toBe("portada.webp")
     expect(archivo.length).toBeLessThan(130 * 1024)
   })
 
   it("la precarga y la página piden la misma foto, solo en Inicio y Visítanos", async () => {
     for (const ruta of ["/cafe", "/cafe/visitanos"]) {
-      const id = ruta === "/cafe" ? "interior" : "ventana"
+      const id = ruta === "/cafe" ? "portada" : "cofre"
       expect(PORTADAS[ruta].src).toBe(FOTOS[id].src)
       expect(srcsetFoto(PORTADAS[ruta])).toBe(srcsetFoto(FOTOS[id]))
     }

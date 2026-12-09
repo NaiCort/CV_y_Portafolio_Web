@@ -1,9 +1,10 @@
-import { useState } from "react"
-import { Link } from "react-router-dom"
+import { useRef, useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
 import { MapPin, MessageCircle } from "lucide-react"
 import ContourMap from "../components/ContourMap"
 import Foto from "../components/Foto"
 import HoyEnBarra from "../components/HoyEnBarra"
+import { abrirDesde, cerrarHacia, viajarConRelieve } from "../components/fichaCompartida"
 import LoteSheet from "../components/LoteSheet"
 import Marquee from "../components/Marquee"
 import { findItem } from "../data/carta"
@@ -21,6 +22,10 @@ const DESTACADOS = [
 
 export default function Inicio({ onWhatsApp, onChoose }) {
   const [hoy, setHoy] = useState(false)
+  // V4.10.15: la etiqueta crece hasta la ficha corta y regresa al cerrarla (fichaCompartida.js).
+  const etiqueta = useRef(null)
+  const navigate = useNavigate()
+  const fichaSemana = `/cafe/origen#${LOTE_SEMANA.id}`
   const otros = LOTES.filter((lote) => !lote.semana)
   const [estado] = useState(() => estadoLocal(new Date()))
   const [cinta] = useState(() => {
@@ -41,8 +46,8 @@ export default function Inicio({ onWhatsApp, onChoose }) {
             Café de ladera, tostado en Xalapa.
           </h1>
           <p className="l-lead">
-            Mesas de madera, luz de tarde y lotes de fincas a más de mil metros. Quédate un rato o
-            pide para llevar.
+            Tostamos a la vista lotes de fincas a más de mil metros. Quédate un rato o pide para
+            llevar.
           </p>
           <ul className="l-hero-facts">
             <li>
@@ -71,13 +76,13 @@ export default function Inicio({ onWhatsApp, onChoose }) {
           </p>
         </div>
         <figure className="l-hero-photo">
-          <Foto id="interior" priority sizes={PORTADAS["/cafe"].sizes} />
-          <figcaption className="l-hero-tag">
+          <Foto id="portada" priority sizes={PORTADAS["/cafe"].sizes} />
+          <figcaption ref={etiqueta} className="l-hero-tag">
             <button
               type="button"
               className="l-hero-tag-button"
               aria-haspopup="dialog"
-              onClick={() => setHoy(true)}
+              onClick={() => abrirDesde(etiqueta.current, () => setHoy(true))}
             >
               <span className="l-sr-only">Lo de hoy en la barra: </span>
               <strong>{LOTE_SEMANA.nombre}</strong>
@@ -92,7 +97,8 @@ export default function Inicio({ onWhatsApp, onChoose }) {
       {hoy && (
         <HoyEnBarra
           lote={LOTE_SEMANA}
-          onClose={() => setHoy(false)}
+          onClose={() => cerrarHacia(etiqueta.current, () => setHoy(false))}
+          onSalir={() => setHoy(false)}
           onChoose={(item, config) => {
             setHoy(false)
             onChoose(item, config)
@@ -105,20 +111,20 @@ export default function Inicio({ onWhatsApp, onChoose }) {
       <section className="l-relief" aria-labelledby="l-relieve-titulo">
         <ContourMap
           lote={LOTE_SEMANA}
+          relieve="portada"
           summit="#A3162B"
-          seed={29}
-          width={1440}
-          height={520}
+          finca={false}
           slice
           className="l-relief-map"
         />
         <div className="l-relief-label">
           <h2 id="l-relieve-titulo">Cómo leer nuestros mapas</h2>
           <p>
-            Cada mapa de Ladera muestra la finca vista desde arriba. Cada línea sube 50 metros y la
-            cima marca la altitud donde crece el lote: aquí, {LOTE_SEMANA.finca} a{" "}
+            Cada mapa de Ladera es el terreno real alrededor del pueblo del lote, visto desde
+            arriba: cada línea sube 25 metros, y la línea roja sigue la altitud del lote. Aquí, la
+            ladera de {LOTE_SEMANA.municipio}, donde estaría {LOTE_SEMANA.finca} a{" "}
             {metros(LOTE_SEMANA.altitud)}. Los colores, del grano verde al tostado oscuro, son un
-            guiño al tueste. Relieves ilustrativos.
+            guiño al tueste. El terreno es real; las fincas, ficticias.
           </p>
         </div>
       </section>
@@ -148,8 +154,22 @@ export default function Inicio({ onWhatsApp, onChoose }) {
         </p>
         <LoteSheet lote={LOTE_SEMANA} headingId="l-semana-lote" />
         <div className="l-text-links">
-          <Link className="l-text-link" to="/cafe/origen">
-            Ver las fichas de los cuatro lotes
+          <Link
+            className="l-text-link"
+            to={fichaSemana}
+            onClick={(event) => {
+              // Con Ctrl, Cmd o Mayús el enlace abre otra pestaña, sin transición.
+              if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                return
+              event.preventDefault()
+              viajarConRelieve(
+                document.querySelector("#lote-semana .l-sheet-map"),
+                () => navigate(fichaSemana),
+                `#${LOTE_SEMANA.id} .l-sheet-map`,
+              )
+            }}
+          >
+            Ver la ficha de {LOTE_SEMANA.nombre} junto a los otros tres lotes
           </Link>
           <Link className="l-text-link" to="/cafe/origen#bolsa">
             Recoger una bolsa cada dos semanas
@@ -175,7 +195,7 @@ export default function Inicio({ onWhatsApp, onChoose }) {
       </section>
 
       <section id="el-lugar" className="l-section l-place" aria-labelledby="l-lugar-titulo">
-        <Foto id="salon" className="l-place-photo" sizes="(min-width: 960px) 50vw, 100vw" />
+        <Foto id="balcon" className="l-place-photo" sizes="(min-width: 960px) 50vw, 100vw" />
         <div>
           <h2 id="l-lugar-titulo">Un lugar para quedarse</h2>
           <p>{LOCAL.tueste}</p>

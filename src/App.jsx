@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react"
+import { lazy, Suspense, useLayoutEffect } from "react"
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
 import { MotionConfig } from "framer-motion"
 import NotFound from "./pages/NotFound"
@@ -26,9 +26,12 @@ function RouteLoading() {
     </div>
   )
 }
+// V4.10.15: useLayoutEffect, para subir antes de pintar la página nueva. Corre antes que los efectos
+// de cada demo, así que el salto a un ancla (Ladera, /cafe/origen#el-encino) ya no se pierde, y la
+// transición de vista de React toma la foto de «después» con la página en su lugar.
 function RoutePosition() {
   const { pathname } = useLocation()
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" })
   }, [pathname])
   return null
