@@ -42,6 +42,7 @@ import { borrarMenuDelDia } from "./hooks/useMenuDelDia"
 import ServiceChoice from "./components/ServiceChoice"
 import LocalPicker from "./components/LocalPicker"
 import ItemPicker from "./components/ItemPicker"
+import { abrirConFoto, cerrarConFoto, olvidarFoto } from "./components/fotoCompartida"
 import { medirFoto, volarAlPedido } from "./components/vuelo"
 import OrderFlow from "./components/OrderFlow"
 import TrackingPanel from "./components/TrackingPanel"
@@ -240,6 +241,12 @@ export default function RestauranteApp() {
       setPanel("mode")
     } else setPanel("product")
   }
+  // V4.10.14: desde la Carta y el Inicio, la foto del plato viaja al diálogo cuando este se abre en
+  // el acto; si antes hay que elegir cómo se pide, el diálogo cambia sin transición.
+  const chooseFrom = (item, foto) => {
+    if (visit || (order && order.status !== "completed")) abrirConFoto(foto, () => choose(item))
+    else choose(item)
+  }
   const afterMode = (mode) => {
     if (!mode) {
       close()
@@ -301,6 +308,7 @@ export default function RestauranteApp() {
       return
     }
     cartDispatch(action)
+    olvidarFoto()
     // V4.10.13: la foto vuela al botón «Pedido» y el contador salta al aterrizar. La foto se mide
     // antes de cerrar el diálogo y el botón después (components/vuelo.js). Con movimiento reducido
     // el contador cambia en el acto.
@@ -513,7 +521,7 @@ export default function RestauranteApp() {
                   <Navigate to="/restaurante/seguimiento" replace />
                 ) : (
                   <Inicio
-                    onChoose={choose}
+                    onChoose={chooseFrom}
                     onMode={startMode}
                     onReserve={reserve}
                     onLocalOrder={(id) => localAction(id, "order")}
@@ -525,7 +533,7 @@ export default function RestauranteApp() {
             />
             <Route
               path="carta"
-              element={<Carta onChoose={choose} onChangeLocal={() => setPanel("local")} />}
+              element={<Carta onChoose={chooseFrom} onChangeLocal={() => setPanel("local")} />}
             />
             <Route
               path="locales"
@@ -696,7 +704,7 @@ export default function RestauranteApp() {
               : follow
           }
           onAdd={add}
-          onClose={close}
+          onClose={() => cerrarConFoto(product.id, close)}
         />
       )}
       {panel === "mode" && <ServiceChoice onClose={afterMode} onReservation={() => reserve()} />}

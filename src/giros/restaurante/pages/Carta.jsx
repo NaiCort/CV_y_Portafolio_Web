@@ -13,6 +13,7 @@ import { allergens, dietLabel, dietaryTag, nutrition } from "../data/order"
 import { localLabel } from "../data/locations"
 import { useRestaurant } from "../state/context"
 import PhotoGallery from "../components/PhotoGallery"
+import useReacomodo from "../hooks/useReacomodo"
 
 // V4.10.13: «Evitar» quita los platos cuya receta base declara ese alérgeno (datos de ejemplo). No
 // promete un plato libre del alérgeno: el aviso de contacto cruzado acompaña al filtro (DEC-045,
@@ -32,7 +33,10 @@ export default function Carta({ onChoose, onChangeLocal }) {
   const search = params.get("buscar") || ""
   const query = normalizeSearch(search)
   const menu = menuForPoint(state.pointId)
-  const update = (key, value, fallback = "", replace = true) =>
+  // V4.10.14: al filtrar, los platos se deslizan a su lugar nuevo (hooks/useReacomodo.js).
+  const reacomodar = useReacomodo([state.pointId, category, diet, avoid, query].join("|"))
+  const update = (key, value, fallback = "", replace = true) => {
+    reacomodar()
     setParams(
       (current) => {
         const next = new URLSearchParams(current)
@@ -42,6 +46,7 @@ export default function Carta({ onChoose, onChangeLocal }) {
       },
       { replace },
     )
+  }
   const changeCategory = (value) => {
     update("categoria", value, "Todo", false)
     content.current?.scrollIntoView({ block: "start", behavior: "instant" })
@@ -62,8 +67,6 @@ export default function Carta({ onChoose, onChangeLocal }) {
     .filter((group) => group.products.length)
   const categoryCount = (label) =>
     label === "Todo" ? menu.length : menu.filter((item) => item.category === label).length
-  // Escribir o mover el reloj no remonta los controles ni reinicia sus fotografías.
-  const resultKey = `${state.pointId}-${filtered.map((item) => item.id).join("-") || "empty"}`
   return (
     <section className="r-menu-section r-carta-page" id="carta">
       <div className="r-section-head">
@@ -193,7 +196,7 @@ export default function Carta({ onChoose, onChangeLocal }) {
             {avoid ? ` · sin ${avoid.toLowerCase()}` : ""}
             {search ? ` · búsqueda: ${search}` : ""} · {localLabel(state.pointId)}
           </p>
-          <div key={resultKey} className="r-menu-results">
+          <div className="r-menu-results">
             {filtered.length ? (
               <div className="r-menu-list">
                 {groups.map((group) => (
@@ -245,7 +248,14 @@ export default function Carta({ onChoose, onChangeLocal }) {
                                 type="button"
                                 className="r-text-button"
                                 aria-label={`Elegir ${item.name}`}
-                                onClick={() => onChoose(item)}
+                                onClick={(event) =>
+                                  onChoose(
+                                    item,
+                                    event.currentTarget
+                                      .closest(".r-menu-item")
+                                      .querySelector(".r-gallery-frame"),
+                                  )
+                                }
                               >
                                 Ver y personalizar <ArrowUpRight size={16} aria-hidden="true" />
                               </button>

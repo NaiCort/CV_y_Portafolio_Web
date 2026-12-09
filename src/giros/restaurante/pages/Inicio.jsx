@@ -136,12 +136,13 @@ export default function Inicio({
             <article
               key={item.id}
               className={`r-featured-item r-featured-${index}`}
+              data-product={item.id}
               data-entra=""
               style={{ "--r-retraso": `${index * 70}ms` }}
             >
               <button
                 type="button"
-                onClick={() => onChoose(item)}
+                onClick={(event) => onChoose(item, event.currentTarget.querySelector("img"))}
                 className="r-food-photo"
                 aria-label={`Elegir ${item.name}`}
               >

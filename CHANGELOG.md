@@ -1,3 +1,17 @@
+# V4.10.14 · versión 4.12.12 · 8 de diciembre de 2026 · Patio 12: fotos que llenan su marco, y una carta que se mueve como servida
+
+- **Cinco mejoras de diseño y movimiento** (aprobadas por Ian), de las investigaciones 12 a 14:
+  - color de cada foto mientras carga (`COLORES` en `data/fotos.js`);
+  - grano de papel en la carta (`feTurbulence`);
+  - fotos que se destapan al bajar (`animation-timeline: view()`);
+  - reacomodo FLIP al filtrar (`hooks/useReacomodo.js`, Web Animations API);
+  - la foto que viaja de la tarjeta al diálogo del plato y de regreso (View Transitions, `components/fotoCompartida.js`).
+
+  Con movimiento reducido, nada se mueve. Prueba nueva: `npm run test:browser:restaurante:v41014`.
+
+- **Fotos de la carta y del diálogo del plato:** llenan su marco (`object-fit: cover`) en lugar de quedar encogidas con franjas vacías (`contain`). Se revisaron las 48 recortadas por el centro en 4:3 y 1:1; el vino y el café llevan punto de enfoque propio (`FOCOS` en `data/fotos.js`).
+- **Ramas:** solo `main` vive en GitHub; se borraron 26 ramas ya fusionadas y la regla quedó en `CLAUDE.md`.
+
 # V4.10.13 · versión 4.12.11 · 8 de diciembre de 2026 · Patio 12: la comida primero, «Pedir lo mismo» y el plato que vuela al pedido
 
 - **Segunda demo de la vuelta de mejoras (DEC-043),** con lo investigado el 7/12/2026 para Patio 12. Rama `claude/patio12-v4.10.13`, sobre la tercera parte de Psicólogo.
