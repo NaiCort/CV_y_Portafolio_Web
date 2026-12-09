@@ -8,7 +8,8 @@ async function images(page) {
   for (const image of await page.locator(".r-menu-item img").all()) {
     await image.scrollIntoViewIfNeeded()
     await image.evaluate((el) => el.decode())
-    assert.equal(await image.evaluate((el) => getComputedStyle(el).objectFit), "contain")
+    // V4.10.14: la foto llena su marco (antes «contain», con franjas vacías).
+    assert.equal(await image.evaluate((el) => getComputedStyle(el).objectFit), "cover")
   }
 }
 await suite("restaurante-v424", async ({ run, base, output }) => {

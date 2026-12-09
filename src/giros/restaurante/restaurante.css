@@ -1263,7 +1263,9 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  /* V4.10.14: la foto llena su marco, recortada por el centro o por su punto de enfoque
+     (data/fotos.js, FOCOS). Con «contain» quedaban franjas vacías arriba y abajo. */
+  object-fit: cover;
 }
 .r-gallery-arrows {
   display: flex;

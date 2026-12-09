@@ -55,10 +55,23 @@ const ANCHOS = {
   "/restaurante/tocino.webp": 500,
 }
 
+// Punto de enfoque de las fotos que, recortadas por el centro para llenar su marco, perderían lo
+// importante (V4.10.14). Las demás se recortan por el centro: se revisaron las 48 en 4:3 y en 1:1.
+export const FOCOS = {
+  "/restaurante/carta/vino.webp": "50% 30%",
+  "/restaurante/cafe.webp": "50% 62%",
+}
+
 export function fotoResponsiva(src, sizes) {
   const ancho = ANCHOS[src]
-  if (!ancho || ancho <= 480) return { src }
-  return { src, srcSet: `${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} ${ancho}w`, sizes }
+  const foco = FOCOS[src] ? { style: { objectPosition: FOCOS[src] } } : {}
+  if (!ancho || ancho <= 480) return { src, ...foco }
+  return {
+    src,
+    srcSet: `${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} ${ancho}w`,
+    sizes,
+    ...foco,
+  }
 }
 
 // Tamaños con que se dibujan (medidos en V4.10.6 a 390, 768 y 1440 px).

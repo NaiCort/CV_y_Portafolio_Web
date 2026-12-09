@@ -78,6 +78,10 @@ acciones ficticias del negocio.
   desplegado en producción.
 - Flujo: rama → pull request → vista previa de Vercel revisada por Ian en su teléfono →
   merge a `main` → producción.
+- **Solo `main` vive en GitHub** (Ian, 8/12/2026). Cada entrega usa una rama temporal `claude/…` que se
+  borra en cuanto su pull request se fusiona (GitHub: Settings → General → «Automatically delete head
+  branches»). Si alguna queda, se borra solo si ya está fusionada en `main`
+  (`git merge-base --is-ancestor`). Ese día se borraron 26 ramas ya fusionadas.
 
 ## Comprobaciones antes de subir
 

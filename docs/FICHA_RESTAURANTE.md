@@ -61,7 +61,7 @@ El cambio a variables se comprobó con 18 capturas (9 escenas a 390 y 1280 px, c
 ## Fotografía
 
 - Fotos de Unsplash servidas desde el sitio, con su registro (`fotos-origen-v4.2.*.json` y `RECURSOS_RESTAURANTE.md`).
-- En la carta, en marco cuadrado con `object-fit: contain`, sin recortar el plato.
+- En la carta y en el diálogo del plato, la foto **llena su marco** (`object-fit: cover`), recortada por el centro o por su punto de enfoque (`data/fotos.js`, `FOCOS`). Hasta V4.10.13 era `contain`, que dejaba franjas vacías: las fotos van de 0.54 (vino, vertical) a 1.78 (cochinita) y el marco es 4:3 o cuadrado. En V4.10.14 se revisaron las 48 recortadas en 4:3 y en 1:1; solo el vino y el café necesitaron enfoque propio.
 - Desde V4.10.6, las fotos pesadas tienen varios tamaños (`srcset`), y la principal de cada página no se funde al cargar.
 - En V4.10.13 se revisaron las 45 fotos contra su plato: cinco no coincidían y se reemplazaron con permiso de Ian (`INVESTIGACION_PATIO12.md`, sección 4; registro `fotos-origen-v4.10.13.json`).
 
