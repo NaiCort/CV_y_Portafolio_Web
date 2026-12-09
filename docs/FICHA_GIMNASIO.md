@@ -102,6 +102,9 @@ pide, se reserva o está elegido. Nunca degradados con él.
 - **Formato:** montaje en color de 9–12 s con dos a cuatro tomas seguidas de la misma
   fuente, sin audio, 560–640 px de ancho, H.264 en MP4. Meta: menos de 800 KB por clip.
   Póster WebP: el primer cuadro del montaje.
+- **Imagen divisoria (V4.10.16):** una foto fija a todo lo ancho, en blanco y negro desde el
+  archivo, entre el pase y los planes (estante de mancuernas, dominio público). Pasa de escala
+  1.2 a 1 al entrar en pantalla.
 - **Tarjeta = botón (V4.4.5, decisión de Ian):** cada tarjeta de clase es el enlace para
   reservar, sin botón aparte. En reposo es una imagen fija en blanco y negro
   (`grayscale(1) contrast(1.1)`). Al pasar el ratón o enfocarla con el teclado recupera el

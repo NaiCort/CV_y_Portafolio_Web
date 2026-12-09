@@ -32,7 +32,7 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.10.13 y V4.10.14 | 4.12.11–4.12.12 | **Patio 12**: comida corrida, fotos que llenan su marco, FLIP, el plato que vuela al pedido | #108 y #109 |
 | V4.10.15 | 4.12.13 | **Ladera, segunda vuelta**: encabezado e índice fijos, relieve real, corte del método con tono, bolsa en Blender, fuentes recortadas, y los enlaces del encabezado que vuelven arriba en la misma página | #110 y #111 |
 | V4.12.14 | 4.12.14 | Esta guía, la investigación dentro del repositorio y DEC-046 | #112 |
-| V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, Anybody recortada | Pendiente |
+| V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | Pendiente |
 
 `main` está en `cf2539c`. Solo existe la rama `main` en GitHub.
 
@@ -45,7 +45,7 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 
 ## 2. Prioridad 1: terminar la vuelta de mejoras (DEC-043 y DEC-046)
 
-Quedan, en este orden: **Rosales y Vértice → Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16, salvo la imagen divisoria). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
+Quedan, en este orden: **Rosales y Vértice → Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
 
 ### 2.1 Receta de cada entrega
 
@@ -109,7 +109,7 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
 
 #### Brío, segunda vuelta (`/gimnasio`) · entregada en V4.10.16
 
-**Hecho en V4.10.16:** todo lo de abajo salvo D3 y la PWA (`ESTADO_V4.10.16.md`). D3 espera el permiso de Ian para descargar una foto de Commons de al menos 1920 px de ancho; las de Brío miden 960 px o menos.
+**Hecho en V4.10.16:** todo lo de abajo salvo la PWA (`ESTADO_V4.10.16.md`). Para D3 se descargó, con permiso de Ian, una foto de Commons más grande: las de Brío medían 960 px o menos.
 
 **Investigación:** `07_Brio.md`, `12` (Brío), `13` §4.3 y `14` §4.3. **Arquetipo:** enérgico, de 100 a 250 ms, `ease-out-expo`, rebote del 10 al 20 % solo en los discos.
 

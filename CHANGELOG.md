@@ -1,17 +1,18 @@
 # V4.10.16 · versión 4.12.15 · 9 de diciembre de 2026 · Brío: segunda vuelta
 
-- **La lista del plan de Brío** (`CONTINUAR.md` 2.3, aprobada por Ian), salvo la imagen divisoria y la PWA:
+- **La lista del plan de Brío** (`CONTINUAR.md` 2.3, aprobada por Ian), salvo la PWA:
   - encabezado que acompaña en una franja a todo lo ancho, con «Reservar clase» siempre a la mano en el escritorio y oculto al bajar en el teléfono (DEC-044);
   - los enlaces del encabezado vuelven al inicio de su página aunque ya estés en ella, con el hook común `src/hooks/useAlInicio.js`, que ahora usa también Ladera;
   - tipografía cinética en «Entrena» (de 112 a 62 % de ancho al bajar, solo CSS, sin mover nada);
   - el pase crece de tarjeta a sección (`clip-path` ligado al desplazamiento);
   - aforo tipo odómetro (`components/Odometro.jsx`, 200 ms);
   - de la clase a la reserva con elemento compartido, en Clases y desde Inicio (View Transitions, `components/reservaCompartida.js`);
-  - el mapa vuela a la sucursal elegida en 800 ms (`flyTo`).
+  - el mapa vuela a la sucursal elegida en 800 ms (`flyTo`);
+  - imagen divisoria que pasa de escala 1.2 a 1 al entrar, con una foto de dominio público de Commons descargada con permiso de Ian (estante de mancuernas, en blanco y negro).
 - **Anybody recortada** con fontTools, conservando todo el eje de anchura: de 55.6 a 34.0 KB (`anybody-es.woff2`).
 - **Con una ventana abierta, el encabezado fijo se queda en su lugar:** en Brío el bloqueo del desplazamiento pasa de `<body>` a `<html>`.
 
-  Con movimiento reducido no se comprime, no se recorta ni viaja nada. Prueba nueva: `npm run test:browser:gimnasio:v41016`. Pendiente: la imagen divisoria necesita una foto más grande (permiso de descarga). Detalle en `docs/ESTADO_V4.10.16.md`.
+  Con movimiento reducido no se comprime, no se recorta ni viaja nada. Prueba nueva: `npm run test:browser:gimnasio:v41016`. Detalle en `docs/ESTADO_V4.10.16.md`.
 
 # V4.12.14 · 8 de diciembre de 2026 · Guía para continuar
 

@@ -18,7 +18,12 @@
 
 1. **D1. El disco de la portada bajo el encabezado:** revisado en capturas a 390 y 1440 px. Pasa por debajo del encabezado sólido sin cortes raros.
 2. **D2. El pase crece de tarjeta a sección** (*card expansion*, referencia Fitonist). «Tu pase, en tu teléfono» es ahora una franja oscura a todo lo ancho (`.b-socio-banda`, con los colores oscuros de cada tema). Al entrar en pantalla se abre de tarjeta redondeada a sección completa, con `clip-path: inset()` ligado a su paso por la pantalla (`animation-timeline: view()`, de `entry 0%` a `cover 40%`). La sangría es `clamp(8px, 4vw − 8px, 64px)`, para que en el teléfono el recorte no corte el texto. No mueve nada: solo recorta. Con movimiento reducido, o sin soporte, la franja ya está abierta.
-3. **D3. Imagen divisoria con escala 1.2 → 1: no se hizo.** Las fotos de Brío miden 960 px o menos de ancho. Una imagen a todo lo ancho, y además ampliada, se vería borrosa en pantallas anchas. Hace falta una foto más grande, que hay que descargar (sección «Pendiente»).
+3. **D3. Imagen divisoria con escala 1.2 → 1** (*scroll-driven scale*, referencia Fenriz). Una franja a todo lo ancho entre el pase y los planes: un estante de mancuernas de peso creciente, antes de «Tres niveles de experiencia».
+   - **Movimiento:** la foto pasa de escala 1.2 a 1 mientras su franja entra en pantalla (de `entry 0%` a `cover 50%`). Usa una línea de tiempo de vista con nombre (`view-timeline: --b-divisoria`): la mide el marco, que no cambia, y no la foto, que se escala. El marco recorta lo que sobra. Con movimiento reducido o sin soporte, queda a escala 1.
+   - **Medidas:** 40 % del ancho de la pantalla, hasta 560 px de alto; en el teléfono, 3:2. El alto va con `min()` y no con `aspect-ratio`, porque junto con `max-height` limitaba también el ancho y la franja no llegaba al borde.
+   - **Junto a los planes:** los planes empiezan con aire después de la foto, y en Distrito su fondo ya no sube 72 px sobre ella.
+   - **La foto:** el estante de mancuernas de la página *Marines' voices echo, prompt new gym hours* (Lance Cpl. Jason Jimenez, Cuerpo de Marines de EE. UU., dominio público), en Wikimedia Commons. Se descargó con permiso de Ian la versión de 3840 × 2560 px (1.2 MB; el original mide 5616 × 3744). Se recortó la franja baja, para dejar fuera la fila de pesas en libras y a las dos personas del fondo, y se pasó a blanco y negro con Pillow.
+   - **Archivos:** WebP a 640, 1280, 1920 y 2880 px (11, 30, 53 y 91 KB), con `srcset` y carga diferida. Es decorativa (`alt=""`). Va registrada con su huella en `medios-origen.json` y en Créditos.
 
 ### C. Movimiento (siempre con versión reducida)
 
@@ -49,7 +54,6 @@ Arquetipo enérgico: 100 a 250 ms con `ease-out-expo` (`--b-ease-expo: cubic-bez
 
 ## Pendiente
 
-- **D3 (imagen divisoria):** necesita una foto de al menos 1920 px de ancho. Las de Brío vienen de Wikimedia Commons (`public/gimnasio/medios-origen.json`). Descargar una versión más grande requiere el permiso de Ian.
 - **PWA del pase:** decisión de Ian (dependencia nueva, `vite-plugin-pwa`).
 - **Teléfono real:** pantalla encendida, vibración, giro del disco, tipografía cinética y transiciones de vista en Safari.
 - Prerender de las rutas de las demos: al final de la vuelta (Ian, 8/12/2026).

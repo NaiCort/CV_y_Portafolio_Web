@@ -155,7 +155,6 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 
 1. **Ian:**
    - abrir el pull request de `claude/brio-v4.10.16` y el del Handbook 1.6.0;
-   - dar permiso para descargar una foto más grande de Commons para la imagen divisoria de Brío (D3), o descartarla;
    - decidir qué extensiones de Blender se instalan y si se instala su servidor MCP oficial (`MEJORA_CELOSIA.md`, 3.3 y 3.4);
    - probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn (las tarjetas de V4.12.1 ya están publicadas);
    - decidir si Brío lleva la versión instalable del pase (PWA, con `vite-plugin-pwa`, dependencia nueva);
@@ -171,7 +170,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Patio 12, tercera entrega:** integrada (pull request #109).
    - **Ladera, segunda entrega:** V4.10.15 (versión 4.12.13), lista en `claude/ladera-v4.10.15` para que Ian abra el pull request. Toda la lista de la investigación 17: encabezado e índice fijos, vuelo al pedido, elemento compartido, corte del método con tono opcional, relieve real, fotos de Xalapa, bolsa en Blender y fuentes recortadas (`ESTADO_V4.10.15.md`).
    - **Ladera, segunda entrega:** integrada (pull requests #110 y #111).
-   - **Brío, segunda vuelta:** V4.10.16 (versión 4.12.15), lista en `claude/brio-v4.10.16` para que Ian abra el pull request. Encabezado que acompaña, enlaces que vuelven arriba (hook común `useAlInicio`), tipografía cinética, el pase que crece de tarjeta a sección, aforo tipo odómetro, de la clase a la reserva con elemento compartido, vuelo del mapa y Anybody recortada (`ESTADO_V4.10.16.md`). Falta la imagen divisoria (D3), que necesita una foto más grande.
+   - **Brío, segunda vuelta:** V4.10.16 (versión 4.12.15), lista en `claude/brio-v4.10.16` para que Ian abra el pull request. Encabezado que acompaña, enlaces que vuelven arriba (hook común `useAlInicio`), tipografía cinética, el pase que crece de tarjeta a sección, aforo tipo odómetro, de la clase a la reserva con elemento compartido, vuelo del mapa, imagen divisoria con escala ligada al desplazamiento y Anybody recortada (`ESTADO_V4.10.16.md`).
    - **Siguiente:** Rosales y Vértice (`CONTINUAR.md`, 2.3). El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js` y `src/hooks/useAlInicio.js`.
    - **Después:** Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).

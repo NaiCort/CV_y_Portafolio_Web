@@ -155,6 +155,7 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RF-B08 | V4.10.16: aforo tipo odómetro, con la cifra entera como texto | `components/Odometro.jsx`, `pages/Inicio.jsx` | `v41016-brio.test.jsx`; `verify-gimnasio-v41016.mjs` (reloj simulado) | Aprobado |
 | RF-B09 | V4.10.16: de la clase a la reserva con elemento compartido, en Clases y desde Inicio; nada viaja con movimiento reducido | `components/reservaCompartida.js`, `pages/Clases.jsx`, `pages/Inicio.jsx` | `v41016-brio.test.jsx`; `verify-gimnasio-v41016.mjs` | Aprobado |
 | RNF-B07 | V4.10.16: tipografía cinética y pase que crece solo con CSS, sin CLS nuevo y quietos con movimiento reducido | `gimnasio.css` (`b-comprime`, `b-pase-crece`) | `verify-gimnasio-v41016.mjs`; `audit:cwv` (CLS 0.004, como `main`) | Aprobado |
+| RF-B10 | V4.10.16: imagen divisoria a todo lo ancho que pasa de escala 1.2 a 1 al entrar, quieta con movimiento reducido, con registro de origen y crédito | `pages/Inicio.jsx`, `gimnasio.css` (`.b-divisoria`, `b-acerca`), `public/gimnasio/fotos/mancuernas-*.webp`, `medios-origen.json` | `v41016-brio.test.jsx`; `verify-gimnasio-v41016.mjs` | Aprobado |
 | RNF-B08 | V4.10.16: Anybody recortada con todo el eje de anchura | `public/gimnasio/anybody-es.woff2` | `v41016-brio.test.jsx`; `verify-gimnasio-v41016.mjs` | Aprobado |
 
 ## Discrepancias y pendientes
