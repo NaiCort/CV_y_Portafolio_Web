@@ -144,7 +144,9 @@ reutilizan las demás demos), selector de tema dentro de él, «Agenda» en la p
 teléfono, cómo se paga en Honorarios y movimiento ligado al desplazamiento en Neblina y Cuaderno.
 En V4.10.12 (versión 4.12.10): «Respira conmigo» con dos ritmos con fuente (exhalación larga 4-6 y
 cuadrada 4-4-4-4), cambio de tema en tres tiempos (DEC-045), grano y ondas en Sala, bruma en
-Neblina y dibujos de línea (`components/Dibujo.jsx`) con marcatexto en la palabra clave en Cuaderno. Todo dato de salud, dinero o ley que
+Neblina y dibujos de línea (`components/Dibujo.jsx`) con marcatexto en la palabra clave en Cuaderno; luego, el arco
+que se abre en Sala, ilustraciones en «Cómo trabajo» junto a las fotos (nunca en su lugar) y las fuentes de Cuaderno
+recortadas con `fonttools`. Psicólogo queda terminado; el prerenderizado va al final, para todas las demos. Todo dato de salud, dinero o ley que
 muestre una demo cita su fuente (`docs/INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md` es el modelo).
 
 ## Estado de Restaurante
@@ -157,7 +159,12 @@ mayúsculas ni numeración decorativa, aviso de privacidad de ejemplo, «Cotiza 
 (`patio-12`), colores y tipografías como variables, fotos en el tamaño justo y movimiento «servir la
 mesa». Su estado y su contador llegan con su ruta (`RestauranteRuta.jsx`), no con el paquete común.
 Pruebas de navegador en `npm run test:browser:restaurante` (y `:v423`, `:v424`, `:v425`). Ian la
-integró (pull request #93).
+integró (pull request #93). En V4.10.13 (versión 4.12.11), segunda de la vuelta de mejoras: barra de
+servicio en dos chips y comida en la primera pantalla del teléfono, categorías en chips fijos, filtro
+«Evitar» con aviso de contacto cruzado (fuentes en `docs/INVESTIGACION_PATIO12.md`), «Pedir lo
+mismo», ocasión y `.ics` en la reserva, el plato que vuela al pedido (`components/vuelo.js`) y la
+comida corrida de Xalapa: «Menú del día» y «Modo dueño» simulado, en vivo entre pestañas con el
+evento `storage` (`data/menuDelDia.js`, `hooks/useMenuDelDia.js`; `npm run test:browser:restaurante:menu`).
 
 ## Estado de Celosía
 

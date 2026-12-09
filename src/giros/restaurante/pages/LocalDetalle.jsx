@@ -5,6 +5,7 @@ import { menuForPoint } from "../data/menu"
 import { useRestaurant } from "../state/context"
 import DemoMap from "../components/DemoMap"
 import LocalQR from "../components/LocalQR"
+import { MENU_DIA_POINT } from "../data/menuDelDia"
 
 export default function LocalDetalle({ onLocalOrder, onLocalReserve, onSelectLocal }) {
   const { pointId } = useParams()
@@ -76,6 +77,14 @@ export default function LocalDetalle({ onLocalOrder, onLocalReserve, onSelectLoc
               Reservar aquí
             </button>
           </div>
+          {point.id === MENU_DIA_POINT && (
+            <p className="r-dia-enlace">
+              Este local sirve comida corrida de martes a domingo.{" "}
+              <Link className="r-text-button" to="/restaurante/menu-del-dia">
+                Ver el menú del día <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </p>
+          )}
           {locked ? (
             <p className="r-wait-notice">
               Tu pedido confirmado conserva {localLabel(state.order.pointId)}. Puedes explorar otros

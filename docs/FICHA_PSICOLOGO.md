@@ -46,7 +46,8 @@
 - **Fotos y fuentes:**
   - fotos ilustrativas de Unsplash, servidas desde el sitio en WebP; el pie de la foto dice que la persona no es Valeria;
   - fuentes servidas desde `public/psicologo/fuentes/`, con fuentes de respaldo medidas (`size-adjust`).
-  - al entrar directo con Cuaderno se precargan sus dos fuentes, Literata y Caveat (V4.10.11), para que el texto no salte al cambiar de letra.
+  - al entrar directo con Cuaderno se precargan sus dos fuentes, Literata y Caveat (V4.10.11), para que el texto no salte al cambiar de letra;
+  - desde V4.10.12, esas dos fuentes van recortadas con `fonttools` al latín del español: Literata de 400 a 700 de grosor y Caveat sin alternativas contextuales (`calt`). De 101 KB a 56 KB entre las dos.
 - **Movimiento** (ampliado en V4.10.5, pedido de Ian):
   - entradas con fundido desde escala 0.95, de 240 ms con ease-out, una vez por sección;
   - **portada al cargar:** el título y el párrafo de entrada están quietos desde el primer cuadro; botones, nota y cédula entran escalonados (300 ms, 70 ms entre uno y otro) y la foto hace el gesto de su tema. Esta carga no funde el título, el párrafo ni las fotos: el navegador no da por pintado un elemento que se funde hasta que termina de aparecer, y eso retrasaría la carga del elemento principal (`RENDIMIENTO.md`);
@@ -80,7 +81,9 @@
   - fotos un poco más cálidas;
   - retrato 4:3 en el teléfono;
   - la foto de «Tu primera sesión» se descubre de abajo hacia arriba;
-  - el disco de Respira es una luz cálida con halo.
+  - el disco de Respira es una luz cálida con halo;
+  - el arco del retrato se abre al bajar: el medio círculo se aplana hasta esquinas de 24 px y la foto crece un 4 % en los primeros 60vh (animación ligada al desplazamiento; quieto en Firefox y con movimiento reducido);
+  - una ilustración por paso en «Cómo trabajo» (sillones, libreta y sendero), con mancha durazno detrás y trazo terracota, que se traza al entrar. Las fotos de personas se quedan: las ilustraciones se suman.
 - **Paleta:**
 
   | Papel | Hex | Uso |
@@ -129,7 +132,7 @@
 ## Neblina
 
 - **Idea:** la niebla de Xalapa. Sereno, local y casi monocromo. La foto hace el trabajo emocional y la interfaz queda limpia entre las fotos.
-- **Desde V4.10.12:** el borde de arriba de cada foto de pausa se funde con la página, y el disco de Respira es bruma (difuso al exhalar, nítido al inhalar).
+- **Desde V4.10.12:** el borde de arriba de cada foto de pausa se funde con la página, y el disco de Respira es bruma (difuso al exhalar, nítido al inhalar). Los pasos de «Cómo trabajo» llevan la misma ilustración que en Sala, en línea fina azul petróleo y sin mancha, que se pierde hacia abajo en la bruma.
 - **Paleta:**
 
   | Papel | Hex | Uso |
@@ -202,7 +205,7 @@
 - **Movimiento:**
   - casi nulo;
   - el subrayado de marcatexto se traza al entrar, en 300 ms; desde V4.10.11 también el título de cada sección lleva el suyo, en ocre claro (`#EFD089`), y desde V4.10.12 solo sobre la palabra clave (`<mark>`);
-  - un dibujo de línea por sección bajo la nota al margen (V4.10.12, `components/Dibujo.jsx`), en la tinta del margen, que se traza al entrar; no se muestra en el teléfono;
+  - un dibujo de línea por sección bajo la nota al margen (V4.10.12, `components/Dibujo.jsx`), en la tinta del margen, que se traza al entrar; no se muestra en el teléfono. Las ilustraciones de «Cómo trabajo» de Sala y Neblina no se muestran aquí;
   - la nota adhesiva se asienta con un rebote leve al entrar y la foto de la mesa se descubre de izquierda a derecha (V4.10.12);
   - las notas al margen «se escriben» de izquierda a derecha al entrar su sección (300 ms);
   - al cargar, la polaroid se acomoda en su giro de 2° desde escala 0.95 (300 ms);

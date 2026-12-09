@@ -22,7 +22,8 @@ const geo = async (page, width, country, state = "") => {
 }
 const category = async (page, width, label) => {
   if (width >= 1000) await button(page.locator(".r-carta-sidebar"), label).click()
-  else await page.getByLabel("Categoría de la carta", { exact: true }).selectOption(label)
+  // V4.10.13: debajo de 1000 px, las categorías son chips fijos en vez de una lista desplegable.
+  else await button(page.locator(".r-category-chips"), label).click()
 }
 const newPoints = [
   "oaxaca",
@@ -59,7 +60,12 @@ await suite("restaurante-v425", async ({ run, base, output }) => {
             main = await page.locator(".r-carta-content").boundingBox()
           assert(side.x + side.width < main.x, "La lista de categorías queda a la izquierda")
           assert(await page.locator(".r-sidebar-desktop").isVisible())
-        } else assert(await page.getByLabel("Categoría de la carta", { exact: true }).isVisible())
+        } else
+          assert(
+            await page
+              .getByRole("group", { name: "Categoría de la carta", exact: true })
+              .isVisible(),
+          )
         await category(page, width, "Desayunos")
         await page.waitForFunction(() => document.querySelectorAll(".r-menu-item").length === 3)
         assert.equal(await page.locator(".r-menu-item").count(), 3)
@@ -277,12 +283,18 @@ await suite("restaurante-v425", async ({ run, base, output }) => {
         await fs.readFile("public/restaurante/fotos-origen-v4.2.5.json", "utf8"),
       )
       assert.equal(registry.length, 31)
+      // V4.10.13 sustituyó cuatro de estas fotos; su huella vigente está en el registro nuevo.
+      const vigentes = new Map(
+        JSON.parse(
+          await fs.readFile("public/restaurante/fotos-origen-v4.10.13.json", "utf8"),
+        ).archivos.map((item) => [item.file, item.sha256]),
+      )
       for (const item of registry) {
         assert.equal(
           createHash("sha256")
             .update(await fs.readFile(`public/restaurante/${item.file}`))
             .digest("hex"),
-          item.sha256,
+          vigentes.get(item.file) ?? item.sha256,
         )
         await page.evaluate(async (src) => {
           const image = new Image()

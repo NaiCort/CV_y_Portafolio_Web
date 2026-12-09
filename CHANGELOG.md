@@ -1,3 +1,15 @@
+# V4.10.13 · versión 4.12.11 · 8 de diciembre de 2026 · Patio 12: la comida primero, «Pedir lo mismo» y el plato que vuela al pedido
+
+- **Segunda demo de la vuelta de mejoras (DEC-043),** con lo investigado el 7/12/2026 para Patio 12. Rama `claude/patio12-v4.10.13`, sobre la tercera parte de Psicólogo.
+- **Primera pantalla del teléfono:** la barra de servicio son dos chips (local y modalidad) en una línea; «Mi perfil · demo» y «Mi seguimiento» pasan al menú; portada compacta, con la foto de la pasta dentro de la primera pantalla a 390 × 844 px. Ningún texto baja de 12 px.
+- **La carta:** categorías en chips fijos debajo de 1000 px, filtro «Evitar» (leche, huevo o trigo) con aviso de contacto cruzado y sus fuentes (DEC-045, `docs/INVESTIGACION_PATIO12.md`), líneas de puntos entre el plato y su precio, y `content-visibility: auto` en los grupos.
+- **«Pedir lo mismo»:** con el perfil de ejemplo, Inicio ofrece el último pedido terminado y lo vuelve a poner en el pedido.
+- **Reserva:** ocasión opcional y «Agregar a mi calendario» (`.ics`) con la hora del local convertida según su zona.
+- **Movimiento:** la foto del plato vuela en arco hasta «Pedido» (técnica FLIP con la Web Animations API) y el contador salta al aterrizar; en el seguimiento, el trazo de cada etapa se dibuja y la palomita nueva entra con un rebote leve. Con movimiento reducido, nada de eso.
+- **Revisión de fotos:** 40 de 45 coincidían con su plato. Las otras cinco (chilaquiles, quesadillas, margarita, cerveza y tacos de hongos) se reemplazaron con permiso de Ian por fotos de Wikimedia Commons y Pexels; registro en `fotos-origen-v4.10.13.json` y créditos actualizados.
+- **Comida corrida (con el visto bueno de Ian):** «Menú del día» de Xalapa, con pizarrón a precio fijo, sello «Se acabó», apartado para llevar o para una hora y comprobante. «Modo dueño» simulado: cambia el menú desde el teléfono y el cliente lo ve en vivo, también en otra pestaña (evento `storage`). Pruebas: `tests/v41013-comida-corrida.test.jsx` (8) y `npm run test:browser:restaurante:menu` (4).
+- Pruebas nuevas: `tests/v41013-patio.test.jsx` (12) y pasos nuevos en `verify-restaurante-v424.mjs` (el vuelo). Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
+
 # V4.10.12 · versión 4.12.10 · 8 de diciembre de 2026 · Psicólogo: respiración con fuente y cambio de tema en tres tiempos
 
 - **Pedido de Ian (8/12/2026):** que «Respira conmigo» sea lo más legítimo posible, que el cambio de tema deje de ser plano y que los tiempos tengan fundamento. La investigación, con fuentes, está en `docs/INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md` (DEC-045).
@@ -9,7 +21,12 @@
   - Neblina: fotos de las pausas que salen de la bruma y Respira como bruma que se aclara al inhalar.
   - Cuaderno: marcatexto solo en la palabra clave, un dibujo de línea por sección que se traza al entrar, nota adhesiva que se asienta con un rebote y foto que se descubre.
   - En los tres: palomita trazada al confirmar el formulario (y «WhatsApp» con mayúscula) y anillo de foco que se ajusta.
-- Pruebas nuevas: `tests/v41012-psicologo.test.jsx` (12) y más pasos en «Velo, respiración y mapa» y «Subrayado de Cuaderno al entrar». Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
+- **Lo que Ian aprobó (8/12/2026):**
+  - Sala: el arco del retrato se abre al bajar (animación ligada al desplazamiento) y se cierra al volver arriba. En Firefox o con movimiento reducido queda quieto.
+  - Sala y Neblina: una ilustración por paso en «Cómo trabajo» (sillones, libreta y sendero), con el estilo de cada tema. Las fotos de personas se quedan.
+  - Cuaderno: Literata y Caveat recortadas con `fonttools`, de 101 KB a 56 KB entre las dos.
+- Psicólogo queda terminado. El prerenderizado se hará al final de la vuelta de mejoras, para todas las demos a la vez.
+- Pruebas nuevas: `tests/v41012-psicologo.test.jsx` (15), más pasos en «Velo, respiración y mapa» y «Subrayado de Cuaderno al entrar», y el escenario «Arco e ilustraciones de Sala». Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
 
 # V4.10.11 · versión 4.12.9 · 8 de diciembre de 2026 · Psicólogo: encabezado que acompaña y movimiento al bajar
 

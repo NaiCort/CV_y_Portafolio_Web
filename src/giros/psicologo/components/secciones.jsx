@@ -12,6 +12,7 @@ import {
   SOBRE_MI,
 } from "../data/consultorio"
 import { archivoFoto, srcsetFoto } from "../portadas"
+import Dibujo from "./Dibujo"
 
 // Contenido de cada sección (V4.10.2). Cada tema decide el título, el orden y el contenedor;
 // aquí solo está el cuerpo, con variantes de forma donde la estructura cambia.
@@ -29,14 +30,22 @@ export function Motivos() {
   )
 }
 
+// V4.10.12: una ilustración por paso, dentro del `dt` (decorativa, oculta a lectores de pantalla)
+// para que la lista de definiciones siga siendo válida. Sala y Neblina la muestran; Cuaderno no,
+// porque ya tiene su dibujo al margen.
+const ILUSTRACIONES = ["sillones", "libreta", "sendero"]
+
 export function Enfoque() {
   return (
     <>
       <p className="p-entrada">{ENFOQUE.resumen}</p>
       <dl className="p-pasos">
-        {ENFOQUE.pasos.map(([titulo, texto]) => (
+        {ENFOQUE.pasos.map(([titulo, texto], i) => (
           <div key={titulo}>
-            <dt>{titulo}</dt>
+            <dt>
+              <Dibujo nombre={ILUSTRACIONES[i]} className="p-ilus" fondo />
+              {titulo}
+            </dt>
             <dd>{texto}</dd>
           </div>
         ))}

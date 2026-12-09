@@ -26,10 +26,13 @@
   font-weight: 200 800;
   font-display: swap;
 }
+/* Literata y Caveat recortadas con fonttools (V4.10.12): solo el latín del español y su puntuación,
+   Literata de 400 a 700 de grosor y Caveat sin sus alternativas contextuales (calt). De 100 KB a 56 KB
+   entre las dos; las métricas no cambian, así que los respaldos siguen valiendo. */
 @font-face {
   font-family: "Psi Literata";
   src: url("/psicologo/fuentes/literata-latin.woff2") format("woff2-variations");
-  font-weight: 200 900;
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
@@ -665,6 +668,73 @@
 .p-pasos dd,
 .p-enlinea dd {
   margin: 0;
+}
+/* V4.10.12: ilustraciones pequeñas («spot illustrations») en los pasos de «Cómo trabajo», junto a
+   las fotos de personas, no en su lugar. Mismo dibujo, estilo de cada tema: en Sala, mancha cálida
+   detrás y trazo terracota; en Neblina, línea fina que se pierde en la bruma. Se trazan al entrar
+   la sección, un paso tras otro. Cuaderno no las muestra: ya tiene su dibujo al margen. */
+.p-ilus {
+  display: block;
+  width: 112px;
+  height: auto;
+  margin: 0 0 14px;
+  overflow: visible;
+}
+.p-ilus path {
+  fill: none;
+  stroke: var(--p-acento);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.p-ilus .p-ilus-fondo,
+.psi-cuaderno .p-ilus {
+  display: none;
+}
+.p-pasos div:nth-child(2) .p-ilus {
+  --p-paso: 1;
+}
+.p-pasos div:nth-child(3) .p-ilus {
+  --p-paso: 2;
+}
+.psi-sala .p-ilus path.p-ilus-fondo {
+  display: inline;
+  fill: var(--p-destacada);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.psi-sala .p-visto .p-ilus path {
+  transition: stroke-dashoffset 600ms cubic-bezier(0.65, 0, 0.35, 1)
+    calc(450ms + var(--p-paso, 0) * 150ms + var(--p-orden, 0) * 90ms);
+}
+.psi-sala .p-visto .p-ilus path.p-ilus-fondo {
+  transition:
+    transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(250ms + var(--p-paso, 0) * 150ms),
+    opacity 300ms ease-out calc(250ms + var(--p-paso, 0) * 150ms);
+}
+.p-entradas .psi-sala [data-entra]:not(.p-visto) .p-ilus path {
+  stroke-dashoffset: 1;
+}
+.p-entradas .psi-sala [data-entra]:not(.p-visto) .p-ilus-fondo {
+  transform: scale(0.6);
+  opacity: 0;
+}
+.psi-neblina .p-ilus {
+  width: 120px;
+  mask-image: linear-gradient(#000 50%, transparent 95%);
+}
+.psi-neblina .p-ilus path {
+  stroke-width: 1.4;
+}
+.psi-neblina .p-visto .p-ilus path {
+  transition: stroke-dashoffset 900ms cubic-bezier(0.45, 0, 0.55, 1)
+    calc(400ms + var(--p-paso, 0) * 200ms + var(--p-orden, 0) * 110ms);
+}
+.p-entradas .psi-neblina [data-entra]:not(.p-visto) .p-ilus path {
+  stroke-dashoffset: 1;
 }
 .p-saludo {
   margin-bottom: 0.75rem;
@@ -1501,6 +1571,32 @@
   object-position: center 18%;
   border-radius: 260px 260px 24px 24px;
 }
+/* V4.10.12: el arco se abre al bajar (referencia: la portada de Sundets Klinker). Animación ligada
+   al desplazamiento («scroll-driven animation»): en los primeros 60vh de la página, el medio círculo
+   de arriba se aplana hasta esquinas de 24 px y la foto crece un 4 %, como una ventana que se abre.
+   Al volver arriba se cierra. Se anima `scale` (no `transform`) para no pisar «p-asienta», que sí
+   usa `transform`. Sin `animation-timeline` (Firefox) o con movimiento reducido, el arco queda
+   quieto, como antes. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .psi-sala .p-arco img {
+      transform-origin: 50% 100%;
+      animation:
+        p-asienta 300ms ease-out both,
+        p-arco-abre linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 60vh;
+    }
+  }
+}
+@keyframes p-arco-abre {
+  to {
+    border-radius: 24px;
+    scale: 1.04;
+  }
+}
 .psi-sala figcaption {
   margin-top: 10px;
   color: var(--p-suave);
@@ -2275,6 +2371,10 @@
   }
 }
 @media (max-width: 760px) {
+  .p-ilus,
+  .psi-neblina .p-ilus {
+    width: 88px;
+  }
   .p-wrap {
     padding: 0 20px;
   }
@@ -2497,6 +2597,17 @@
   }
   .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-dibujo path {
     stroke-dashoffset: 0;
+  }
+  .p-visto .p-ilus path {
+    transition: none !important;
+  }
+  .p-entradas .psi-sala [data-entra]:not(.p-visto) .p-ilus path,
+  .p-entradas .psi-neblina [data-entra]:not(.p-visto) .p-ilus path {
+    stroke-dashoffset: 0;
+  }
+  .p-entradas .psi-sala [data-entra]:not(.p-visto) .p-ilus-fondo {
+    transform: none;
+    opacity: 1;
   }
   .p-entradas .psi-cuaderno [data-entra]:not(.p-visto) .p-adhesiva {
     transform: rotate(-1.5deg);

@@ -9,10 +9,15 @@ import {
   money,
   normalizeSearch,
 } from "../data/menu"
-import { dietLabel, dietaryTag, nutrition } from "../data/order"
+import { allergens, dietLabel, dietaryTag, nutrition } from "../data/order"
 import { localLabel } from "../data/locations"
 import { useRestaurant } from "../state/context"
 import PhotoGallery from "../components/PhotoGallery"
+
+// V4.10.13: «Evitar» quita los platos cuya receta base declara ese alérgeno (datos de ejemplo). No
+// promete un plato libre del alérgeno: el aviso de contacto cruzado acompaña al filtro (DEC-045,
+// fuentes en docs/INVESTIGACION_PATIO12.md).
+const AVOID = ["Leche", "Huevo", "Trigo"]
 
 export default function Carta({ onChoose, onChangeLocal }) {
   const { state } = useRestaurant()
@@ -23,6 +28,7 @@ export default function Carta({ onChoose, onChangeLocal }) {
   const diet = DIETS.some(([id]) => id === params.get("preferencia"))
     ? params.get("preferencia")
     : "all"
+  const avoid = AVOID.includes(params.get("evitar")) ? params.get("evitar") : ""
   const search = params.get("buscar") || ""
   const query = normalizeSearch(search)
   const menu = menuForPoint(state.pointId)
@@ -46,6 +52,7 @@ export default function Carta({ onChoose, onChangeLocal }) {
       (diet === "all" ||
         dietaryTag(item) === diet ||
         (diet === "vegetarian" && dietaryTag(item) === "vegan")) &&
+      (!avoid || !allergens(item).split(", ").includes(avoid)) &&
       normalizeSearch(
         `${item.name} ${item.description} ${item.ingredients.map((ingredient) => ingredient.name).join(" ")}`,
       ).includes(query),
@@ -84,6 +91,28 @@ export default function Carta({ onChoose, onChangeLocal }) {
         </button>
       </div>
       <div className="r-browse-layout">
+        {/* V4.10.13: en el teléfono y la tableta, las categorías son píldoras que se quedan pegadas
+            bajo el encabezado; la carta mide más de 12,000 px y así se cambia de categoría sin
+            volver arriba. En escritorio sigue la lista lateral. */}
+        <div className="r-category-chips" role="group" aria-label="Categoría de la carta">
+          {CATEGORIES.map((label) => (
+            <button
+              type="button"
+              key={label}
+              aria-label={label}
+              aria-pressed={category === label}
+              onClick={(event) => {
+                event.currentTarget.scrollIntoView({ block: "nearest", inline: "center" })
+                changeCategory(label)
+              }}
+            >
+              {label}
+              <span className="r-category-count" aria-hidden="true">
+                {categoryCount(label)}
+              </span>
+            </button>
+          ))}
+        </div>
         <aside className="r-browse-sidebar r-carta-sidebar" aria-label="Categorías de la carta">
           <div className="r-sidebar-desktop">
             <h2>Categorías</h2>
@@ -104,20 +133,6 @@ export default function Carta({ onChoose, onChangeLocal }) {
               ))}
             </div>
           </div>
-          <label className="r-sidebar-mobile r-field">
-            Categoría de la carta
-            <select
-              aria-label="Categoría de la carta"
-              value={category}
-              onChange={(event) => changeCategory(event.target.value)}
-            >
-              {CATEGORIES.map((label) => (
-                <option key={label} value={label}>
-                  {label} · {categoryCount(label)}
-                </option>
-              ))}
-            </select>
-          </label>
           <p className="r-sidebar-note">
             «Sabores de la región» cambia con el local. Las recetas y sus cifras son de
             demostración.
@@ -150,10 +165,32 @@ export default function Carta({ onChoose, onChangeLocal }) {
                 ))}
               </select>
             </label>
+            <label className="r-diet-filter">
+              Evitar
+              <select
+                aria-label="Evitar"
+                value={avoid}
+                onChange={(event) => update("evitar", event.target.value)}
+              >
+                <option value="">Nada en particular</option>
+                {AVOID.map((label) => (
+                  <option key={label} value={label}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
+          {avoid && (
+            <p className="r-avoid-note">
+              Platos sin {avoid.toLowerCase()} en su receta base de ejemplo. La cocina comparte
+              superficies y utensilios: con una alergia, confirma con el local antes de pedir.
+            </p>
+          )}
           <p className="r-menu-count" role="status">
             {filtered.length} {filtered.length === 1 ? "opción" : "opciones"}
             {category !== "Todo" ? ` · ${category}` : ""}
+            {avoid ? ` · sin ${avoid.toLowerCase()}` : ""}
             {search ? ` · búsqueda: ${search}` : ""} · {localLabel(state.pointId)}
           </p>
           <div key={resultKey} className="r-menu-results">
@@ -223,7 +260,11 @@ export default function Carta({ onChoose, onChangeLocal }) {
             ) : (
               <div className="r-empty-search">
                 <h2>No encontramos ese antojo.</h2>
-                <p>Prueba con “pasta”, “pollo” o una categoría diferente.</p>
+                <p>
+                  {avoid
+                    ? `En ${category === "Todo" ? "esta carta" : category.toLowerCase()} no hay platos sin ${avoid.toLowerCase()} en la receta base. Prueba otra categoría.`
+                    : "Prueba con “pasta”, “pollo” o una categoría diferente."}
+                </p>
                 <button
                   type="button"
                   className="r-secondary-button"

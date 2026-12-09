@@ -10,6 +10,7 @@ import {
   useSearchParams,
 } from "react-router-dom"
 import {
+  ChevronDown,
   MapPin,
   Menu as MenuIcon,
   ShoppingBag,
@@ -35,9 +36,13 @@ import Carta from "./pages/Carta"
 import Locales from "./pages/Locales"
 import LocalDetalle from "./pages/LocalDetalle"
 import Conocenos from "./pages/Conocenos"
+import MenuDelDia from "./pages/MenuDelDia"
+import MenuDueno from "./pages/MenuDueno"
+import { borrarMenuDelDia } from "./hooks/useMenuDelDia"
 import ServiceChoice from "./components/ServiceChoice"
 import LocalPicker from "./components/LocalPicker"
 import ItemPicker from "./components/ItemPicker"
+import { medirFoto, volarAlPedido } from "./components/vuelo"
 import OrderFlow from "./components/OrderFlow"
 import TrackingPanel from "./components/TrackingPanel"
 import ProfilePanel from "./components/ProfilePanel"
@@ -50,6 +55,7 @@ const LINKS = [
   ["/restaurante", "Inicio"],
   ["/restaurante/carta", "La carta"],
   ["/restaurante/locales", "Locales"],
+  ["/restaurante/menu-del-dia", "Menú del día"],
   ["/restaurante/conocenos", "Conócenos"],
 ]
 function RestaurantGuide() {
@@ -80,6 +86,11 @@ function RestaurantGuide() {
         <li>
           Pedido y Seguimiento tienen sus propias páginas. El mismo pedido, contador y perfil se
           conservan al navegar o recargar; la visita caduca a las seis horas.
+        </li>
+        <li>
+          Menú del día es la comida corrida del local de Xalapa: un menú a precio fijo que cambia
+          cada día, con «se acabó» en vivo. El modo dueño lo edita; ábrelos en dos pestañas para
+          verlo. El apartado va aparte del carrito de la carta.
         </li>
         <li>
           El mapa y la ubicación son opcionales. Los QR contienen únicamente punto y mesa; no
@@ -145,6 +156,9 @@ export default function RestauranteApp() {
   const entry = parseEntry(params)
   const locked = !!order && order.status !== "completed"
   const count = cart.reduce((sum, row) => sum + row.quantity, 0)
+  const modeText = visit
+    ? `${MODES[visit.mode]}${visit.table ? ` · Mesa ${visit.table}` : visit.stage === "waiting" ? " · Esperando mesa" : ""}`
+    : "Cómo pedir"
   // Título y descripción propios de cada página (V4.10.6).
   const pages = {
     "/restaurante": [
@@ -158,6 +172,14 @@ export default function RestauranteApp() {
     "/restaurante/locales": [
       "Locales",
       `${POINTS.length} locales simulados de Patio 12 en México y Estados Unidos, con mapa, filtros por país y estado, reserva y pedido.`,
+    ],
+    "/restaurante/menu-del-dia": [
+      "Menú del día",
+      "Comida corrida de Patio 12 en Xalapa: menú del día a precio fijo, «se acabó» en vivo y apartado para llevar. Restaurante ficticio con precios de ejemplo.",
+    ],
+    "/restaurante/menu-del-dia/dueno": [
+      "Modo dueño",
+      "Modo dueño simulado de la comida corrida de Patio 12: el menú del día se actualiza desde el teléfono y se ve en vivo.",
     ],
     "/restaurante/conocenos": [
       "Conócenos",
@@ -200,6 +222,7 @@ export default function RestauranteApp() {
   // Borra lo que la demo guarda en este navegador (perfil de ejemplo y aviso de privacidad).
   const borrarDatos = () => {
     dispatch({ type: "reset" })
+    borrarMenuDelDia()
     close()
     setNotice(null)
     navigate("/restaurante")
@@ -278,10 +301,69 @@ export default function RestauranteApp() {
       return
     }
     cartDispatch(action)
-    setCartFeedback((value) => value + 1)
+    // V4.10.13: la foto vuela al botón «Pedido» y el contador salta al aterrizar. La foto se mide
+    // antes de cerrar el diálogo y el botón después (components/vuelo.js). Con movimiento reducido
+    // el contador cambia en el acto.
+    const origen = reduced
+      ? null
+      : medirFoto(
+          document.querySelector(".restaurant-modal .r-gallery-image"),
+          document.activeElement,
+        )
+    const bump = () => setCartFeedback((value) => value + 1)
+    if (!origen) bump()
     notify(`${product.name}: ${editing ? "cambios guardados" : "añadido al pedido"}.`, "success")
     close()
-    requestAnimationFrame(() => cartButton.current?.focus({ preventScroll: true }))
+    requestAnimationFrame(() => {
+      cartButton.current?.focus({ preventScroll: true })
+      if (!origen) return
+      const vuelo = volarAlPedido(origen, cartButton.current)
+      if (vuelo) vuelo.then(bump)
+      else bump()
+    })
+  }
+  // V4.10.13: repetir el último pedido terminado del perfil de ejemplo. Solo entra lo que existe
+  // en la carta del local actual; si no hay visita, empieza una con la misma modalidad (comer aquí
+  // pasa a «para llevar», porque la mesa necesita su espera).
+  const repeatLast = (last) => {
+    if (locked) {
+      notify(
+        `Tu pedido confirmado está en ${localLabel(order.pointId)}. Finaliza ese recorrido para empezar otro.`,
+      )
+      follow()
+      return
+    }
+    if (visit?.stage === "waiting") {
+      notify("Cuando tengas mesa podrás repetir tu pedido.")
+      follow()
+      return
+    }
+    const rows = last.rows.filter((row) => availableAt(findProduct(row.productId), state.pointId))
+    if (!rows.length) {
+      notify("Los platos de tu pedido anterior no están en la carta de este local.")
+      return
+    }
+    const mode = canOrder(state) ? visit.mode : last.mode === "delivery" ? "delivery" : "pickup"
+    if (!canOrder(state))
+      dispatch({
+        type: "start",
+        visit: createVisit(mode, visit?.people || 2, undefined, state.pointId),
+      })
+    rows.forEach((row) =>
+      cartDispatch({
+        type: "add",
+        productId: row.productId,
+        config: row.config,
+        quantity: row.quantity,
+      }),
+    )
+    setCartFeedback((value) => value + 1)
+    const missing = last.rows.length - rows.length
+    notify(
+      `Tu pedido anterior está en el carrito, ${MODES[mode].toLowerCase()}${missing ? `; ${missing} ${missing === 1 ? "producto no está" : "productos no están"} en este local` : ""}. Revísalo antes de confirmar.`,
+      "success",
+    )
+    navigate("/restaurante/pedido")
   }
   const navLinks = () =>
     LINKS.map(([to, label]) => (
@@ -340,40 +422,44 @@ export default function RestauranteApp() {
           </button>
         </div>
       </nav>
+      {/* V4.10.13: barra de servicio compacta. Local y modalidad son dos chips en una sola línea;
+          cada uno abre su diálogo. En el teléfono, «Mi perfil» y «Mi seguimiento» pasan al menú
+          para que la comida aparezca antes (investigación 05, §4.1). */}
       <div className="r-service-bar">
-        <span className="r-active-local">
-          <MapPin size={15} aria-hidden="true" />
-          <span>
-            <small>Local simulado</small>
-            <strong>{localLabel(locked ? order.pointId : state.pointId)}</strong>
-          </span>
+        <div className="r-service-chips">
           <button
             type="button"
-            className="r-text-button"
+            className="r-chip"
+            aria-label={`Local simulado ${localLabel(locked ? order.pointId : state.pointId)}, cambiar local`}
             onClick={() => {
               setLocalIntent(null)
               setPanel("local")
             }}
           >
-            Cambiar local
+            <MapPin size={16} aria-hidden="true" />
+            <span className="r-chip-text">
+              <small>Local simulado</small>
+              <strong>{localLabel(locked ? order.pointId : state.pointId)}</strong>
+            </span>
+            <ChevronDown size={16} aria-hidden="true" />
           </button>
-        </span>
-        <div>
-          <span className="r-mode-label">
-            {visit
-              ? `${MODES[visit.mode]}${visit.table ? ` · Mesa ${visit.table}` : visit.stage === "waiting" ? " · Esperando mesa" : ""}`
-              : "Elige tu plan"}
-          </span>
           <button
             type="button"
-            className="r-text-button"
+            className="r-chip"
+            aria-label={`Modalidad ${modeText}, cambiar modalidad`}
             onClick={() => {
               setPendingItem(null)
               setPanel("mode")
             }}
           >
-            Cambiar modalidad
+            <span className="r-chip-text">
+              <small>Modalidad</small>
+              <strong>{modeText}</strong>
+            </span>
+            <ChevronDown size={16} aria-hidden="true" />
           </button>
+        </div>
+        <div className="r-service-extra">
           <button type="button" className="r-text-button" onClick={() => setPanel("profile")}>
             Mi perfil · demo
           </button>
@@ -432,6 +518,7 @@ export default function RestauranteApp() {
                     onReserve={reserve}
                     onLocalOrder={(id) => localAction(id, "order")}
                     onLocalReserve={reserve}
+                    onRepeat={repeatLast}
                   />
                 )
               }
@@ -457,6 +544,8 @@ export default function RestauranteApp() {
               }
             />
             <Route path="conocenos" element={<Conocenos />} />
+            <Route path="menu-del-dia" element={<MenuDelDia />} />
+            <Route path="menu-del-dia/dueno" element={<MenuDueno />} />
             <Route
               path="pedido"
               element={
@@ -552,6 +641,25 @@ export default function RestauranteApp() {
         >
           <div className="r-mobile-links">
             {navLinks()}
+            <button
+              type="button"
+              className="r-text-button"
+              onClick={() => {
+                setMenuOpen(false)
+                setPanel("profile")
+              }}
+            >
+              Mi perfil · demo
+            </button>
+            {(visit || order) && (
+              <Link
+                className="r-text-button"
+                to="/restaurante/seguimiento"
+                onClick={() => setMenuOpen(false)}
+              >
+                Mi seguimiento
+              </Link>
+            )}
             <button
               type="button"
               className="r-button"

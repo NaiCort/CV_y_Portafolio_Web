@@ -173,3 +173,48 @@ describe("V4.10.12: Sala, Neblina y detalles comunes", () => {
     expect(contacto.querySelector(".p-resultado").textContent).toMatch(/por WhatsApp sobre/)
   })
 })
+
+// Tercera parte de V4.10.12: lo que Ian aprobó el 8/12/2026 (arco, ilustraciones y fonttools).
+describe("V4.10.12: arco que se abre, ilustraciones y fuentes recortadas", () => {
+  it("el arco de Sala se abre con el desplazamiento, solo si el navegador puede y sin movimiento reducido", () => {
+    expect(css).toMatch(
+      /@supports \(animation-timeline: scroll\(\)\) \{\s*@media \(prefers-reduced-motion: no-preference\) \{\s*\.psi-sala \.p-arco img \{/,
+    )
+    expect(css).toMatch(
+      /animation-timeline: auto, scroll\(root\);\s*animation-range:\s*normal,\s*0 60vh;/,
+    )
+    expect(css).toMatch(/@keyframes p-arco-abre \{\s*to \{\s*border-radius: 24px;\s*scale: 1\.04;/)
+  })
+
+  it("«Cómo trabajo» lleva una ilustración por paso, decorativa y dentro del término", async () => {
+    for (const tema of ["sala", "neblina", "cuaderno"]) {
+      localStorage.setItem("demo-psicologo-theme", tema)
+      const { unmount } = await render(
+        <MemoryRouter>
+          <PsicologoApp />
+        </MemoryRouter>,
+      )
+      const ilus = [...document.querySelectorAll("#como-trabajo .p-pasos dt > svg.p-ilus")]
+      expect(ilus).toHaveLength(3)
+      for (const svg of ilus) {
+        expect(svg.getAttribute("aria-hidden")).toBe("true")
+        expect(svg.querySelector(".p-ilus-fondo")).not.toBeNull()
+      }
+      expect(document.querySelector("#como-trabajo .p-pasos dt").textContent).toBe("En la sesión")
+      await unmount()
+    }
+    // Sala las muestra con su mancha, Neblina sin ella y Cuaderno no las muestra.
+    expect(css).toMatch(/\.p-ilus \.p-ilus-fondo,\s*\.psi-cuaderno \.p-ilus \{\s*display: none;/)
+    expect(css).toMatch(/\.psi-sala \.p-ilus path\.p-ilus-fondo \{\s*display: inline;/)
+    expect(css).toMatch(/\.psi-neblina \.p-ilus \{[^}]*mask-image/)
+  })
+
+  it("Literata y Caveat recortadas: más ligeras y Literata de 400 a 700", () => {
+    const peso = (f) => readFileSync(`public/psicologo/fuentes/${f}.woff2`).length
+    expect(peso("literata-latin")).toBeLessThan(36_000)
+    expect(peso("caveat-latin-400")).toBeLessThan(28_000)
+    expect(css).toMatch(
+      /font-family: "Psi Literata";\s*src: url\("\/psicologo\/fuentes\/literata-latin\.woff2"\) format\("woff2-variations"\);\s*font-weight: 400 700;/,
+    )
+  })
+})

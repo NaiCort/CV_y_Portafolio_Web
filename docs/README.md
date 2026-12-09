@@ -41,6 +41,7 @@ Las fichas siguen la Guía de identidad y calidad visual v1.1, que hace de la pl
   - [INVESTIGACION_PSICOLOGO_DISENO.md](INVESTIGACION_PSICOLOGO_DISENO.md);
   - [INVESTIGACION_PSICOLOGO_DISENO_2.md](INVESTIGACION_PSICOLOGO_DISENO_2.md), con Refero;
   - [INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md](INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md), fuentes de «Respira conmigo» y de los tiempos de transición (V4.10.12).
+- **Patio 12:** [INVESTIGACION_PATIO12.md](INVESTIGACION_PATIO12.md), fuentes del filtro de alérgenos, la reserva, el movimiento y la revisión de fotos (V4.10.13).
 - **Brío:** [INVESTIGACION_GIMNASIO.md](INVESTIGACION_GIMNASIO.md).
 - **Taller:** [INVESTIGACION_TALLER.md](INVESTIGACION_TALLER.md) y [REFERENCIAS_TALLER.md](REFERENCIAS_TALLER.md).
 - **Cotejo:** [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md), [INVESTIGACION_DESPACHO_2.md](INVESTIGACION_DESPACHO_2.md) y [REFERENCIAS_DESPACHO.md](REFERENCIAS_DESPACHO.md).
@@ -64,7 +65,7 @@ Cada entrega tiene dos documentos:
 | V4.7 | 22 | Revista |
 | V4.8 | 8 | CV y portafolio |
 | V4.9 | 6 | Cotizador |
-| V4.10 | en curso | Demos con el cotizador; V4.10.2, Psicólogo; V4.10.3, adopción del handbook; V4.10.4, política de contenido aplicada; V4.10.5, cambio de tema, «Respira conmigo» y animaciones de Psicólogo; V4.10.6, Patio 12 y una carga más ligera para todas las demos; V4.10.7, un solo handbook; V4.10.8, documento de seguimiento; V4.10.9, Ladera (versión 4.12.2, DEC-039); V4.10.10, Brío (versión 4.12.7); V4.10.11, Psicólogo con el encabezado que acompaña (versión 4.12.9, DEC-044); V4.10.12, respiración con fuente y cambio de tema en tres tiempos (versión 4.12.10, DEC-045) |
+| V4.10 | en curso | Demos con el cotizador; V4.10.2, Psicólogo; V4.10.3, adopción del handbook; V4.10.4, política de contenido aplicada; V4.10.5, cambio de tema, «Respira conmigo» y animaciones de Psicólogo; V4.10.6, Patio 12 y una carga más ligera para todas las demos; V4.10.7, un solo handbook; V4.10.8, documento de seguimiento; V4.10.9, Ladera (versión 4.12.2, DEC-039); V4.10.10, Brío (versión 4.12.7); V4.10.11, Psicólogo con el encabezado que acompaña (versión 4.12.9, DEC-044); V4.10.12, respiración con fuente y cambio de tema en tres tiempos (versión 4.12.10, DEC-045); V4.10.13, Patio 12 con la comida primero y «Pedir lo mismo» (versión 4.12.11) |
 | V4.12 | 7 | Celosía, showroom inmobiliario (excepción al orden, DEC-034); la entrega común V4.12.1; React 19.3 y Speed Insights en V4.12.3; Speed Insights una sola vez en V4.12.4; arreglos pequeños de la revisión con herramientas nuevas en V4.12.5; rutas con nombre en Speed Insights en V4.12.6; notas para retomar Celosía y el orden de la vuelta de mejoras (DEC-043) en V4.12.8 |
 
 El resumen de cada versión está en `CHANGELOG.md`, en la raíz.

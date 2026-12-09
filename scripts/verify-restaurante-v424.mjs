@@ -96,6 +96,9 @@ await suite("restaurante-v424", async ({ run, base, output }) => {
         await page.waitForFunction(
           () => document.activeElement?.getAttribute("aria-label") === "Ver pedido, 1 productos",
         )
+        // V4.10.13: con movimiento, la foto vuela al botón y el contador salta al aterrizar.
+        if (moving) await page.locator(".r-cart-count.r-cart-updated").waitFor()
+        assert.equal(await page.locator(".r-vuelo").count(), 0, "La copia en vuelo se retira")
         assert.equal(
           await motionName(page.locator(".r-cart-count")),
           moving ? "r-cart-arrival" : "none",

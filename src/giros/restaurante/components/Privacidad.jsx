@@ -17,6 +17,10 @@ export default function Privacidad({ onCerrar, onBorrar }) {
           <li>El local elegido y la posición del contador.</li>
           <li>La visita, el carrito y el pedido en curso, hasta seis horas después de empezar.</li>
           <li>El perfil de ejemplo, si lo activas, con hasta diez recibos.</li>
+          <li>
+            El menú del día que cambies en el modo dueño y tus apartados de comida corrida, hasta el
+            cambio de día.
+          </li>
         </ul>
         <p>
           La reserva para otra fecha y el WhatsApp de ejemplo no se guardan: se borran al cerrar su
@@ -42,7 +46,10 @@ export default function Privacidad({ onCerrar, onBorrar }) {
       </div>
       {confirmar ? (
         <div className="r-privacy-actions" role="group" aria-label="Confirmar borrado">
-          <p>Se borran la visita, el pedido, el perfil de ejemplo y el local elegido.</p>
+          <p>
+            Se borran la visita, el pedido, el perfil de ejemplo, el local elegido y el menú del
+            día.
+          </p>
           <button type="button" className="r-button" onClick={onBorrar}>
             Sí, borrar todo
           </button>

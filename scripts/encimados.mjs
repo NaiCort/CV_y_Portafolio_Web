@@ -28,6 +28,9 @@ for (const [width, height] of TAMANOS)
     const page = await browser.newPage({ viewport: { width, height }, isMobile: width < 640 })
     if (preferencia) await page.addInitScript(([k, v]) => localStorage.setItem(k, v), preferencia)
     await page.goto(BASE + ruta)
+    // `content-visibility: auto` deja sin dibujar lo que está lejos y le da un alto provisional:
+    // medido así, su contenido parece encimarse con lo siguiente. Se dibuja todo para medir (V4.10.13).
+    await page.addStyleTag({ content: "* { content-visibility: visible !important }" })
     await page.waitForTimeout(900)
     const res = await page.evaluate((excluir) => {
       const zona = document.querySelector("main") || document.body

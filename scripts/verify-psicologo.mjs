@@ -462,4 +462,48 @@ await suite("psicologo", async ({ run, base }) => {
         await audit(page)
       },
     )
+  for (const movimiento of ["no-preference", "reduce"])
+    await run(
+      `Arco e ilustraciones de Sala · ${movimiento}`,
+      { viewport: { width: 1280, height: 800 }, reducedMotion: movimiento },
+      async ({ page }) => {
+        await conTema(page, "sala")
+        await page.goto(`${base}/psicologo`)
+        await page.locator(".psi-sala main h1").waitFor()
+        await page.waitForTimeout(400)
+        // V4.10.12: el arco se abre al bajar (animación ligada al desplazamiento) y se queda quieto
+        // con movimiento reducido.
+        const radio = () =>
+          page
+            .locator(".p-arco img")
+            .evaluate((n) => parseFloat(getComputedStyle(n).borderTopLeftRadius))
+        assert.equal(await radio(), 260, "Arco cerrado arriba")
+        await page.mouse.wheel(0, 700)
+        await page.waitForTimeout(500)
+        assert.equal(
+          await radio(),
+          movimiento === "reduce" ? 260 : 24,
+          movimiento === "reduce" ? "Arco quieto" : "Arco abierto al bajar",
+        )
+        // Las ilustraciones de «Cómo trabajo» se trazan al entrar, con su mancha detrás.
+        const trazo = () =>
+          page
+            .locator("#como-trabajo .p-ilus path:not(.p-ilus-fondo)")
+            .first()
+            .evaluate((n) => parseFloat(getComputedStyle(n).strokeDashoffset))
+        if (movimiento === "no-preference") assert.equal(await trazo(), 1, "Sin trazar antes")
+        await page.locator("#como-trabajo .p-pasos").scrollIntoViewIfNeeded()
+        await page.waitForTimeout(2200)
+        assert.equal(await trazo(), 0, "Ilustración trazada al entrar")
+        assert.equal(await page.locator("#como-trabajo .p-ilus").count(), 3)
+        assert.equal(
+          await page
+            .locator("#como-trabajo .p-ilus-fondo")
+            .first()
+            .evaluate((n) => getComputedStyle(n).opacity),
+          "1",
+        )
+        await audit(page)
+      },
+    )
 })

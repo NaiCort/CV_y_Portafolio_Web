@@ -55,12 +55,15 @@ El cambio a variables se comprobó con 18 capturas (9 escenas a 390 y 1280 px, c
 - Las dos se sirven desde `public/restaurante/` con licencia OFL.
 - Desde V4.10.6 tienen **respaldo medido** (`size-adjust`), como Psicólogo y Cotejo, para que el texto no salte al llegar la fuente (pendiente 7).
 - Precios con cifras tabulares.
+- Desde V4.10.13, ningún texto baja de 12 px (11 px solo en el temporizador flotante).
+- Desde V4.10.13, en la carta, líneas de puntos entre el nombre del plato y su precio, como en una carta impresa.
 
 ## Fotografía
 
 - Fotos de Unsplash servidas desde el sitio, con su registro (`fotos-origen-v4.2.*.json` y `RECURSOS_RESTAURANTE.md`).
 - En la carta, en marco cuadrado con `object-fit: contain`, sin recortar el plato.
 - Desde V4.10.6, las fotos pesadas tienen varios tamaños (`srcset`), y la principal de cada página no se funde al cargar.
+- En V4.10.13 se revisaron las 45 fotos contra su plato: cinco no coincidían y se reemplazaron con permiso de Ian (`INVESTIGACION_PATIO12.md`, sección 4; registro `fotos-origen-v4.10.13.json`).
 
 ## Forma, sombras y densidad
 
@@ -80,9 +83,12 @@ El cambio a variables se comprobó con 18 capturas (9 escenas a 390 y 1280 px, c
 - **Secciones** que entran a la pantalla: fundido desde escala 0.95, una sola vez. Solo esperan las que empiezan fuera de la pantalla, así nada parpadea al cargar. Sustituye a la subida de los destacados y de las páginas, que dejan de moverse al cambiar de página.
 - **Platos destacados y tarjetas de la carta:** al pasar el cursor, la foto se acerca un poco al plato (escala 1.03). Solo con ratón: en el teléfono, el toque la dejaría acercada.
 - **«Agregar al pedido»:** el diálogo se cierra y el aviso de éxito, con su palomita, se asienta; el contador del pedido da un salto (V4.2.4).
+  - Desde V4.10.13, una copia de la foto vuela en arco hasta el botón «Pedido» (técnica FLIP con la Web Animations API, 520 ms), como un plato que se sirve, y el contador salta al aterrizar.
+- **Seguimiento (V4.10.13):** el trazo de cada etapa se dibuja al alcanzarla y la palomita nueva entra con un rebote leve. Lo ya cumplido al abrir el panel está quieto.
+- **Comida corrida (V4.10.13):** el sello «Se acabó» se estampa con un rebote leve y el comprobante se asienta al apartar.
 - **Plegables** (nutrientes, recibos, QR): se abren con suavidad en Chrome y Edge 131 o posterior.
 - **Botones:** ceden un poco al presionarlos.
-- **Modo reducido:** solo fundidos o nada; el contador del pedido y los avisos cambian sin animación.
+- **Modo reducido:** solo fundidos o nada; el contador del pedido y los avisos cambian sin animación, sin vuelo ni trazos.
 
 No hay animaciones continuas ni que arranquen solas (regla de V4.2.4).
 
@@ -118,4 +124,11 @@ Antes de V4.10.6 había hasta tres patrones vigilados en una misma pantalla. Lo 
 
 ## Páginas
 
-Inicio, La carta, Locales, ficha de cada local, Conócenos, Tu pedido y Seguimiento, más los diálogos de modalidad, local, personalización, reserva, perfil de ejemplo, WhatsApp de ejemplo y privacidad.
+Inicio, La carta, Locales, ficha de cada local, Menú del día y Modo dueño (V4.10.13), Conócenos, Tu pedido y Seguimiento, más los diálogos de modalidad, local, personalización, reserva, perfil de ejemplo, WhatsApp de ejemplo y privacidad.
+
+Desde V4.10.13:
+- en el teléfono, la barra de servicio son dos chips (local y modalidad), y «Mi perfil · demo» y «Mi seguimiento» viven en el menú;
+- la carta tiene categorías en chips fijos debajo de 1000 px y el filtro «Evitar»;
+- Inicio ofrece «Pedir lo mismo» con el perfil de ejemplo;
+- la reserva admite una ocasión y se agrega al calendario (`.ics`);
+- **comida corrida de Xalapa:** «Menú del día» (pizarrón verde de gis con marco de madera, líneas de puntos, sello «Se acabó» y comprobante tipo ticket con borde perforado) y «Modo dueño» simulado. Guarda en `patio12-menu-del-dia-v1`, aparte del pedido, y vuelve al menú base al cambiar el día.

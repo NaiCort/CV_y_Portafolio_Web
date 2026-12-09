@@ -69,6 +69,17 @@ Unlighthouse 0.20.0 corre Lighthouse en todas las rutas que encuentra. Corrió f
 - Solo encontró las rutas de entrada de cada demo; las internas (`/cafe/origen` y demás) no aparecen en los enlaces que sigue.
 - **Para revisar:** `/privacidad` mueve su sección principal (CLS 0.091, cerca del límite de 0.1) y `/gimnasio` el disco de la portada (0.062). `audit:cwv` no los había medido así; conviene confirmarlo con Speed Insights antes de tocar nada.
 
+## Mediciones de V4.10.13
+
+Cuatro corridas alternadas de `scripts/cwv.mjs` contra V4.10.12, cada versión servida en su propio puerto.
+
+| Página | V4.10.12 (mediana) | V4.10.13 (mediana) | CLS | Elemento principal |
+| --- | --- | --- | --- | --- |
+| `/restaurante` | 2.42 s (2.41 a 2.43) | 2.455 s (2.45 a 2.47) | 0.000 | Foto de la pasta |
+| `/restaurante/carta` | 2.08 s (2.06 a 2.10) | 2.06 s (2.05 a 2.11) | 0.000 | Título |
+
+En Inicio, V4.10.13 salió entre 0.02 y 0.06 s más lenta en las cuatro corridas: la portada compacta del teléfono no cambia lo que se descarga, así que la diferencia está dentro del ruido de la máquina. En la Carta no hay diferencia. El código inicial no cambió (93.4 y 85.6 KB). `content-visibility: auto` en los grupos de la carta no cambia la carga medida, porque el elemento principal es el título; ayuda al bajar por la página en un teléfono lento, que no se midió.
+
 ## Mediciones de V4.10.12
 
 Psicólogo, sobre Edge, una medición por tema tras la primera parte (no toca la portada): Sala con luz 2.57 s, Neblina 2.35 s y Cuaderno 2.55 s, con CLS 0.000, 0.053 y 0.000, dentro de lo medido en V4.10.11.
@@ -83,6 +94,16 @@ Psicólogo, sobre Edge, una medición por tema tras la primera parte (no toca la
 
 - Las diferencias quedan dentro del ruido: cada lado gana en unas corridas y pierde en otras.
 - Para descartar el grano y la gradación de Sala, se midió una variante sin ellos. Salió más lenta en las cuatro corridas (2.85 a 3.05 s contra 2.63 a 2.93 s), así que no son la causa y se quedan.
+- **Tercera parte** (arco de Sala, ilustraciones y fuentes de Cuaderno recortadas con `fonttools`): cuatro corridas alternadas contra la segunda parte, en una hora rápida de la máquina.
+
+  | Tema | Segunda parte (mediana) | Tercera parte (mediana) | CLS |
+  | --- | --- | --- | --- |
+  | Sala con luz | 2.12 s (2.11 a 2.13) | 2.13 s (2.12 a 2.48) | 0.000 |
+  | Cuaderno | 2.36 s (2.35 a 2.39) | 2.35 s (2.33 a 2.37) | 0.000 |
+  | Neblina | 2.36 s (2.28 a 2.39) | 2.34 s (2.32 a 2.38) | 0.053 |
+
+  - Las fuentes de Cuaderno bajan de 101 KB a 56 KB, pero la portada casi no cambia: la marca el retrato. Se gana descarga, no tiempo de portada.
+  - El arco anima `border-radius` y `scale` con el desplazamiento, solo en la foto de la portada y solo en los primeros 60vh: repinta esa foto mientras se baja.
 - El CSS de la demo sube 4.2 KB sin comprimir (grano y ondas en línea) y su JavaScript 2.9 KB (los dibujos). Ninguno entra en el código inicial. El velo nuevo anima `clip-path`, `opacity`, `transform` y, en Neblina, `mask-position` (repinta durante 450 ms solo al cambiar de tema).
 
 ## Mediciones de V4.10.11
@@ -104,7 +125,7 @@ Psicólogo, sobre Edge, en sus tres temas. Cuatro mediciones por tema, alternand
   - **Lo que marca el tiempo:** el retrato está descargado hacia 2.1 s, pero el navegador lo registra como elemento principal en el cuadro en que llegan Literata y Caveat (100 KB entre las dos, pedidas por el CSS hacia 1.8 a 2.1 s). Sin las fuentes, la portada termina hacia 2.3 s con el párrafo de entrada.
   - **No ayudó:** quitar el gesto de la polaroid (y el de la foto de Sala) y decodificar la foto sin `async`. Una precarga agregada desde la prueba no cuenta: el navegador la descarta.
   - **Se aplicó la precarga de las dos fuentes** al entrar con Cuaderno (`fuentes` en `portadas.js`). Cuatro corridas alternadas, más tarde y con la máquina más lenta: 2.92 a 3.09 s sin ella y 2.75 a 3.02 s con ella (menor en las cuatro); CLS de 0.033 a 0.000, porque las fuentes llegan antes del primer dibujo. Sala y Neblina no cambian.
-  - **Queda como opción:** aligerar Caveat (48 KB) y Literata (52 KB) a los caracteres que usa la demo, con `fonttools`. No está instalado.
+  - **Queda como opción:** aligerar Caveat (48 KB) y Literata (52 KB) a los caracteres que usa la demo, con `fonttools`. No está instalado. *(Hecho en V4.10.12: 56 KB entre las dos.)*
 - **Encimados:** 0 casos en los tres temas.
 
 ## Mediciones de V4.10.10
