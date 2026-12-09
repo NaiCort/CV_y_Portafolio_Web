@@ -8,6 +8,7 @@ import WaterMark from "../../components/WaterMark"
 import useFavicon from "../../hooks/useFavicon"
 import usePageMetadata from "../../hooks/usePageMetadata"
 import useEncabezadoAlBajar from "../../hooks/useEncabezadoAlBajar"
+import useAlInicio from "../../hooks/useAlInicio"
 import Inicio from "./pages/Inicio"
 import Carta from "./pages/Carta"
 import Pedido from "./pages/Pedido"
@@ -188,15 +189,9 @@ export default function CafeApp() {
   // Al llegar de otra página el salto al ancla es instantáneo (la transición de vista ya hace el
   // viaje); dentro de la misma página conserva el desplazamiento suave.
   const rutaAnterior = useRef(pathname)
-  // V4.10.15: el enlace de la página en la que ya estás la lleva a su inicio, como en cualquier
-  // sitio. React Router no lo trata como cambio de ruta, así que aquí se sube a mano: suave, o
-  // instantáneo con movimiento reducido, y el foco vuelve al título de la página.
-  const alInicio = (destino) => {
-    if (pathname.replace(/\/$/, "") !== destino) return
-    const reducido = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    window.scrollTo({ top: 0, left: 0, behavior: reducido ? "instant" : "smooth" })
-    document.querySelector("#contenido h1")?.focus({ preventScroll: true })
-  }
+  // V4.10.15: el enlace de la página en la que ya estás la lleva a su inicio. Desde V4.10.16 es el
+  // hook común src/hooks/useAlInicio.js, que también usa Brío.
+  const alInicio = useAlInicio()
   useLayoutEffect(() => {
     const otraPagina = rutaAnterior.current !== pathname
     rutaAnterior.current = pathname

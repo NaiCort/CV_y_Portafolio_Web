@@ -86,6 +86,8 @@ pide, se reserva o está elegido. Nunca degradados con él.
 - Cifras tabulares en precios, horas, aforo y minutos. Ambas OFL, servidas desde el sitio
   con precarga, para evitar el salto de tipografía medido en Ladera.
 - Las mismas dos familias en los dos temas.
+- Desde V4.10.16 Anybody va recortada a los caracteres del español, con todo el eje de
+  anchura (50–150 %) y el peso de 400 a 900: `anybody-es.woff2`, 34.0 KB.
 
 ## Video y fotografía
 
@@ -100,6 +102,9 @@ pide, se reserva o está elegido. Nunca degradados con él.
 - **Formato:** montaje en color de 9–12 s con dos a cuatro tomas seguidas de la misma
   fuente, sin audio, 560–640 px de ancho, H.264 en MP4. Meta: menos de 800 KB por clip.
   Póster WebP: el primer cuadro del montaje.
+- **Imagen divisoria (V4.10.16):** una foto fija a todo lo ancho, en blanco y negro desde el
+  archivo, entre el pase y los planes (estante de mancuernas, dominio público). Pasa de escala
+  1.2 a 1 al entrar en pantalla.
 - **Tarjeta = botón (V4.4.5, decisión de Ian):** cada tarjeta de clase es el enlace para
   reservar, sin botón aparte. En reposo es una imagen fija en blanco y negro
   (`grayscale(1) contrast(1.1)`). Al pasar el ratón o enfocarla con el teclado recupera el
@@ -132,8 +137,15 @@ pide, se reserva o está elegido. Nunca degradados con él.
   o tres discos por lado) y las visitas del mes del socio son una fila de discos pequeños.
 - Pase QR que se renueva cada 30 s con una cuenta visible.
 - Tarjetas de planes que se apilan al desplazarse en teléfono.
-- Aforo que se actualiza con una transición corta (300 ms, con `transform` desde V4.10.10).
-- Interfaz: 200–300 ms, ease-out, entradas desde 0.95, fundido con movimiento reducido.
+- Aforo que se actualiza con una transición corta (300 ms, con `transform` desde V4.10.10). Desde
+  V4.10.16 la cifra rueda como odómetro (200 ms).
+- Interfaz: 200–300 ms, ease-out, entradas desde 0.95, fundido con movimiento reducido. Desde
+  V4.10.16 el arquetipo es enérgico: de 100 a 250 ms con `ease-out-expo`
+  (`--b-ease-expo`), y el encabezado se esconde con `ease-in` (180 ms).
+- **V4.10.16:** «Entrena» se comprime de 112 a 62 % de ancho en los primeros 180 px de
+  desplazamiento (tipografía cinética, solo CSS); el pase crece de tarjeta a sección con
+  `clip-path`; la clase viaja hasta la ventana de reserva (View Transitions, 250 ms); el mapa
+  vuela a la sucursal en 800 ms. Con movimiento reducido, nada de eso.
 
 ## Anclas
 

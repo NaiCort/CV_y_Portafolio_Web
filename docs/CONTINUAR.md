@@ -31,7 +31,8 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.10.11 y V4.10.12 | 4.12.9–4.12.10 | **Psicólogo**: encabezado que acompaña (DEC-044), respiración con fuente (DEC-045), cambio de tema en tres tiempos, arco, ilustraciones y fuentes recortadas | #106 y #107 |
 | V4.10.13 y V4.10.14 | 4.12.11–4.12.12 | **Patio 12**: comida corrida, fotos que llenan su marco, FLIP, el plato que vuela al pedido | #108 y #109 |
 | V4.10.15 | 4.12.13 | **Ladera, segunda vuelta**: encabezado e índice fijos, relieve real, corte del método con tono, bolsa en Blender, fuentes recortadas, y los enlaces del encabezado que vuelven arriba en la misma página | #110 y #111 |
-| V4.12.14 | 4.12.14 | Esta guía, la investigación dentro del repositorio y DEC-046 | Pendiente |
+| V4.12.14 | 4.12.14 | Esta guía, la investigación dentro del repositorio y DEC-046 | #112 |
+| V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | Pendiente |
 
 `main` está en `cf2539c`. Solo existe la rama `main` en GitHub.
 
@@ -44,7 +45,7 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 
 ## 2. Prioridad 1: terminar la vuelta de mejoras (DEC-043 y DEC-046)
 
-Quedan, en este orden: **Brío (segunda vuelta) → Rosales y Vértice → Cotejo → Revista → Celosía → CV y portafolio.** Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
+Quedan, en este orden: **Rosales y Vértice → Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
 
 ### 2.1 Receta de cada entrega
 
@@ -57,7 +58,7 @@ Lo que funcionó en Psicólogo, Patio 12 y Ladera:
    - `position: sticky` bajo la barra de demo (44 px), fondo sólido del tema;
    - en el teléfono, oculto al bajar y de vuelta al subir, con `src/hooks/useEncabezadoAlBajar.js`;
    - `scroll-margin-top` y `scroll-padding-top` según la nueva altura;
-   - **cada enlace del encabezado lleva al inicio de su página, aunque ya estés en ella** (lección de V4.10.15: React Router no avisa de un clic en la ruta actual). Copiar `alInicio` de `src/giros/cafe/CafeApp.jsx` o, mejor, moverlo a un hook común la primera vez que se reutilice.
+   - **cada enlace del encabezado lleva al inicio de su página, aunque ya estés en ella** (lección de V4.10.15: React Router no avisa de un clic en la ruta actual). Usar `src/hooks/useAlInicio.js` (hook común desde V4.10.16): `onClick={() => alInicio(href)}` en cada enlace.
 5. **Diseño y movimiento** en cada entrega, con el arquetipo de la demo (`13`, sección 2) y las técnicas por su nombre en el `ESTADO`. Siempre con su versión de movimiento reducido.
 6. **Datos de salud, dinero, ley o seguridad con fuente** (DEC-045), en la ficha o en un `INVESTIGACION_*.md`.
 7. **Fuentes recortadas con fontTools** cuando pesen más de 50 KB (sección 2.2).
@@ -70,7 +71,9 @@ Lo que funcionó en Psicólogo, Patio 12 y Ladera:
 | Pieza | Dónde | Para qué |
 | --- | --- | --- |
 | Encabezado que acompaña | `src/hooks/useEncabezadoAlBajar.js` (Psicólogo, Ladera) | DEC-044 en Brío, Taller, Cotejo y Celosía |
-| Volver arriba en la misma ruta | `alInicio` en `src/giros/cafe/CafeApp.jsx` | Todos los encabezados |
+| Volver arriba en la misma ruta | `src/hooks/useAlInicio.js` (Ladera, Brío) | Todos los encabezados |
+| Elemento compartido de una lista a una ventana | `reservaCompartida.js` (Brío): `abrirDesde`, `cerrarHacia` y `viajarALaReserva` | Citas del Taller, recibo de Cotejo |
+| Cifras que ruedan (odómetro) | `src/giros/gimnasio/components/Odometro.jsx` | Contadores y precios que cambian |
 | Sección activa (*scroll spy*) | `src/hooks/useSeccionVisible.js` (IntersectionObserver) | Índices fijos (Ladera, Cotejo, Revista) |
 | Elemento compartido entre rutas (View Transitions) | `fichaCompartida.js` (Ladera) y `fotoCompartida.js` (Patio 12): `startViewTransition` con `flushSync` | Taller, Celosía, Revista, CV |
 | Reacomodo FLIP con WAAPI | Carta de Patio 12 (V4.10.14) | Recibo de Cotejo, filtros |
@@ -90,7 +93,7 @@ python -m fontTools.subset <fuente>.woff2 --unicodes=<latín del español> --fla
 python -m fontTools.varLib.instancer <recortada> wght=<mín>:<máx> [wdth=…] [opsz=…]
 ```
 
-El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se sirven como inmutables. Ganancias ya medidas: Cuaderno de 101 a 56 KB, Ladera de 212 a 122 KB.
+El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se sirven como inmutables. Ganancias ya medidas: Cuaderno de 101 a 56 KB, Ladera de 212 a 122 KB, Anybody de Brío de 55.6 a 34.0 KB con todo el eje de anchura.
 
 **Candidatas hoy** (peso del archivo):
 
@@ -100,12 +103,13 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
 | Revista y Celosía | Archivo con eje de ancho | 90 KB cada una |
 | CV | Source Serif 4 | 122 KB |
 | Taller | Saira | 99 KB |
-| Brío | Anybody (conservar el eje `wdth` completo si se hace la tipografía cinética) | 57 KB |
 | Cotejo | Literata | 52 KB (Psicólogo ya la bajó a 33 KB) |
 
 ### 2.3 Plan por demo
 
-#### Brío, segunda vuelta (`/gimnasio`) · siguiente
+#### Brío, segunda vuelta (`/gimnasio`) · entregada en V4.10.16
+
+**Hecho en V4.10.16:** todo lo de abajo salvo la PWA (`ESTADO_V4.10.16.md`). Para D3 se descargó, con permiso de Ian, una foto de Commons más grande: las de Brío medían 960 px o menos.
 
 **Investigación:** `07_Brio.md`, `12` (Brío), `13` §4.3 y `14` §4.3. **Arquetipo:** enérgico, de 100 a 250 ms, `ease-out-expo`, rebote del 10 al 20 % solo en los discos.
 
@@ -132,7 +136,7 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
 - **Blender:** no aporta (la ficha decidió dibujos de línea).
 - **Sin comprobar:** pantalla encendida, vibración y giro del disco en un teléfono real.
 
-#### Rosales y Vértice (`/taller`)
+#### Rosales y Vértice (`/taller`) · siguiente
 
 **Investigación:** `08_Rosales_Vertice.md`, `12` (Taller), `13` §4.4, `14` §4.4 y `15` §8. **Arquetipo:** mecánico y corporativo en Rosales, enérgico contenido en Vértice; de 200 a 400 ms, `cubic-bezier(0.2, 0, 0, 1)`.
 
@@ -270,7 +274,7 @@ Resumen:
 ## 4. Lo que no se comprobó
 
 - **Las mejoras propuestas en la sección 2 no están construidas.** Las ganancias de carga son estimaciones hasta medirlas.
-- **La tipografía cinética de Brío:** su riesgo de CLS es una hipótesis.
+- **La tipografía cinética de Brío:** medida en V4.10.16 (CLS 0.004, igual que `main`), solo en Edge; falta Safari y un teléfono real.
 - **La autoprueba de focos del tablero** como comportamiento de todos los autos.
 - **La RMF 2027 y la UMA 2027:** aún no se publican.
 - **Speed Insights:** el script carga en el sitio publicado, pero no se revisaron cifras del panel.

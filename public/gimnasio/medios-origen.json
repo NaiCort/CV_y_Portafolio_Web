@@ -64,5 +64,18 @@
     "licencia": "CC BY 3.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Kiwanis_Spinning_Event_haalt_10.000_euro_op_voor_Leontienhuis.webm",
     "sha256": "aa80c583d26d4ebf72e700db0235ed02dc486c8074d2b6645c5645d86f34eaa4"
+  },
+  {
+    "id": "mancuernas",
+    "archivo": "/gimnasio/fotos/mancuernas-1920.webp",
+    "titulo": "Marines' voices echo, prompt new gym hours 150927-M-AI083-067.jpg",
+    "autor": "Lance Cpl. Jason Jimenez, Cuerpo de Marines de EE. UU.",
+    "licencia": "Dominio público",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Marines%27_voices_echo,_prompt_new_gym_hours_150927-M-AI083-067.jpg",
+    "descarga": "Versión de 3840 × 2560 px de Commons (1.2 MB), sha256 195a5e4ca0f6bb1e781ad043a659c02dc989ae018c6e0c1a98286c7c827b4099; el original mide 5616 × 3744 px",
+    "cambios": "Recortada a la franja baja (fuera la fila de pesas en libras y las personas del fondo), en blanco y negro, contraste +10 % y brillo -15 %; WebP a 640, 1280, 1920 y 2880 px",
+    "sha256": "abf69126c087eb9b802b4cd7f6e2cdee459a28f0033b179e1dc87a721245f8f6",
+    "ancho": 1920,
+    "alto": 768
   }
 ]

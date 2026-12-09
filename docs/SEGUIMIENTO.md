@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.14 (V4.12.14, guía para continuar), en la rama `claude/continuar-v4.12.14`. `main` tiene hasta V4.10.15, Ladera en su segunda vuelta (#110 y #111), y en GitHub solo existe `main` · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.15 (V4.10.16, Brío en su segunda vuelta), en la rama `claude/brio-v4.10.16`. `main` tiene hasta V4.12.14, la guía para continuar (#112) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -154,7 +154,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
 **La guía detallada para continuar está en [CONTINUAR.md](CONTINUAR.md)** (V4.12.14): lo hecho del 6 al 8 de diciembre, el plan de cada demo que falta con sus técnicas y lo demás pendiente. Las mejoras de las demos van antes que todo lo demás (DEC-046).
 
 1. **Ian:**
-   - abrir el pull request de `claude/continuar-v4.12.14` y el del Handbook 1.6.0;
+   - abrir el pull request de `claude/brio-v4.10.16` y el del Handbook 1.6.0;
    - decidir qué extensiones de Blender se instalan y si se instala su servidor MCP oficial (`MEJORA_CELOSIA.md`, 3.3 y 3.4);
    - probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn (las tarjetas de V4.12.1 ya están publicadas);
    - decidir si Brío lleva la versión instalable del pase (PWA, con `vite-plugin-pwa`, dependencia nueva);
@@ -170,8 +170,9 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Patio 12, tercera entrega:** integrada (pull request #109).
    - **Ladera, segunda entrega:** V4.10.15 (versión 4.12.13), lista en `claude/ladera-v4.10.15` para que Ian abra el pull request. Toda la lista de la investigación 17: encabezado e índice fijos, vuelo al pedido, elemento compartido, corte del método con tono opcional, relieve real, fotos de Xalapa, bolsa en Blender y fuentes recortadas (`ESTADO_V4.10.15.md`).
    - **Ladera, segunda entrega:** integrada (pull requests #110 y #111).
-   - **Siguiente:** Brío, segunda vuelta (`CONTINUAR.md`, 2.3). El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js` y `alInicio` de `CafeApp.jsx`.
-   - **Después de Brío:** Rosales y Vértice, Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
+   - **Brío, segunda vuelta:** V4.10.16 (versión 4.12.15), lista en `claude/brio-v4.10.16` para que Ian abra el pull request. Encabezado que acompaña, enlaces que vuelven arriba (hook común `useAlInicio`), tipografía cinética, el pase que crece de tarjeta a sección, aforo tipo odómetro, de la clase a la reserva con elemento compartido, vuelo del mapa, imagen divisoria con escala ligada al desplazamiento y Anybody recortada (`ESTADO_V4.10.16.md`).
+   - **Siguiente:** Rosales y Vértice (`CONTINUAR.md`, 2.3). El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js` y `src/hooks/useAlInicio.js`.
+   - **Después:** Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).
    - **Taller** suma su lista fija: portada de 2.77 s a 2.5 s o menos, transición al cambiar entre Rosales y Vértice y mapa compartido.
    - **Cotejo** suma su lista fija y el fondo de cuadrícula tipo hoja de Excel (idea de Ian).

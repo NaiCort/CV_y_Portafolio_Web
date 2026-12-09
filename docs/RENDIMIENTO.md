@@ -24,6 +24,8 @@ Desde V4.10.6 la portada y las demás rutas se miden aparte. El CV se carga apar
 
 **V4.10.9 (Ladera):** el JavaScript inicial queda en 84.9 KB en la portada y 77.1 KB en las demás rutas (+0.2 KB por las precargas de Ladera en `src/rutasDemo.js`). El código propio de Ladera pesa 24.6 KB de JavaScript y 6.7 KB de CSS con gzip, con la comparación de lotes y la bolsa para recoger dentro.
 
+**V4.10.16 (Brío):** el código propio de Brío pasa de 39.4 a 40.1 KB de JavaScript y de 11.3 a 11.9 KB de CSS con gzip, en el trozo diferido; el JavaScript inicial no cambia (93.4 y 85.6 KB). Anybody baja de 55.6 a 34.0 KB. En el laboratorio, `main` y la rama medidos intercalados cuatro veces dan la misma carga: mediana de 2.25 s en la portada, 2.20 s en Planes y 2.16 a 2.18 s en Clases, con el mismo CLS. Con la CPU cuatro veces más lenta a 390 px, desplazarse sobre la tipografía cinética no deja cuadros largos (máximo 10.3 ms, como `main`).
+
 **Por qué estas cifras:** son lo medido con unos 10 KB de margen en JavaScript y unos 3 KB en CSS. Así, cualquier crecimiento se nota y se decide a propósito. En V4.10.6 bajaron con el paquete común (DEC-021).
 
 ### Laboratorio

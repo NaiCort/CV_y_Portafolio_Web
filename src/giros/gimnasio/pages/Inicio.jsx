@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import Disco from "../components/Disco"
 import MapaXalapa from "../components/MapaXalapa"
 import PaseQR from "../components/PaseQR"
 import Clip from "../components/Clip"
 import AforoDelDia from "../components/AforoDelDia"
+import Odometro from "../components/Odometro"
+import { viajarALaReserva } from "../components/reservaCompartida"
 import TablaPlanes from "../components/TablaPlanes"
 import { SUCURSALES, findSucursal, horarioTexto } from "../data/sucursales"
 import { CATEGORIAS, HORARIO, findCategoria } from "../data/clases"
@@ -39,7 +41,13 @@ function Aforo({ ahora }) {
           <div key={s.id}>
             {s.nombre}
             <small className="b-num">
-              {pct === null ? `Cerrada · ${cuandoAbre(s, ahora)}` : `${pct} % · ${estado}`}
+              {pct === null ? (
+                `Cerrada · ${cuandoAbre(s, ahora)}`
+              ) : (
+                <>
+                  <Odometro valor={pct} /> % · {estado}
+                </>
+              )}
             </small>
             <div
               className={pct >= 60 ? "b-barra is-alta" : "b-barra"}
@@ -106,7 +114,13 @@ function Sucursales({ ahora }) {
                       <small>{item.rasgo}</small>
                     </span>
                     <em className="b-num">
-                      {p === null ? "cerrada" : `${p} %`}
+                      {p === null ? (
+                        "cerrada"
+                      ) : (
+                        <>
+                          <Odometro valor={p} /> %
+                        </>
+                      )}
                       <br />
                       {p === null ? "" : estadoAforo(p)}
                     </em>
@@ -205,6 +219,7 @@ function TarjetaClase({ sesion, ahora, activa, onActivar }) {
   const cuando = cuandoTexto(sesion.fecha, ahora)
   const destino = `/gimnasio/clases?sesion=${sesion.id}&fecha=${sesion.fecha.toISOString()}`
   const toque = useRef({ tipo: "mouse", yaActiva: false })
+  const navegar = useNavigate()
   return (
     <Link
       className={`b-clase-tarjeta${activa ? " is-activa" : ""}`}
@@ -222,7 +237,13 @@ function TarjetaClase({ sesion, ahora, activa, onActivar }) {
         if (tipo !== "mouse" && !yaActiva) {
           e.preventDefault()
           onActivar(true)
+          return
         }
+        // V4.10.16: la tarjeta se convierte en la ventana de reserva (elemento compartido). Con
+        // Ctrl, Mayús o el botón central, el enlace se abre como siempre.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        e.preventDefault()
+        viajarALaReserva(e.currentTarget, () => navegar(destino))
       }}
     >
       <Clip id={cat.foto} activo={activa} decorativa />
@@ -364,8 +385,11 @@ export default function Inicio() {
           </section>
         </div>
       </section>
-      <div className="b-wrap">
-        <section id="socio" className="b-socio" aria-labelledby="socio-titulo">
+      {/* El pase crece de tarjeta a sección (card expansion, V4.10.16; referencia Fitonist): la
+          franja del socio entra como una tarjeta oscura con orillas redondas y se abre a todo lo
+          ancho conforme sube. Es clip-path ligado al desplazamiento: no mueve nada (gimnasio.css). */}
+      <section id="socio" className="b-socio-banda" aria-labelledby="socio-titulo">
+        <div className="b-wrap b-socio">
           <div>
             <h2 id="socio-titulo" className="b-d b-media">
               Tu club, <span>en el bolsillo.</span>
@@ -396,7 +420,26 @@ export default function Inicio() {
             </Link>
           </div>
           <Telefono />
-        </section>
+        </div>
+      </section>
+      {/* Imagen divisoria (scroll-driven scale, V4.10.16; referencia Fenriz): pasa de escala 1.2 a 1
+          mientras entra en pantalla. Es decorativa: una fila de pesas que crecen, antes de los
+          niveles de los planes. */}
+      <div className="b-divisoria">
+        <img
+          src="/gimnasio/fotos/mancuernas-1920.webp"
+          srcSet={[640, 1280, 1920, 2880]
+            .map((w) => `/gimnasio/fotos/mancuernas-${w}.webp ${w}w`)
+            .join(", ")}
+          sizes="100vw"
+          width="1920"
+          height="768"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="b-wrap">
         <section id="planes" className="b-planes" aria-labelledby="planes-titulo">
           <h2 id="planes-titulo" className="b-d b-ancha">
             Tres niveles de experiencia
