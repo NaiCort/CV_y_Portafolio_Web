@@ -1,0 +1,137 @@
+{
+  "version": "V4.10.13",
+  "fecha": "2026-12-08",
+  "nota": "Cinco fotos que no coincidían con su plato (revisión de V4.10.13) se sustituyen. Las de Wikimedia Commons se descargaron en su versión de 1280 px de ancho desde la ficha indicada; la de Pexels, a 1000 px. Se convirtieron con Pillow (LANCZOS) a WebP calidad 76, con el lado largo de 1000 px (800 px de ancho en tacos.webp), y su versión de 480 px a calidad 72. Los registros v4.2.1 y v4.2.5 son históricos para estos archivos: sus huellas describen las fotos anteriores.",
+  "archivos": [
+    {
+      "file": "carta/chilaquiles.webp",
+      "title": "File:Chilaquiles verde (42315000854).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chilaquiles_verde_(42315000854).jpg",
+      "author": "T.Tseng",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-12-08",
+      "width": 1000,
+      "height": 750,
+      "sha256": "81241febc5f2e88487c609b76767e0aeaab83e9827db464f290b66498ee3f02a",
+      "version480": {
+        "file": "carta/chilaquiles-480.webp",
+        "width": 480,
+        "height": 360,
+        "sha256": "9efa0fa308183763381a157dc5c0e23f3dd4c0851563414c8ba01255d33157b7"
+      },
+      "motivo": "La salsa de la foto anterior no se veía verde.",
+      "sustituye": {
+        "title": "File:01 Chilaquiles verdes con frijoles chinos.jpg",
+        "author": "ismael villafranco",
+        "license": "CC BY 2.0",
+        "sha256": "06f2440b883ad9dda2e7f39b5b913be55d967e55dd83a55a84f2658778105bd6"
+      }
+    },
+    {
+      "file": "carta/quesadillas.webp",
+      "title": "File:Quesadilla 2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Quesadilla_2.jpg",
+      "author": "Popo le Chien",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-12-08",
+      "width": 1000,
+      "height": 562,
+      "sha256": "0766c73bcd0dd415f5e6acee8c82a70ee9251a7804397ee77f7aae02a18288d1",
+      "version480": {
+        "file": "carta/quesadillas-480.webp",
+        "width": 480,
+        "height": 270,
+        "sha256": "6b93ab5913a0862e6acc517f243b6a2acc494a41a4601f948e3c24bd7fed5921"
+      },
+      "motivo": "La foto anterior era poco reconocible; la nueva muestra tortilla de harina con queso fundido.",
+      "sustituye": {
+        "title": "File:Cheese quesadilla.jpg",
+        "author": "Corn cheese",
+        "license": "CC0",
+        "sha256": "2d71c652f4b0eff5467a5330e475af39b9b4a275bce672ed70433c1669723424"
+      }
+    },
+    {
+      "file": "carta/margarita.webp",
+      "title": "File:MargaritaReal.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:MargaritaReal.jpg",
+      "author": "Akke Monasso",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque. Se omiten los metadatos EXIF de la cámara.",
+      "downloaded": "2026-12-08",
+      "width": 852,
+      "height": 1000,
+      "sha256": "103a42791050decd1c23916838564ce94e208d1a7a08cf9f6381380cf9899671",
+      "version480": {
+        "file": "carta/margarita-480.webp",
+        "width": 480,
+        "height": 563,
+        "sha256": "3e9ed9ae58b1a2b7bd778cef66649fdec3f2a8872ee84f8412c969fbc4c4fd97"
+      },
+      "motivo": "La foto anterior mostraba un coctel ámbar sin sal; la carta describe limón y sal en el borde.",
+      "sustituye": {
+        "title": "File:Sonoritas DTLA - Margarita (cocktail) July 2022.jpg",
+        "author": "Benoît Prieur",
+        "license": "CC0",
+        "sha256": "e5181b6b787b34a304a156bf29f82f8f2482868fb4ee9410e643a144bddb8416"
+      }
+    },
+    {
+      "file": "carta/cerveza.webp",
+      "title": "File:Glass beer mug full.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_beer_mug_full.jpg",
+      "author": "AxtImHause",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Recorte de la franja superior (235 de 1707 px en la versión de 1280 px de ancho), que mostraba a una persona desenfocada; conversión a WebP y reducción proporcional de tamaño; sin retoque.",
+      "downloaded": "2026-12-08",
+      "width": 870,
+      "height": 1000,
+      "sha256": "efac4a99ad433bd06240318969c24bb4915e94cc5ccb0dc12655e02f75250980",
+      "version480": {
+        "file": "carta/cerveza-480.webp",
+        "width": 480,
+        "height": 552,
+        "sha256": "bffa84288f49399c6bfb4f441c4ba2ecebd99e0507de95a9b0ffee248e8f5464"
+      },
+      "motivo": "La foto anterior mostraba el logotipo de una cervecería real.",
+      "sustituye": {
+        "title": "File:Beer wuerzburger hofbraue v.jpg",
+        "author": "Christian \"VisualBeo\" Horvat",
+        "license": "CC BY-SA 3.0",
+        "sha256": "d3397074fb404bc970ddc62fd1b635a949f0d85c56a17efc93c7a8dabe4585fc"
+      }
+    },
+    {
+      "file": "tacos.webp",
+      "title": "Authentic Mexican dish with mushrooms served on a blue corn tortilla",
+      "source": "https://www.pexels.com/photo/a-bowl-of-food-beside-a-a-saucer-7601337/",
+      "author": "Los Muertos Crew",
+      "license": "Licencia de Pexels",
+      "licenseUrl": "https://www.pexels.com/license/",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-12-08",
+      "width": 800,
+      "height": 534,
+      "sha256": "0fc981bfc74a95a081b4f657fea406126f1f18f74272d21c628786fada59a229",
+      "version480": {
+        "file": "tacos-480.webp",
+        "width": 480,
+        "height": 320,
+        "sha256": "7a95302b55038db6470924276641a5c0708163de9183032c584cac14e8509518"
+      },
+      "motivo": "La foto anterior mostraba una botella con marca visible y no se reconocían los hongos.",
+      "sustituye": {
+        "title": "https://unsplash.com/photos/vegetable-salad-on-white-ceramic-bowl-beside-orange-bottle-_kBY5xcyDuc",
+        "author": "Jarritos Mexican Soda",
+        "license": "Licencia de Unsplash",
+        "sha256": "fd5dc7d14d6cab71245ce24498986484da6924858c550241da7b9e0e07afb211"
+      }
+    }
+  ]
+}

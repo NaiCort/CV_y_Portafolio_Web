@@ -63,7 +63,7 @@ El cambio a variables se comprobó con 18 capturas (9 escenas a 390 y 1280 px, c
 - Fotos de Unsplash servidas desde el sitio, con su registro (`fotos-origen-v4.2.*.json` y `RECURSOS_RESTAURANTE.md`).
 - En la carta, en marco cuadrado con `object-fit: contain`, sin recortar el plato.
 - Desde V4.10.6, las fotos pesadas tienen varios tamaños (`srcset`), y la principal de cada página no se funde al cargar.
-- En V4.10.13 se revisaron las 45 fotos contra su plato: cinco no coinciden y esperan la decisión de Ian (`INVESTIGACION_PATIO12.md`, sección 4).
+- En V4.10.13 se revisaron las 45 fotos contra su plato: cinco no coincidían y se reemplazaron con permiso de Ian (`INVESTIGACION_PATIO12.md`, sección 4; registro `fotos-origen-v4.10.13.json`).
 
 ## Forma, sombras y densidad
 

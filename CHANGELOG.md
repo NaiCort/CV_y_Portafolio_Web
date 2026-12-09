@@ -6,7 +6,7 @@
 - **«Pedir lo mismo»:** con el perfil de ejemplo, Inicio ofrece el último pedido terminado y lo vuelve a poner en el pedido.
 - **Reserva:** ocasión opcional y «Agregar a mi calendario» (`.ics`) con la hora del local convertida según su zona.
 - **Movimiento:** la foto del plato vuela en arco hasta «Pedido» (técnica FLIP con la Web Animations API) y el contador salta al aterrizar; en el seguimiento, el trazo de cada etapa se dibuja y la palomita nueva entra con un rebote leve. Con movimiento reducido, nada de eso.
-- **Revisión de fotos:** 40 de 45 coinciden con su plato; las otras cinco esperan la decisión de Ian.
+- **Revisión de fotos:** 40 de 45 coincidían con su plato. Las otras cinco (chilaquiles, quesadillas, margarita, cerveza y tacos de hongos) se reemplazaron con permiso de Ian por fotos de Wikimedia Commons y Pexels; registro en `fotos-origen-v4.10.13.json` y créditos actualizados.
 - Pruebas nuevas: `tests/v41013-patio.test.jsx` (12) y pasos nuevos en `verify-restaurante-v424.mjs` (el vuelo). Sin dependencias nuevas; el código inicial no cambia (93.4 y 85.6 KB).
 
 # V4.10.12 · versión 4.12.10 · 8 de diciembre de 2026 · Psicólogo: respiración con fuente y cambio de tema en tres tiempos

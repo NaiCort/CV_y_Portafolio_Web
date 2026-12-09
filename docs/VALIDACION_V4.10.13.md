@@ -15,8 +15,8 @@
 | `npm run test:browser` (`scripts/verify-psicologo.mjs`) | Código 0: 28 de 28 escenarios |
 | `npm run test:browser:restaurante` | Código 0: 13 de 13 escenarios, tras el arreglo del desborde a 320 px |
 | `npm run test:browser:restaurante:v423` | Código 0: 14 de 14 escenarios. Usa el nombre fijo del chip de local |
-| `npm run test:browser:restaurante:v424` | Código 0: 7 de 7 escenarios. Nuevo: espera el aterrizaje del vuelo y comprueba que la copia de la foto desaparece |
-| `npm run test:browser:restaurante:v425` | Código 0: 9 de 9 escenarios. Elige la categoría con los chips debajo de 1000 px. Una corrida anterior se quedó detenida en el escenario 8 sin error ni captura; repetida sola, pasó entera, y el paso sospechoso (decodificar la foto del chowder) tarda 6 ms |
+| `npm run test:browser:restaurante:v424` | Código 0: 7 de 7 escenarios. Tras cambiar las fotos, otra vez 7 de 7 (incluye el registro de fotos locales y que todas decodifiquen). Nuevo: espera el aterrizaje del vuelo y comprueba que la copia de la foto desaparece |
+| `npm run test:browser:restaurante:v425` | Código 0: 9 de 9 escenarios. Elige la categoría con los chips debajo de 1000 px. Una corrida anterior se quedó detenida en el escenario 8 sin error ni captura; repetida sola, pasó entera, y el paso sospechoso (decodificar la foto del chowder) tarda 6 ms. Tras cambiar las cinco fotos: 9 de 9; una corrida anterior terminó con un error de Node antes de cualquier escenario (sin captura de fallo) y, repetida, pasó |
 | `npm run audit:encimados` en `/restaurante`, `/carta`, `/locales`, `/conocenos` y `/pedido` | 0 casos en las cinco, en los siete anchos |
 | `npm run audit:cwv`, cuatro corridas alternadas contra V4.10.12 | Inicio: mediana de 2.455 s contra 2.42 s. Carta: 2.06 s contra 2.08 s. CLS 0.000 en todas (`RENDIMIENTO.md`) |
 
@@ -25,7 +25,7 @@
 - **El vuelo, con la animación en pausa** cuadro a cuadro a 390 y 1280 px: la copia sale de la foto del diálogo (o, en el teléfono, del botón «Añadir»), sube en arco y aterriza sobre «Pedido», donde el contador salta. Con movimiento reducido no hay copia.
 - **Chips de servicio** a 320 y 390 px: el de modalidad se ve completo («Cómo pedir») y el de local se corta con puntos suspensivos; ninguno empuja la página de lado.
 - **Seguimiento:** al abrir el panel, lo cumplido está quieto; al avanzar, la línea de la etapa se traza y la palomita entra con rebote.
-- **Hoja de contacto de las 45 fotos:** 40 coinciden con su plato; las cinco que no, en `ESTADO_V4.10.13.md`.
+- **Hoja de contacto de las 45 fotos:** 40 coincidían con su plato. Las otras cinco se reemplazaron con permiso de Ian; las nuevas se revisaron en grande y en la carta a 390 y 1280 px. La prueba `v425` compara cada foto de la carta con su huella vigente (`fotos-origen-v4.10.13.json` para las sustituidas).
 - **Lo que encontró la revisión:**
   - **desborde a 320 px**, que hacía fallar dos suites (un botón tapaba a otro): en Inicio, los dos botones de la portada lado a lado medían 355 px; en la Carta, la lista «Evitar» tenía un ancho mínimo de 160 px dentro de la rejilla de dos columnas (329 px). Ahora los botones bajan de línea debajo de 360 px y la lista se ajusta a su columna. La versión anterior pasaba ambas suites, así que era una regresión de esta entrega;
   - **la revisión de encimados contaba cinco casos falsos en la Carta:** con `content-visibility: auto`, los grupos lejanos miden 1200 px provisionales y sus platos, medidos sin dibujar, parecían salirse sobre el grupo siguiente. Al bajar por la página, ningún grupo visible se desborda (comprobado a 1280 y 320 px). `scripts/encimados.mjs` ahora dibuja todo antes de medir, así que sigue revisando cada plato con su medida real.

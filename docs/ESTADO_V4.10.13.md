@@ -52,7 +52,7 @@
   - margarita de limón (coctel ámbar, sin sal);
   - cerveza de la casa (copa con logotipo de una cervecería real);
   - tacos de hongos (botella con marca visible).
-- No se descargó nada: cambiarlas necesita el permiso de Ian.
+- **Reemplazadas el 8/12/2026, con permiso de Ian:** cuatro fotos de Wikimedia Commons y una de Pexels, con su versión de 480 px. La cerveza se recortó arriba para quitar a una persona desenfocada. Fuentes, licencias y criterio en `INVESTIGACION_PATIO12.md` (sección 4); registro en `fotos-origen-v4.10.13.json`; créditos de la carta actualizados.
 
 ## Lo que encontró la revisión
 
@@ -70,8 +70,7 @@
 ## No incluido
 
 - **Necesita la decisión de Ian:**
-  - modo «Comida corrida» (un solo local con menú del día);
-  - reemplazar las cinco fotos que no coinciden.
+  - modo «Comida corrida» (un solo local con menú del día).
 - **Para otra vuelta:**
   - combinaciones sugeridas («Va bien con…»);
   - tiempo estimado por local y por hora;

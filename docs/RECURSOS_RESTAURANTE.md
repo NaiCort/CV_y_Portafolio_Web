@@ -30,7 +30,7 @@ El registro [fotos-origen-v4.2.1.json](../public/restaurante/fotos-origen-v4.2.1
 | `pastel.webp` | Jennifer Pallian |
 | `limonada.webp` | Rajasekhar R |
 | `agua.webp` | Anshu A |
-| `tacos.webp` | Jarritos Mexican Soda |
+| `tacos.webp` | Jarritos Mexican Soda (sustituida en V4.10.13: Los Muertos Crew, Pexels) |
 | `cafe.webp` | Gerson Cifuentes |
 | `pasta-2.webp` | Referencia de Unsplash; URL en el registro |
 | `hamburguesa-2.webp` | Referencia de Unsplash; URL en el registro |
@@ -64,6 +64,10 @@ La receta ficticia de ensalada añade zanahoria, betabel y rábano; el queso añ
 
 Pexels permite su uso en un sitio o aplicación; no se atribuye respaldo de los autores, de las personas o de las marcas visibles. Las fotografías forman parte del prototipo y no se ofrecen como una biblioteca de imágenes ni como material de un restaurante real. Para un cliente se usarán fotos autorizadas de sus propias recetas y porciones.
 
+
+## Fotos sustituidas en V4.10.13
+
+La revisión de V4.10.13 encontró cinco fotos que no coincidían con su plato. Con permiso de Ian se sustituyeron por `carta/chilaquiles.webp` (T.Tseng, CC BY 2.0), `carta/quesadillas.webp` (Popo le Chien, CC BY-SA 3.0), `carta/margarita.webp` (Akke Monasso, CC BY-SA 3.0) y `carta/cerveza.webp` (AxtImHause, CC BY 4.0), de Wikimedia Commons, y `tacos.webp` (Los Muertos Crew, [licencia de Pexels](https://www.pexels.com/license/)). La cerveza se recortó arriba para quitar a una persona desenfocada; las demás solo se convirtieron y redujeron. El registro [fotos-origen-v4.10.13.json](../public/restaurante/fotos-origen-v4.10.13.json) guarda ficha, autor, licencia, cambios, dimensiones, SHA-256 y la foto que sustituye; para estos archivos, los registros v4.2.1 y v4.2.5 son históricos. Las obras CC BY-SA derivadas (conversión a WebP) se ofrecen bajo la misma licencia.
 
 ## Carta ampliada de V4.2.5
 

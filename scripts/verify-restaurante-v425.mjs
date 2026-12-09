@@ -283,12 +283,18 @@ await suite("restaurante-v425", async ({ run, base, output }) => {
         await fs.readFile("public/restaurante/fotos-origen-v4.2.5.json", "utf8"),
       )
       assert.equal(registry.length, 31)
+      // V4.10.13 sustituyó cuatro de estas fotos; su huella vigente está en el registro nuevo.
+      const vigentes = new Map(
+        JSON.parse(
+          await fs.readFile("public/restaurante/fotos-origen-v4.10.13.json", "utf8"),
+        ).archivos.map((item) => [item.file, item.sha256]),
+      )
       for (const item of registry) {
         assert.equal(
           createHash("sha256")
             .update(await fs.readFile(`public/restaurante/${item.file}`))
             .digest("hex"),
-          item.sha256,
+          vigentes.get(item.file) ?? item.sha256,
         )
         await page.evaluate(async (src) => {
           const image = new Image()

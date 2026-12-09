@@ -65,9 +65,10 @@
       "archivo": "/restaurante/carta/cerveza-480.webp",
       "derivada_de": "/restaurante/carta/cerveza.webp",
       "ancho": 480,
-      "alto": 720,
-      "bytes": 10056,
-      "sha256": "cfeae2b7e5a413041414ae6d96fcf82bdc52d1b583c861c921103de2c66c2314"
+      "alto": 552,
+      "bytes": 21546,
+      "sha256": "bffa84288f49399c6bfb4f441c4ba2ecebd99e0507de95a9b0ffee248e8f5464",
+      "regenerada": "V4.10.13: foto sustituida (fotos-origen-v4.10.13.json)"
     },
     {
       "archivo": "/restaurante/carta/cheesecake-480.webp",
@@ -81,9 +82,10 @@
       "archivo": "/restaurante/carta/chilaquiles-480.webp",
       "derivada_de": "/restaurante/carta/chilaquiles.webp",
       "ancho": 480,
-      "alto": 321,
-      "bytes": 15492,
-      "sha256": "218afff5c1c80f9658765a1a0a8568245d67597e989f489149df131e852425a7"
+      "alto": 360,
+      "bytes": 20354,
+      "sha256": "9efa0fa308183763381a157dc5c0e23f3dd4c0851563414c8ba01255d33157b7",
+      "regenerada": "V4.10.13: foto sustituida (fotos-origen-v4.10.13.json)"
     },
     {
       "archivo": "/restaurante/carta/chili-480.webp",
@@ -177,9 +179,10 @@
       "archivo": "/restaurante/carta/margarita-480.webp",
       "derivada_de": "/restaurante/carta/margarita.webp",
       "ancho": 480,
-      "alto": 573,
-      "bytes": 19072,
-      "sha256": "005d0eb66965c1eb6e60a5d2b2d3463f52a6138ab14114a3cb914f36c5c78d78"
+      "alto": 563,
+      "bytes": 70966,
+      "sha256": "3e9ed9ae58b1a2b7bd778cef66649fdec3f2a8872ee84f8412c969fbc4c4fd97",
+      "regenerada": "V4.10.13: foto sustituida (fotos-origen-v4.10.13.json)"
     },
     {
       "archivo": "/restaurante/carta/mole-480.webp",
@@ -217,9 +220,10 @@
       "archivo": "/restaurante/carta/quesadillas-480.webp",
       "derivada_de": "/restaurante/carta/quesadillas.webp",
       "ancho": 480,
-      "alto": 360,
-      "bytes": 5842,
-      "sha256": "94edd2abd8126c83cbc4beafe9b8004dc6ba12632f03d4983ce8478a6e751e8b"
+      "alto": 270,
+      "bytes": 17832,
+      "sha256": "6b93ab5913a0862e6acc517f243b6a2acc494a41a4601f948e3c24bd7fed5921",
+      "regenerada": "V4.10.13: foto sustituida (fotos-origen-v4.10.13.json)"
     },
     {
       "archivo": "/restaurante/carta/risotto-480.webp",
@@ -362,8 +366,9 @@
       "derivada_de": "/restaurante/tacos.webp",
       "ancho": 480,
       "alto": 320,
-      "bytes": 19360,
-      "sha256": "44ee4d3bda89b1e38ac350d29d691e176f4f54e84e502a3731f26609bf5b333e"
+      "bytes": 22118,
+      "sha256": "7a95302b55038db6470924276641a5c0708163de9183032c584cac14e8509518",
+      "regenerada": "V4.10.13: foto sustituida (fotos-origen-v4.10.13.json)"
     },
     {
       "archivo": "/restaurante/tocino-480.webp",
