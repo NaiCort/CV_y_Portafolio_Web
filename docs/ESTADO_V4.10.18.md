@@ -47,8 +47,8 @@
 ### E6. Mapa sobre el mapa base
 
 - `components/mapaMotor.js` usa `src/lib/mapaBase.js`, como Brío, Psicólogo y Patio 12. El Taller ya no arma MapLibre por su cuenta.
-- La sucursal elegida se alcanza con `flyTo` en 800 ms (salto directo con movimiento reducido).
-- **De paso, para todos los mapas oscuros:** la consola avisaba una vez «Image "wood-pattern" could not be loaded», también en Brío. `corregirEstilo` quita esa textura de las capas; el bosque se dibuja con su color de relleno.
+- Al elegir sucursal, el mapa se mueve igual que antes (`easeTo` de 400 ms; directo con movimiento reducido). Un `flyTo` de 800 ms que no estaba en la lista se quitó en la revisión.
+- **De paso, para todos los mapas oscuros:** la consola avisaba una vez «Image "wood-pattern" could not be loaded», también en Brío. `corregirEstilo` quita esa textura y deja la capa con opacidad 0: con la imagen transparente ya no se veía, así que ningún mapa cambia de aspecto.
 
 ### A1 y A2. El tablero se enciende
 
@@ -56,14 +56,16 @@
   - los seis testigos se encienden juntos;
   - se apagan uno por uno en 1.2 s.
 - **Testigos urgentes:**
-  - aceite, frenos y temperatura (los que dicen «Detente») parpadean dos veces a 1 Hz y se quedan en rojo;
+  - aceite, frenos y temperatura (los que dicen «Detente») parpadean dos veces a 1 Hz y se apagan; solo el testigo elegido queda encendido;
   - nunca parpadeo continuo; 1 Hz está muy por debajo de los 3 destellos por segundo de WCAG 2.3.1.
 - **Colores (DEC-045):** siguen ISO 2575, citada en `INVESTIGACION_TALLER.md` §8:
   - rojo para detenerse y ámbar para las demás advertencias;
   - ningún testigo de falla se enciende en verde, porque el verde es solo informativo (corregido en el camino: Llantas salía en verde).
 - **Sin afirmaciones de más:** no se dice que los autos prueben sus focos al dar contacto.
 - **En Vértice,** un velocímetro y un tacómetro barren al tope y regresan mientras se enciende.
-- **Con movimiento reducido:** nada se mueve; los urgentes quedan en rojo desde el principio.
+- **Con movimiento reducido:** nada se mueve ni parpadea; solo el testigo elegido está encendido.
+- **Revisión de Ian (10/12/2026):** los urgentes se quedaban en rojo y parecían elegidos sin haberlos tocado. Ahora se apagan tras parpadear; `verify-taller-v41018` comprueba que, al terminar, todos los no elegidos tienen el mismo color.
+- **Número de teléfono del encabezado:** con el selector dentro, el de Rosales no cabe por debajo de 500 px (medido en Edge) y ahí se esconde; abajo queda «Llamar». El de Vértice cabe a cualquier ancho. De 381 px en adelante, todo lo demás se ve como en `main`.
 
 ### A3. El registro se marca paso a paso
 

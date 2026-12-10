@@ -41,6 +41,12 @@ await suite("taller-v41018", async ({ run, base }) => {
         await page.waitForTimeout(mueve ? 1600 : 50)
         assert.equal(await page.locator(".t-tablero").getAttribute("data-fase"), "listo")
         assert.equal(await page.locator(".t-testigo[data-urgente]").count(), 3)
+        // Tras el parpadeo, los urgentes que nadie eligió quedan apagados, como los demás.
+        await page.waitForTimeout(mueve ? 2200 : 50)
+        const colores = await page.$$eval(".t-testigo:not([aria-pressed='true']) svg", (l) =>
+          l.map((s) => getComputedStyle(s).color),
+        )
+        assert.equal(new Set(colores).size, 1, `Solo el elegido se enciende: ${colores}`)
         // Volver a mostrar el encabezado y cambiar de taller: la página regresa arriba.
         await page.mouse.wheel(0, -200)
         await page.waitForTimeout(400)

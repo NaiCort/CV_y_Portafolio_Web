@@ -5,11 +5,15 @@
   - cambio de taller que regresa arriba con una transición de vista: el nombre de un taller se transforma en el del otro (DEC-025);
   - carga: Saira recortada (de 98.9 a 37.1 KB), respaldo medido, título sin el salto de 0.036 y foto de portada precargada;
   - la consulta como inspección digital: registro de la orden con hora, «Revisamos y está bien», hoja para imprimir y el enlace desde Mi garaje;
-  - mapa sobre `mapaBase.js`, con `flyTo` de 800 ms;
-  - el tablero se enciende una vez, y los testigos que dicen «Detente» parpadean dos veces a 1 Hz y se quedan en rojo (colores de ISO 2575); en Vértice, dos agujas barren;
+  - mapa sobre `mapaBase.js`, con el mismo movimiento de antes al elegir sucursal;
+  - el tablero se enciende una vez, y los testigos que dicen «Detente» parpadean dos veces a 1 Hz y se apagan; solo el testigo elegido queda encendido (colores de ISO 2575); en Vértice, dos agujas barren;
   - el registro se marca paso a paso, con 120 ms de escalón;
   - un disco de freno de Blender que gira con el desplazamiento en «Precios desde» (60 cuadros, 394 KB, solo en pantallas anchas).
-- **Mapas oscuros sin avisos:** la textura del bosque que faltaba se quita del estilo, también en Brío.
+- **Mapas oscuros sin avisos:** la capa del bosque que pedía una textura inexistente queda invisible, como ya se veía; el aviso desaparece también en Brío, sin cambiar cómo se ve su mapa.
+- **Correcciones tras la revisión de Ian:**
+  - los testigos urgentes ya no se quedan en rojo después de parpadear: parecían elegidos sin haberlos tocado;
+  - el número de teléfono vuelve al encabezado del teléfono donde cabe (Vértice siempre; Rosales desde 500 px), como en `main`;
+  - el mapa vuelve a `easeTo` de 400 ms: el `flyTo` de 800 ms no estaba en la lista.
 - **Fotos de los hallazgos:** siete fotos de Wikimedia Commons, una por hallazgo, descargadas con permiso de Ian (de 5 a 35 KB cada una en el teléfono). Llevan la nota «Foto de ejemplo» y su crédito en Créditos.
 
   Con movimiento reducido nada se enciende, parpadea, viaja ni gira. Prueba nueva: `npm run test:browser:taller:v41018`. Detalle en `docs/ESTADO_V4.10.18.md`.

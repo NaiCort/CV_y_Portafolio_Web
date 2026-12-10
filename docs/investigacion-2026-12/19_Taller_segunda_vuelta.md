@@ -51,7 +51,7 @@ Recorrido en Edge, a 1440 y 390 px, en los dos talleres.
 **Movimiento** (de 200 a 400 ms, `cubic-bezier(0.2, 0, 0, 1)`)
 
 - **A1. El tablero «enciende» una vez** al entrar «¿Qué luz se encendió?»: los testigos se prenden juntos y se apagan uno a uno en 1.2 s. En Vértice, además, dos agujas barren de 0 al máximo y regresan. Con movimiento reducido, nada.
-- **A2. Testigos urgentes** (aceite, frenos y temperatura, los que dicen «Detente»): parpadean a 1 Hz dos veces y se quedan encendidos. Nunca parpadeo continuo.
+- **A2. Testigos urgentes** (aceite, frenos y temperatura, los que dicen «Detente»): parpadean a 1 Hz dos veces y se quedan encendidos. Nunca parpadeo continuo. *Cambiado tras la revisión de Ian: después de parpadear se apagan, porque encendidos parecían elegidos.*
 - **A3. El registro de la orden** se marca paso a paso, con 120 ms de escalón.
 - **A4. Opcional:** un disco de freno de Blender que gira con el desplazamiento (de 60 a 90 cuadros WebP, imagen fija en el teléfono). Cuesta peso y tiempo; decide Ian.
 
