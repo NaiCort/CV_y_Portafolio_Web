@@ -10,7 +10,7 @@
   - el registro se marca paso a paso, con 120 ms de escalón;
   - un disco de freno de Blender que gira con el desplazamiento en «Precios desde» (60 cuadros, 394 KB, solo en pantallas anchas).
 - **Mapas oscuros sin avisos:** la textura del bosque que faltaba se quita del estilo, también en Brío.
-- **Fotos de los hallazgos:** el lugar está listo; las fotos esperan el permiso de Ian para descargarlas.
+- **Fotos de los hallazgos:** siete fotos de Wikimedia Commons, una por hallazgo, descargadas con permiso de Ian (de 5 a 35 KB cada una en el teléfono). Llevan la nota «Foto de ejemplo» y su crédito en Créditos.
 
   Con movimiento reducido nada se enciende, parpadea, viaja ni gira. Prueba nueva: `npm run test:browser:taller:v41018`. Detalle en `docs/ESTADO_V4.10.18.md`.
 

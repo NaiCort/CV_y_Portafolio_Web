@@ -1,3 +1,4 @@
+import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { MemoryRouter, Route, Routes } from "react-router-dom"
@@ -5,7 +6,9 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import TallerApp from "../src/giros/taller/TallerApp"
 import { TALLERES } from "../src/giros/taller/data/talleres"
 import { TESTIGOS } from "../src/giros/taller/data/testigos"
+import { FOTOS_INSPECCION } from "../src/giros/taller/data/medios"
 import {
+  ORDEN_KEY,
   enviarVistoBueno,
   estadoInicial,
   horaRegistro,
@@ -159,6 +162,68 @@ describe("E5: la consulta como inspección digital", () => {
   it("Mi garaje de Vértice abre la inspección con fotos", () => {
     const garaje = leer("src/giros/taller/pages/Garaje.jsx")
     expect(garaje).toMatch(/folio: "VX-CEN-1182"[\s\S]{0,120}Ver la inspección con fotos/)
+  })
+})
+
+describe("E5: fotos de los hallazgos", () => {
+  const conFoto = (t) => [...t.orden.partidas, t.orden.hallazgo].filter((p) => p.foto)
+  const origen = JSON.parse(leer("public/taller/medios-origen.json"))
+
+  it("cada foto tiene sus archivos, su crédito y su huella", () => {
+    const fotos = [...conFoto(rosales), ...conFoto(vertice)].map((p) => p.foto)
+    expect(fotos).toHaveLength(7)
+    for (const foto of fotos) {
+      const credito = FOTOS_INSPECCION[foto.id]
+      expect(credito?.pagina, foto.id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+      expect(foto.alt.length).toBeGreaterThan(20)
+      const anchos = foto.soloChica ? [480] : [480, 960]
+      for (const w of anchos)
+        expect(
+          fs.existsSync(path.join(raiz, `public/taller/inspeccion/${foto.id}-${w}.webp`)),
+        ).toBe(true)
+      const registro = origen.find((e) => e.id === foto.id)
+      const archivo = fs.readFileSync(path.join(raiz, "public", registro.archivo))
+      expect(crypto.createHash("sha256").update(archivo).digest("hex")).toBe(registro.sha256)
+    }
+  })
+
+  it("la orden muestra la foto de cada partida, con su nota de ejemplo", async () => {
+    for (const t of [rosales, vertice]) {
+      localStorage.setItem(TEMA_KEY, t.id)
+      const vista = await renderTaller(consulta(t))
+      const imagenes = $$(".t-presu-partida .t-presu-foto img")
+      expect(imagenes).toHaveLength(t.orden.partidas.filter((p) => p.foto).length)
+      for (const img of imagenes) {
+        expect(img.getAttribute("loading")).toBe("lazy")
+        expect(img.closest("figure").textContent).toBe("Foto de ejemplo")
+      }
+      await vista.unmount()
+    }
+  })
+
+  it("el hallazgo de Rosales aparece con su foto durante la reparación", async () => {
+    localStorage.setItem(
+      ORDEN_KEY,
+      JSON.stringify({
+        rosales: {
+          etapa: "reparacion",
+          avance: 1,
+          decisiones: { balatas: "si", amortiguador: "si" },
+          firma: "Ana",
+        },
+      }),
+    )
+    await renderTaller(consulta(rosales))
+    const foto = $(".t-hallazgo .t-presu-foto img")
+    expect(foto.getAttribute("src")).toBe("/taller/inspeccion/rosales-disco-480.webp")
+    expect(foto.getAttribute("alt")).toBe(rosales.orden.hallazgo.foto.alt)
+  })
+
+  it("Créditos nombra las siete fotos", async () => {
+    await renderTaller("/taller/creditos")
+    const textos = $$(".t-creditos-lista li").map((li) => li.textContent)
+    for (const credito of Object.values(FOTOS_INSPECCION))
+      expect(textos.some((t) => t.includes(credito.nombre) && t.includes(credito.autor))).toBe(true)
   })
 })
 

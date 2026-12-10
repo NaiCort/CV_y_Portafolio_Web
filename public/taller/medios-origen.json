@@ -22,5 +22,89 @@
     "sha256": "9128576b371d559ea85340c1fd079a9099f5c03d923f89ada28aa9b4d8936e49",
     "ancho": 1280,
     "alto": 960
+  },
+  {
+    "id": "rosales-balatas",
+    "archivo": "/taller/inspeccion/rosales-balatas-480.webp",
+    "titulo": "Primer Taxi 100 % Eléctrico en España desde Octubre 2011. Pastillas de freno.jpg",
+    "autor": "Brubaker Nissan",
+    "licencia": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Primer_Taxi_100_%25_El%C3%A9ctrico_en_Espa%C3%B1a_desde_Octubre_2011._Pastillas_de_freno.jpg",
+    "cambios": "Recortada a 4:3 y reducida a 960 y 480 px",
+    "sha256": "765985d9628802cb37ef4ad7d8dc11ad426c0b7c20c9c7a684a75f4cfbb3953b",
+    "ancho": 480,
+    "alto": 360
+  },
+  {
+    "id": "rosales-amortiguador",
+    "archivo": "/taller/inspeccion/rosales-amortiguador-480.webp",
+    "titulo": "Jeep Liberty Shocks 2005.jpg",
+    "autor": "Michael Robinson (unixxx)",
+    "licencia": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Jeep_Liberty_Shocks_2005.jpg",
+    "cambios": "Reducida a 480 px; no se agranda porque el original mide 640 px",
+    "sha256": "9850dd23e720ff4b1e7c374786e1f8d4efac2f1edd8fe374199d3ce3518c78df",
+    "ancho": 480,
+    "alto": 360
+  },
+  {
+    "id": "rosales-aceite",
+    "archivo": "/taller/inspeccion/rosales-aceite-480.webp",
+    "titulo": "Engine oil dipstick.JPG",
+    "autor": "Dvortygirl",
+    "licencia": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Engine_oil_dipstick.JPG",
+    "cambios": "Recortada a 4:3 y reducida a 960 y 480 px",
+    "sha256": "2a55d5bc615e7958e42b7b8809120294a4363ac54b6fb3db97846d8f49254d9b",
+    "ancho": 480,
+    "alto": 360
+  },
+  {
+    "id": "rosales-disco",
+    "archivo": "/taller/inspeccion/rosales-disco-480.webp",
+    "titulo": "Bremsscheibe PKW innenbelüftet, defekt wegen Rissen (Teelicht zum Größenvergleich).jpg",
+    "autor": "Johann H. Addicks",
+    "licencia": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Bremsscheibe_PKW_innenbel%C3%BCftet,_defekt_wegen_Rissen_(Teelicht_zum_Gr%C3%B6%C3%9Fenvergleich).jpg",
+    "cambios": "Recortada a 4:3 y reducida a 960 y 480 px",
+    "sha256": "734ee87e91ce8f67fb4b3a3b1163dc9f987326408656728051c05a99e39a48c3",
+    "ancho": 480,
+    "alto": 360
+  },
+  {
+    "id": "vertice-llantas",
+    "archivo": "/taller/inspeccion/vertice-llantas-480.webp",
+    "titulo": "TyreDepthGauge.JPG",
+    "autor": "Simon Speed",
+    "licencia": "CC0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:TyreDepthGauge.JPG",
+    "cambios": "Recortada a 4:3 y reducida a 960 y 480 px",
+    "sha256": "3f49f6ea2a05c4f4d0d89055b013306935413724f613a0d6a41f907b74856df1",
+    "ancho": 480,
+    "alto": 360
+  },
+  {
+    "id": "vertice-servicio",
+    "archivo": "/taller/inspeccion/vertice-servicio-480.webp",
+    "titulo": "Filtro olio avvitabile.JPG",
+    "autor": "Elwood",
+    "licencia": "Public domain",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Filtro_olio_avvitabile.JPG",
+    "cambios": "Recortada a 4:3 y reducida a 960 y 480 px",
+    "sha256": "c87478ab75e6f052ea8c4f4b1bdf28f67c9a37350c32f5cf30ecf0839290f535",
+    "ancho": 480,
+    "alto": 360
+  },
+  {
+    "id": "vertice-frenos",
+    "archivo": "/taller/inspeccion/vertice-frenos-480.webp",
+    "titulo": "Discos de freno de Renault Clio - (2).jpg",
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Discos_de_freno_de_Renault_Clio_-_(2).jpg",
+    "cambios": "Recortada a 4:3 y reducida a 960 y 480 px",
+    "sha256": "d0e203114688c2494cb79afcde28b64b1c0fa5b67de16cc4e5b7a0087650e9cc",
+    "ancho": 480,
+    "alto": 360
   }
 ]

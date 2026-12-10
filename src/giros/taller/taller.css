@@ -2783,3 +2783,9 @@ html[data-taller-tema="vertice"] .t-modal {
     margin-top: 20px;
   }
 }
+
+/* Foto del hallazgo que aparece durante la reparación: arriba del texto, a un tamaño contenido. */
+.t-hallazgo .t-presu-foto {
+  max-width: 320px;
+  margin-bottom: 12px;
+}

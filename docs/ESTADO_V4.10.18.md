@@ -36,7 +36,13 @@
 - **«Revisamos y está bien»:** cinco puntos revisados por taller, además de las partidas.
 - **Imprimir la orden:** botón y hoja de impresión que deja solo la orden, sin botones ni la demo alrededor.
 - **En Vértice,** el enlace de Mi garaje dice «Ver la inspección con fotos».
-- **Fotos por hallazgo:** el componente está listo (`FotoHallazgo`, a la derecha de la partida en el escritorio y arriba en el teléfono). Faltan las fotos: son de Commons y se descargan solo con permiso de Ian. Ver «Pendiente».
+- **Fotos por hallazgo:** siete fotos de Wikimedia Commons, una por hallazgo, descargadas con permiso de Ian:
+  - a la derecha de la partida en el escritorio y arriba en el teléfono, con la nota «Foto de ejemplo» (no son del auto de la orden);
+  - el hallazgo que aparece durante la reparación (el disco de Rosales) también lleva la suya;
+  - recortadas a 4:3 en WebP de 480 y 960 px, 307 KB entre las 13 (`public/taller/inspeccion/`);
+  - la del amortiguador mide 640 px de origen y no se agranda: solo va en 480;
+  - autor, licencia, cambios y huella en `medios-origen.json` y `FOTOS_INSPECCION` (`data/medios.js`), con su lista en Créditos;
+  - los bujes de Vértice quedan sin foto: no encontré una que sirva.
 
 ### E6. Mapa sobre el mapa base
 
@@ -85,7 +91,6 @@ Al abrir la orden, cada paso aparece 120 ms después del anterior, en 240 ms (`-
 
 ## Pendiente
 
-- **Fotos de los hallazgos (E5):** encontré candidatas en Wikimedia Commons, pero no las descargo sin tu permiso. Te las propongo al cerrar la entrega.
 - **PWA del pase de Brío:** sigue esperando tu decisión.
 - **Teléfono real y Safari:** el encabezado que se esconde, la transición de vista, el tablero y el disco.
 - **Prerender** de las rutas de las demos: al final de la vuelta (DEC-046). Es lo que falta para la meta de 2.5 s.

@@ -29,7 +29,7 @@ Recorrido en Edge, a 1440 y 390 px, en los dos talleres.
 
 ## Lista propuesta
 
-**Aprobada por Ian («Todas, con A4») y construida en V4.10.18** (`docs/ESTADO_V4.10.18.md`). Las fotos de los hallazgos esperan su permiso para descargarlas.
+**Aprobada por Ian («Todas, con A4») y construida en V4.10.18** (`docs/ESTADO_V4.10.18.md`). Las fotos de los hallazgos se descargaron con su permiso: una por hallazgo, no dos o tres, y ninguna para los bujes de Vértice.
 
 **Estructura**
 

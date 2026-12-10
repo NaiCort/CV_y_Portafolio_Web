@@ -76,11 +76,15 @@ function Registro({ orden, estado, taller }) {
 // Foto del hallazgo: lo que el mecánico vio, para que no sea solo su palabra. Las fotos son de
 // Wikimedia Commons y no son de este auto (créditos en su página).
 function FotoHallazgo({ foto }) {
+  // Algunas fotos de origen miden menos de 960 px: esas no se agrandan.
+  const srcSet = foto.soloChica
+    ? undefined
+    : `/taller/inspeccion/${foto.id}-480.webp 480w, /taller/inspeccion/${foto.id}-960.webp 960w`
   return (
     <figure className="t-presu-foto">
       <img
         src={`/taller/inspeccion/${foto.id}-480.webp`}
-        srcSet={`/taller/inspeccion/${foto.id}-480.webp 480w, /taller/inspeccion/${foto.id}-960.webp 960w`}
+        srcSet={srcSet}
         sizes="(max-width: 640px) 100vw, 240px"
         width={480}
         height={360}
@@ -373,6 +377,7 @@ function Orden({ taller }) {
             {estado.avance === 1 && (
               <div className="t-hallazgo">
                 <h3>Encontramos algo más: {orden.hallazgo.texto.toLowerCase()}</h3>
+                {orden.hallazgo.foto && <FotoHallazgo foto={orden.hallazgo.foto} />}
                 <p>{orden.hallazgo.porQue}</p>
                 <p className="t-num">
                   {precioTexto(orden.hallazgo.precio)} · sube el total{" "}

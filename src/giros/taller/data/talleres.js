@@ -99,6 +99,10 @@ export const TALLERES = {
       partidas: [
         {
           id: "balatas",
+          foto: {
+            id: "rosales-balatas",
+            alt: "Balata de freno vista junto a la pinza, sobre el disco",
+          },
           nivel: "urgente",
           texto: "Balatas delanteras al 10 %",
           precio: 950,
@@ -117,6 +121,11 @@ export const TALLERES = {
         },
         {
           id: "amortiguador",
+          foto: {
+            id: "rosales-amortiguador",
+            alt: "Dos amortiguadores traseros desmontados, sucios de aceite y polvo",
+            soloChica: true,
+          },
           nivel: "espera",
           texto: "Amortiguador trasero con fuga",
           precio: 1180,
@@ -135,6 +144,7 @@ export const TALLERES = {
         },
         {
           id: "aceite",
+          foto: { id: "rosales-aceite", alt: "Mano que saca la bayoneta del aceite del motor" },
           nivel: "bien",
           texto: "Aceite y filtro en buen estado",
           precio: null,
@@ -143,6 +153,10 @@ export const TALLERES = {
       ],
       hallazgo: {
         id: "disco",
+        foto: {
+          id: "rosales-disco",
+          alt: "Disco de freno ventilado gastado, con el borde corroído",
+        },
         texto: "Disco delantero izquierdo bajo el grosor mínimo",
         porQue:
           "Al desmontar la rueda medimos el disco: ya no se puede rectificar y hay que cambiarlo.",
@@ -246,6 +260,7 @@ export const TALLERES = {
       partidas: [
         {
           id: "llantas",
+          foto: { id: "vertice-llantas", alt: "Medidor de profundidad de banda para llantas" },
           nivel: "urgente",
           texto: "Llantas traseras a 2 mm",
           precio: 3980,
@@ -265,6 +280,7 @@ export const TALLERES = {
         },
         {
           id: "servicio",
+          foto: { id: "vertice-servicio", alt: "Filtro de aceite nuevo, visto desde la rosca" },
           nivel: "espera",
           texto: "Servicio de 60,000 km",
           precio: 2190,
@@ -285,6 +301,7 @@ export const TALLERES = {
         },
         {
           id: "frenos",
+          foto: { id: "vertice-frenos", alt: "Dos discos de freno nuevos, lisos y sin desgaste" },
           nivel: "bien",
           texto: "Frenos dentro de rango",
           precio: null,

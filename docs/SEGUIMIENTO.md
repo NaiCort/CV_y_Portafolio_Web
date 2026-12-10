@@ -104,7 +104,7 @@ Las completas están en `CLAUDE.md`.
 | Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para su turno en la vuelta de mejoras, con todo lo investigado en `MEJORA_CELOSIA.md` |
 | Ladera | Entregada en V4.10.9 (versión 4.12.2), integrada (pull request #98) |
 | Brío | Entregado en V4.10.10 (versión 4.12.7), integrado (pull request #104) |
-| Rosales y Vértice | Segunda vuelta en V4.10.18 (versión 4.12.17), a la espera de su pull request; faltan las fotos de los hallazgos, con permiso de Ian |
+| Rosales y Vértice | Segunda vuelta en V4.10.18 (versión 4.12.17), a la espera de su pull request |
 | Cotejo | Pendiente, con un extra (sección 7) |
 | Revista | Cerrada en V4.7.21; falta decidir si lleva «Cotiza un sitio como este» |
 
@@ -174,7 +174,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Brío, segunda vuelta:** integrada (pull request #113).
    - **Brío, tercera vuelta:** V4.10.17 (versión 4.12.16), lista en `claude/brio-v4.10.17` para que Ian abra el pull request. Lo aprobado del análisis de 20 sitios de gimnasios: una página por sucursal, «¿Qué te trae a Brío?», planear la visita con pase de día, quién es quién, planes sin letra chica y para dos, y el próximo evento. Además, el título con sus dos líneas a la par y el disco que se gira a mano (`ESTADO_V4.10.17.md`).
    - **Brío, tercera vuelta:** integrada (pull request #114).
-   - **Rosales y Vértice, segunda vuelta:** V4.10.18 (versión 4.12.17), lista en `claude/taller-v4.10.18` para que Ian abra el pull request. La lista del documento 19 («Todas, con A4»): encabezado que acompaña con el selector dentro, cambio de taller con transición de vista, Saira recortada y sin salto, la consulta como inspección digital con registro e impresión, mapa sobre `mapaBase`, tablero que se enciende con colores de ISO 2575 y disco de freno de Blender que gira con el desplazamiento (`ESTADO_V4.10.18.md`). Faltan las fotos de los hallazgos, con permiso de Ian.
+   - **Rosales y Vértice, segunda vuelta:** V4.10.18 (versión 4.12.17), lista en `claude/taller-v4.10.18` para que Ian abra el pull request. La lista del documento 19 («Todas, con A4»): encabezado que acompaña con el selector dentro, cambio de taller con transición de vista, Saira recortada y sin salto, la consulta como inspección digital con registro e impresión, mapa sobre `mapaBase`, tablero que se enciende con colores de ISO 2575 y disco de freno de Blender que gira con el desplazamiento (`ESTADO_V4.10.18.md`). Las siete fotos de los hallazgos se descargaron de Commons con permiso de Ian.
    - **Siguiente:** Cotejo (`CONTINUAR.md`, 2.3).
    - **Después:** Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).

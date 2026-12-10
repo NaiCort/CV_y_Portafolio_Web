@@ -142,7 +142,7 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
 
 #### Rosales y Vértice (`/taller`) · entregado en V4.10.18
 
-**Entregado** con la lista del documento 19, que Ian aprobó completa con el disco de freno (`ESTADO_V4.10.18.md`). Queda: las fotos de los hallazgos (Commons, con su permiso), la carga de 2.5 s (prerender) y probar en un teléfono real. Del plan de abajo no entraron, porque no estaban en la lista aprobada: el auto de baja poligonización con sus zonas y el antes y después «lenticular». Piezas nuevas reutilizables: `registroDe` (registro con hora), el respaldo de fuente por tramos de anchura, y la secuencia de cuadros ligada al desplazamiento con un periodo que da la vuelta (`DiscoFreno.jsx`).
+**Entregado** con la lista del documento 19, que Ian aprobó completa con el disco de freno (`ESTADO_V4.10.18.md`). Las fotos de los hallazgos se descargaron con permiso de Ian. Queda: la carga de 2.5 s (prerender) y probar en un teléfono real. Del plan de abajo no entraron, porque no estaban en la lista aprobada: el auto de baja poligonización con sus zonas y el antes y después «lenticular». Piezas nuevas reutilizables: `registroDe` (registro con hora), el respaldo de fuente por tramos de anchura, y la secuencia de cuadros ligada al desplazamiento con un periodo que da la vuelta (`DiscoFreno.jsx`).
 
 **Plan original:**
 
