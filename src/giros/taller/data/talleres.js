@@ -81,9 +81,28 @@ export const TALLERES = {
       recibido: "Martes 26 de noviembre, 9:10",
       responsable: "Don Ernesto Rosales, mecánico",
       entrega: { pocas: "hoy a las 17:00", muchas: "mañana a las 13:00" },
+      // Inspección digital (V4.10.18): constancia de cada aviso, con hora. El visto bueno se agrega
+      // con la hora en que lo envías.
+      registro: [
+        ["9:10", "Recibido en el taller, con fotos del auto al llegar"],
+        ["10:42", "Diagnóstico con fotos enviado por mensaje a tu teléfono"],
+        ["10:44", "Lo abriste"],
+      ],
+      // Lo que se revisó y está bien, además de las partidas.
+      revisadoBien: [
+        ["Frenos traseros", "Balatas a 6 mm"],
+        ["Suspensión delantera", "Sin juego en rótulas ni terminales"],
+        ["Batería", "12.6 V en reposo; arranca bien"],
+        ["Luces", "Todas encienden"],
+        ["Anticongelante", "En su nivel, sin fugas"],
+      ],
       partidas: [
         {
           id: "balatas",
+          foto: {
+            id: "rosales-balatas",
+            alt: "Balata de freno vista junto a la pinza, sobre el disco",
+          },
           nivel: "urgente",
           texto: "Balatas delanteras al 10 %",
           precio: 950,
@@ -102,6 +121,11 @@ export const TALLERES = {
         },
         {
           id: "amortiguador",
+          foto: {
+            id: "rosales-amortiguador",
+            alt: "Dos amortiguadores traseros desmontados, sucios de aceite y polvo",
+            soloChica: true,
+          },
           nivel: "espera",
           texto: "Amortiguador trasero con fuga",
           precio: 1180,
@@ -120,6 +144,7 @@ export const TALLERES = {
         },
         {
           id: "aceite",
+          foto: { id: "rosales-aceite", alt: "Mano que saca la bayoneta del aceite del motor" },
           nivel: "bien",
           texto: "Aceite y filtro en buen estado",
           precio: null,
@@ -128,6 +153,10 @@ export const TALLERES = {
       ],
       hallazgo: {
         id: "disco",
+        foto: {
+          id: "rosales-disco",
+          alt: "Disco de freno ventilado gastado, con el borde corroído",
+        },
         texto: "Disco delantero izquierdo bajo el grosor mínimo",
         porQue:
           "Al desmontar la rueda medimos el disco: ya no se puede rectificar y hay que cambiarlo.",
@@ -216,9 +245,22 @@ export const TALLERES = {
       recibido: "Martes 26 de noviembre, 8:40 · recolección a domicilio",
       responsable: "Paola Méndez, asesora de servicio",
       entrega: { pocas: "hoy a las 18:00", muchas: "mañana a las 12:00" },
+      registro: [
+        ["8:40", "Recolectado en tu domicilio, con fotos del auto al subirlo"],
+        ["10:12", "Diagnóstico con fotos enviado por WhatsApp"],
+        ["10:15", "Lo abriste"],
+      ],
+      revisadoBien: [
+        ["Llantas delanteras", "5 mm de banda"],
+        ["Suspensión", "Sin juego; amortiguadores secos"],
+        ["Batería", "12.7 V en reposo; prueba de carga aprobada"],
+        ["Luces y limpiadores", "Todo funciona"],
+        ["Escaneo de la computadora", "Sin códigos de falla"],
+      ],
       partidas: [
         {
           id: "llantas",
+          foto: { id: "vertice-llantas", alt: "Medidor de profundidad de banda para llantas" },
           nivel: "urgente",
           texto: "Llantas traseras a 2 mm",
           precio: 3980,
@@ -238,6 +280,7 @@ export const TALLERES = {
         },
         {
           id: "servicio",
+          foto: { id: "vertice-servicio", alt: "Filtro de aceite nuevo, visto desde la rosca" },
           nivel: "espera",
           texto: "Servicio de 60,000 km",
           precio: 2190,
@@ -258,6 +301,7 @@ export const TALLERES = {
         },
         {
           id: "frenos",
+          foto: { id: "vertice-frenos", alt: "Dos discos de freno nuevos, lisos y sin desgaste" },
           nivel: "bien",
           texto: "Frenos dentro de rango",
           precio: null,

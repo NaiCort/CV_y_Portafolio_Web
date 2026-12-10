@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { TESTIGOS, URGENCIAS, findTestigo } from "../data/testigos"
 import { findServicio } from "../data/talleres"
@@ -42,8 +42,67 @@ export function IconoTestigo({ id }) {
   )
 }
 
+// Encendido del tablero (V4.10.18, A1 y A2). La primera vez que el tablero entra en pantalla, todos
+// los testigos se encienden y se apagan uno por uno (1.2 s); después, los que dicen «Detente»
+// parpadean dos veces a 1 Hz y se quedan en rojo. Los colores siguen la convención de ISO 2575, citada
+// en INVESTIGACION_TALLER.md: rojo para detenerse y ámbar para el resto de las advertencias (el verde
+// es solo informativo, así que ningún testigo de falla se enciende en verde). No
+// se dice que todos los autos hagan esta prueba al dar contacto: aquí solo es la forma de presentar
+// el tablero. Con movimiento reducido, o sin IntersectionObserver, se pasa directo al estado final.
+const DURACION_ENCENDIDO = 1300
+
+function useEncendido() {
+  const ref = useRef(null)
+  const [fase, setFase] = useState("apagado")
+  useEffect(() => {
+    const quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    const nodo = ref.current
+    if (quieto || !nodo || typeof IntersectionObserver === "undefined") {
+      setFase("listo")
+      return undefined
+    }
+    let reloj
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return
+        observador.disconnect()
+        setFase("enciende")
+        reloj = setTimeout(() => setFase("listo"), DURACION_ENCENDIDO)
+      },
+      { threshold: 0.6 },
+    )
+    observador.observe(nodo)
+    return () => {
+      observador.disconnect()
+      clearTimeout(reloj)
+    }
+  }, [])
+  return [ref, fase]
+}
+
+// Agujas de Vértice: un velocímetro y un tacómetro que barren de cero al tope y regresan mientras
+// el tablero se enciende. Decorativas.
+function Agujas() {
+  return (
+    <svg className="t-agujas" viewBox="0 0 176 48" aria-hidden="true" focusable="false">
+      {[28, 148].map((cx) => (
+        <g key={cx}>
+          <path className="t-agujas-arco" d={`M${cx - 24} 44a24 24 0 0 1 48 0`} />
+          <path
+            className="t-agujas-marcas"
+            d={`M${cx - 24} 44h4 M${cx} 20v4 M${cx + 24} 44h-4 M${cx - 17} 27l3 3 M${cx + 17} 27l-3 3`}
+          />
+          <line className="t-aguja" x1={cx} y1="44" x2={cx - 19} y2="44" />
+          <circle cx={cx} cy="44" r="2.5" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 // «¿Qué luz se encendió?»: seis testigos y la lectura del elegido para el taller del tema.
 export default function Testigos({ taller }) {
+  const [tablero, fase] = useEncendido()
   const [elegido, setElegido] = useState("motor")
   const testigo = findTestigo(elegido)
   const oferta = testigo.taller[taller.id]
@@ -51,12 +110,25 @@ export default function Testigos({ taller }) {
   const urgencia = URGENCIAS[testigo.urgencia]
   return (
     <>
-      <div className="t-tablero" role="group" aria-label="Testigos del tablero">
-        {TESTIGOS.map((x) => (
+      {taller.id === "vertice" && (
+        <div className="t-agujas-fila" data-fase={fase}>
+          <Agujas />
+        </div>
+      )}
+      <div
+        ref={tablero}
+        className="t-tablero"
+        role="group"
+        aria-label="Testigos del tablero"
+        data-fase={fase}
+      >
+        {TESTIGOS.map((x, i) => (
           <button
             key={x.id}
             type="button"
             className="t-testigo"
+            data-urgente={x.urgencia === "ya" || undefined}
+            style={{ "--n": i, "--foco": `var(--t-${x.urgencia === "ya" ? "urgente" : "espera"})` }}
             aria-pressed={x.id === elegido}
             aria-controls="t-lectura"
             onClick={() => setElegido(x.id)}

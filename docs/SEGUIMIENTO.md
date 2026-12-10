@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.16 (V4.10.17, Brío en su tercera vuelta), en la rama `claude/brio-v4.10.17`. `main` tiene hasta V4.10.16, la segunda vuelta de Brío (#113) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.17 (V4.10.18, Rosales y Vértice en su segunda vuelta), en la rama `claude/taller-v4.10.18`. `main` tiene hasta V4.10.17, la tercera vuelta de Brío (#114) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -104,7 +104,7 @@ Las completas están en `CLAUDE.md`.
 | Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para su turno en la vuelta de mejoras, con todo lo investigado en `MEJORA_CELOSIA.md` |
 | Ladera | Entregada en V4.10.9 (versión 4.12.2), integrada (pull request #98) |
 | Brío | Entregado en V4.10.10 (versión 4.12.7), integrado (pull request #104) |
-| Rosales y Vértice | Pendiente, con extras (sección 7) |
+| Rosales y Vértice | Segunda vuelta en V4.10.18 (versión 4.12.17), a la espera de su pull request |
 | Cotejo | Pendiente, con un extra (sección 7) |
 | Revista | Cerrada en V4.7.21; falta decidir si lleva «Cotiza un sitio como este» |
 
@@ -159,7 +159,7 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - probar un enlace de demo en WhatsApp o en el inspector de publicaciones de LinkedIn (las tarjetas de V4.12.1 ya están publicadas);
    - decidir si Brío lleva la versión instalable del pase (PWA, con `vite-plugin-pwa`, dependencia nueva);
    - archivar o borrar `Digital-Development-Handbook-Claude`.
-2. **Brío en un teléfono real:** la pantalla encendida, la vibración y el giro del disco en Safari.
+2. **Brío y Taller en un teléfono real:** en Brío, la pantalla encendida, la vibración y el giro del disco en Safari; en el Taller, el encabezado que se esconde, la transición de vista y el tablero.
 3. **Vuelta de mejoras, una demo a la vez (DEC-043):** Psicólogo, Patio 12, Ladera, Brío, Rosales y Vértice, Cotejo, Revista, Celosía y, al final, el CV y portafolio.
    - Cada entrega aplica lo investigado el 7/12/2026 para esa demo (estructura, diseño, animación y lo que aporten los sitios de referencia) e incluye **el encabezado que sigue a la pantalla** donde hoy se pierde al bajar: Psicólogo (sus tres temas), Ladera, Brío, Taller, Cotejo y Celosía.
    - La investigación está en `docs/investigacion-2026-12/` desde V4.12.14 (antes solo en `_analisis/Investigacion-mejoras-2026-12-07/` de la carpeta de Ian, donde siguen las capturas): un documento por demo (`04` a `11`, y `02` para el CV), más `13` (encabezado y movimiento), `14` (sitios de referencia) y `15` (herramientas de Blender). Releer el de la demo y los tres comunes antes de empezarla.
@@ -173,10 +173,12 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Brío, segunda vuelta:** V4.10.16 (versión 4.12.15), lista en `claude/brio-v4.10.16` para que Ian abra el pull request. Encabezado que acompaña, enlaces que vuelven arriba (hook común `useAlInicio`), tipografía cinética, el pase que crece de tarjeta a sección, aforo tipo odómetro, de la clase a la reserva con elemento compartido, vuelo del mapa, imagen divisoria con escala ligada al desplazamiento y Anybody recortada (`ESTADO_V4.10.16.md`).
    - **Brío, segunda vuelta:** integrada (pull request #113).
    - **Brío, tercera vuelta:** V4.10.17 (versión 4.12.16), lista en `claude/brio-v4.10.17` para que Ian abra el pull request. Lo aprobado del análisis de 20 sitios de gimnasios: una página por sucursal, «¿Qué te trae a Brío?», planear la visita con pase de día, quién es quién, planes sin letra chica y para dos, y el próximo evento. Además, el título con sus dos líneas a la par y el disco que se gira a mano (`ESTADO_V4.10.17.md`).
-   - **Siguiente:** Rosales y Vértice (`CONTINUAR.md`, 2.3). El encabezado reutiliza `src/hooks/useEncabezadoAlBajar.js` y `src/hooks/useAlInicio.js`.
+   - **Brío, tercera vuelta:** integrada (pull request #114).
+   - **Rosales y Vértice, segunda vuelta:** V4.10.18 (versión 4.12.17), lista en `claude/taller-v4.10.18` para que Ian abra el pull request. La lista del documento 19 («Todas, con A4»): encabezado que acompaña con el selector dentro, cambio de taller con transición de vista, Saira recortada y sin salto, la consulta como inspección digital con registro e impresión, mapa sobre `mapaBase`, tablero que se enciende con colores de ISO 2575 y disco de freno de Blender que gira con el desplazamiento (`ESTADO_V4.10.18.md`). Las siete fotos de los hallazgos se descargaron de Commons con permiso de Ian.
+   - **Siguiente:** Cotejo (`CONTINUAR.md`, 2.3).
    - **Después:** Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).
-   - **Taller** suma su lista fija: portada de 2.77 s a 2.5 s o menos, transición al cambiar entre Rosales y Vértice y mapa compartido.
+   - **Taller:** la lista fija quedó en V4.10.18, salvo la carga de 2.5 s, que depende del prerender.
    - **Cotejo** suma su lista fija y el fondo de cuadrícula tipo hoja de Excel (idea de Ian).
    - **Revista:** decidir si lleva el enlace al cotizador.
    - **Celosía:** todo lo investigado, con las herramientas de Blender, está en `MEJORA_CELOSIA.md`.

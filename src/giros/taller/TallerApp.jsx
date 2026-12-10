@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { flushSync } from "react-dom"
 import { Menu } from "lucide-react"
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import DemoBanner from "../../components/shared/DemoBanner"
@@ -8,6 +9,8 @@ import WhatsAppPreview from "../../components/shared/WhatsAppPreview"
 import WaterMark from "../../components/WaterMark"
 import useFavicon from "../../hooks/useFavicon"
 import usePageMetadata from "../../hooks/usePageMetadata"
+import useEncabezadoAlBajar from "../../hooks/useEncabezadoAlBajar"
+import useAlInicio from "../../hooks/useAlInicio"
 import Inicio from "./pages/Inicio"
 import Creditos from "./pages/Creditos"
 import Cita from "./pages/Cita"
@@ -93,7 +96,8 @@ function GuiaTaller() {
       <p>
         Esta demo tiene dos talleres ficticios en Xalapa, uno por tema: Mecánica Rosales, taller
         familiar de un solo local, y Vértice, servicio multimarca con cuatro sucursales. Se cambian
-        en la esquina inferior derecha; la elección se guarda en este navegador.
+        con el botón redondo del encabezado; la elección se guarda en este navegador y la página
+        vuelve arriba, porque cada taller tiene sus propias secciones.
       </p>
       <ul className="list-disc pl-5 space-y-3">
         <li>
@@ -148,13 +152,32 @@ function GuiaTaller() {
   )
 }
 
-function EnlaceSeccion({ id, nombre, ruta }) {
+function EnlaceSeccion({ id, nombre, ruta, alInicio }) {
   const to = id.startsWith("/") ? id : `/taller#${id}`
   return (
-    <Link to={to} aria-current={to === ruta ? "page" : undefined}>
+    <Link to={to} aria-current={to === ruta ? "page" : undefined} onClick={() => alInicio(to)}>
       {nombre}
     </Link>
   )
+}
+
+// Cambio de taller (DEC-025, V4.10.18): como cambian las páginas y las secciones, la página vuelve
+// arriba. Con View Transitions el nombre de un taller se transforma en el del otro (los dos llevan
+// `view-transition-name: t-marca`) y el resto se funde; con movimiento reducido o sin la API, el
+// cambio es directo.
+function cambiarCon(setTema, nuevo) {
+  const aplicar = () => {
+    flushSync(() => setTema(nuevo))
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+  }
+  const reducido = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  if (!document.startViewTransition || reducido) {
+    aplicar()
+    return
+  }
+  document.documentElement.classList.add("t-cambio-taller")
+  const transicion = document.startViewTransition(aplicar)
+  transicion.finished.finally(() => document.documentElement.classList.remove("t-cambio-taller"))
 }
 
 function LlamadaSimulada({ taller, onCerrar }) {
@@ -175,7 +198,10 @@ function LlamadaSimulada({ taller, onCerrar }) {
 export default function TallerApp() {
   useFavicon("/favicons/taller.svg")
   const { pathname, hash } = useLocation()
-  const [tema, setTema] = useState(() => leerTema(storage()))
+  const [tema, setTemaDirecto] = useState(() => leerTema(storage()))
+  const setTema = (nuevo) => {
+    if (nuevo !== tema) cambiarCon(setTemaDirecto, nuevo)
+  }
   const taller = TALLERES[tema]
   const [chat, setChat] = useState(null)
   const [llamada, setLlamada] = useState(false)
@@ -198,6 +224,8 @@ export default function TallerApp() {
   // Menú del teléfono: se cierra solo al cambiar de página o de sección.
   const [menuEn, setMenuEn] = useState(null)
   const menuAbierto = menuEn === pathname + hash
+  const encabezado = useEncabezadoAlBajar({ menuAbierto })
+  const alInicio = useAlInicio()
   usePageMetadata(
     `${TITULOS[ruta] || "Página no encontrada"} — ${taller.nombre}, ${taller.descripcion} · Demo de Ian Aldana Martínez`,
     "Taller mecánico ficticio con dos temas: un taller familiar de colonia y un servicio multimarca con sucursales. Testigos del tablero, presupuesto por partida y precios a la vista. Portafolio de Ian Aldana Martínez.",
@@ -226,14 +254,19 @@ export default function TallerApp() {
         Saltar al contenido
       </a>
       <DemoBanner guide={<GuiaTaller />} />
-      <header className="t-cab-borde">
+      <header ref={encabezado} className="t-cab-borde">
         <div className="t-wrap t-cab">
-          <Link className="t-marca" to="/taller" aria-label={`${taller.nombre}, inicio`}>
+          <Link
+            className="t-marca"
+            to="/taller"
+            aria-label={`${taller.nombre}, inicio`}
+            onClick={() => alInicio("/taller")}
+          >
             {taller.nombre}
           </Link>
           <nav className="t-nav" aria-label="Secciones del taller">
             {SECCIONES[tema].map(([id, nombre]) => (
-              <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} />
+              <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} alInicio={alInicio} />
             ))}
           </nav>
           <button type="button" className="t-tel t-num" onClick={() => setLlamada(true)}>
@@ -244,6 +277,7 @@ export default function TallerApp() {
             className="t-btn t-btn-p t-cab-cita"
             to="/taller/cita"
             aria-current={pathname.replace(/\/+$/, "") === "/taller/cita" ? "page" : undefined}
+            onClick={() => alInicio("/taller/cita")}
           >
             Agendar cita
           </Link>
@@ -257,6 +291,7 @@ export default function TallerApp() {
             <Menu aria-hidden="true" size={18} strokeWidth={2.25} />
             Menú
           </button>
+          <SelectorTema tema={tema} onCambiar={setTema} />
         </div>
         <nav
           id="t-menu-movil"
@@ -266,7 +301,7 @@ export default function TallerApp() {
           onClick={(e) => e.target.closest("a") && setMenuEn(null)}
         >
           {[...SECCIONES[tema], ...EXTRA_MOVIL[tema]].map(([id, nombre]) => (
-            <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} />
+            <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} alInicio={alInicio} />
           ))}
         </nav>
       </header>
@@ -305,6 +340,7 @@ export default function TallerApp() {
       </main>
       <ComercialCTA
         giro="taller mecánico"
+        cotizar="taller"
         accentColor={tema === "vertice" ? "#FFB000" : "#E2574C"}
         backgroundColor={tema === "vertice" ? "#171A1F" : "#1D222B"}
         textColor="#ECEEF1"
@@ -352,7 +388,7 @@ export default function TallerApp() {
               }
             }
             setCitas([])
-            setTema("rosales")
+            setTemaDirecto("rosales")
             setReinicio((n) => n + 1)
             setPrivacidad(false)
             setAviso("Se borraron las citas, el presupuesto, Mi garaje y el taller elegido.")
@@ -378,7 +414,6 @@ export default function TallerApp() {
         messages={chat?.mensajes}
         autoReply={RESPUESTAS[tema]}
       />
-      <SelectorTema tema={tema} onCambiar={setTema} />
       <WaterMark />
     </div>
   )

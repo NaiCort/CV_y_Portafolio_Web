@@ -28,6 +28,18 @@ Desde V4.10.6 la portada y las demás rutas se miden aparte. El CV se carga apar
 
 **V4.10.17 (Brío):** el código propio de Brío pasa de 40.1 a 47.3 KB de JavaScript y de 12.0 a 13.6 KB de CSS con gzip (`main` medido igual: 41 113 y 12 285 bytes; la rama, 48 435 y 13 956), en el trozo diferido; el JavaScript inicial no cambia (93.4 y 85.6 KB). Lo nuevo son la página de sucursal, el planeador, el selector de objetivo, el evento y el giro a mano. En el laboratorio, `main` y la rama intercalados tres veces miden igual: mediana de 2.56 y 2.61 s en la portada, con el mismo CLS; la página de sucursal, de 2.45 a 2.47 s con CLS 0.002.
 
+**V4.10.18 (Rosales y Vértice):**
+
+- **Peso:** el código propio del Taller pasa de 31.9 a 33.9 KB de JavaScript y de 7.5 a 9.0 KB de CSS con gzip, en el trozo diferido. El JavaScript inicial sube 0.2 KB por la precarga de la foto (93.5 y 85.8 KB).
+- **Saira:** baja de 98.9 a 37.1 KB.
+- **El disco de freno** (60 cuadros, 394 KB) solo baja en pantallas de 900 px o más, al acercarse a «Precios desde».
+- **Carga en el laboratorio,** `main` y la rama intercalados tres veces:
+  - Vértice: mediana de 2.75 s en `main` y 2.59 s en la rama;
+  - Rosales: igual, unos 2.6 s;
+  - el salto de 0.036 de Rosales baja a 0.002 en los dos temas.
+- **Meta de 2.5 s:** sigue sin alcanzarse; depende del prerender.
+- **Trozo de MapLibre:** se llama ahora «mapaBase-», y el presupuesto lo excluye por ese nombre.
+
 **Por qué estas cifras:** son lo medido con unos 10 KB de margen en JavaScript y unos 3 KB en CSS. Así, cualquier crecimiento se nota y se decide a propósito. En V4.10.6 bajaron con el paquete común (DEC-021).
 
 ### Laboratorio

@@ -274,7 +274,9 @@ describe("Portada", () => {
   it("muestra los créditos y regresa al inicio desde rutas desconocidas", async () => {
     const { container } = await renderTaller("/taller/creditos")
     expect(container.querySelector("h1").textContent).toBe("Créditos")
-    expect(container.querySelectorAll(".t-creditos-lista li")).toHaveLength(2)
+    // Dos fotos de portada y, desde V4.10.18, siete de la inspección en su propia lista.
+    const listas = container.querySelectorAll(".t-creditos-lista")
+    expect([...listas].map((l) => l.children.length)).toEqual([2, 7])
     await act(async () => {})
     const otra = await renderTaller("/taller/no-existe")
     expect(otra.container.querySelector("h1").textContent).toBe(TALLERES.rosales.titulo)

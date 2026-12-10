@@ -5,8 +5,11 @@
 //   found null» antes de tratarlo como falso. Aquí se pide un número con 99 de respaldo: mismo
 //   resultado (no se dibuja el escudo) y sin aviso.
 // - El estilo oscuro pide la textura «wood-pattern», que su paquete de íconos no trae. Se entrega
-//   una imagen transparente de 1 px, como indica la documentación de MapLibre.
-// Lo usan los mapas de Psicólogo, Patio 12 y Brío (V4.10.10); el de Taller lo adopta en su entrega.
+//   una imagen transparente de 1 px, como indica la documentación de MapLibre. Desde V4.10.18
+//   además se quita de las capas: aun con la imagen de reemplazo, MapLibre avisaba una vez
+//   «Image "wood-pattern" could not be loaded» (Brío y Taller). Sin textura el bosque se dibuja con
+//   su color de relleno, que es casi el mismo.
+// Lo usan los mapas de Psicólogo, Patio 12, Brío (V4.10.10) y Taller (V4.10.18).
 
 const LARGO = JSON.stringify(["get", "ref_length"])
 const LARGO_SEGURO = JSON.stringify(["number", ["get", "ref_length"], 99])
@@ -14,7 +17,13 @@ const LARGO_SEGURO = JSON.stringify(["number", ["get", "ref_length"], 99])
 export function corregirEstilo(estilo) {
   return {
     ...estilo,
-    layers: estilo.layers.map((capa) => {
+    layers: estilo.layers.map((original) => {
+      let capa = original
+      if (capa.paint?.["fill-pattern"] === "wood-pattern") {
+        const paint = { ...capa.paint }
+        delete paint["fill-pattern"]
+        capa = { ...capa, paint }
+      }
       if (!capa.filter) return capa
       const filtro = JSON.stringify(capa.filter)
       if (!filtro.includes(LARGO)) return capa

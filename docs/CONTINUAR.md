@@ -33,9 +33,10 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.10.15 | 4.12.13 | **Ladera, segunda vuelta**: encabezado e índice fijos, relieve real, corte del método con tono, bolsa en Blender, fuentes recortadas, y los enlaces del encabezado que vuelven arriba en la misma página | #110 y #111 |
 | V4.12.14 | 4.12.14 | Esta guía, la investigación dentro del repositorio y DEC-046 | #112 |
 | V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | #113 |
-| V4.10.17 | 4.12.16 | **Brío, tercera vuelta**: página por sucursal, «¿Qué te trae?», planear la visita, quién es quién, planes para dos, evento, título a la par y disco que se gira a mano | Pendiente |
+| V4.10.17 | 4.12.16 | **Brío, tercera vuelta**: página por sucursal, «¿Qué te trae?», planear la visita, quién es quién, planes para dos, evento, título a la par y disco que se gira a mano | #114 |
+| V4.10.18 | 4.12.17 | **Rosales y Vértice, segunda vuelta**: encabezado con el selector, cambio de taller con transición de vista, Saira recortada, inspección digital, mapa base, tablero que se enciende y disco de freno de Blender | Pendiente |
 
-`main` está en `cf2539c`. Solo existe la rama `main` en GitHub.
+`main` está en `d75f51d`. Solo existe la rama `main` en GitHub.
 
 ### 1.2 Fuera de este repositorio
 
@@ -46,7 +47,7 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 
 ## 2. Prioridad 1: terminar la vuelta de mejoras (DEC-043 y DEC-046)
 
-Quedan, en este orden: **Rosales y Vértice → Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16 y V4.10.17). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
+Quedan, en este orden: **Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16 y V4.10.17; Rosales y Vértice, en V4.10.18). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
 
 ### 2.1 Receta de cada entrega
 
@@ -139,7 +140,12 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
 - **Blender:** no aporta (la ficha decidió dibujos de línea).
 - **Sin comprobar:** pantalla encendida, vibración y giro del disco en un teléfono real.
 
-#### Rosales y Vértice (`/taller`) · siguiente
+#### Rosales y Vértice (`/taller`) · entregado en V4.10.18
+
+**Entregado** con la lista del documento 19, que Ian aprobó completa con el disco de freno (`ESTADO_V4.10.18.md`). Las fotos de los hallazgos se descargaron con permiso de Ian. Queda: la carga de 2.5 s (prerender) y probar en un teléfono real. Del plan de abajo no entraron, porque no estaban en la lista aprobada: el auto de baja poligonización con sus zonas y el antes y después «lenticular». Piezas nuevas reutilizables: `registroDe` (registro con hora), el respaldo de fuente por tramos de anchura, y la secuencia de cuadros ligada al desplazamiento con un periodo que da la vuelta (`DiscoFreno.jsx`).
+
+**Plan original:**
+
 
 **Investigación:** `08_Rosales_Vertice.md`, `12` (Taller), `13` §4.4, `14` §4.4 y `15` §8. **Arquetipo:** mecánico y corporativo en Rosales, enérgico contenido en Vértice; de 200 a 400 ms, `cubic-bezier(0.2, 0, 0, 1)`.
 
@@ -166,7 +172,7 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
   - **sin confirmar:** que todos los autos hagan la autoprueba de focos al dar contacto. No presentarlo como regla; describir la animación como el tablero «al encender», sin afirmar más;
   - cada testigo que se explique cita su fuente en `INVESTIGACION_TALLER.md`.
 
-#### Cotejo (`/despacho`)
+#### Cotejo (`/despacho`) · siguiente
 
 **Investigación:** `09_Cotejo.md`, `12` (Cotejo), `13` §4.5 y `14` §4.5. **Arquetipo:** corporativo, de 200 a 300 ms, sin rebote. La ficha prohíbe gráficas que suben y contadores que suben solos.
 

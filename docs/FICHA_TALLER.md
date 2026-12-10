@@ -93,6 +93,9 @@ lo elegido. Nunca degradados con él. El semáforo no es acento: solo aparece en
   datos que en papel irían a máquina; nunca como adorno.
 - Cifras tabulares en precios, kilometraje, folios y horarios. Las tres OFL, servidas desde
   el sitio.
+- **V4.10.18:** Saira va recortada a los caracteres del español, con peso de 600 a 800 y
+  anchura de 85 a 108 % (`saira-taller.woff2`, 37.1 KB). Su respaldo es Arial Bold con
+  `size-adjust` medido por tramo de anchura.
 
 ## Fotografía
 
@@ -102,6 +105,8 @@ lo elegido. Nunca degradados con él. El semáforo no es acento: solo aparece en
   elevadores. Se recortan matrículas y letreros legibles.
 - Las fotos ilustran el ambiente: no son Rosales, Vértice ni su personal.
 - Vértice oscurece la foto (`saturate(.7) brightness(.85)`) para que el tablero mande.
+- **V4.10.18:** las fotos de los hallazgos de la orden siguen la misma regla (Commons, sin
+  placas). Llevan la nota «Foto de ejemplo»: no son del auto de la orden.
 
 ## Forma, sombras y densidad
 
@@ -118,6 +123,17 @@ lo elegido. Nunca degradados con él. El semáforo no es acento: solo aparece en
 - Al cambiar de tema, los colores pasan en 200 ms; la estructura no se mueve (lección de
   Brío: misma altura y sin destellos).
 - Interfaz: 200–300 ms, ease-out, entradas desde 0.95, fundido con movimiento reducido.
+- **V4.10.18 (segunda vuelta):**
+  - el tablero se enciende una vez al entrar en pantalla y se apaga uno por uno en 1.2 s;
+  - los urgentes parpadean dos veces a 1 Hz y se quedan en rojo (colores de ISO 2575,
+    `INVESTIGACION_TALLER.md` §8);
+  - en Vértice, dos agujas barren;
+  - el registro de la orden se marca con 120 ms de escalón;
+  - al cambiar de taller, el nombre se transforma con una transición de vista de 320 ms y la
+    página regresa arriba (esto reemplaza el cambio de colores sin movimiento);
+  - en «Precios desde», un disco de freno de Blender gira con el desplazamiento, solo en
+    pantallas anchas;
+  - con movimiento reducido, nada de esto se mueve.
 
 ## Anclas
 

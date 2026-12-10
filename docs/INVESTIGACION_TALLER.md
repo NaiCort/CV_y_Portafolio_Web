@@ -81,3 +81,18 @@ Fuera de alcance, como en las otras demos: pagos reales, integración con asegur
    Los dos cumplen lo mismo ante Profeco: presupuesto, orden de servicio, garantía de 90 días y piezas devueltas.
 5. **Sin venta de refacciones.**
 6. **Sin referencias propias:** se armó `docs/REFERENCIAS_TALLER.md` con los talleres mejor valorados (J.D. Power, recopilaciones de 2026, cadenas mexicanas y talleres de Xalapa), con un indicador de cuáles se pudieron abrir. Ninguno se pudo abrir desde el entorno por la red.
+
+## 8. Testigos del tablero: colores (V4.10.18, DEC-045)
+
+- **La convención:** los testigos usan un código de colores parecido al del semáforo.
+  - **Rojo:** puede haber una falla seria; no iniciar el viaje y detenerse en cuanto sea seguro.
+  - **Ámbar:** pide revisión o mantenimiento.
+  - **Verde, blanco o azul:** solo informan.
+
+  Fuentes: [ISO 2575:2021, símbolos de controles, indicadores y testigos](https://www.iso.org/standard/68409.html); [National Highways: testigos del tablero](https://nationalhighways.co.uk/road-safety/dashboard-warning-lights/), consultada el 10/12/2026; [RAC: testigos rojos, ámbar y verdes](https://www.rac.co.uk/drive/advice/know-how/car-dashboard-warning-lights-meaning/).
+- **En la demo:**
+  - los tres testigos con urgencia «Detente» (aceite, frenos y temperatura) se encienden y se quedan en rojo;
+  - los demás se encienden en ámbar;
+  - ningún testigo de falla se enciende en verde.
+- **Sin confirmar:** National Highways dice que es normal que algunos testigos se enciendan un momento al arrancar, pero no que todos los autos prueben todos sus focos. Por eso la demo no lo afirma: el encendido es solo la forma de presentar el tablero. La guía de cada auto es su manual.
+- **Parpadeo:** dos veces a 1 Hz y nunca continuo, por debajo del límite de tres destellos por segundo de WCAG 2.3.1.
