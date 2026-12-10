@@ -1,3 +1,19 @@
+# V4.10.19 · versión 4.12.18 · 10 de diciembre de 2026 · Cotejo: segunda vuelta
+
+- **La lista aprobada** (`docs/investigacion-2026-12/20_Cotejo_segunda_vuelta.md`, «Todas, con A5»):
+  - encabezado que acompaña, oculto al bajar en el teléfono, con las anclas bajo él (DEC-044);
+  - las fechas del expediente salen del día de hoy: el previo vence el 17 o el siguiente día hábil, con «Faltan N días». Antes eran de 2025 y se contradecían;
+  - tasas con vigencia en un solo archivo, con la línea «Tasas vigentes del 1 de febrero de 2026 al 31 de enero de 2027» y una prueba que falla al vencer;
+  - calculadoras como hoja de cálculo: celdas con referencia, barra de fórmulas («=B1 × 1.5 %»), separador de miles al escribir y aviso cuando el ingreso pasa del tope de RESICO;
+  - expediente con «¿Qué es…?» de la opinión 32-D y del buzón tributario, el buzón revisado, imprimir el previo y su vencimiento al calendario;
+  - «Agregar a mi calendario» en cada obligación del Calendario;
+  - Literata recortada (de 52.5 a 32.6 KB) y la portada sin el salto de 0.040 (ahora 0.001);
+  - cuadrícula de hoja de cálculo detrás de Calculadoras y Precios;
+  - movimiento: el recibo se recompone con FLIP, la paloma del previo aprobado se traza, las palomas de los encabezados se mueven al bajar, la celda que cambia parpadea y, en el escritorio, la celda bajo el cursor lleva el borde de selección.
+- **Fuentes (DEC-045):** la UMA del INEGI y el buzón tributario del SAT quedan citados en `INVESTIGACION_DESPACHO.md`.
+
+  Con movimiento reducido nada se desliza, parpadea ni se mueve con el desplazamiento. Prueba nueva: `npm run test:browser:despacho:v41019`. Detalle en `docs/ESTADO_V4.10.19.md`.
+
 # V4.10.18 · versión 4.12.17 · 10 de diciembre de 2026 · Rosales y Vértice: segunda vuelta
 
 - **La lista aprobada** (`docs/investigacion-2026-12/19_Taller_segunda_vuelta.md`, «Todas, con A4»):

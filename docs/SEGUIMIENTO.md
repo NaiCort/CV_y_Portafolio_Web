@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.17 (V4.10.18, Rosales y Vértice en su segunda vuelta), en la rama `claude/taller-v4.10.18`. `main` tiene hasta V4.10.17, la tercera vuelta de Brío (#114) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.18 (V4.10.19, Cotejo en su segunda vuelta), lista en `claude/cotejo-v4.10.19` para que Ian abra el pull request. `main` sigue en V4.10.18 (#115 y #116) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -104,8 +104,8 @@ Las completas están en `CLAUDE.md`.
 | Celosía | Entregada en V4.12.0, integrada y publicada (pull request #96); su mejora visual queda para su turno en la vuelta de mejoras, con todo lo investigado en `MEJORA_CELOSIA.md` |
 | Ladera | Entregada en V4.10.9 (versión 4.12.2), integrada (pull request #98) |
 | Brío | Entregado en V4.10.10 (versión 4.12.7), integrado (pull request #104) |
-| Rosales y Vértice | Segunda vuelta en V4.10.18 (versión 4.12.17), a la espera de su pull request |
-| Cotejo | Pendiente, con un extra (sección 7) |
+| Rosales y Vértice | Segunda vuelta en V4.10.18 (versión 4.12.17), integrada (pull requests #115 y #116) |
+| Cotejo | Segunda vuelta en V4.10.19 (versión 4.12.18), en `claude/cotejo-v4.10.19` |
 | Revista | Cerrada en V4.7.21; falta decidir si lleva «Cotiza un sitio como este» |
 
 ## 5. Decisiones que más importan
@@ -175,11 +175,13 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Brío, tercera vuelta:** V4.10.17 (versión 4.12.16), lista en `claude/brio-v4.10.17` para que Ian abra el pull request. Lo aprobado del análisis de 20 sitios de gimnasios: una página por sucursal, «¿Qué te trae a Brío?», planear la visita con pase de día, quién es quién, planes sin letra chica y para dos, y el próximo evento. Además, el título con sus dos líneas a la par y el disco que se gira a mano (`ESTADO_V4.10.17.md`).
    - **Brío, tercera vuelta:** integrada (pull request #114).
    - **Rosales y Vértice, segunda vuelta:** V4.10.18 (versión 4.12.17), lista en `claude/taller-v4.10.18` para que Ian abra el pull request. La lista del documento 19 («Todas, con A4»): encabezado que acompaña con el selector dentro, cambio de taller con transición de vista, Saira recortada y sin salto, la consulta como inspección digital con registro e impresión, mapa sobre `mapaBase`, tablero que se enciende con colores de ISO 2575 y disco de freno de Blender que gira con el desplazamiento (`ESTADO_V4.10.18.md`). Las siete fotos de los hallazgos se descargaron de Commons con permiso de Ian.
-   - **Siguiente:** Cotejo (`CONTINUAR.md`, 2.3).
-   - **Después:** Cotejo, Revista, Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
+   - **Rosales y Vértice, segunda vuelta:** integrada (pull requests #115 y #116).
+   - **Cotejo, segunda vuelta:** V4.10.19 (versión 4.12.18), lista en `claude/cotejo-v4.10.19` para que Ian abra el pull request. La lista del documento 20 («Todas, con A5»): encabezado que acompaña, fechas del expediente que salen del día de hoy, tasas con vigencia y una prueba que avisa cuando vencen, calculadoras como hoja de cálculo (celdas, barra de fórmulas, miles y tope de RESICO), `.ics` por obligación, imprimir el previo, «¿Qué es…?» del 32-D y del buzón, Literata recortada, el título sin salto (CLS de 0.040 a 0.001), cuadrícula de fondo y cinco movimientos (`ESTADO_V4.10.19.md`).
+   - **Siguiente:** Revista (`CONTINUAR.md`, 2.3). Primero el recorrido y la lista; se construye lo que Ian elija.
+   - **Después:** Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).
    - **Taller:** la lista fija quedó en V4.10.18, salvo la carga de 2.5 s, que depende del prerender.
-   - **Cotejo** suma su lista fija y el fondo de cuadrícula tipo hoja de Excel (idea de Ian).
+   - **Cotejo:** la lista fija y el fondo de cuadrícula quedaron en V4.10.19.
    - **Revista:** decidir si lleva el enlace al cotizador.
    - **Celosía:** todo lo investigado, con las herramientas de Blender, está en `MEJORA_CELOSIA.md`.
 4. **V4.11, cotizador final**, después de la vuelta de mejoras (DEC-046):

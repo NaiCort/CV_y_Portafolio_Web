@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import { PERFILES, obligaciones } from "../lib/calendario"
+import { crearIcs, descargarIcs, instanteXalapa } from "../../../lib/ics"
 import Cabeza from "../components/Cabeza"
 
 const mesLargo = new Intl.DateTimeFormat("es-MX", { month: "long", year: "numeric" })
@@ -8,9 +9,29 @@ const diaLargo = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numer
 const SEMANA = ["L", "M", "M", "J", "V", "S", "D"]
 const NOMBRES = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 
+const fechaIcs = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long" })
+
+// Cada obligación se puede llevar al calendario propio (V4.10.19): un .ics a las 9:00 de ese día,
+// con aviso una hora antes. Se genera en el navegador; no se envía a ningún lado.
+function agregarAlCalendario(o, perfil) {
+  return descargarIcs(
+    `cotejo-${o.nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${o.fecha.getMonth() + 1}`,
+    crearIcs({
+      marca: "Cotejo",
+      id: `${perfil}-${o.nombre}-${o.fecha.toISOString().slice(0, 10)}`.replace(/\s+/g, "-"),
+      titulo: o.nombre,
+      inicio: instanteXalapa(o.fecha, 9),
+      minutos: 30,
+      lugar: "Portal del SAT",
+      descripcion: `${o.detalle} Calendario orientativo de la demo Cotejo: las fechas exactas las publica el SAT.`,
+    }),
+  )
+}
+
 // Calendario fiscal del mes según el régimen, con navegación entre meses.
 export default function Calendario() {
   const hoy = new Date()
+  const [descargado, setDescargado] = useState("")
   const [vista, setVista] = useState({ anio: hoy.getFullYear(), mes: hoy.getMonth() })
   const [perfil, setPerfil] = useState("resico")
   const [empleados, setEmpleados] = useState(false)
@@ -110,10 +131,24 @@ export default function Calendario() {
                     <span className="d-cal-fecha">{diaLargo.format(o.fecha)}</span>
                     <b>{o.nombre}</b>
                     <span>{o.detalle}</span>
+                    <button
+                      type="button"
+                      className="d-inline d-cal-ics"
+                      aria-label={`Agregar «${o.nombre}» del ${fechaIcs.format(o.fecha)} a mi calendario`}
+                      onClick={() =>
+                        agregarAlCalendario(o, perfil) &&
+                        setDescargado(`Se descargó «${o.nombre}» para tu calendario.`)
+                      }
+                    >
+                      Agregar a mi calendario
+                    </button>
                   </li>
                 ))}
               </ul>
             )}
+            <span className="d-oculto" role="status">
+              {descargado}
+            </span>
             <p className="d-nota">
               Calendario orientativo. En Cotejo te avisamos antes de cada fecha y presentamos con tu
               visto bueno.

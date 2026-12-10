@@ -135,6 +135,18 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RF-L10 | V4.10.15: el corte del método sigue al temporizador y un tono opcional, apagado de inicio, marca cada paso | `components/CortePreparacion.jsx`, `state/guia.js` (`curvaPreparacion`), `components/sonido.js` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
 | RNF-L08 | V4.10.15: fuentes recortadas a lo que usa Ladera y bolsa renderizada ligera, una por lote | `public/cafe/*-ladera.woff2`, `public/cafe/bolsa/`, `scripts/bolsa-ladera*.py` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
 
+## Cotejo (V4.10.19)
+
+| ID | Requisito | Implementación | Prueba | Estado |
+| --- | --- | --- | --- | --- |
+| RF-D01 | Encabezado que acompaña, oculto al bajar en el teléfono; los enlaces vuelven al inicio de su página; anclas bajo el encabezado (DEC-044) | `DespachoApp.jsx`, `despacho.css` (`.d-cab-borde`, `scroll-padding-top`) | `v41019-cotejo.test.jsx`; `verify-cotejo-v41019.mjs` | Aprobado |
+| RF-D02 | Las fechas del expediente salen del día de hoy, con el 17 o el siguiente día hábil, cuenta regresiva y aviso «Ejemplo al…» después del 17 | `lib/expediente.js` (`ciclo`), `lib/calendario.js` (`habil`), `pages/ExpedientePagina.jsx`, `components/Expediente.jsx` | `v41019-cotejo.test.jsx` (730 días); `verify-cotejo-v41019.mjs` | Aprobado |
+| RF-D03 | Tasas en un solo archivo, con vigencia visible y una prueba que falla al vencer (DEC-045) | `data/tasas.js`, `lib/calculos.js`, `pages/Calculadoras.jsx` | `v41019-cotejo.test.jsx` | Aprobado; actualizar en febrero de 2027 |
+| RF-D04 | Calculadoras como hoja de cálculo: celdas, barra de fórmulas, miles al escribir, «1e6» y aviso del tope de RESICO (LISR art. 113-E) | `pages/Calculadoras.jsx`, `lib/formato.js` (`formatoMiles`) | `v41019-cotejo.test.jsx`; `verify-cotejo-v41019.mjs` | Aprobado |
+| RF-D05 | Buzón revisado y «¿Qué es…?» del 32-D y del buzón con fuente; imprimir solo el previo; el vencimiento y cada obligación al calendario | `pages/ExpedientePagina.jsx`, `pages/Calendario.jsx`, `src/lib/ics.js`, `INVESTIGACION_DESPACHO.md` §3 | `v41019-cotejo.test.jsx`; `verify-cotejo-v41019.mjs` (impresión y descargas) | Aprobado |
+| RNF-D01 | Portada sin saltos al llegar Literata, con Literata recortada | `despacho.css` (títulos en `em`, «antes del 17.» en su renglón), `public/despacho/literata-cotejo.woff2` | `v41019-cotejo.test.jsx`; `audit:cwv` (CLS de 0.040 a 0.001) | Aprobado |
+| RNF-D02 | Movimiento de 200 a 300 ms con su versión reducida: recibo con FLIP, paloma trazada, palomas con el desplazamiento, celdas que parpadean y borde bajo el cursor solo en el escritorio | `hooks/useRecompone.js`, `components/Paloma.jsx`, `components/FondoHoja.jsx`, `despacho.css` | `v41019-cotejo.test.jsx`; `verify-cotejo-v41019.mjs` (con y sin movimiento) | Aprobado |
+
 ## Rosales y Vértice (V4.10.18)
 
 | ID | Requisito | Implementación | Prueba | Estado |

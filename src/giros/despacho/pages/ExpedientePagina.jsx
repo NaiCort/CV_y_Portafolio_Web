@@ -1,12 +1,16 @@
-import { useEffect, useReducer, useRef, useState } from "react"
+import { useEffect, useMemo, useReducer, useRef, useState } from "react"
 import Modal from "../../../components/shared/Modal"
+import { crearIcs, descargarIcs, instanteXalapa } from "../../../lib/ics"
 import { FOTOS } from "../data/medios"
 import { precioTexto } from "../lib/formato"
 import {
-  DOCUMENTOS,
   PERFIL,
   PREVIO,
-  SOLICITUDES,
+  ciclo,
+  documentos,
+  fechaConDia,
+  fechaCorta,
+  solicitudes,
   cargar,
   guardar,
   mensajesAviso,
@@ -17,6 +21,7 @@ import {
   totalPrevio,
 } from "../lib/expediente"
 import Cabeza from "../components/Cabeza"
+import Paloma from "../components/Paloma"
 
 const NIVEL = { ok: "Al día", ojo: "Atención", mal: "Urgente" }
 const storage = () => {
@@ -60,7 +65,24 @@ function Entrar({ onEntrar }) {
   )
 }
 
-function Previo({ e, dispatch }) {
+// Imprimir solo el previo (V4.10.19): la hoja de impresión deja ver únicamente esta sección.
+function imprimirPrevio() {
+  const raiz = document.documentElement
+  raiz.classList.add("d-imprime-previo")
+  const quitar = () => {
+    raiz.classList.remove("d-imprime-previo")
+    window.removeEventListener("afterprint", quitar)
+  }
+  window.addEventListener("afterprint", quitar)
+  try {
+    window.print()
+  } catch {
+    quitar()
+  }
+}
+
+function Previo({ e, dispatch, c }) {
+  const [enCalendario, setEnCalendario] = useState(false)
   const [escribiendo, setEscribiendo] = useState(false)
   const [texto, setTexto] = useState("")
   const [presentando, setPresentando] = useState(false)
@@ -75,9 +97,14 @@ function Previo({ e, dispatch }) {
     ))
   return (
     <section className="d-previo" aria-labelledby="d-previo-titulo">
+      <p className="d-solo-impresion">
+        Cotejo · {PERFIL.nombre} · {PERFIL.regimen} · documento de ejemplo
+      </p>
       <div className="d-previo-cab">
-        <h2 id="d-previo-titulo">Previo de {PREVIO.mes}</h2>
-        <span>Vence el {PREVIO.vence}</span>
+        <h2 id="d-previo-titulo">Previo de {c.periodo}</h2>
+        <span>
+          Vence el {fechaConDia(c.vence)} · <b>{c.faltanTexto}</b>
+        </span>
       </div>
       <dl className="d-calc-resultado">
         {filas(PREVIO.isr)}
@@ -95,6 +122,37 @@ function Previo({ e, dispatch }) {
           <dd className="d-num">{precioTexto(totalPrevio)}</dd>
         </div>
       </dl>
+      <div className="d-previo-extra">
+        <button type="button" className="d-inline" onClick={imprimirPrevio}>
+          Imprimir el previo
+        </button>
+        <button
+          type="button"
+          className="d-inline"
+          onClick={() =>
+            setEnCalendario(
+              descargarIcs(
+                `cotejo-previo-${c.periodo}`,
+                crearIcs({
+                  marca: "Cotejo",
+                  id: `previo-${c.periodo}-${c.vence.getFullYear()}`,
+                  titulo: `Pago de ISR e IVA de ${c.periodo}`,
+                  inicio: instanteXalapa(c.vence, 9),
+                  minutos: 30,
+                  lugar: "Portal del SAT",
+                  descripcion:
+                    "Fecha límite del pago mensual (ejemplo de la demo Cotejo). Orientativo: las fechas exactas las publica el SAT.",
+                }),
+              ),
+            )
+          }
+        >
+          Agregar el día {c.vence.getDate()} a mi calendario
+        </button>
+        <span className="d-oculto" role="status">
+          {enCalendario ? "Se descargó el archivo para tu calendario." : ""}
+        </span>
+      </div>
       <div className="d-previo-acciones" aria-live="polite">
         {e.previo === "pendiente" && !escribiendo && (
           <>
@@ -160,7 +218,9 @@ function Previo({ e, dispatch }) {
         )}
         {e.previo === "aprobado" && (
           <>
-            <p>Aprobado. Lo presentamos antes del 17 y te dejamos el acuse aquí.</p>
+            <p>
+              Aprobado. Lo presentamos antes del {c.vence.getDate()} y te dejamos el acuse aquí.
+            </p>
             <button
               type="button"
               className="d-btn"
@@ -185,19 +245,21 @@ function Previo({ e, dispatch }) {
   )
 }
 
-function Solicitudes({ e, dispatch }) {
+function Solicitudes({ e, dispatch, c }) {
   return (
     <section className="d-solicitudes" aria-labelledby="d-sol-titulo">
       <h2 id="d-sol-titulo">Te pedimos</h2>
       <ul>
-        {SOLICITUDES.map((s) => {
+        {solicitudes(c).map((s) => {
           const r = e.solicitudes[s.id]
           return (
             <li key={s.id} className={r ? "is-lista" : undefined}>
               <div>
                 <b>{s.nombre}</b>
                 <span>{s.porque}</span>
-                <span className="d-limite">Antes del {s.limite}</span>
+                <span className="d-limite">
+                  {s.limite === "hoy" ? "Para hoy" : `Antes del ${s.limite}`}
+                </span>
               </div>
               {r ? (
                 <div className="d-sol-hecha" aria-live="polite">
@@ -252,20 +314,20 @@ function Solicitudes({ e, dispatch }) {
   )
 }
 
-function Documentos({ e }) {
+function Documentos({ e, c }) {
   const [abierto, setAbierto] = useState(null)
   const docs =
     e.previo === "presentado"
       ? [
           {
-            id: "acuse-noviembre",
-            nombre: "Acuse de la declaración de noviembre",
-            fecha: "hoy",
+            id: "acuse-periodo",
+            nombre: `Acuse de la declaración de ${c.periodo}`,
+            fecha: c.simulado ? fechaCorta(c.hoy) : "hoy",
             detalle: `ISR ${precioTexto(totalIsr)} e IVA ${precioTexto(totalIva)}. Línea de captura de ejemplo.`,
           },
-          ...DOCUMENTOS,
+          ...documentos(c),
         ]
-      : DOCUMENTOS
+      : documentos(c)
   return (
     <section className="d-documentos" aria-labelledby="d-docs-titulo">
       <h2 id="d-docs-titulo">Tus documentos</h2>
@@ -303,14 +365,14 @@ function Documentos({ e }) {
 }
 
 // Recordatorio por WhatsApp (simulado): el cliente elige qué avisos quiere y ve cómo llegarían.
-function Recordatorio({ e, dispatch }) {
+function Recordatorio({ e, dispatch, c }) {
   const [eligiendo, setEligiendo] = useState(false)
   const [activando, setActivando] = useState(false)
   const [previo, setPrevio] = useState(true)
   const [fechas, setFechas] = useState(false)
   const timer = useRef(null)
   useEffect(() => () => clearTimeout(timer.current), [])
-  const mensajes = mensajesAviso(e.avisos)
+  const mensajes = mensajesAviso(e.avisos, c)
   return (
     <section className="d-recordatorio" aria-labelledby="d-rec-titulo">
       <h2 id="d-rec-titulo">Recordatorio por WhatsApp</h2>
@@ -369,7 +431,7 @@ function Recordatorio({ e, dispatch }) {
                   checked={fechas}
                   onChange={(x) => setFechas(x.target.checked)}
                 />
-                falten tres días para entregar algo que me pidieron
+                se acerque la fecha de algo que me pidieron
               </label>
             </fieldset>
             {!previo && !fechas && <p className="d-nota">Elige al menos un aviso.</p>}
@@ -408,9 +470,36 @@ function Recordatorio({ e, dispatch }) {
   )
 }
 
+// «¿Qué es esto?» de la opinión 32-D y del buzón (V4.10.19). Fuentes en INVESTIGACION_DESPACHO.md §3
+// y la página del SAT sobre el buzón tributario.
+function QueEs() {
+  return (
+    <div className="d-que-es">
+      <details>
+        <summary>¿Qué es la opinión de cumplimiento (32-D)?</summary>
+        <p>
+          Es la constancia con la que el SAT dice si estás al corriente con tus obligaciones. Vale
+          30 días. Sale negativa si tienes declaraciones sin presentar, créditos fiscales, el buzón
+          tributario sin activar o si apareces en la lista del artículo 69-B.
+        </p>
+      </details>
+      <details>
+        <summary>¿Por qué importa el buzón tributario?</summary>
+        <p>
+          Es donde te llegan las notificaciones del SAT. Para tenerlo activo hay que confirmar tu
+          correo y tu celular. Sin él, tu opinión de cumplimiento sale negativa y corres el riesgo
+          de que te restrinjan el sello digital con el que facturas.
+        </p>
+      </details>
+    </div>
+  )
+}
+
 // Tu expediente: semáforo, previo para aprobar, lo que el despacho pide y documentos.
 export default function ExpedientePagina({ onWhatsApp }) {
   const [e, dispatch] = useReducer(reducir, undefined, () => cargar(storage()))
+  // Las fechas salen del día de hoy (V4.10.19); se calculan una vez por visita.
+  const c = useMemo(() => ciclo(), [])
   const cabeza = useRef(null)
   const primero = useRef(true)
   useEffect(() => guardar(storage(), e), [e])
@@ -442,10 +531,16 @@ export default function ExpedientePagina({ onWhatsApp }) {
                 {PERFIL.regimen} · {PERFIL.actividad}
               </span>
             </div>
+            {c.simulado && (
+              <p className="d-nota d-ejemplo-al">
+                Ejemplo al {fechaConDia(c.hoy)}: el previo de {c.periodo} se prepara cuando cierra
+                el mes, así que hoy no existiría todavía.
+              </p>
+            )}
             <ul className="d-semaforo d-semaforo-panel" aria-label="Tu situación">
-              {semaforo(e).map(([nivel, nombre, detalle]) => (
+              {semaforo(e, c).map(([nivel, nombre, detalle], i) => (
                 <li key={nombre} className={`d-nivel-${nivel}`}>
-                  <i aria-hidden="true" />
+                  {i === 2 && nivel === "ok" ? <Paloma /> : <i aria-hidden="true" />}
                   <b>{nombre}</b>
                   <span>
                     <span className="d-oculto">{NIVEL[nivel]}: </span>
@@ -454,11 +549,13 @@ export default function ExpedientePagina({ onWhatsApp }) {
                 </li>
               ))}
             </ul>
+            <QueEs />
             {!e.buzon && (
               <div className="d-pide d-buzon">
                 <p>
-                  <b>Buzón tributario:</b> el SAT te mandó un código a tu correo. Confírmalo en el
-                  portal del SAT; sin eso, tu opinión de cumplimiento sale negativa.
+                  <b>Buzón tributario</b> (lo revisamos el {fechaCorta(c.buzonRevisado)}): el SAT te
+                  mandó un código a tu correo. Confírmalo en el portal del SAT; sin eso, tu opinión
+                  de cumplimiento sale negativa.
                 </p>
                 <button type="button" className="d-btn" onClick={() => dispatch({ type: "buzon" })}>
                   Ya lo confirmé
@@ -466,13 +563,13 @@ export default function ExpedientePagina({ onWhatsApp }) {
               </div>
             )}
             <div className="d-panel-grid">
-              <Previo e={e} dispatch={dispatch} />
+              <Previo e={e} dispatch={dispatch} c={c} />
               <div className="d-panel-col">
-                <Solicitudes e={e} dispatch={dispatch} />
-                <Documentos e={e} />
+                <Solicitudes e={e} dispatch={dispatch} c={c} />
+                <Documentos e={e} c={c} />
               </div>
             </div>
-            <Recordatorio e={e} dispatch={dispatch} />
+            <Recordatorio e={e} dispatch={dispatch} c={c} />
             <div className="d-acciones">
               <button type="button" className="d-btn" onClick={onWhatsApp}>
                 Escribir a Elena por WhatsApp

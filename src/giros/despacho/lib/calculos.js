@@ -1,16 +1,8 @@
-// Calculadoras orientativas: RESICO, aguinaldo y finiquito. Cifras de 2026 (UMA vigente del
-// 1 de febrero de 2026 al 31 de enero de 2027, publicada por el INEGI). No sustituyen un cálculo
-// formal.
-export const UMA_DIARIA = 117.31
+// Calculadoras orientativas: RESICO, aguinaldo y finiquito. Las tasas y su vigencia viven en
+// data/tasas.js (V4.10.19). No sustituyen un cálculo formal.
+import { RETENCION_RESICO, TABLA_RESICO, UMA_DIARIA } from "../data/tasas"
 
-// Tabla mensual de ISR de RESICO para personas físicas (art. 113-E de la LISR).
-export const TABLA_RESICO = [
-  [25000, 0.01],
-  [50000, 0.011],
-  [83333.33, 0.015],
-  [208333.33, 0.02],
-  [3500000, 0.025],
-]
+export { TABLA_RESICO, UMA_DIARIA }
 
 const redondea = (n) => Math.round(n * 100) / 100
 
@@ -18,7 +10,7 @@ export function isrResico(ingresos, aPersonasMorales = 0) {
   const tramo = TABLA_RESICO.find(([limite]) => ingresos <= limite) ?? TABLA_RESICO.at(-1)
   const tasa = tramo[1]
   const isr = redondea(ingresos * tasa)
-  const retenido = redondea(Math.min(aPersonasMorales, ingresos) * 0.0125)
+  const retenido = redondea(Math.min(aPersonasMorales, ingresos) * RETENCION_RESICO)
   return { tasa, isr, retenido, aPagar: redondea(Math.max(0, isr - retenido)) }
 }
 

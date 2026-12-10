@@ -8,6 +8,8 @@ import WhatsAppPreview from "../../components/shared/WhatsAppPreview"
 import WaterMark from "../../components/WaterMark"
 import useFavicon from "../../hooks/useFavicon"
 import usePageMetadata from "../../hooks/usePageMetadata"
+import useEncabezadoAlBajar from "../../hooks/useEncabezadoAlBajar"
+import useAlInicio from "../../hooks/useAlInicio"
 import Inicio from "./pages/Inicio"
 import Creditos from "./pages/Creditos"
 import Precios from "./pages/Precios"
@@ -120,10 +122,10 @@ function Llamada({ onCerrar }) {
   )
 }
 
-function EnlaceSeccion({ id, nombre, ruta }) {
+function EnlaceSeccion({ id, nombre, ruta, alInicio }) {
   const to = id.startsWith("/") ? id : `/despacho#${id}`
   return (
-    <Link to={to} aria-current={to === ruta ? "page" : undefined}>
+    <Link to={to} aria-current={to === ruta ? "page" : undefined} onClick={() => alInicio(to)}>
       {nombre}
     </Link>
   )
@@ -146,6 +148,10 @@ export default function DespachoApp() {
   }, [aviso])
   const [menuEn, setMenuEn] = useState(null)
   const menuAbierto = menuEn === pathname + hash
+  // Encabezado que acompaña (V4.10.19, DEC-044): fijo bajo la barra de demo; en el teléfono se
+  // esconde al bajar, porque abajo ya está la barra de Llamar, WhatsApp y Cotizar.
+  const encabezado = useEncabezadoAlBajar({ menuAbierto })
+  const alInicio = useAlInicio()
   usePageMetadata(
     `${TITULOS[ruta] || "Página no encontrada"} — Cotejo, despacho contable en Xalapa · Demo de Ian Aldana Martínez`,
     "Despacho contable ficticio para personas físicas y empresas: expediente con semáforo de cumplimiento, precios aproximados por régimen y cotización. Portafolio de Ian Aldana Martínez.",
@@ -167,14 +173,19 @@ export default function DespachoApp() {
         Saltar al contenido
       </a>
       <DemoBanner guide={<Guia />} />
-      <header className="d-cab-borde">
+      <header ref={encabezado} className="d-cab-borde">
         <div className="d-wrap d-cab">
-          <Link className="d-marca" to="/despacho" aria-label="Cotejo, inicio">
+          <Link
+            className="d-marca"
+            to="/despacho"
+            aria-label="Cotejo, inicio"
+            onClick={() => alInicio("/despacho")}
+          >
             Cotejo
           </Link>
           <nav className="d-nav" aria-label="Secciones del despacho">
             {SECCIONES.map(([id, nombre]) => (
-              <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} />
+              <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} alInicio={alInicio} />
             ))}
           </nav>
           <button type="button" className="d-tel d-num" onClick={() => setLlamada(true)}>
@@ -185,10 +196,15 @@ export default function DespachoApp() {
             className="d-btn d-cab-cta"
             to="/despacho/expediente"
             aria-current={ruta === "/despacho/expediente" ? "page" : undefined}
+            onClick={() => alInicio("/despacho/expediente")}
           >
             Tu expediente
           </Link>
-          <Link className="d-btn d-btn-p d-cab-cta" to="/despacho/precios#cotizar">
+          <Link
+            className="d-btn d-btn-p d-cab-cta"
+            to="/despacho/precios#cotizar"
+            onClick={() => alInicio("/despacho/precios#cotizar")}
+          >
             Cotizar
           </Link>
           <button
@@ -210,7 +226,7 @@ export default function DespachoApp() {
           onClick={(e) => e.target.closest("a") && setMenuEn(null)}
         >
           {[...SECCIONES, ...EXTRA_MOVIL].map(([id, nombre]) => (
-            <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} />
+            <EnlaceSeccion key={id} id={id} nombre={nombre} ruta={ruta} alInicio={alInicio} />
           ))}
         </nav>
       </header>

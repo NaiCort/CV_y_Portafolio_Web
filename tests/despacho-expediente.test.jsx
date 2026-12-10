@@ -5,6 +5,7 @@ import DespachoApp from "../src/giros/despacho/DespachoApp"
 import {
   EXPEDIENTE_KEY,
   cargar,
+  ciclo,
   inicial,
   reducir,
   semaforo,
@@ -92,8 +93,10 @@ describe("Tu expediente", () => {
     expect(button("Presentando…").disabled).toBe(true)
     await advance(800)
     expect($(".d-previo-acciones").textContent).toContain("Línea de captura")
-    expect($(".d-documentos").textContent).toContain("Acuse de la declaración de noviembre")
-    await click(button("Ver Acuse de la declaración de noviembre"))
+    expect($(".d-documentos").textContent).toContain(
+      `Acuse de la declaración de ${ciclo().periodo}`,
+    )
+    await click(button(`Ver Acuse de la declaración de ${ciclo().periodo}`))
     expect(document.querySelector("dialog").textContent).toContain("$713")
     await click(button("Cerrar"))
   })

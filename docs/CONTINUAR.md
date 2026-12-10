@@ -5,7 +5,7 @@
 **Cómo usar este documento:**
 - Es la puerta de entrada para una conversación nueva: léelo después de `CLAUDE.md` y `SEGUIMIENTO.md`.
 - La sección 2 dice qué sigue, demo por demo, con las técnicas por su nombre.
-- La investigación completa está ahora dentro del repositorio, en [`investigacion-2026-12/`](investigacion-2026-12/00_INDICE.md) (18 documentos, del 00 al 17). Antes estaba solo en la carpeta de Ian. Las capturas (`capturas-16/`, `medidas-12/`) siguen fuera, en `_analisis/Investigacion-mejoras-2026-12-07/`.
+- La investigación completa está ahora dentro del repositorio, en [`investigacion-2026-12/`](investigacion-2026-12/00_INDICE.md) (21 documentos, del 00 al 20; del 17 en adelante, el recorrido de cada segunda vuelta). Antes estaba solo en la carpeta de Ian. Las capturas (`capturas-16/`, `medidas-12/`) siguen fuera, en `_analisis/Investigacion-mejoras-2026-12-07/`.
 - Lo aprendido y las herramientas nuevas, con cómo se usan, quedaron también en el Digital Development Handbook 1.6.0 (`research/medios/herramientas-web-3d.md` y `examples/cv-y-portafolio-web/LESSONS.md`).
 
 **Plantilla para abrir la siguiente conversación:**
@@ -34,9 +34,10 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.12.14 | 4.12.14 | Esta guía, la investigación dentro del repositorio y DEC-046 | #112 |
 | V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | #113 |
 | V4.10.17 | 4.12.16 | **Brío, tercera vuelta**: página por sucursal, «¿Qué te trae?», planear la visita, quién es quién, planes para dos, evento, título a la par y disco que se gira a mano | #114 |
-| V4.10.18 | 4.12.17 | **Rosales y Vértice, segunda vuelta**: encabezado con el selector, cambio de taller con transición de vista, Saira recortada, inspección digital, mapa base, tablero que se enciende y disco de freno de Blender | Pendiente |
+| V4.10.18 | 4.12.17 | **Rosales y Vértice, segunda vuelta**: encabezado con el selector, cambio de taller con transición de vista, Saira recortada, inspección digital, mapa base, tablero que se enciende y disco de freno de Blender | #115 y #116 |
+| V4.10.19 | 4.12.18 | **Cotejo, segunda vuelta**: encabezado que acompaña, fechas vivas en el expediente, tasas con vigencia, calculadoras como hoja de cálculo, `.ics`, imprimir el previo, Literata recortada y el título sin salto | Rama `claude/cotejo-v4.10.19`; el pull request lo abre Ian |
 
-`main` está en `d75f51d`. Solo existe la rama `main` en GitHub.
+`main` está en `8234d26`. Solo existe la rama `main` en GitHub.
 
 ### 1.2 Fuera de este repositorio
 
@@ -47,7 +48,7 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 
 ## 2. Prioridad 1: terminar la vuelta de mejoras (DEC-043 y DEC-046)
 
-Quedan, en este orden: **Cotejo → Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16 y V4.10.17; Rosales y Vértice, en V4.10.18). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
+Quedan, en este orden: **Revista → Celosía → CV y portafolio** (Brío, entregado en V4.10.16 y V4.10.17; Rosales y Vértice, en V4.10.18; Cotejo, en V4.10.19). Una demo por entrega, cada una en su rama y con su pull request (lo abre Ian).
 
 ### 2.1 Receta de cada entrega
 
@@ -105,7 +106,7 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
 | Revista y Celosía | Archivo con eje de ancho | 90 KB cada una |
 | CV | Source Serif 4 | 122 KB |
 | Taller | Saira | 99 KB |
-| Cotejo | Literata | 52 KB (Psicólogo ya la bajó a 33 KB) |
+| Cotejo | Literata | Recortada en V4.10.19: de 52.5 a 32.6 KB |
 
 ### 2.3 Plan por demo
 
@@ -172,7 +173,9 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
   - **sin confirmar:** que todos los autos hagan la autoprueba de focos al dar contacto. No presentarlo como regla; describir la animación como el tablero «al encender», sin afirmar más;
   - cada testigo que se explique cita su fuente en `INVESTIGACION_TALLER.md`.
 
-#### Cotejo (`/despacho`) · siguiente
+#### Cotejo (`/despacho`) · entregado en V4.10.19
+
+**Entregado** con la lista del documento 20, que Ian aprobó completa con el borde bajo el cursor (`ESTADO_V4.10.19.md`). El CLS de la portada no venía de `ch`, sino de un renglón que cabía con Times y no con Literata. Queda: probar en un teléfono real y en Safari, y actualizar `data/tasas.js` cuando el INEGI publique la UMA de 2027 (la prueba `v41019-cotejo` falla desde el 1 de febrero de 2027). Del plan de abajo no entraron, porque no estaban en la lista aprobada: D3 («Cómo trabajamos» ya iba por pasos, D2 del documento 20), las filas con recorte y el video Manim. Piezas nuevas reutilizables: `ciclo()` (fechas de un ejemplo que salen del día de hoy), `FondoHoja.jsx` (cuadrícula con celda bajo el cursor), `useRecompone` (FLIP de un contenedor) y `formatoMiles`.
 
 **Investigación:** `09_Cotejo.md`, `12` (Cotejo), `13` §4.5 y `14` §4.5. **Arquetipo:** corporativo, de 200 a 300 ms, sin rebote. La ficha prohíbe gráficas que suben y contadores que suben solos.
 
