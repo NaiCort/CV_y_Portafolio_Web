@@ -66,10 +66,11 @@ export function crearMapa(
       const p = puntos.find((item) => item.id === id)
       if (!p || uno) return
       const quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-      // Vuela a la sucursal en 800 ms, como Brío; con movimiento reducido, salta directo.
-      const destino = { center: p.coordenadas, zoom: Math.max(map.getZoom(), 13.5) }
-      if (quieto) map.jumpTo(destino)
-      else map.flyTo({ ...destino, duration: 800 })
+      map.easeTo({
+        center: p.coordenadas,
+        zoom: Math.max(map.getZoom(), 13.5),
+        duration: quieto ? 0 : 400,
+      })
     },
     destruir: quitar,
   }

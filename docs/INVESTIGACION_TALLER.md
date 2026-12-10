@@ -91,7 +91,7 @@ Fuera de alcance, como en las otras demos: pagos reales, integración con asegur
 
   Fuentes: [ISO 2575:2021, símbolos de controles, indicadores y testigos](https://www.iso.org/standard/68409.html); [National Highways: testigos del tablero](https://nationalhighways.co.uk/road-safety/dashboard-warning-lights/), consultada el 10/12/2026; [RAC: testigos rojos, ámbar y verdes](https://www.rac.co.uk/drive/advice/know-how/car-dashboard-warning-lights-meaning/).
 - **En la demo:**
-  - los tres testigos con urgencia «Detente» (aceite, frenos y temperatura) se encienden y se quedan en rojo;
+  - los tres testigos con urgencia «Detente» (aceite, frenos y temperatura) se encienden en rojo, parpadean dos veces y se apagan;
   - los demás se encienden en ámbar;
   - ningún testigo de falla se enciende en verde.
 - **Sin confirmar:** National Highways dice que es normal que algunos testigos se enciendan un momento al arrancar, pero no que todos los autos prueben todos sus focos. Por eso la demo no lo afirma: el encendido es solo la forma de presentar el tablero. La guía de cada auto es su manual.

@@ -125,7 +125,7 @@ lo elegido. Nunca degradados con él. El semáforo no es acento: solo aparece en
 - Interfaz: 200–300 ms, ease-out, entradas desde 0.95, fundido con movimiento reducido.
 - **V4.10.18 (segunda vuelta):**
   - el tablero se enciende una vez al entrar en pantalla y se apaga uno por uno en 1.2 s;
-  - los urgentes parpadean dos veces a 1 Hz y se quedan en rojo (colores de ISO 2575,
+  - los urgentes parpadean dos veces a 1 Hz y se apagan; solo el testigo elegido queda encendido (colores de ISO 2575,
     `INVESTIGACION_TALLER.md` §8);
   - en Vértice, dos agujas barren;
   - el registro de la orden se marca con 120 ms de escalón;

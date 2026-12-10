@@ -7,8 +7,8 @@
 // - El estilo oscuro pide la textura «wood-pattern», que su paquete de íconos no trae. Se entrega
 //   una imagen transparente de 1 px, como indica la documentación de MapLibre. Desde V4.10.18
 //   además se quita de las capas: aun con la imagen de reemplazo, MapLibre avisaba una vez
-//   «Image "wood-pattern" could not be loaded» (Brío y Taller). Sin textura el bosque se dibuja con
-//   su color de relleno, que es casi el mismo.
+//   «Image "wood-pattern" could not be loaded» (Brío y Taller). La capa queda con opacidad 0: con la
+//   imagen transparente ya no se veía nada, así que el mapa se ve igual que antes.
 // Lo usan los mapas de Psicólogo, Patio 12, Brío (V4.10.10) y Taller (V4.10.18).
 
 const LARGO = JSON.stringify(["get", "ref_length"])
@@ -22,7 +22,7 @@ export function corregirEstilo(estilo) {
       if (capa.paint?.["fill-pattern"] === "wood-pattern") {
         const paint = { ...capa.paint }
         delete paint["fill-pattern"]
-        capa = { ...capa, paint }
+        capa = { ...capa, paint: { ...paint, "fill-opacity": 0 } }
       }
       if (!capa.filter) return capa
       const filtro = JSON.stringify(capa.filter)

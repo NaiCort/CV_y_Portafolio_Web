@@ -2402,15 +2402,19 @@ html[data-taller-tema="vertice"] .t-modal {
     background: var(--t-acento);
     color: var(--t-sobre-acento);
   }
-  /* En el teléfono el número no va arriba: está «Llamar» en la barra de abajo. */
-  .t-tel {
-    display: none;
-  }
-  .t-menu-boton {
-    margin-left: auto;
-  }
   .t-cab {
     gap: 12px;
+  }
+}
+/* Con el selector en el encabezado, el número de Rosales ya no cabe por debajo de 500 px (medido en
+   Edge); el de Vértice sí. Abajo queda «Llamar» en la barra de contacto. De 381 px en adelante se ve
+   como en main. */
+@media (max-width: 519px) {
+  html[data-taller-tema="rosales"] .t-tel {
+    display: none;
+  }
+  html[data-taller-tema="rosales"] .t-menu-boton {
+    margin-left: auto;
   }
   .t-pie {
     padding-bottom: 150px;
@@ -2695,10 +2699,9 @@ html[data-taller-tema="vertice"] .t-modal {
 
 /* Encendido del tablero (A1) y testigos urgentes (A2). Todos se encienden juntos con el color de su
    urgencia y se apagan uno por uno; los «Detente» parpadean dos veces a 1 Hz (muy por debajo de los
-   3 destellos por segundo de WCAG 2.3.1) y se quedan en rojo. Solo transform, color y opacity. */
-.t-tablero[data-fase="listo"] .t-testigo[data-urgente]:not([aria-pressed="true"]) {
-  color: var(--t-urgente);
-}
+   3 destellos por segundo de WCAG 2.3.1) y se apagan. Al terminar, solo el testigo elegido queda
+   encendido: uno rojo fijo sin tocarlo parecía elegido (Ian, 10/12/2026). Solo transform, color y
+   opacity. */
 @media (prefers-reduced-motion: no-preference) {
   .t-tablero[data-fase="enciende"] .t-testigo svg {
     animation: t-foco-apaga 160ms ease-in both;

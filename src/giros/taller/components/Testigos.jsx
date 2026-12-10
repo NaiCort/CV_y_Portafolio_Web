@@ -44,7 +44,7 @@ export function IconoTestigo({ id }) {
 
 // Encendido del tablero (V4.10.18, A1 y A2). La primera vez que el tablero entra en pantalla, todos
 // los testigos se encienden y se apagan uno por uno (1.2 s); después, los que dicen «Detente»
-// parpadean dos veces a 1 Hz y se quedan en rojo. Los colores siguen la convención de ISO 2575, citada
+// parpadean dos veces a 1 Hz y se apagan; solo el elegido queda encendido. Los colores siguen la convención de ISO 2575, citada
 // en INVESTIGACION_TALLER.md: rojo para detenerse y ámbar para el resto de las advertencias (el verde
 // es solo informativo, así que ningún testigo de falla se enciende en verde). No
 // se dice que todos los autos hagan esta prueba al dar contacto: aquí solo es la forma de presentar

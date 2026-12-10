@@ -232,10 +232,10 @@ describe("E6: el mapa usa el mapa base compartido", () => {
     const motor = leer("src/giros/taller/components/mapaMotor.js")
     expect(motor).toContain('from "../../../lib/mapaBase"')
     expect(motor).not.toContain("setWorkerUrl")
-    expect(motor).toContain("flyTo")
+    expect(motor).toContain("easeTo")
   })
 
-  it("el estilo oscuro ya no pide la textura que falta", () => {
+  it("el estilo oscuro ya no pide la textura que falta y se ve igual (capa invisible)", () => {
     const estilo = corregirEstilo({
       layers: [
         {
@@ -246,7 +246,7 @@ describe("E6: el mapa usa el mapa base compartido", () => {
         { id: "agua", type: "fill", paint: { "fill-color": "#000" } },
       ],
     })
-    expect(estilo.layers[0].paint).toEqual({ "fill-color": "#111" })
+    expect(estilo.layers[0].paint).toEqual({ "fill-color": "#111", "fill-opacity": 0 })
     expect(estilo.layers[1].paint).toEqual({ "fill-color": "#000" })
   })
 })

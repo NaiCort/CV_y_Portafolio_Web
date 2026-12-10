@@ -41,7 +41,8 @@
 - **Fallos encontrados y corregidos en el camino:**
   - el título de la portada cambiaba de renglones al llegar Saira (`ch`);
   - Llantas se encendía en verde;
-  - la textura del bosque avisaba en la consola (también en Brío);
+  - la textura del bosque avisaba en la consola (también en Brío); la capa queda invisible, como ya se veía;
+  - en la revisión de Ian: los urgentes se quedaban en rojo; el número del encabezado se escondía de más en el teléfono; el mapa usaba un `flyTo` que no estaba en la lista;
   - el título del registro tomaba el tamaño de sección;
   - en el render, el material quedaba en una ranura vacía que dejó la operación booleana, y el disco salía gris mate;
   - el presupuesto dejó de excluir MapLibre por el nombre nuevo del trozo.
