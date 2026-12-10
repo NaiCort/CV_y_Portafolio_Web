@@ -5,7 +5,7 @@
 **Cómo usar este documento:**
 - Es la puerta de entrada para una conversación nueva: léelo después de `CLAUDE.md` y `SEGUIMIENTO.md`.
 - La sección 2 dice qué sigue, demo por demo, con las técnicas por su nombre.
-- La investigación completa está ahora dentro del repositorio, en [`investigacion-2026-12/`](investigacion-2026-12/00_INDICE.md) (18 documentos, del 00 al 17). Antes estaba solo en la carpeta de Ian. Las capturas (`capturas-16/`, `medidas-12/`) siguen fuera, en `_analisis/Investigacion-mejoras-2026-12-07/`.
+- La investigación completa está ahora dentro del repositorio, en [`investigacion-2026-12/`](investigacion-2026-12/00_INDICE.md) (21 documentos, del 00 al 20; del 17 en adelante, el recorrido de cada segunda vuelta). Antes estaba solo en la carpeta de Ian. Las capturas (`capturas-16/`, `medidas-12/`) siguen fuera, en `_analisis/Investigacion-mejoras-2026-12-07/`.
 - Lo aprendido y las herramientas nuevas, con cómo se usan, quedaron también en el Digital Development Handbook 1.6.0 (`research/medios/herramientas-web-3d.md` y `examples/cv-y-portafolio-web/LESSONS.md`).
 
 **Plantilla para abrir la siguiente conversación:**
@@ -34,9 +34,9 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.12.14 | 4.12.14 | Esta guía, la investigación dentro del repositorio y DEC-046 | #112 |
 | V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | #113 |
 | V4.10.17 | 4.12.16 | **Brío, tercera vuelta**: página por sucursal, «¿Qué te trae?», planear la visita, quién es quién, planes para dos, evento, título a la par y disco que se gira a mano | #114 |
-| V4.10.18 | 4.12.17 | **Rosales y Vértice, segunda vuelta**: encabezado con el selector, cambio de taller con transición de vista, Saira recortada, inspección digital, mapa base, tablero que se enciende y disco de freno de Blender | Pendiente |
+| V4.10.18 | 4.12.17 | **Rosales y Vértice, segunda vuelta**: encabezado con el selector, cambio de taller con transición de vista, Saira recortada, inspección digital, mapa base, tablero que se enciende y disco de freno de Blender | #115 y #116 |
 
-`main` está en `d75f51d`. Solo existe la rama `main` en GitHub.
+`main` está en `8234d26`. Solo existe la rama `main` en GitHub.
 
 ### 1.2 Fuera de este repositorio
 
@@ -172,7 +172,7 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
   - **sin confirmar:** que todos los autos hagan la autoprueba de focos al dar contacto. No presentarlo como regla; describir la animación como el tablero «al encender», sin afirmar más;
   - cada testigo que se explique cita su fuente en `INVESTIGACION_TALLER.md`.
 
-#### Cotejo (`/despacho`) · siguiente
+#### Cotejo (`/despacho`) · en curso (V4.10.19)
 
 **Investigación:** `09_Cotejo.md`, `12` (Cotejo), `13` §4.5 y `14` §4.5. **Arquetipo:** corporativo, de 200 a 300 ms, sin rebote. La ficha prohíbe gráficas que suben y contadores que suben solos.
 
