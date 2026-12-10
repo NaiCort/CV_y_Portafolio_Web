@@ -59,7 +59,9 @@ for (const [entrada, nombre] of [
 
 // Cada demo y el cotizador se cargan aparte (rutas perezosas). Se reporta el trozo propio más
 // pesado; el motor del mapa (MapLibre) y el visor 360° se excluyen porque solo se descargan al
-// acercarse al mapa o al abrir el recorrido. El visor se mide aparte, con su CSS.
+// acercarse al mapa o al abrir el recorrido. El visor se mide aparte, con su CSS. Desde V4.10.18
+// los cuatro mapas pasan por src/lib/mapaBase.js, y Rollup nombra «mapaBase-» al trozo que lleva
+// MapLibre (antes se llamaba «maplibre-gl-»): es el mismo motor, en diferido.
 const assets = fs.readdirSync(path.join(dist, "assets"))
 const visor = assets.filter((f) => f.startsWith("visor360-"))
 medidas["Visor 360° (al abrir el recorrido)"] = kb(
@@ -71,6 +73,7 @@ const trozos = assets
       f.endsWith(".js") &&
       !f.startsWith("index-") &&
       !f.startsWith("maplibre") &&
+      !f.startsWith("mapaBase-") &&
       !f.startsWith("visor360-"),
   )
   .map((f) => ({ f, kb: kb(gzip(path.join("assets", f))) }))

@@ -1,10 +1,54 @@
+/* Saira recortada (V4.10.18) con fontTools: caracteres del español, sin hinting, peso 600 a 800 y
+   anchura 85 a 108 %, lo único que usa el Taller. De 99 a 37 KB; nombre nuevo porque las fuentes
+   se sirven como inmutables. */
 @font-face {
   font-family: "Taller Titulo";
-  src: url("/taller/saira-latin.woff2") format("woff2-variations");
+  src: url("/taller/saira-taller.woff2") format("woff2-variations");
   font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 50% 125%;
+  font-weight: 600 800;
+  font-stretch: 85% 108%;
   font-display: swap;
+}
+/* Respaldo medido (V4.10.18), como el de Brío: mientras llega Saira, Arial Bold ocupa casi lo mismo
+   y la portada no salta (CLS de 0.036 en Rosales: el título y lo de abajo subían 39 px al llegar
+   Saira). Antes el respaldo era Arial Narrow, de 10 a 25 % más angosta. Arial no se estrecha, así que
+   cada tramo de font-stretch tiene su propio size-adjust. Medido en Edge con Windows: cuatro frases
+   de la demo a 100 px, pesos 650 y 700 (Saira frente a Arial Bold: 83.5 % a 85, 90.1 % a 92, 93 % a
+   95, 97.8 % a 100 y 102.3 % a 108). Donde no hay Arial cae en sans-serif sin ajuste, como antes. */
+@font-face {
+  font-family: "Taller Titulo Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  font-stretch: 50% 88%;
+  size-adjust: 83.5%;
+}
+@font-face {
+  font-family: "Taller Titulo Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  font-stretch: 89% 93%;
+  size-adjust: 90.1%;
+}
+@font-face {
+  font-family: "Taller Titulo Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  font-stretch: 94% 97%;
+  size-adjust: 93%;
+}
+@font-face {
+  font-family: "Taller Titulo Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  font-stretch: 98% 104%;
+  size-adjust: 97.8%;
+}
+@font-face {
+  font-family: "Taller Titulo Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  font-stretch: 105% 125%;
+  size-adjust: 102.3%;
 }
 @font-face {
   font-family: "Taller Texto";
@@ -41,7 +85,7 @@
   --t-espera: #d99a0b;
   --t-bien: #3e8e4e;
   --t-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --t-titulo: "Taller Titulo", "Arial Narrow", sans-serif;
+  --t-titulo: "Taller Titulo", "Taller Titulo Respaldo", sans-serif;
   --t-texto: "Taller Texto", system-ui, sans-serif;
   --t-datos: "Taller Datos", ui-monospace, monospace;
   color-scheme: light;
@@ -83,8 +127,10 @@
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
-.taller-root section[id] {
-  scroll-margin-top: 56px;
+/* Las anclas quedan bajo el encabezado fijo: barra de demo (44) + encabezado (69) + 12 px de aire
+   (V4.10.18; antes cada sección llevaba 56 px de margen propio). */
+:root:has(.taller-root) {
+  scroll-padding-top: 125px;
 }
 .taller-root h1,
 .taller-root h2,
@@ -179,9 +225,32 @@
   cursor: pointer;
 }
 
-/* Cabecera */
+/* Cabecera que acompaña (V4.10.18, DEC-044): franja fija bajo la barra de demo (44 px) con el fondo
+   del tema. En el teléfono, useEncabezadoAlBajar la oculta al bajar (data-oculto), porque abajo ya
+   está la barra de Llamar, WhatsApp y Agendar: nunca se ven las tres a la vez. Vuelve al subir. */
 .t-cab-borde {
+  position: sticky;
+  top: 44px;
+  z-index: 60;
   border-bottom: 1px solid var(--t-linea);
+  background: var(--t-fondo);
+  transition:
+    translate 220ms var(--t-ease),
+    background-color 200ms var(--t-ease),
+    border-color 200ms var(--t-ease);
+}
+.t-cab-borde[data-oculto] {
+  translate: 0 -100%;
+  transition-timing-function: ease-in;
+  transition-duration: 180ms;
+}
+/* Con una ventana abierta, el bloqueo del desplazamiento va en <html> y no en <body>: si el body se
+   vuelve su propio marco, el encabezado fijo se va detrás del velo (lección de Brío, V4.10.16). */
+:root:has(.taller-root):has(dialog[open]) {
+  overflow: hidden;
+}
+:root:has(.taller-root):has(dialog[open]) body {
+  overflow: visible !important;
 }
 .t-cab {
   display: flex;
@@ -190,6 +259,8 @@
   min-height: 68px;
 }
 .t-marca {
+  flex-shrink: 0;
+  white-space: nowrap;
   font: 700 1.375rem/1 var(--t-titulo);
   font-stretch: 108%;
   letter-spacing: 0.01em;
@@ -236,7 +307,10 @@
 }
 .t-heroe h1,
 .t-creditos h1 {
-  max-width: 12ch;
+  /* 7.27em son los 12ch de Saira a 92 %: en em no dependen de la fuente. En ch, mientras llegaba
+     Saira la caja se medía con el «0» del respaldo, era más angosta y el título bajaba a cuatro
+     renglones (CLS 0.036 en la portada de Rosales, V4.10.18). */
+  max-width: 7.27em;
   font: 650 clamp(2.5rem, 5vw, 4.375rem) / 0.98 var(--t-titulo);
   font-stretch: 92%;
   letter-spacing: -0.015em;
@@ -2047,18 +2121,84 @@ div.t-precio-elegir {
   max-width: 60ch;
 }
 
-/* Selector de taller */
-.t-temas {
-  position: fixed;
-  right: 12px;
+/* Selector de taller en el encabezado (V4.10.18, como Brío, DEC-042): un botón redondo con la paleta
+   y el color del taller; las opciones se despliegan debajo, a cualquier ancho. src/index.css solo
+   pliega el selector en el teléfono; aquí se pliega siempre y se anula el desplazamiento de los
+   selectores flotantes. */
+.taller-root .t-temas {
+  position: relative;
+  bottom: auto;
   z-index: 70;
+  flex-shrink: 0;
+}
+.t-temas .demo-tema-pliegue {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--t-linea);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--t-tinta);
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--t-ease),
+    border-color 200ms var(--t-ease);
+}
+.t-temas .demo-tema-pliegue:hover {
+  border-color: var(--t-suave);
+}
+.t-temas .demo-tema-pliegue:active {
+  transform: scale(0.97);
+}
+.t-temas .demo-tema-pliegue:focus-visible {
+  outline: 3px solid var(--t-acento);
+  outline-offset: 3px;
+}
+.t-temas .demo-tema-pliegue-color {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--t-fondo);
+  border-radius: 50%;
+}
+.t-temas-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
 }
+.t-temas:not([data-abierto]) .demo-tema-opciones {
+  display: none;
+}
+.t-temas:not([data-abierto]) .t-temas-nombre {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.t-temas[data-abierto] .t-temas-panel {
+  animation: t-temas-entra 200ms var(--t-ease);
+  transform-origin: top right;
+}
+@keyframes t-temas-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
 .t-temas-nombre {
   padding: 4px 12px;
+  white-space: nowrap;
   border-radius: 999px;
   background: #111318;
   color: #fff;
@@ -2090,6 +2230,27 @@ div.t-precio-elegir {
 }
 .t-temas-botones button[aria-pressed="true"] span {
   transform: scale(1.4);
+}
+
+/* Cambio de taller (DEC-025): el nombre de un taller se transforma en el del otro y el resto se
+   funde, en 320 ms con la curva mecánica de la investigación 13 (cubic-bezier(0.2, 0, 0, 1)). */
+.t-marca {
+  view-transition-name: t-marca;
+}
+:root.t-cambio-taller::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+:root.t-cambio-taller::view-transition-old(root),
+:root.t-cambio-taller::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+/* El nombre cambia de texto y de ancho: los dos se ven a su alto, sin estirarse. */
+:root.t-cambio-taller::view-transition-old(t-marca),
+:root.t-cambio-taller::view-transition-new(t-marca) {
+  height: 100%;
+  object-fit: none;
+  object-position: left center;
 }
 
 /* Barra de contacto del teléfono */
@@ -2241,8 +2402,15 @@ html[data-taller-tema="vertice"] .t-modal {
     background: var(--t-acento);
     color: var(--t-sobre-acento);
   }
-  .taller-root .demo-theme-switcher {
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  /* En el teléfono el número no va arriba: está «Llamar» en la barra de abajo. */
+  .t-tel {
+    display: none;
+  }
+  .t-menu-boton {
+    margin-left: auto;
+  }
+  .t-cab {
+    gap: 12px;
   }
   .t-pie {
     padding-bottom: 150px;
@@ -2340,4 +2508,278 @@ html[data-taller-tema="vertice"] .t-modal {
 }
 .t-consulta-h2 {
   font-size: 1.375rem;
+}
+/* Muy angosto: el nombre de Rosales puede partirse antes que empujar el menú fuera. */
+@media (max-width: 359px) {
+  .t-marca {
+    flex-shrink: 1;
+    white-space: normal;
+  }
+}
+
+/* Inspección digital (V4.10.18). Registro de la orden: cada aviso con su hora. Al abrir la orden se
+   marcan uno tras otro (A3: 120 ms de escalón, 240 ms cada uno, curva mecánica); con movimiento
+   reducido aparecen ya marcados. */
+.t-registro {
+  margin-top: 22px;
+}
+.t-registro .t-registro-titulo {
+  font: 650 1.0625rem/1.2 var(--t-titulo);
+}
+.t-registro ol {
+  display: grid;
+  gap: 2px;
+  margin-top: 10px;
+  list-style: none;
+}
+.t-registro li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 12px;
+  padding: 6px 0 6px 20px;
+  font-size: 0.9375rem;
+}
+.t-registro li::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--t-bien);
+}
+.t-registro li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  bottom: -9px;
+  left: 4px;
+  width: 1px;
+  background: var(--t-linea);
+}
+.t-registro li span {
+  color: var(--t-suave);
+}
+.t-registro li.is-pendiente::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--t-espera);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .t-registro li {
+    animation: t-registro-marca 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+}
+@keyframes t-registro-marca {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+/* Foto del hallazgo: a la derecha de la partida en el escritorio, arriba en el teléfono. */
+.t-presu-partida.con-foto {
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 22px;
+}
+.t-presu-partida.con-foto > :not(.t-presu-foto) {
+  grid-column: 1;
+}
+.t-presu-foto {
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  align-self: start;
+  margin: 0;
+}
+.t-presu-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--t-linea);
+}
+.t-presu-foto figcaption {
+  margin-top: 4px;
+  color: var(--t-suave);
+  font-size: 0.75rem;
+}
+@media (max-width: 640px) {
+  .t-presu-partida.con-foto {
+    grid-template-columns: 1fr;
+  }
+  .t-presu-foto {
+    grid-column: 1;
+    grid-row: auto;
+    order: -1;
+  }
+  .t-presu-foto img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Lo que se revisó y está bien: la otra mitad de la confianza. */
+.t-bien {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--t-linea);
+  border-radius: 14px;
+  background: var(--t-panel);
+}
+.t-bien h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 650 1.1875rem/1.2 var(--t-titulo);
+}
+.t-bien h3::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--t-bien);
+}
+.t-bien ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 24px;
+  margin-top: 10px;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+.t-bien li {
+  position: relative;
+  padding-left: 18px;
+}
+.t-bien li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--t-bien);
+}
+
+/* Imprimir la orden: solo la orden, en papel, sin la demo alrededor. */
+@media print {
+  .taller-root {
+    padding-top: 0;
+    background: #fff;
+    color: #000;
+  }
+  .taller-root > :not(main),
+  .t-consulta-salida,
+  .t-decision,
+  .t-firma .t-btn,
+  .skip-link,
+  .demo-theme-switcher {
+    display: none !important;
+  }
+  .t-presu-partida,
+  .t-bien,
+  .t-registro li {
+    break-inside: avoid;
+    animation: none !important;
+  }
+  .t-presu-partida,
+  .t-bien {
+    border-color: #999;
+    background: #fff;
+  }
+}
+
+/* Encendido del tablero (A1) y testigos urgentes (A2). Todos se encienden juntos con el color de su
+   urgencia y se apagan uno por uno; los «Detente» parpadean dos veces a 1 Hz (muy por debajo de los
+   3 destellos por segundo de WCAG 2.3.1) y se quedan en rojo. Solo transform, color y opacity. */
+.t-tablero[data-fase="listo"] .t-testigo[data-urgente]:not([aria-pressed="true"]) {
+  color: var(--t-urgente);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .t-tablero[data-fase="enciende"] .t-testigo svg {
+    animation: t-foco-apaga 160ms ease-in both;
+    animation-delay: calc(160ms + var(--n, 0) * 190ms);
+  }
+  .t-tablero[data-fase="listo"] .t-testigo[data-urgente] svg {
+    animation: t-parpadeo 1000ms step-end 2;
+  }
+  .t-agujas-fila[data-fase="enciende"] .t-aguja {
+    animation: t-barrido 1200ms cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+}
+@keyframes t-foco-apaga {
+  from {
+    color: var(--foco);
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--foco) 60%, transparent));
+  }
+}
+@keyframes t-parpadeo {
+  0% {
+    color: var(--t-urgente);
+  }
+  50% {
+    color: var(--t-apagado);
+  }
+}
+@keyframes t-barrido {
+  45%,
+  55% {
+    transform: rotate(180deg);
+  }
+}
+
+/* Agujas de Vértice: una tira angosta sobre el tablero. */
+.t-agujas-fila {
+  display: flex;
+  justify-content: flex-end;
+  margin: 18px 0 -16px;
+}
+.t-agujas {
+  width: 176px;
+  height: 48px;
+  color: var(--t-acento);
+}
+.t-agujas-arco,
+.t-agujas-marcas {
+  fill: none;
+  stroke: var(--t-linea);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.t-agujas-marcas {
+  stroke: var(--t-suave);
+  stroke-width: 1.5;
+}
+.t-aguja {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform-box: view-box;
+}
+.t-agujas g:first-child .t-aguja {
+  transform-origin: 28px 44px;
+}
+.t-agujas g:last-child .t-aguja {
+  transform-origin: 148px 44px;
+}
+.t-agujas circle {
+  fill: currentColor;
+}
+
+/* Disco de freno (A4): acompaña «Precios desde»; en el teléfono es una imagen fija más chica. */
+.t-disco {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  margin-top: 36px;
+}
+@media (max-width: 899px) {
+  .t-disco {
+    width: min(60%, 220px);
+    margin-top: 20px;
+  }
 }

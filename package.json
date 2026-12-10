@@ -1,7 +1,7 @@
 {
   "name": "cv-y-portafolio-web",
   "private": true,
-  "version": "4.12.16",
+  "version": "4.12.17",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -25,6 +25,7 @@
     "test:browser:gimnasio:v41016": "node scripts/verify-gimnasio-v41016.mjs",
     "test:browser:gimnasio:v41017": "node scripts/verify-gimnasio-v41017.mjs",
     "test:browser:taller": "node scripts/verify-taller.mjs",
+    "test:browser:taller:v41018": "node scripts/verify-taller-v41018.mjs",
     "test:browser:despacho": "node scripts/verify-despacho.mjs",
     "test:browser:revista": "node scripts/verify-revista.mjs",
     "test:browser:cv": "node scripts/verify-cv.mjs",

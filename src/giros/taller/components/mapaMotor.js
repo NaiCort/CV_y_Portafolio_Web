@@ -1,23 +1,10 @@
-import {
-  AttributionControl,
-  LngLatBounds,
-  Map,
-  Marker,
-  NavigationControl,
-  setWorkerUrl,
-} from "maplibre-gl"
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"
-import "maplibre-gl/dist/maplibre-gl.css"
+import { LngLatBounds, Marker } from "maplibre-gl"
+import { crearMapaBase } from "../../../lib/mapaBase"
 
-// Motor del mapa del taller: MapLibre con OpenFreeMap (sin clave), como Brío y Patio 12. Rosales
-// usa el estilo claro y Vértice el oscuro. Se importa en diferido desde MapaTaller.
-setWorkerUrl(workerUrl)
-
-const ESTILOS = {
-  claro: "https://tiles.openfreemap.org/styles/positron",
-  oscuro: "https://tiles.openfreemap.org/styles/dark",
-}
-
+// Motor del mapa del taller. Desde V4.10.18 va sobre el mapa base compartido (src/lib/mapaBase.js,
+// DEC-028), como Brío, Psicólogo y Patio 12: OpenFreeMap sin clave, controles en español y el estilo
+// corregido para que la consola quede sin advertencias. Rosales usa el estilo claro y Vértice el
+// oscuro. Se importa en diferido desde MapaTaller. Aquí van solo las marcas de cada local.
 export function crearMapa(
   contenedor,
   { puntos, elegida, estilo, etiqueta, onElegir, onListo, onError },
@@ -26,9 +13,10 @@ export function crearMapa(
   const uno = puntos.length === 1
   const limites = new LngLatBounds()
   puntos.forEach((p) => limites.extend(p.coordenadas))
-  const map = new Map({
-    container: contenedor,
-    style: ESTILOS[estilo],
+  const { map, quitar } = crearMapaBase(contenedor, {
+    estilo,
+    etiqueta,
+    atribucion: "bottom-left",
     ...(uno
       ? { center: puntos[0].coordenadas, zoom: 15 }
       : {
@@ -39,23 +27,7 @@ export function crearMapa(
               : { top: 50, bottom: 50, left: 30, right: 120 },
           },
         }),
-    attributionControl: false,
-    cooperativeGestures: true,
-    locale: {
-      "NavigationControl.ZoomIn": "Acercar",
-      "NavigationControl.ZoomOut": "Alejar",
-      "NavigationControl.ResetBearing": "Orientar al norte",
-      "AttributionControl.ToggleAttribution": "Mostrar atribución",
-      "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl y la rueda para acercar el mapa",
-      "CooperativeGesturesHandler.MacHelpText": "Usa ⌘ y la rueda para acercar el mapa",
-      "CooperativeGesturesHandler.MobileHelpText": "Usa dos dedos para mover el mapa",
-    },
   })
-  map.addControl(new NavigationControl({ showCompass: false }), "top-right")
-  map.addControl(new AttributionControl({ compact: true }), "bottom-left")
-  const observador = new ResizeObserver(() => map.resize())
-  observador.observe(contenedor)
-  map.getCanvas().setAttribute("aria-label", etiqueta)
   const marcas = puntos.map((p) => {
     const boton = document.createElement("button")
     boton.type = "button"
@@ -94,15 +66,11 @@ export function crearMapa(
       const p = puntos.find((item) => item.id === id)
       if (!p || uno) return
       const quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-      map.easeTo({
-        center: p.coordenadas,
-        zoom: Math.max(map.getZoom(), 13.5),
-        duration: quieto ? 0 : 400,
-      })
+      // Vuela a la sucursal en 800 ms, como Brío; con movimiento reducido, salta directo.
+      const destino = { center: p.coordenadas, zoom: Math.max(map.getZoom(), 13.5) }
+      if (quieto) map.jumpTo(destino)
+      else map.flyTo({ ...destino, duration: 800 })
     },
-    destruir: () => {
-      observador.disconnect()
-      map.remove()
-    },
+    destruir: quitar,
   }
 }

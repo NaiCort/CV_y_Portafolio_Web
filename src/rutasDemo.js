@@ -4,6 +4,7 @@ import {
   precargarConocenos,
   precargarPortada as precargarPortadaPatio,
 } from "./giros/restaurante/portada"
+import { precargarTaller } from "./giros/taller/portada"
 
 // Carga diferida de cada demo y del cotizador. La usa App (rutas perezosas) y el CV, que precarga
 // la ruta al pasar el cursor o enfocarla para que la transición de entrada no muestre «Cargando…».
@@ -38,5 +39,6 @@ const PORTADAS = {
   "/restaurante/conocenos": precargarConocenos,
   "/cafe": () => precargarLadera("/cafe"),
   "/cafe/visitanos": () => precargarLadera("/cafe/visitanos"),
+  "/taller": () => precargarTaller(),
 }
 export const precargarPortada = (ruta) => PORTADAS[ruta.replace(/\/+$/, "") || "/"]?.()

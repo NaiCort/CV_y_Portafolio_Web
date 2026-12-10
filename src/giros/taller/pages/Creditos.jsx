@@ -32,6 +32,12 @@ export default function Creditos() {
         Saira (Omnibus-Type), Figtree (Erik Kennedy) e IBM Plex Mono (IBM), con licencia SIL Open
         Font License 1.1.
       </p>
+      <p>
+        Saira va recortada a los caracteres del español, con sus ejes de peso y anchura entre los
+        valores que usa la demo; la licencia lo permite y se conserva su nombre.
+      </p>
+      <h2>Disco de freno</h2>
+      <p>Modelo y render propios en Blender, hechos para esta demo.</p>
     </section>
   )
 }

@@ -81,6 +81,21 @@ export const TALLERES = {
       recibido: "Martes 26 de noviembre, 9:10",
       responsable: "Don Ernesto Rosales, mecánico",
       entrega: { pocas: "hoy a las 17:00", muchas: "mañana a las 13:00" },
+      // Inspección digital (V4.10.18): constancia de cada aviso, con hora. El visto bueno se agrega
+      // con la hora en que lo envías.
+      registro: [
+        ["9:10", "Recibido en el taller, con fotos del auto al llegar"],
+        ["10:42", "Diagnóstico con fotos enviado por mensaje a tu teléfono"],
+        ["10:44", "Lo abriste"],
+      ],
+      // Lo que se revisó y está bien, además de las partidas.
+      revisadoBien: [
+        ["Frenos traseros", "Balatas a 6 mm"],
+        ["Suspensión delantera", "Sin juego en rótulas ni terminales"],
+        ["Batería", "12.6 V en reposo; arranca bien"],
+        ["Luces", "Todas encienden"],
+        ["Anticongelante", "En su nivel, sin fugas"],
+      ],
       partidas: [
         {
           id: "balatas",
@@ -216,6 +231,18 @@ export const TALLERES = {
       recibido: "Martes 26 de noviembre, 8:40 · recolección a domicilio",
       responsable: "Paola Méndez, asesora de servicio",
       entrega: { pocas: "hoy a las 18:00", muchas: "mañana a las 12:00" },
+      registro: [
+        ["8:40", "Recolectado en tu domicilio, con fotos del auto al subirlo"],
+        ["10:12", "Diagnóstico con fotos enviado por WhatsApp"],
+        ["10:15", "Lo abriste"],
+      ],
+      revisadoBien: [
+        ["Llantas delanteras", "5 mm de banda"],
+        ["Suspensión", "Sin juego; amortiguadores secos"],
+        ["Batería", "12.7 V en reposo; prueba de carga aprobada"],
+        ["Luces y limpiadores", "Todo funciona"],
+        ["Escaneo de la computadora", "Sin códigos de falla"],
+      ],
       partidas: [
         {
           id: "llantas",

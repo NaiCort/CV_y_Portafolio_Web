@@ -1,5 +1,7 @@
+import { SIZES_PORTADA, fotoPortada, srcsetPortada } from "../portada"
 import { Link, useNavigate } from "react-router-dom"
 import Testigos from "../components/Testigos"
+import DiscoFreno from "../components/DiscoFreno"
 import OrdenServicio from "../components/OrdenServicio"
 import ConsultaAuto from "../components/ConsultaAuto"
 import Ubicacion from "../components/Ubicacion"
@@ -56,9 +58,9 @@ export default function Inicio({ taller, onWhatsApp, onLlamar }) {
         </div>
         <div className="t-heroe-foto">
           <img
-            src={`/taller/fotos/${taller.foto.id}-1280.webp`}
-            srcSet={`/taller/fotos/${taller.foto.id}-640.webp 640w, /taller/fotos/${taller.foto.id}-1280.webp 1280w`}
-            sizes="(max-width: 900px) 100vw, 50vw"
+            src={fotoPortada(taller.foto.id)}
+            srcSet={srcsetPortada(taller.foto.id)}
+            sizes={SIZES_PORTADA}
             width={taller.foto.ancho}
             height={taller.foto.alto}
             alt={taller.foto.alt}
@@ -125,6 +127,7 @@ export default function Inicio({ taller, onWhatsApp, onLlamar }) {
             Mano de obra: {precioServicio({ precio: taller.manoDeObra })} la hora. Garantía de{" "}
             {taller.garantia}. Precios con IVA.
           </p>
+          <DiscoFreno />
         </div>
         <div>
           <ul className="t-lista-precios">

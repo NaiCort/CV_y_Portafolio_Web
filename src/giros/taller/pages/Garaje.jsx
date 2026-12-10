@@ -152,7 +152,7 @@ function Auto({ auto, estado, setEstado, citas }) {
             <Link
               to={`/taller/consulta?${new URLSearchParams({ folio: "VX-CEN-1182", placas: auto.placas })}`}
             >
-              Ver la orden
+              Ver la inspección con fotos
             </Link>
           </p>
         )}

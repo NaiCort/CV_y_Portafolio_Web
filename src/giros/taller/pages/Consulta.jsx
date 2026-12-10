@@ -16,6 +16,7 @@ import {
   garantiaHasta,
   guardarOrden,
   piezasCambiadas,
+  registroDe,
   totales,
 } from "../lib/orden"
 
@@ -43,6 +44,52 @@ function Etapas({ etapa }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+// Registro de la orden (V4.10.18, inspección digital): cada aviso con su hora, como la constancia que
+// deja un mensaje. Al abrir la orden, los pasos se marcan uno tras otro (120 ms de escalón, A3); con
+// movimiento reducido aparecen ya marcados.
+function Registro({ orden, estado, taller }) {
+  const lista = registroDe(orden, estado, taller)
+  return (
+    <section className="t-registro" aria-labelledby="t-registro-titulo">
+      <h2 id="t-registro-titulo" className="t-registro-titulo">
+        Registro de la orden
+      </h2>
+      <ol>
+        {lista.map((r, i) => (
+          <li
+            key={`${r.hora}-${r.texto}`}
+            className={r.hora ? undefined : "is-pendiente"}
+            style={{ "--i": i }}
+          >
+            <span className="t-num">{r.hora ?? "—"}</span>
+            {r.texto}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+// Foto del hallazgo: lo que el mecánico vio, para que no sea solo su palabra. Las fotos son de
+// Wikimedia Commons y no son de este auto (créditos en su página).
+function FotoHallazgo({ foto }) {
+  return (
+    <figure className="t-presu-foto">
+      <img
+        src={`/taller/inspeccion/${foto.id}-480.webp`}
+        srcSet={`/taller/inspeccion/${foto.id}-480.webp 480w, /taller/inspeccion/${foto.id}-960.webp 960w`}
+        sizes="(max-width: 640px) 100vw, 240px"
+        width={480}
+        height={360}
+        alt={foto.alt}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Foto de ejemplo</figcaption>
+    </figure>
   )
 }
 
@@ -211,12 +258,17 @@ function Orden({ taller }) {
         </p>
       </div>
       <Etapas etapa={estado.etapa} />
+      <Registro orden={orden} estado={estado} taller={taller} />
 
       <section className="t-presu" aria-labelledby="t-presu-titulo">
         <h2 id="t-presu-titulo">Lo que encontramos</h2>
         <ul className="t-presu-lista">
           {orden.partidas.map((p) => (
-            <li key={p.id} className={`t-presu-partida t-nivel-${p.nivel}`}>
+            <li
+              key={p.id}
+              className={`t-presu-partida t-nivel-${p.nivel}${p.foto ? " con-foto" : ""}`}
+            >
+              {p.foto && <FotoHallazgo foto={p.foto} />}
               <div className="t-presu-cab">
                 <i className="t-punto" aria-hidden="true" />
                 <h3>{p.texto}</h3>
@@ -241,6 +293,16 @@ function Orden({ taller }) {
             </li>
           ))}
         </ul>
+        <section className="t-bien" aria-labelledby="t-bien-titulo">
+          <h3 id="t-bien-titulo">Revisamos y está bien</h3>
+          <ul>
+            {orden.revisadoBien.map(([que, detalle]) => (
+              <li key={que}>
+                <b>{que}.</b> {detalle}
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
 
       <div className="t-presu-panel" ref={panel} tabIndex={-1} aria-live="polite">
@@ -380,6 +442,9 @@ function Orden({ taller }) {
       </div>
 
       <div className="t-acciones t-consulta-salida">
+        <button type="button" className="t-btn t-btn-s" onClick={() => window.print()}>
+          Imprimir la orden
+        </button>
         <button type="button" className="t-btn t-btn-s" onClick={reiniciar}>
           Reiniciar la orden de ejemplo
         </button>
