@@ -41,6 +41,7 @@
 | 15 | [Herramientas para Blender](15_Herramientas_Blender.md) | Qué añadir a Blender 5.3 para subir la calidad: lo que ya trae (panorama 360° probado), servidor MCP oficial, recursos CC0, extensiones por necesidad con versión y tamaño, IA 3D en 8 GB, salida a la web, aporte por demo y lista para aprobar |
 | 16 | [Respiración y transiciones](16_Respiracion_y_transiciones.md) | Respiración cuadrada, lenta (6 por minuto) y del NHS con sus fuentes y riesgos; tiempos de interfaz (NN/g, Material), tiempo de lectura de una etiqueta y la coreografía del cambio de tema de Psicólogo (V4.10.12). Cuadros del velo en `capturas-16/` |
 | 18 | [Brío, tercera vuelta](18_Brio_tercera_vuelta.md) | Los 20 sitios de gimnasios que Ian pidió analizar el 9/12/2026: qué se toma para Brío, en orden, y qué no. Construido en V4.10.17 |
+| 19 | [Rosales y Vértice, segunda vuelta](19_Taller_segunda_vuelta.md) | Recorrido y medición del Taller el 10/12/2026 y la lista que Ian aprobó («Todas, con A4»). Construido en V4.10.18 |
 
 ## Hallazgos que afectan a todo el sitio
 

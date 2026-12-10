@@ -135,6 +135,19 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RF-L10 | V4.10.15: el corte del método sigue al temporizador y un tono opcional, apagado de inicio, marca cada paso | `components/CortePreparacion.jsx`, `state/guia.js` (`curvaPreparacion`), `components/sonido.js` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
 | RNF-L08 | V4.10.15: fuentes recortadas a lo que usa Ladera y bolsa renderizada ligera, una por lote | `public/cafe/*-ladera.woff2`, `public/cafe/bolsa/`, `scripts/bolsa-ladera*.py` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
 
+## Rosales y Vértice (V4.10.18)
+
+| ID | Requisito | Implementación | Prueba | Estado |
+| --- | --- | --- | --- | --- |
+| RF-T01 | Encabezado que acompaña, oculto al bajar en el teléfono, con el selector de taller dentro; los enlaces vuelven al inicio de su página (DEC-042 y DEC-044) | `TallerApp.jsx`, `components/SelectorTema.jsx`, `taller.css` (`.t-cab-borde`) | `v41018-taller.test.jsx`; `verify-taller-v41018.mjs` | Aprobado |
+| RF-T02 | Cambiar de taller regresa arriba con una transición de vista del nombre; directo con movimiento reducido (DEC-025) | `TallerApp.jsx` (`cambiarCon`), `taller.css` (`t-marca`) | `v41018-taller.test.jsx`; `verify-taller-v41018.mjs` | Aprobado |
+| RF-T03 | La orden es una inspección digital: registro con hora y firma, lo revisado que está bien, hoja para imprimir y enlace desde Mi garaje | `lib/orden.js` (`registroDe`), `pages/Consulta.jsx`, `pages/Garaje.jsx`, `data/talleres.js` | `v41018-taller.test.jsx`; `verify-taller-v41018.mjs` | Aprobado; faltan las fotos de los hallazgos (permiso de Ian) |
+| RF-T04 | El tablero se enciende una vez y los testigos «Detente» se quedan en rojo, con colores de ISO 2575 citados (DEC-045) | `components/Testigos.jsx`, `INVESTIGACION_TALLER.md` §8 | `v41018-taller.test.jsx`; `verify-taller-v41018.mjs` | Aprobado |
+| RF-T05 | Mapa sobre el mapa base compartido, sin avisos en la consola | `components/mapaMotor.js`, `src/lib/estiloMapa.js` | `v41018-taller.test.jsx`; `verify-taller-v41018.mjs` | Aprobado |
+| RF-T06 | «Cotiza un sitio como este» con el identificador `taller` y contacto real | `TallerApp.jsx` (`ComercialCTA`) | `v41018-taller.test.jsx` | Aprobado |
+| RNF-T01 | Portada en 2.5 s o menos, sin saltos al llegar la tipografía | `public/taller/saira-taller.woff2`, `taller.css` (respaldos medidos), `portada.js` | `npm run audit:cwv` intercalado con `main` | CLS aprobado (0.002); carga de 2.5 a 2.7 s, pendiente del prerender |
+| RNF-T02 | Movimiento con su versión reducida; el disco de freno baja solo en pantallas anchas y al acercarse | `taller.css`, `components/DiscoFreno.jsx` | `v41018-taller.test.jsx`; `verify-taller-v41018.mjs` | Aprobado |
+
 ## Brío (V4.10.10)
 
 | ID | Requisito | Implementación | Prueba | Estado |
@@ -163,7 +176,7 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 
 ## Discrepancias y pendientes
 
-- **RF-002:** falta la prueba del contacto real en Taller, Cotejo y Revista; va en sus entregas.
-- **RF-003:** dos demos sin el enlace al cotizador: Taller y Cotejo lo reciben en su entrega de V4.10. Revista no está en la lista de V4.10, así que queda a decisión de Ian.
+- **RF-002:** falta la prueba del contacto real en Cotejo y Revista; va en sus entregas (la de Taller llegó en V4.10.18).
+- **RF-003:** Cotejo recibe el enlace al cotizador en su entrega de V4.10 (Taller lo recibió en V4.10.18). Revista no está en la lista de V4.10, así que queda a decisión de Ian.
 - **Revisión manual de accesibilidad:** TalkBack y teclado completo, sin prueba automatizable (`SEGURIDAD.md`).
 - **Celosía:** el arrastre con el dedo solo se probó con el ratón; falta un teléfono real.
