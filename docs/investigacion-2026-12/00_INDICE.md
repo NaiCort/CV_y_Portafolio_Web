@@ -40,6 +40,7 @@
 | 14 | [Sitios de referencia](14_Sitios_de_referencia.md) | Los 61 sitios de las listas de Ian (Awwwards, gimnasios, revistas, portafolios), el servicio de Fiverr y el tutorial de TikTok: con qué están hechos, cómo logran cada efecto, patrones de rendimiento y qué sirve para cada demo |
 | 15 | [Herramientas para Blender](15_Herramientas_Blender.md) | Qué añadir a Blender 5.3 para subir la calidad: lo que ya trae (panorama 360° probado), servidor MCP oficial, recursos CC0, extensiones por necesidad con versión y tamaño, IA 3D en 8 GB, salida a la web, aporte por demo y lista para aprobar |
 | 16 | [Respiración y transiciones](16_Respiracion_y_transiciones.md) | Respiración cuadrada, lenta (6 por minuto) y del NHS con sus fuentes y riesgos; tiempos de interfaz (NN/g, Material), tiempo de lectura de una etiqueta y la coreografía del cambio de tema de Psicólogo (V4.10.12). Cuadros del velo en `capturas-16/` |
+| 18 | [Brío, tercera vuelta](18_Brio_tercera_vuelta.md) | Los 20 sitios de gimnasios que Ian pidió analizar el 9/12/2026: qué se toma para Brío, en orden, y qué no. Construido en V4.10.17 |
 
 ## Hallazgos que afectan a todo el sitio
 

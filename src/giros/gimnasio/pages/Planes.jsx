@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom"
 import TablaPlanes from "../components/TablaPlanes"
 import { OPINIONES } from "../data/opiniones"
+import { PASE_DIA } from "../data/planes"
 
 const PREGUNTAS = [
   [
     "¿Hay cuota de inscripción?",
     "No. Pagas el mes de tu plan y nada más. Los precios ya incluyen IVA.",
+  ],
+  [
+    "¿Puedo venir un solo día?",
+    `Sí, con el pase de un día: $${PASE_DIA.precio} MXN en recepción, en la sucursal que elijas, con locker de día. No incluye clases; para probar una clase, la de prueba es gratis.`,
   ],
   [
     "¿Cómo cancelo?",
@@ -52,7 +57,7 @@ export default function Planes() {
           Tres membresías mes a mes, todas en las cinco sucursales. Precios de ejemplo con IVA; esta
           demo no cobra.
         </p>
-        <TablaPlanes tituloId="b-titulo" nivel={2} />
+        <TablaPlanes tituloId="b-titulo" nivel={2} letraChica={false} />
         <p className="b-sin-cobros">
           <strong>Lo que no cobramos:</strong> inscripción, mantenimiento anual, anualidades ni
           penalización por cancelar. Pagas el mes de tu plan y nada más.

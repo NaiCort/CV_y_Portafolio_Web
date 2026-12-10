@@ -1,8 +1,29 @@
 // Membresías de ejemplo, precios mensuales en MXN con IVA incluido.
+// `pareja` (V4.10.17): lo que paga cada quien cuando dos personas se dan de alta juntas en el mismo
+// plan, unos 15 % menos.
 export const PLANES = [
-  { id: "acceso", nombre: "Acceso", lema: "Para entrenar por tu cuenta", precio: 549 },
-  { id: "club", nombre: "Club", lema: "El que elige la mayoría", precio: 949, destacado: true },
-  { id: "total", nombre: "Total", lema: "Todo incluido", precio: 1490 },
+  { id: "acceso", nombre: "Acceso", lema: "Para entrenar por tu cuenta", precio: 549, pareja: 469 },
+  {
+    id: "club",
+    nombre: "Club",
+    lema: "El que elige la mayoría",
+    precio: 949,
+    pareja: 809,
+    destacado: true,
+  },
+  { id: "total", nombre: "Total", lema: "Todo incluido", precio: 1490, pareja: 1269 },
+]
+
+// Pase de un día (V4.10.17): para quien viene de visita o quiere probar sin membresía. Se paga en
+// recepción; da acceso a una sucursal ese día, con locker de día, sin clases.
+export const PASE_DIA = { precio: 129 }
+
+// La letra chica, a la vista (V4.10.17): lo que cobran otros clubes y aquí no.
+export const SIN_LETRA_CHICA = [
+  ["Inscripción", "$0"],
+  ["Mantenimiento anual", "$0"],
+  ["Permanencia mínima", "Ninguna: cancelas cuando quieras"],
+  ["Penalización por cancelar", "$0"],
 ]
 
 // Cada fila dice qué incluye cada plan, en palabras. `null` significa que no lo incluye.

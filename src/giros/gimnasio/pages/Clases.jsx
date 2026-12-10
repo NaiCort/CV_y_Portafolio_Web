@@ -56,8 +56,14 @@ export default function Clases({
     return sesion && sesion.fecha > ahora ? sesion : null
   })
   const [dia, setDia] = useState(() => desdeInicio?.fecha.toDateString() || opciones[0].clave)
-  const [categoria, setCategoria] = useState("todas")
-  const [sucursal, setSucursal] = useState("todas")
+  // V4.10.17: ?disciplina=… (desde «¿Qué te trae a Brío?») y ?sucursal=… (desde la página de cada
+  // sucursal) llegan con el filtro puesto.
+  const [categoria, setCategoria] = useState(() =>
+    findCategoria(params.get("disciplina")) ? params.get("disciplina") : "todas",
+  )
+  const [sucursal, setSucursal] = useState(() =>
+    findSucursal(params.get("sucursal")) ? params.get("sucursal") : "todas",
+  )
   // Llegar desde Coaches con ?coach=… filtra el horario por ese coach.
   const [nivel, setNivel] = useState("todos")
   const [coach, setCoach] = useState(() =>
@@ -68,7 +74,7 @@ export default function Clases({
   const [modoPrueba, setModoPrueba] = useState(() => params.get("prueba") === "1")
   const pruebaPrevia = reservas.find((r) => r.prueba && r.estado !== "cancelada")
   useEffect(() => {
-    if (params.has("sesion") || params.has("prueba") || params.has("coach"))
+    if (["sesion", "prueba", "coach", "disciplina", "sucursal"].some((p) => params.has(p)))
       setParams({}, { replace: true })
   }, [params, setParams])
   const elegido = opciones.find((o) => o.clave === dia) || opciones[0]

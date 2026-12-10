@@ -1,7 +1,9 @@
-// Categorías y horario semanal de ejemplo. Coaches y cupos son ficticios.
+// Categorías y horario semanal de ejemplo. Coaches y cupos son ficticios. `objetivos` (V4.10.17) usa
+// los mismos de los coaches (data/coaches.js): para qué sirve cada disciplina.
 export const CATEGORIAS = [
   {
     id: "fuerza",
+    objetivos: ["fuerza", "cero"],
     nombre: "Fuerza",
     desc: "Barra, mancuernas y técnica",
     minutos: 45,
@@ -13,6 +15,7 @@ export const CATEGORIAS = [
   },
   {
     id: "ciclo",
+    objetivos: ["resistencia"],
     nombre: "Ciclo",
     desc: "Bici fija con música y zonas de esfuerzo",
     minutos: 45,
@@ -24,6 +27,7 @@ export const CATEGORIAS = [
   },
   {
     id: "combate",
+    objetivos: ["combate", "resistencia"],
     nombre: "Combate",
     desc: "Box y kickboxing sin contacto",
     minutos: 50,
@@ -35,6 +39,7 @@ export const CATEGORIAS = [
   },
   {
     id: "movilidad",
+    objetivos: ["movilidad", "cero"],
     nombre: "Movilidad",
     desc: "Yoga y pilates en tapete",
     minutos: 50,
@@ -45,6 +50,7 @@ export const CATEGORIAS = [
   },
   {
     id: "ritmo",
+    objetivos: ["resistencia", "cero"],
     nombre: "Ritmo",
     desc: "Cardio de baile",
     minutos: 45,

@@ -146,6 +146,10 @@ pide, se reserva o está elegido. Nunca degradados con él.
   desplazamiento (tipografía cinética, solo CSS); el pase crece de tarjeta a sección con
   `clip-path`; la clase viaja hasta la ventana de reserva (View Transitions, 250 ms); el mapa
   vuela a la sucursal en 800 ms. Con movimiento reducido, nada de eso.
+- **V4.10.17:** las dos líneas del título se encuentran a 60 % de ancho («Entrena» se comprime y
+  «en las cinco.» se abre). El disco se gira a mano con inercia (fricción de 650 ms) y se encoge
+  a 0.97 al agarrarlo; con movimiento reducido gira sin inercia ni rebote. El nombre de la
+  sucursal viaja de la lista a su página.
 
 ## Anclas
 
@@ -177,6 +181,7 @@ palomitas en los planes, carruseles automáticos, emojis, imágenes generadas co
 |---|---|---|
 | Inicio | `/gimnasio` | Disco, aforo ahora, mapa, clases de esta noche, socio, planes |
 | Sucursales | `/gimnasio/sucursales` | Mapa, ficha de cada sucursal, aforo por hora |
+| Sucursal | `/gimnasio/sucursales/:id` | Estado ahora, semana, espacios, clases y coaches de la sede, precios, planear la visita, cómo llegar y cercanas (V4.10.17) |
 | Clases | `/gimnasio/clases` | Horario filtrable, reserva con lugar, lista de espera |
 | Planes | `/gimnasio/planes` | Comparador, alta en pasos, cancelación en un paso |
 | Coaches | `/gimnasio/coaches` | Fichas, evaluación gratuita, paquetes de sesiones |

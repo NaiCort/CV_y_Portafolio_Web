@@ -86,3 +86,14 @@ export function horasTranquilas(sucursal, fecha) {
   cerrar()
   return tramos
 }
+
+// Estado de ahora, con la hora de cierre o de apertura (V4.10.17): «Abierta · cierra a las 23:00».
+export function estadoAhora(sucursal, fecha) {
+  const finde = [0, 6].includes(fecha.getDay())
+  const [abre, cierra] = finde ? sucursal.horario.finde : sucursal.horario.semana
+  if (abre === 0 && cierra === 24) return { abierta: true, texto: "Abierta las 24 horas" }
+  if (!abierta(sucursal, fecha))
+    return { abierta: false, texto: `Cerrada · ${cuandoAbre(sucursal, fecha)}` }
+  const hhmm = `${Math.floor(cierra)}:${String(Math.round((cierra % 1) * 60)).padStart(2, "0")}`
+  return { abierta: true, texto: `Abierta · cierra a las ${hhmm}` }
+}

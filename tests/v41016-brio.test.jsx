@@ -152,7 +152,9 @@ describe("V4.10.16: diseño y movimiento", () => {
     expect(bloque).toMatch(/@media \(prefers-reduced-motion: no-preference\)/)
     expect(bloque).toMatch(/animation-timeline: scroll\(root block\);/)
     expect(css).toMatch(/@keyframes b-comprime \{\s+from \{\s+font-stretch: 112%;/)
-    expect(css).toMatch(/to \{\s+font-stretch: 62%;/)
+    // V4.10.17: las dos líneas llegan juntas a la misma anchura (60 %, 57 % en 360 px o menos).
+    expect(css).toMatch(/@keyframes b-abre \{\s+from \{\s+font-stretch: 55%;/)
+    expect(css).toMatch(/to \{\s+font-stretch: var\(--b-encuentro, 60%\);/)
     expect(bloque).toContain("contain: layout;")
   })
 

@@ -94,3 +94,21 @@ export function horarioTexto(sucursal, fecha = new Date()) {
   if (abre === 0 && cierra === 24) return "Abierta las 24 horas"
   return `${hora(abre)} a ${hora(cierra)}`
 }
+
+// Distancia en línea recta entre dos sucursales, en km (fórmula del semiverseno con el radio medio de
+// la Tierra, 6371 km). Las coordenadas van como [longitud, latitud].
+export function distanciaKm(a, b) {
+  const rad = (g) => (g * Math.PI) / 180
+  const [lon1, lat1] = a.coordenadas.map(rad)
+  const [lon2, lat2] = b.coordenadas.map(rad)
+  const h =
+    Math.sin((lat2 - lat1) / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2
+  return 2 * 6371 * Math.asin(Math.sqrt(h))
+}
+
+// Las otras sucursales, de la más cercana a la más lejana.
+export const cercanas = (sucursal) =>
+  SUCURSALES.filter((s) => s.id !== sucursal.id)
+    .map((s) => ({ sucursal: s, km: distanciaKm(sucursal, s) }))
+    .sort((a, b) => a.km - b.km)

@@ -424,22 +424,34 @@
   font-stretch: 55%;
   font-size: 1.27em;
 }
-/* Tipografía cinética (kinetic typography, V4.10.16): al bajar, «Entrena» se comprime por el eje de
-   anchura de Anybody, de 112 % (extendida, la portada) a 62 % (angosta, como «en las cinco.»), en los
-   primeros 180 px de desplazamiento, mientras sigue a la vista bajo el encabezado, sin JavaScript
-   (animation-timeline: scroll()). Solo se comprime:
-   estirarla a 150 % no cabe en el teléfono. Cada renglón es un bloque de ancho fijo con
-   contain: layout, así que el cambio de anchura no mueve nada alrededor (sin CLS). En reposo, sin
-   soporte o con movimiento reducido, queda en 112 %. */
+/* Tipografía cinética (kinetic typography, V4.10.16; las dos líneas juntas desde V4.10.17): la
+   portada abre con el contraste de anchura de Anybody, «Entrena» extendida (112 %) sobre «en las
+   cinco.» angosta (55 %). En los primeros 180 px de desplazamiento las dos llegan a la misma anchura,
+   60 %: «Entrena» se comprime y «en las cinco.» se abre un poco, y el título termina en la letra
+   angosta de las sucursales y las clases, que es lo que sigue. Sin JavaScript
+   (animation-timeline: scroll()). 60 % es lo más ancho en que «en las cinco.» cabe en un renglón en
+   todos los anchos medidos (de 375 a 1920 px); en pantallas de 360 px o menos se encuentran en 57 %.
+   Cada renglón es un bloque de ancho fijo que no se parte (contain: layout y nowrap), así que el
+   cambio no mueve nada alrededor (sin CLS). En reposo, sin soporte o con movimiento reducido, queda
+   el contraste de la portada. */
+.b-hero h1 span {
+  white-space: nowrap;
+}
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .b-hero h1 span {
       contain: layout;
-    }
-    .b-hero h1 .b-ancha {
-      animation: b-comprime linear both;
+      /* Propiedades por separado: el minificador pierde «linear both» en la forma corta sin nombre. */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
       animation-range: 0px 180px;
+    }
+    .b-hero h1 .b-ancha {
+      animation-name: b-comprime;
+    }
+    .b-hero h1 .b-estrecha {
+      animation-name: b-abre;
     }
   }
 }
@@ -448,7 +460,20 @@
     font-stretch: 112%;
   }
   to {
-    font-stretch: 62%;
+    font-stretch: var(--b-encuentro, 60%);
+  }
+}
+@keyframes b-abre {
+  from {
+    font-stretch: 55%;
+  }
+  to {
+    font-stretch: var(--b-encuentro, 60%);
+  }
+}
+@media (max-width: 360px) {
+  .b-hero h1 {
+    --b-encuentro: 57%;
   }
 }
 .b-hero-texto {
@@ -489,6 +514,34 @@
   }
   to {
     rotate: 200deg;
+  }
+}
+/* Giro a mano (V4.10.17, Disco.jsx): la capa interior gira con el puntero. Al agarrarlo el disco
+   cede un poco (escala 0.97) y al soltarlo vuelve con un leve rebote (una curva que se pasa y
+   regresa). En el teléfono solo toma el deslizamiento horizontal; el vertical mueve la página. */
+.b-disco {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.b-disco.is-agarrado {
+  cursor: grabbing;
+}
+.b-disco-mano {
+  width: 100%;
+  height: 100%;
+  transition: scale 480ms cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.b-disco.is-agarrado .b-disco-mano {
+  scale: 0.97;
+  transition-duration: 140ms;
+  transition-timing-function: var(--b-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-disco-mano {
+    transition: none;
   }
 }
 .b-disco-buje {
@@ -3601,4 +3654,586 @@ html[data-brio-tema="distrito"] {
   to {
     scale: 1;
   }
+}
+
+/* ---- V4.10.17: tercera vuelta (referencias de 20 sitios de gimnasios, docs/investigacion-2026-12) ---- */
+
+/* De la lista de sucursales a su página: el nombre viaja al título (View Transitions). La altura
+   manda y el ancho sigue a la proporción, para que el texto crezca sin deformarse. */
+.b-suc-ir {
+  margin-top: 14px;
+}
+.b-sucursal-cabeza h1 {
+  view-transition-name: b-sucursal;
+}
+::view-transition-group(b-sucursal) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(b-sucursal),
+::view-transition-new(b-sucursal) {
+  width: auto;
+  height: 100%;
+}
+
+/* Página de cada sucursal */
+.b-sucursal {
+  padding-block: 28px 100px;
+}
+.b-migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  color: var(--b-suave);
+  font-size: 0.875rem;
+  list-style: none;
+}
+.b-migas li + li::before {
+  content: "/";
+  margin-inline: 10px;
+  color: var(--b-linea);
+}
+.b-migas [aria-current] {
+  color: var(--b-tinta);
+  font-weight: 600;
+}
+.b-sucursal-cabeza {
+  margin-top: 28px;
+}
+.b-sucursal-rasgo {
+  color: var(--b-suave);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.b-sucursal-cabeza h1 {
+  margin-top: 6px;
+  font-size: clamp(3.5rem, 11vw, 9rem);
+}
+.b-sucursal-cabeza .b-lead {
+  margin-bottom: 14px;
+}
+.b-suc-estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 26px;
+  font-weight: 600;
+}
+.b-suc-estado span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.b-suc-estado.is-abierta span:first-child::before {
+  background: currentColor;
+}
+.b-suc-estado span + span {
+  color: var(--b-suave);
+  font-weight: 500;
+}
+.b-sucursal-cuerpo {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 2px solid var(--b-tinta);
+}
+.b-indice {
+  position: sticky;
+  top: 148px;
+  align-self: start;
+}
+.b-indice ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brio-root .b-indice a {
+  display: block;
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid var(--b-linea);
+  color: var(--b-suave);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition:
+    color 200ms var(--b-ease),
+    border-color 200ms var(--b-ease);
+}
+.brio-root .b-indice a:hover,
+.brio-root .b-indice a[aria-current] {
+  border-color: var(--b-tinta);
+  color: var(--b-tinta);
+}
+.b-sucursal-secciones > section + section {
+  margin-top: 72px;
+}
+.b-sucursal-secciones h2 {
+  margin-bottom: 20px;
+  font: 850 clamp(1.875rem, 3.6vw, 2.625rem)/1.02 var(--b-titulo);
+  font-stretch: 85%;
+}
+.b-sucursal-secciones h3 {
+  font: 850 1.375rem/1.1 var(--b-titulo);
+  font-stretch: 90%;
+}
+.b-sucursal-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+.b-semana-horario {
+  width: 100%;
+  border-collapse: collapse;
+}
+.b-semana-horario :is(th, td) {
+  padding: 10px 0;
+  border-top: 1px solid var(--b-linea);
+  font-weight: 500;
+  text-align: left;
+}
+.b-semana-horario td {
+  text-align: right;
+}
+.b-semana-horario th::first-letter {
+  text-transform: uppercase;
+}
+.b-semana-horario .is-hoy :is(th, td) {
+  border-top: 2px solid var(--b-tinta);
+  font-weight: 800;
+}
+.b-sucursal .b-aforo-dia {
+  margin-top: 0;
+}
+.b-sucursal .b-aforo-barras i {
+  background: color-mix(in srgb, var(--b-tinta) 28%, transparent);
+}
+.b-sucursal .b-aforo-barras .is-ahora i {
+  background: var(--b-acento);
+}
+.b-sucursal .b-aforo-barras span {
+  color: var(--b-suave);
+}
+.b-espacios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-espacios li {
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+  border-top: 1px solid var(--b-linea);
+}
+.b-espacios p {
+  color: var(--b-suave);
+}
+.b-clases-aqui,
+.b-coaches-aqui,
+.b-cercanas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brio-root .b-clases-aqui a,
+.brio-root .b-cercanas a {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--b-linea);
+  color: inherit;
+  text-decoration: none;
+}
+.brio-root .b-clases-aqui a span:last-child,
+.brio-root .b-cercanas a span {
+  color: var(--b-suave);
+  font-size: 0.9375rem;
+}
+.brio-root .b-clases-aqui b,
+.brio-root .b-cercanas b {
+  font-size: 1.0625rem;
+}
+.brio-root :is(.b-clases-aqui, .b-cercanas) a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.brio-root .b-cercanas a {
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+}
+.b-coaches-aqui {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.b-coaches-aqui li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--b-linea);
+  border-radius: var(--b-r-l);
+}
+.b-coaches-aqui .b-d {
+  font-size: 2rem;
+  font-stretch: 70%;
+}
+.b-coaches-aqui small {
+  color: var(--b-suave);
+}
+.b-precios-sucursal > div,
+.b-llegar > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--b-linea);
+}
+.b-precios-sucursal dt,
+.b-llegar dt {
+  color: var(--b-suave);
+  font-weight: 600;
+}
+.b-precios-sucursal dd,
+.b-llegar dd {
+  margin: 0;
+}
+#llegar h3 {
+  margin: 32px 0 6px;
+}
+@media (max-width: 900px) {
+  .b-sucursal-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .b-indice {
+    position: static;
+  }
+  .b-indice ol {
+    display: flex;
+    gap: 8px;
+    margin-inline: -18px;
+    padding-inline: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .brio-root .b-indice a {
+    padding: 8px 14px;
+    border: 1.5px solid var(--b-linea);
+    border-radius: var(--b-r-pastilla);
+    white-space: nowrap;
+  }
+  .b-sucursal-dos,
+  .b-espacios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .brio-root .b-clases-aqui a,
+  .brio-root .b-cercanas a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .brio-root .b-clases-aqui a span:last-child {
+    grid-column: 1 / -1;
+  }
+  .brio-root .b-cercanas a span:not(.b-num) {
+    display: none;
+  }
+  .b-precios-sucursal > div,
+  .b-llegar > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Planea tu visita */
+.b-visita {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+.b-visita-hora {
+  display: grid;
+  gap: 6px;
+  color: var(--b-suave);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.b-visita-hora select {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--b-linea);
+  border-radius: var(--b-r-m);
+  background: var(--b-hoja);
+  color: var(--b-tinta);
+  font: 500 1rem var(--b-texto);
+}
+.b-visita-plan:empty {
+  display: none;
+}
+.b-visita-plan {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  padding: 22px 24px;
+  border: 2px solid var(--b-tinta);
+  border-radius: var(--b-r-xl);
+  animation: b-entra 260ms var(--b-ease-expo);
+}
+.b-visita-cuando {
+  display: grid;
+  gap: 4px;
+}
+.b-visita-cuando b {
+  font: 850 1.5rem/1.1 var(--b-titulo);
+  font-stretch: 85%;
+}
+.b-visita-cuando b::first-letter {
+  text-transform: uppercase;
+}
+.b-visita-plan ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+/* Próximo evento de la comunidad (franja oscura de Inicio y página de su sucursal) */
+.b-evento-seccion {
+  margin-top: 72px;
+}
+.b-evento {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  padding: 26px 28px;
+  border: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: var(--b-r-xl);
+}
+.b-sucursal .b-evento {
+  margin-top: 28px;
+}
+.b-evento-fecha {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-weight: 600;
+}
+.b-evento-fecha span:first-child {
+  font: 850 2rem/1 var(--b-titulo);
+  font-stretch: 70%;
+}
+.b-evento-fecha span:first-child::first-letter {
+  text-transform: uppercase;
+}
+.b-evento small {
+  opacity: 0.75;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.b-evento .b-d {
+  margin: 4px 0 10px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-stretch: 85%;
+}
+.b-evento p:not(.b-evento-fecha) {
+  max-width: 60ch;
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) {
+  .b-evento {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 20px;
+  }
+}
+
+/* ¿Qué te trae a Brío? */
+.b-que-trae {
+  padding-block: 96px 40px;
+}
+.b-que-trae-cabeza h2 {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+}
+.b-que-trae-opciones {
+  margin-bottom: 26px;
+}
+.b-que-trae-rejilla {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 24px;
+  border-top: 2px solid var(--b-tinta);
+  animation: b-entra 260ms var(--b-ease-expo);
+}
+.b-que-trae-rejilla section {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.b-que-trae-rejilla h3 {
+  color: var(--b-suave);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.b-que-trae-rejilla ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-que-trae-rejilla li {
+  display: grid;
+  gap: 2px;
+}
+.b-que-trae-rejilla li span,
+.b-que-trae-rejilla p:not(:first-of-type) {
+  color: var(--b-suave);
+  font-size: 0.9375rem;
+}
+@media (max-width: 1000px) {
+  .b-que-trae-rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .b-que-trae {
+    padding-block: 64px 24px;
+  }
+  .b-que-trae-rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Precio para una o dos personas, y la letra chica en ceros */
+.b-personas {
+  margin-bottom: 6px;
+}
+.b-personas-nota {
+  max-width: 70ch;
+  min-height: 3em;
+  margin-bottom: 18px;
+}
+.b-pareja-total {
+  display: block;
+  margin-top: 4px;
+  color: var(--b-suave);
+  font: 500 0.8125rem/1.3 var(--b-texto);
+}
+.b-letra-chica {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 22px;
+}
+.b-letra-chica > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--b-linea);
+}
+.b-letra-chica dt {
+  color: var(--b-suave);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.b-letra-chica dd {
+  margin: 0;
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .b-letra-chica {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Quién es quién, en Tu primera visita */
+.b-quien {
+  margin-top: 64px;
+}
+.b-quien h2 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.b-quien ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.b-quien li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.b-quien h3 {
+  font: 850 1.375rem/1.1 var(--b-titulo);
+  font-stretch: 90%;
+}
+.b-quien-playera {
+  margin: 2px 0 6px;
+  color: var(--b-suave);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.b-playera {
+  width: 64px;
+  height: 64px;
+  stroke: var(--b-tinta);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.b-playera.is-recepcion {
+  fill: var(--b-blanco);
+}
+.b-playera.is-piso {
+  fill: var(--b-acento);
+}
+.b-playera.is-clase {
+  fill: var(--b-hule);
+}
+.b-playera.is-encargado {
+  fill: var(--b-acero-medio);
+}
+@media (max-width: 900px) {
+  .b-quien ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .b-quien ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.b-visita-plan ol {
+  list-style: decimal;
+}
+.b-que-trae-paso .b-btn {
+  justify-self: start;
+}
+/* Hora y porcentaje, y los enlaces cortos de precios, en un solo renglón: partidos se leían mal y el
+   detector de encimados los marcaba. */
+.b-aforo-dia figcaption .b-num,
+.b-precios-sucursal a {
+  white-space: nowrap;
 }

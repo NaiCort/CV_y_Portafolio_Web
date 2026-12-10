@@ -1,3 +1,18 @@
+# V4.10.17 · versión 4.12.16 · 9 de diciembre de 2026 · Brío: tercera vuelta
+
+- **Lo aprobado del análisis de 20 sitios de gimnasios** (`docs/investigacion-2026-12/18_Brio_tercera_vuelta.md`):
+  - una página por sucursal (`/gimnasio/sucursales/:id`): estado ahora, horario de la semana, espacios, clases y coaches de esa sede, precios, cómo llegar y las sucursales cercanas, con índice fijo. El nombre viaja de la lista a su página;
+  - «¿Qué te trae a Brío?»: eliges un objetivo y responde con clases, coaches, plan y primer paso;
+  - «Planea tu visita», con la hora y su aforo, y un plan para el calendario sin datos personales; pase de día de $129;
+  - quién es quién por color de playera en Primera visita;
+  - planes sin letra chica y con precio para dos (sin selector anual: Brío no vende anualidades);
+  - el próximo evento del club, con «Agregar a mi calendario».
+- **Los dos pendientes de V4.10.16:**
+  - las dos líneas del título se mueven juntas hasta 60 % de ancho;
+  - el disco se gira a mano, con inercia; con movimiento reducido gira sin inercia.
+
+  Prueba nueva: `npm run test:browser:gimnasio:v41017`. Detalle en `docs/ESTADO_V4.10.17.md`.
+
 # V4.10.16 · versión 4.12.15 · 9 de diciembre de 2026 · Brío: segunda vuelta
 
 - **La lista del plan de Brío** (`CONTINUAR.md` 2.3, aprobada por Ian), salvo la PWA:

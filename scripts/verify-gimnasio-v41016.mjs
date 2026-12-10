@@ -51,23 +51,27 @@ await suite("gimnasio-v41016", async ({ run, base }) => {
         )
         assert.ok(!fuentes.some((n) => n.endsWith("anybody-latin.woff2")))
 
-        // Tipografía cinética: en reposo 112 %; al bajar se comprime a 62 % sin mover nada.
+        // Tipografía cinética: en reposo 112 % y 55 %; al bajar las dos líneas llegan a 60 % (V4.10.17)
+        // sin mover nada.
         const estado = () =>
           page.evaluate(() => {
             const h1 = document.querySelector(".b-hero h1")
             const aforo = document.querySelector(".b-aforo")
             return {
               ancha: getComputedStyle(h1.querySelector(".b-ancha")).fontStretch,
+              estrecha: getComputedStyle(h1.querySelector(".b-estrecha")).fontStretch,
               alto: h1.getBoundingClientRect().height,
               aforo: aforo.getBoundingClientRect().top + window.scrollY,
             }
           })
         const reposo = await estado()
         assert.equal(reposo.ancha, "112%")
+        assert.equal(reposo.estrecha, "55%")
         await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }))
         await page.waitForTimeout(150)
         const abajo = await estado()
-        assert.equal(abajo.ancha, mueve ? "62%" : "112%")
+        assert.equal(abajo.ancha, mueve ? "60%" : "112%")
+        assert.equal(abajo.estrecha, mueve ? "60%" : "55%")
         assert.equal(abajo.alto, reposo.alto, "el título no cambia de alto")
         assert.equal(abajo.aforo, reposo.aforo, "lo de abajo no se mueve")
 
