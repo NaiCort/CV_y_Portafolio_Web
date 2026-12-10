@@ -38,7 +38,7 @@ Regla del acento: un solo petróleo por pantalla para la acción principal; el s
 - **Títulos y cifras grandes:** Literata (variable), de 600, con interletrado −0.02 em. Sus números de estilo antiguo se cambian a tabulares en precios y cifras.
 - **Texto, navegación, botones y datos:** Instrument Sans (variable).
 - Sin monoespaciada: folios y RFC en Instrument Sans con cifras tabulares.
-- Las dos con licencia OFL, servidas desde el sitio.
+- Las dos con licencia OFL, servidas desde el sitio. Literata va recortada desde V4.10.19 (caracteres del español, peso de 400 a 700, 32.6 KB).
 
 ## Fotografía e ilustración
 
@@ -77,9 +77,10 @@ En el teléfono, la portada llena la pantalla para que la foto de Xalapa cargue 
 
 ## Movimiento
 
-- **Momento propio:** al elegir un régimen, el precio del recibo cambia con un fundido corto y la lista de lo que incluye se recompone (220 ms). Con movimiento reducido, cambio inmediato.
-- En el expediente, al aprobar el previo, su punto pasa de ámbar a verde (240 ms).
-- Portada: las palomas del libro mayor aparecen una cada 18 ms al cargar (dibujo completo con movimiento reducido); la foto de Xalapa pasa de escala 1.25 a 1 mientras entra en pantalla.
+- **Momento propio:** al elegir un régimen, el recibo se recompone con FLIP (V4.10.19): lo que se queda se desliza a su lugar y lo nuevo entra con un fundido (240 ms). Con movimiento reducido, cambio inmediato.
+- En el expediente y en la portada, al aprobar el previo se traza una paloma que pasa de ámbar a verde (300 ms).
+- Las páginas cargan quietas. Las palomas de los encabezados de página suben a su ritmo al bajar, y la ámbar se cuadra en el color de la marca (`animation-timeline`, V4.10.19). La foto de Xalapa pasa de escala 1.25 a 1 mientras entra en pantalla.
+- Calculadoras: la celda que cambió parpadea una vez en verde de selección (200 ms) y, en el escritorio, la celda de la cuadrícula bajo el cursor lleva el borde de selección. Sin cifras que suben solas.
 - Interfaz: 200–300 ms, ease-out, entradas desde 0.95, fundido con movimiento reducido.
 
 ## Anclas

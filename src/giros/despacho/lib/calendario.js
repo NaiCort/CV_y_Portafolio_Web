@@ -9,7 +9,7 @@ export const PERFILES = [
   ["sueldos", "Sueldos y salarios"],
 ]
 
-const habil = (anio, mes, dia) => {
+export const habil = (anio, mes, dia) => {
   const d = new Date(anio, mes, dia)
   while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1)
   return d

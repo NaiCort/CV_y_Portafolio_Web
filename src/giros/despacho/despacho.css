@@ -10,11 +10,13 @@
   src: local("Noto Serif"), local("DejaVu Serif");
   size-adjust: 91.4%;
 }
+/* Literata recortada con fontTools (V4.10.19): caracteres del español y peso de 400 a 700, de 52.5 a
+   32.6 KB. Los anchos de cada letra no cambian, así que los respaldos medidos siguen sirviendo. */
 @font-face {
   font-family: "Cotejo Titulo";
-  src: url("/despacho/literata-latin.woff2") format("woff2-variations");
+  src: url("/despacho/literata-cotejo.woff2") format("woff2-variations");
   font-style: normal;
-  font-weight: 200 900;
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
@@ -62,8 +64,10 @@
   color: inherit;
   text-underline-offset: 3px;
 }
-.despacho-root section[id] {
-  scroll-margin-top: 56px;
+/* Las anclas quedan bajo el encabezado fijo: barra de demo (44) + encabezado (71) + 12 px de aire
+   (V4.10.19; antes cada sección llevaba su propio margen de 56 o 96 px). */
+:root:has(.despacho-root) {
+  scroll-padding-top: 127px;
 }
 .despacho-root :is(h1, h2, h3) {
   text-wrap: balance;
@@ -143,9 +147,29 @@
   cursor: pointer;
 }
 
-/* Cabecera */
+/* Cabecera que acompaña (V4.10.19, DEC-044): franja fija bajo la barra de demo (44 px) con el fondo de
+   la demo. En el teléfono, useEncabezadoAlBajar la oculta al bajar (data-oculto), porque abajo ya
+   está la barra de contacto: nunca se ven las tres a la vez. Vuelve al subir. */
 .d-cab-borde {
+  position: sticky;
+  top: 44px;
+  z-index: 60;
   border-bottom: 1px solid var(--d-linea);
+  background: var(--d-fondo);
+  transition: translate 220ms var(--d-ease);
+}
+.d-cab-borde[data-oculto] {
+  translate: 0 -100%;
+  transition-timing-function: ease-in;
+  transition-duration: 180ms;
+}
+/* Con una ventana abierta, el bloqueo del desplazamiento va en <html> y no en <body>: si el body se
+   vuelve su propio marco, el encabezado fijo se va detrás del velo (lección de Brío, V4.10.16). */
+:root:has(.despacho-root):has(dialog[open]) {
+  overflow: hidden;
+}
+:root:has(.despacho-root):has(dialog[open]) body {
+  overflow: visible !important;
 }
 .d-cab {
   display: flex;
@@ -259,7 +283,7 @@
   border-radius: 10px;
   font-size: 0.94rem;
 }
-.d-semaforo i {
+.d-semaforo :is(i, .d-paloma-traza) {
   grid-row: span 2;
   width: 10px;
   height: 10px;
@@ -393,7 +417,7 @@
 }
 .d-recibo {
   position: sticky;
-  top: 24px;
+  top: 139px; /* 24 px bajo el encabezado fijo (44 + 71) */
   display: grid;
   align-content: start;
   gap: 12px;
@@ -401,7 +425,6 @@
   border-radius: 14px;
   background: var(--d-hoja);
   box-shadow: 0 30px 60px -36px #10232a66;
-  animation: d-funde 220ms var(--d-ease);
 }
 .d-recibo-tipo {
   color: var(--d-suave);
@@ -1091,7 +1114,7 @@
   color: var(--d-acento);
   font-weight: 700;
 }
-.d-cal-lista li > span:last-child {
+.d-cal-lista li > span:not(.d-cal-fecha) {
   color: var(--d-suave);
   font-size: 0.9rem;
 }
@@ -1579,11 +1602,16 @@
   position: relative;
 }
 .d-portada h1 {
-  max-width: 11ch;
+  /* 6.5em son los 11ch de Literata (su «0» mide 0.591em): en em, el ancho no depende de qué letra
+     haya cargado. */
+  max-width: 6.5em;
   font: 500 clamp(3.4rem, 9.2vw, 9rem) / 0.92 var(--d-titulo);
   letter-spacing: -0.035em;
 }
+/* «antes del 17.» en su propio renglón (V4.10.19). Con Literata ya caía ahí; con el respaldo (Times)
+   «cuadre antes» cabía en un renglón y, al llegar Literata, el título ganaba uno: CLS 0.040. */
 .d-portada h1 span {
+  display: block;
   color: #7d8b8e;
 }
 .d-portada-pie {
@@ -1935,7 +1963,6 @@
   margin-top: 56px;
   padding-top: 40px;
   border-top: 2px solid var(--d-tinta);
-  scroll-margin-top: 96px;
 }
 .despacho-root .d-pagina .d-guia h2 {
   margin: 0;
@@ -2033,6 +2060,9 @@
 /* Encabezado de páginas interiores */
 .d-cabeza {
   position: relative;
+  view-timeline: --d-cabeza block;
+  /* Sin el scroll-padding del encabezado fijo: así la línea empieza en 0 al cargar (A3). */
+  view-timeline-inset: 0;
   padding-block: 64px 44px;
   overflow: hidden;
   border-bottom: 1px solid var(--d-linea);
@@ -2068,7 +2098,7 @@
 }
 .d-cabeza h1,
 .d-pagina .d-cabeza h1 {
-  max-width: 13ch;
+  max-width: 7.68em; /* 13ch de Literata, en em por la misma razón que la portada */
   font: 500 clamp(3rem, 7.4vw, 7.5rem) / 0.93 var(--d-titulo);
   letter-spacing: -0.035em;
 }
@@ -2273,7 +2303,7 @@
 .d-calc > h2 {
   grid-column: 1 / -1;
 }
-.d-calc > .d-calc-resultado {
+.d-calc > .d-hoja-res {
   grid-row: 2 / span 8;
   grid-column: 2;
 }
@@ -2384,7 +2414,7 @@
     grid-template-columns: 1fr;
   }
   .d-cotizar-bloque > :is(form, .d-cot-hecha),
-  .d-calc > .d-calc-resultado {
+  .d-calc > .d-hoja-res {
     grid-row: auto;
     grid-column: 1;
   }
@@ -2397,6 +2427,295 @@
   }
   .d-tabs {
     gap: 20px;
+  }
+}
+
+/* ---- V4.10.19 ---- */
+
+/* D1. Cuadrícula de hoja de cálculo detrás de Calculadoras y Precios: líneas con CSS, letras de
+   columna y números de renglón muy tenues. Decorativa (aria-hidden). */
+.d-hoja-zona {
+  position: relative;
+  isolation: isolate;
+}
+.d-fondo-hoja {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, #10232a0f 1px, transparent 1px),
+    linear-gradient(#10232a0f 1px, transparent 1px);
+  background-position: 40px 24px;
+  background-size: 112px 30px;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.d-fondo-cols,
+.d-fondo-filas {
+  position: absolute;
+  color: #55646a80;
+  font: 500 0.6875rem/1 var(--d-texto);
+}
+.d-fondo-cols {
+  top: 0;
+  left: 40px;
+  display: flex;
+  height: 24px;
+}
+.d-fondo-cols i,
+.d-fondo-filas i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.d-fondo-cols i {
+  flex: none;
+  width: 112px;
+}
+.d-fondo-filas {
+  top: 24px;
+  left: 0;
+  width: 40px;
+}
+.d-fondo-filas i {
+  height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.d-fondo-hoja [data-activa] {
+  color: var(--d-ok);
+  font-weight: 700;
+}
+/* A5. Borde de selección bajo el cursor (solo escritorio; FondoHoja lo mueve). */
+.d-fondo-celda {
+  position: absolute;
+  top: 23px;
+  left: 39px;
+  width: 114px;
+  height: 32px;
+  border: 2px solid var(--d-ok);
+  opacity: 0;
+  transition:
+    transform 90ms var(--d-ease),
+    opacity 150ms var(--d-ease);
+}
+.d-fondo-hoja[data-celda] .d-fondo-celda {
+  opacity: 0.5;
+}
+
+/* E4. Celdas, referencias y barra de fórmulas */
+.d-celda-ref {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-right: 8px;
+  padding: 2px 4px;
+  border: 1px solid var(--d-linea);
+  border-radius: 3px;
+  background: var(--d-hoja);
+  color: var(--d-suave);
+  font: 600 0.6875rem/1.2 var(--d-texto);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  vertical-align: 0.15em;
+}
+.d-celda {
+  --d-seleccion: #2f7d4f38;
+  margin: -4px -8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.d-celda:hover {
+  background: #2f7d4f12;
+}
+.d-celda[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--d-ok);
+}
+.d-hoja-res {
+  display: grid;
+  gap: 12px;
+}
+.d-fx {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 40px;
+  border: 1px solid var(--d-linea);
+  background: var(--d-hoja);
+  font-size: 0.9rem;
+}
+.d-fx > span {
+  padding: 0 10px;
+}
+.d-fx-ref {
+  min-width: 3.4em;
+  border-right: 1px solid var(--d-linea);
+  font-weight: 700;
+  text-align: center;
+}
+.d-fx-signo {
+  border-right: 1px solid var(--d-linea);
+  color: var(--d-suave);
+  font: italic 500 1rem var(--d-titulo);
+}
+.d-fx-formula {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.d-tope {
+  padding: 14px 16px;
+  border-left: 3px solid var(--d-ojo);
+  background: var(--d-aviso);
+  font-size: 0.95rem;
+}
+.d-vigencia {
+  margin-top: 32px;
+}
+
+/* E6 y E2. Calendario y previo */
+.d-cal-ics {
+  justify-self: start;
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+.d-previo-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 0.9rem;
+}
+.d-previo-cab b {
+  color: var(--d-tinta);
+}
+.d-solo-impresion {
+  display: none;
+}
+
+/* E5. ¿Qué es esto? */
+.d-que-es {
+  display: grid;
+  margin-block: 8px 4px;
+  border-top: 1px solid var(--d-linea);
+}
+.d-que-es details {
+  border-bottom: 1px solid var(--d-linea);
+}
+.d-que-es summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--d-acento);
+  font-weight: 600;
+  cursor: pointer;
+}
+.d-que-es p {
+  max-width: 70ch;
+  padding-bottom: 14px;
+  color: var(--d-suave);
+}
+
+/* A2. La paloma del previo aprobado se traza y pasa de ámbar a verde (300 ms). */
+.d-paloma-traza {
+  width: 12px;
+  height: 12px;
+  overflow: visible;
+}
+.d-paloma-traza path {
+  fill: none;
+  stroke: var(--d-ok);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: d-traza 300ms var(--d-ease) both;
+}
+@keyframes d-traza {
+  from {
+    stroke: var(--d-ojo);
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke: var(--d-ok);
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A3. Palomas del encabezado ligadas al desplazamiento: la página carga quieta; al bajar, cada paloma
+   sube a su ritmo y la ámbar se cuadra en el color de la marca. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .d-cabeza .d-paloma {
+      animation: d-paloma-sube linear both;
+      animation-timeline: --d-cabeza;
+      animation-range: exit 0% exit 100%;
+    }
+    .d-cabeza .d-paloma-ojo {
+      animation-name: d-paloma-cuadra;
+    }
+    .d-cabeza .d-paloma:nth-child(2n) {
+      --d-sube: -56px;
+    }
+    .d-cabeza .d-paloma:nth-child(3n) {
+      --d-sube: -20px;
+    }
+  }
+}
+@keyframes d-paloma-sube {
+  to {
+    translate: 0 var(--d-sube, -36px);
+  }
+}
+@keyframes d-paloma-cuadra {
+  to {
+    translate: 0 var(--d-sube, -36px);
+    border-color: var(--d-acento);
+  }
+}
+
+@media (max-width: 640px) {
+  .d-tabs {
+    flex-wrap: nowrap;
+    gap: 18px;
+  }
+  .d-tabs button {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .d-fondo-cols,
+  .d-fondo-filas {
+    display: none;
+  }
+  .d-fondo-hoja {
+    background-position: 0 0;
+  }
+}
+
+/* E5. Imprimir solo el previo: se oculta todo lo que no lo contiene. */
+@media print {
+  html.d-imprime-previo body *:not(:has(.d-previo), .d-previo, .d-previo *) {
+    display: none !important;
+  }
+  html.d-imprime-previo :is(.d-previo-acciones, .d-previo-extra) {
+    display: none !important;
+  }
+  html.d-imprime-previo .d-solo-impresion {
+    display: block;
+    color: #55646a;
+    font-size: 0.8rem;
+  }
+  html.d-imprime-previo .despacho-root {
+    padding: 0;
+    background: #fff;
+  }
+  html.d-imprime-previo :is(.d-pagina-cuerpo, .d-panel-grid) {
+    display: block;
+    padding: 0;
   }
 }
 

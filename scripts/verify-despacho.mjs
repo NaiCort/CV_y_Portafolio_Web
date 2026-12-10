@@ -122,9 +122,11 @@ await suite("despacho", async ({ run, base }) => {
         await page.locator(".d-panel").waitFor()
         await bounds(page)
         await audit(page)
+        // Las fechas del expediente salen del día de hoy (V4.10.19): el mes se lee de la página.
+        const mes = (await page.locator("#d-previo-titulo").textContent()).replace("Previo de ", "")
         await page.getByRole("button", { name: "Aprobar el previo" }).click()
         await page.getByRole("button", { name: "Simular la presentación" }).click()
-        await page.locator(".d-documentos li", { hasText: "declaración de noviembre" }).waitFor()
+        await page.locator(".d-documentos li", { hasText: `declaración de ${mes}` }).waitFor()
         await page
           .locator(".d-solicitudes input[type=file]")
           .first()
@@ -135,9 +137,7 @@ await suite("despacho", async ({ run, base }) => {
           })
         await page.locator(".d-sol-hecha").first().waitFor()
         await page.getByRole("button", { name: "Ya lo confirmé" }).click()
-        await page
-          .getByRole("button", { name: /^Ver Acuse de la declaración de noviembre/ })
-          .click()
+        await page.getByRole("button", { name: `Ver Acuse de la declaración de ${mes}` }).click()
         await dialog(page).waitFor()
         await audit(page)
         await close(page)

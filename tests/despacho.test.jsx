@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import DespachoApp from "../src/giros/despacho/DespachoApp"
 import { REGIMENES } from "../src/giros/despacho/data/despacho"
 import { SERVICIOS_DETALLE as SERVICIOS } from "../src/giros/despacho/data/servicios"
+import { ciclo } from "../src/giros/despacho/lib/expediente"
 import { button, click, render } from "./helpers"
 
 const renderDespacho = (path = "/despacho") =>
@@ -66,7 +67,7 @@ describe("Portada", () => {
     await renderDespacho()
     const previo = () =>
       [...document.querySelectorAll(".d-semaforo li")].find((li) =>
-        li.textContent.includes("Previo de noviembre"),
+        li.textContent.includes(`Previo de ${ciclo().periodo}`),
       )
     expect(previo().className).toBe("d-nivel-ojo")
     await click(button("Aprobar el previo de ejemplo"))

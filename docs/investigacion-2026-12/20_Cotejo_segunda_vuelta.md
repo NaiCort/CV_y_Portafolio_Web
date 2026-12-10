@@ -1,6 +1,6 @@
 # 20 · Cotejo, segunda vuelta: recorrido, medición y lista
 
-10 de diciembre de 2026. Pasos 2 y 3 de la receta (`CONTINUAR.md` 2.1), antes de construir. Base: `09_Cotejo.md`, `13` §4.5, `14` §4.5, `FICHA_DESPACHO.md` e `INVESTIGACION_DESPACHO.md`. La lista de abajo espera a que Ian elija. Se construiría en V4.10.19 (versión 4.12.18), en la rama `claude/cotejo-v4.10.19`.
+10 de diciembre de 2026. Pasos 2 y 3 de la receta (`CONTINUAR.md` 2.1), antes de construir. Base: `09_Cotejo.md`, `13` §4.5, `14` §4.5, `FICHA_DESPACHO.md` e `INVESTIGACION_DESPACHO.md`. Ian aprobó la lista completa, con A5 («Todas, con A5»). **Construida en V4.10.19** (versión 4.12.18), en la rama `claude/cotejo-v4.10.19`: detalle en `ESTADO_V4.10.19.md`. Dos supuestos de este documento resultaron falsos al construir: el CLS de 0.040 no venía de `ch` (venía de un renglón que con Times cabía y con Literata no), y las palomas de los encabezados no se dibujaban al cargar (ya estaban quietas).
 
 ## Lo visto en el sitio publicado
 

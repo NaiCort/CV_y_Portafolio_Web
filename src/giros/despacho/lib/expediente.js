@@ -2,6 +2,7 @@
 // estado se guarda solo en este navegador. Cifras inventadas pero coherentes con la tabla de
 // RESICO (tasa de 1.5 % para ingresos de hasta $83,333.33 al mes).
 import { precioTexto } from "./formato"
+import { habil } from "./calendario"
 
 export const EXPEDIENTE_KEY = "cotejo-expediente-v1"
 
@@ -11,9 +12,70 @@ export const PERFIL = {
   actividad: "Diseño gráfico por honorarios",
 }
 
+// Fechas del expediente (V4.10.19). Antes estaban escritas a mano y eran de 2025: «lunes 17 de
+// noviembre» caía en martes en 2026, y el previo «de noviembre» vencía el mismo día en que se había
+// presentado octubre. Ahora todo sale del día de hoy, con el mismo cálculo del Calendario: el previo
+// es el del mes anterior al próximo día 17 (o el siguiente día hábil), y lo demás se acomoda alrededor.
+const MESES = new Intl.DateTimeFormat("es-MX", { month: "long" })
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]
+const DIA_MS = 86400000
+
+const inicioDelDia = (f) => new Date(f.getFullYear(), f.getMonth(), f.getDate())
+const vence17 = (anio, mes) => habil(anio, mes, 17)
+function moverHabiles(fecha, n) {
+  const d = new Date(fecha)
+  const paso = Math.sign(n)
+  for (let falta = Math.abs(n); falta > 0;) {
+    d.setDate(d.getDate() + paso)
+    if (d.getDay() !== 0 && d.getDay() !== 6) falta -= 1
+  }
+  return d
+}
+const masDias = (fecha, n) => new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate() + n)
+
+export const mesDe = (fecha) => MESES.format(fecha)
+export const fechaCorta = (f) => `${f.getDate()} de ${mesDe(f)}`
+export const fechaConDia = (f) => `${DIAS[f.getDay()]} ${fechaCorta(f)}`
+
+// Del día 1 al 17 el ejemplo va al día de hoy. Del 18 a fin de mes, el previo del mes en curso todavía
+// no existe (el mes no ha cerrado): el ejemplo se muestra como se vería cinco días hábiles antes del
+// siguiente 17, y lo dice («Ejemplo al…»), para no presentar una fecha inventada como si fuera hoy.
+export function ciclo(ahora = new Date()) {
+  const real = inicioDelDia(ahora)
+  const este = vence17(real.getFullYear(), real.getMonth())
+  const simulado = real > este
+  const vence = simulado ? vence17(real.getFullYear(), real.getMonth() + 1) : este
+  const hoy = simulado ? moverHabiles(vence, -5) : real
+  const periodo = new Date(vence.getFullYear(), vence.getMonth() - 1, 1)
+  const anterior = new Date(vence.getFullYear(), vence.getMonth() - 2, 1)
+  const presentadoAnterior = moverHabiles(vence17(periodo.getFullYear(), periodo.getMonth()), -3)
+  // La opinión de cumplimiento vale 30 días: se pidió después de presentar, y si ya venció, hace poco.
+  let opinion = moverHabiles(presentadoAnterior, 1)
+  if (masDias(opinion, 30) < hoy) opinion = masDias(hoy, -5)
+  const limite = (n) => {
+    const f = moverHabiles(vence, -n)
+    return f < hoy ? hoy : f
+  }
+  const faltan = Math.round((vence - hoy) / DIA_MS)
+  return {
+    hoy,
+    simulado,
+    vence,
+    periodo: mesDe(periodo),
+    anterior: mesDe(anterior),
+    presentadoAnterior,
+    opinion,
+    opinionVigente: masDias(opinion, 30),
+    constancia: habil(anterior.getFullYear(), anterior.getMonth(), 2),
+    limites: { "estado-cuenta": limite(4), renta: limite(3) },
+    faltan,
+    faltanTexto:
+      faltan === 0 ? "Vence hoy" : `${faltan === 1 ? "Falta 1 día" : `Faltan ${faltan} días`}`,
+    buzonRevisado: moverHabiles(hoy, hoy.getDay() === 1 ? 0 : -1),
+  }
+}
+
 export const PREVIO = {
-  mes: "noviembre",
-  vence: "lunes 17 de noviembre",
   isr: [
     ["Ingresos cobrados del mes (sin IVA)", 64200],
     ["ISR a la tasa de 1.5 %", 963],
@@ -28,41 +90,48 @@ export const totalIsr = PREVIO.isr.slice(1).reduce((n, [, v]) => n + v, 0)
 export const totalIva = PREVIO.iva.reduce((n, [, v]) => n + v, 0)
 export const totalPrevio = totalIsr + totalIva
 
-export const SOLICITUDES = [
-  {
-    id: "estado-cuenta",
-    nombre: "Estado de cuenta de octubre",
-    porque: "Para cuadrar lo que cobraste con tus facturas.",
-    limite: "jueves 13 de noviembre",
-  },
-  {
-    id: "renta",
-    nombre: "Factura de la renta de tu estudio",
-    porque: "Es un gasto que no aparece en el SAT; sin ella no la podemos considerar.",
-    limite: "viernes 14 de noviembre",
-  },
-]
+const textoLimite = (f, c) => (f.getTime() === c.hoy.getTime() ? "hoy" : fechaConDia(f))
 
-export const DOCUMENTOS = [
-  {
-    id: "acuse-octubre",
-    nombre: "Acuse de la declaración de octubre",
-    fecha: "14 de noviembre",
-    detalle: "ISR $642 e IVA $418, pagados el 14 de noviembre.",
-  },
-  {
-    id: "opinion",
-    nombre: "Opinión de cumplimiento",
-    fecha: "10 de noviembre",
-    detalle: "Positiva. Vigente 30 días.",
-  },
-  {
-    id: "constancia",
-    nombre: "Constancia de situación fiscal",
-    fecha: "2 de octubre",
-    detalle: "Régimen Simplificado de Confianza; obligaciones al día.",
-  },
-]
+export function solicitudes(c = ciclo()) {
+  return [
+    {
+      id: "estado-cuenta",
+      nombre: `Estado de cuenta de ${c.periodo}`,
+      porque: "Para cuadrar lo que cobraste con tus facturas.",
+      limite: textoLimite(c.limites["estado-cuenta"], c),
+    },
+    {
+      id: "renta",
+      nombre: "Factura de la renta de tu estudio",
+      porque: "Es un gasto que no aparece en el SAT; sin ella no la podemos considerar.",
+      limite: textoLimite(c.limites.renta, c),
+    },
+  ]
+}
+export const SOLICITUDES = solicitudes()
+
+export function documentos(c = ciclo()) {
+  return [
+    {
+      id: "acuse-anterior",
+      nombre: `Acuse de la declaración de ${c.anterior}`,
+      fecha: fechaCorta(c.presentadoAnterior),
+      detalle: `ISR $642 e IVA $418, pagados el ${fechaCorta(c.presentadoAnterior)}.`,
+    },
+    {
+      id: "opinion",
+      nombre: "Opinión de cumplimiento",
+      fecha: fechaCorta(c.opinion),
+      detalle: `Positiva. Vigente 30 días, hasta el ${fechaCorta(c.opinionVigente)}.`,
+    },
+    {
+      id: "constancia",
+      nombre: "Constancia de situación fiscal",
+      fecha: fechaCorta(c.constancia),
+      detalle: "Régimen Simplificado de Confianza; obligaciones al día.",
+    },
+  ]
+}
 
 export const inicial = () => ({
   sesion: false,
@@ -81,14 +150,15 @@ const avisosValidos = (v) =>
     : null
 
 // Mensajes que llegarían por WhatsApp con el recordatorio activo (simulados).
-export function mensajesAviso(avisos) {
+export function mensajesAviso(avisos, c = ciclo()) {
   if (!avisos) return []
   const nombre = PERFIL.nombre.split(" ")[0]
+  const renta = solicitudes(c)[1]
   return [
     avisos.previo &&
-      `Hola, ${nombre}. Tu previo de ${PREVIO.mes} está listo para revisar: ${precioTexto(totalPrevio)} a pagar. Apruébalo antes del ${PREVIO.vence} desde tu expediente.`,
+      `Hola, ${nombre}. Tu previo de ${c.periodo} está listo para revisar: ${precioTexto(totalPrevio)} a pagar. Apruébalo antes del ${fechaConDia(c.vence)} desde tu expediente.`,
     avisos.fechas &&
-      `Hola, ${nombre}. Faltan tres días para la fecha límite de «${SOLICITUDES[1].nombre}» (${SOLICITUDES[1].limite}). Puedes subirla desde tu expediente o mandarla por aquí.`,
+      `Hola, ${nombre}. Se acerca la fecha límite de «${renta.nombre}» (${renta.limite}). Puedes subirla desde tu expediente o mandarla por aquí.`,
   ].filter(Boolean)
 }
 
@@ -133,19 +203,24 @@ export function reducir(e, a) {
 }
 
 // Semáforo del expediente: cuatro renglones derivados del estado.
-export function semaforo(e) {
-  const pendientes = SOLICITUDES.filter((s) => !e.solicitudes[s.id]).length
+export function semaforo(e, c = ciclo()) {
+  const pendientes = solicitudes(c).filter((s) => !e.solicitudes[s.id]).length
+  const previo = `Previo de ${c.periodo}`
   return [
-    ["ok", "Declaraciones de octubre", "Presentadas el 14 de noviembre"],
-    ["ok", "Opinión de cumplimiento", "Positiva, vigente al 10 de diciembre"],
+    ["ok", `Declaraciones de ${c.anterior}`, `Presentadas el ${fechaCorta(c.presentadoAnterior)}`],
+    ["ok", "Opinión de cumplimiento", `Positiva, vigente al ${fechaCorta(c.opinionVigente)}`],
     {
-      pendiente: ["ojo", "Previo de noviembre", "Espera tu visto bueno"],
-      duda: ["ojo", "Previo de noviembre", "Elena revisa tu duda"],
-      aprobado: ["ok", "Previo de noviembre", "Aprobado: lo presentamos antes del 17"],
-      presentado: ["ok", "Declaración de noviembre", "Presentada; el acuse está en tus documentos"],
+      pendiente: ["ojo", previo, `Espera tu visto bueno · ${c.faltanTexto.toLowerCase()}`],
+      duda: ["ojo", previo, "Elena revisa tu duda"],
+      aprobado: ["ok", previo, `Aprobado: lo presentamos antes del ${c.vence.getDate()}`],
+      presentado: [
+        "ok",
+        `Declaración de ${c.periodo}`,
+        "Presentada; el acuse está en tus documentos",
+      ],
     }[e.previo],
     e.buzon
-      ? ["ok", "Buzón tributario", "Correo confirmado"]
+      ? ["ok", "Buzón tributario", `Correo confirmado; revisado el ${fechaCorta(c.buzonRevisado)}`]
       : ["mal", "Buzón tributario", "Confirma tu correo: el SAT lo pide"],
     pendientes
       ? [

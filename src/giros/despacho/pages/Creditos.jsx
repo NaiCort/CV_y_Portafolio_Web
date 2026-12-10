@@ -34,7 +34,8 @@ export default function Creditos() {
         <h2>Tipografías</h2>
         <p>
           Literata (TypeTogether) e Instrument Sans (Instrument), con licencia SIL Open Font License
-          1.1, servidas desde este sitio.
+          1.1, servidas desde este sitio. Literata va recortada a los caracteres del español y a los
+          pesos de 400 a 700.
         </p>
       </div>
     </section>
