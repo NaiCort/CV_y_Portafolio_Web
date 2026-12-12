@@ -1,0 +1,1265 @@
+{
+  "nota": "Registros de origen de las fotos de Patio 12, uno por version, reunidos en V4.12.19. Antes vivian en public/restaurante/fotos-origen-<version>.json.",
+  "v4.2.1": [
+    {
+      "file": "sopa.webp",
+      "image": "https://images.unsplash.com/photo-1581347860118-588a42326161?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/tomato-soup-in-white-ceramic-bowl-xBaa9lSMvP0",
+      "author": "sunorwind",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        1130
+      ],
+      "sha256": "cbfc2b415e5d0728997f0b699dd3e160ade2c84b98242d311b6254af2252a2f6"
+    },
+    {
+      "file": "flan.webp",
+      "image": "https://images.unsplash.com/photo-1532556660262-1c45d5fae825?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/creme-caramel-PerJ_q-EuKw",
+      "author": "J. Luis Esquivel",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        533
+      ],
+      "sha256": "610788efabb5dfaa333de698ca47d86a1fd54bb87a3f4c87b7cbaf3a95b17382"
+    },
+    {
+      "file": "queso.webp",
+      "image": "https://images.unsplash.com/photo-1760445530791-328e3cb5cff4?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/baked-cheese-with-tomatoes-and-rosemary-usIO6nlKUQk",
+      "author": "Ahmet Koç",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "sha256": "7bb54fe4129e520abbe8d95b306b752802bf4adb04ec321dcda2dd8351f4f89f"
+    },
+    {
+      "file": "pollo.webp",
+      "image": "https://images.unsplash.com/photo-1567121938596-6d9d015d348b?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/grilled-chicken-dish-46i7Fqy4bto",
+      "author": "Angela Bailey",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        533
+      ],
+      "sha256": "c9dc274fe96912e52d8fbde3a476789fd1a53fc5d9d635885f827651772edceb"
+    },
+    {
+      "file": "pastel.webp",
+      "image": "https://images.unsplash.com/photo-1540337706094-da10342c93d8?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/chocolate-cake-gRZYR210m0U",
+      "author": "Jennifer Pallian",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        1000
+      ],
+      "sha256": "5224fe0ff9ac96db683727626dd9b1f98cd071453930debea07f82c6810128d9"
+    },
+    {
+      "file": "limonada.webp",
+      "image": "https://images.unsplash.com/photo-1651993737174-6890c1daef5b?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/a-glass-of-lemonade-with-limes-and-limes-U4mCZiti-aM",
+      "author": "Rajasekhar R",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        533
+      ],
+      "sha256": "e22d5906bdcdeb874af91a801b5f5d92b1e5a98a217dfcc401dbf4cf24f01a55"
+    },
+    {
+      "file": "agua.webp",
+      "image": "https://images.unsplash.com/photo-1622990628493-249cca6603e9?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/clear-drinking-glass-with-red-liquid-1Gm_xrfRzUA",
+      "author": "Anshu A",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        1198
+      ],
+      "sha256": "b763eb24c375d2c99ad23bd252acbba8140e2199c77d9b469c2dc76659501639"
+    },
+    {
+      "file": "tacos.webp",
+      "image": "https://images.unsplash.com/photo-1613591797581-07c7ca107fdd?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/vegetable-salad-on-white-ceramic-bowl-beside-orange-bottle-_kBY5xcyDuc",
+      "author": "Jarritos Mexican Soda",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        534
+      ],
+      "sha256": "fd5dc7d14d6cab71245ce24498986484da6924858c550241da7b9e0e07afb211"
+    },
+    {
+      "file": "cafe.webp",
+      "image": "https://images.unsplash.com/photo-1552579076-bc144e4c0ff2?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/black-coffee-in-clear-glass-mug-e13-vOaizCk",
+      "author": "Gerson Cifuentes",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        1200
+      ],
+      "sha256": "96f12d6ecfeb59d27935b6f5b9f55aea2d5c892be3d4622135ab4eacf9869f3b"
+    },
+    {
+      "file": "pasta-2.webp",
+      "image": "https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": null,
+      "author": null,
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        585
+      ],
+      "sha256": "e52c408d8237975a4fcd31011e0f3976ab71b782e3508b4448c415482e776639"
+    },
+    {
+      "file": "hamburguesa-2.webp",
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": null,
+      "author": null,
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        665
+      ],
+      "sha256": "6732773df866d6bf61ed42b6b3e0510cc99fc12a8ba1da2278539440db3b92a5"
+    },
+    {
+      "file": "ensalada-2.webp",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=max&w=800&q=76&fm=webp",
+      "page": null,
+      "author": null,
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        533
+      ],
+      "sha256": "a031d0db4e15ff8b9a48cf9c5f39009f63ee89cad00ef39d95c89eb758ac6901"
+    },
+    {
+      "file": "aguacate.webp",
+      "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=max&w=500&q=76&fm=webp",
+      "page": null,
+      "author": null,
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        800,
+        599
+      ],
+      "sha256": "de353254dcff392091c8a7ad0ec32c4f842011332ab65eb885fe577ae48d3ef3"
+    },
+    {
+      "file": "hongos.webp",
+      "image": "https://images.unsplash.com/photo-1635843110834-7bbf4eac3ab4?auto=format&fit=max&w=500&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/a-close-up-of-a-bunch-of-mushrooms-B5C0AmHEyuI",
+      "author": "engin akyurt",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        500,
+        334
+      ],
+      "sha256": "407abb7a8c20f68fcd5c9bfbc72f84cd6b8aabcb68a309b39a3d0a67469b6cdd"
+    },
+    {
+      "file": "tocino.webp",
+      "image": "https://images.unsplash.com/photo-1529856426070-e610ede5a2fd?auto=format&fit=max&w=500&q=76&fm=webp",
+      "page": "https://unsplash.com/photos/a-pile-of-bacon-sitting-next-to-each-other-sWZ85aMZXg4",
+      "author": "Donald Giannatti",
+      "license": "https://unsplash.com/license",
+      "downloaded": "2026-10-08",
+      "dimensions": [
+        500,
+        667
+      ],
+      "sha256": "e35a4be2f1b0add96cffdf641fb53ad8a4d867efba48012c21f2ebd67c8e603e"
+    }
+  ],
+  "v4.2.4": [
+    {
+      "file": "ensalada.webp",
+      "image": "https://images.pexels.com/photos/34287150/pexels-photo-34287150.jpeg?auto=compress&w=1000&fm=webp",
+      "page": "https://www.pexels.com/photo/colorful-fresh-vegetable-salad-in-pink-bowl-34287150/",
+      "author": "Kevser Köroğlu",
+      "description": "A vibrant salad with fresh veggies in a pink bowl on wooden surface.",
+      "license": "https://www.pexels.com/license/",
+      "downloaded": "2026-10-15",
+      "dimensions": [
+        1000,
+        1333
+      ],
+      "sha256": "4510e9003dccc3a7c2a985d0a2a7823fca9e15834f7b0326661c7efe440c8427"
+    },
+    {
+      "file": "ensalada-2.webp",
+      "image": "https://images.pexels.com/photos/34287152/pexels-photo-34287152.jpeg?auto=compress&w=1000&fm=webp",
+      "page": "https://www.pexels.com/photo/vibrant-fresh-salad-with-lettuce-and-veggies-34287152/",
+      "author": "Kevser Köroğlu",
+      "description": "Colorful salad with fresh greens, carrots, beets, and radishes in a bowl.",
+      "license": "https://www.pexels.com/license/",
+      "downloaded": "2026-10-15",
+      "dimensions": [
+        1000,
+        1333
+      ],
+      "sha256": "5125ca12285dc8972f5cd68b6b02b02fd8e1e13636ce73918f42e33cb63fcca2"
+    },
+    {
+      "file": "hamburguesa.webp",
+      "image": "https://images.pexels.com/photos/10322496/pexels-photo-10322496.jpeg?auto=compress&w=1000&fm=webp",
+      "page": "https://www.pexels.com/photo/burger-with-lettuce-and-fries-on-white-plate-10322496/",
+      "author": "Jhonny Salas Brochero",
+      "description": "Delicious cheeseburger with fries, perfect for fast food lovers.",
+      "license": "https://www.pexels.com/license/",
+      "downloaded": "2026-10-15",
+      "dimensions": [
+        1000,
+        1500
+      ],
+      "sha256": "968ab3188efb0392875fb35c168b68f42dd0cc80a22a61507833daa284a95f4e"
+    },
+    {
+      "file": "hamburguesa-2.webp",
+      "image": "https://images.pexels.com/photos/10322494/pexels-photo-10322494.jpeg?auto=compress&w=1000&fm=webp",
+      "page": "https://www.pexels.com/photo/burger-with-lettuce-and-cheese-10322494/",
+      "author": "Jhonny Salas Brochero",
+      "description": "Delicious cheeseburger with lettuce, cheese, and ketchup on a bun.",
+      "license": "https://www.pexels.com/license/",
+      "downloaded": "2026-10-15",
+      "dimensions": [
+        1000,
+        1500
+      ],
+      "sha256": "1b99d8e783f8487e339aa000671293a5ecda7d92bed2ac24baf50e4b021c7559"
+    },
+    {
+      "file": "queso.webp",
+      "image": "https://images.pexels.com/photos/7912902/pexels-photo-7912902.jpeg?auto=compress&w=1000&fm=webp",
+      "page": "https://www.pexels.com/photo/compost-of-vegetables-mushrooms-and-toast-7912902/",
+      "author": "Anca",
+      "description": "Delicious baked feta with tomatoes, mushrooms, and spinach, seasoned with herbs.",
+      "license": "https://www.pexels.com/license/",
+      "downloaded": "2026-10-15",
+      "dimensions": [
+        1000,
+        1333
+      ],
+      "sha256": "e0b94bfeee97314ce65fa85b319c39e5db234e16b984cf75267a44eeedb82db3"
+    },
+    {
+      "file": "cafe.webp",
+      "image": "https://images.pexels.com/photos/3936163/pexels-photo-3936163.jpeg?auto=compress&w=1000&fm=webp",
+      "page": "https://www.pexels.com/photo/person-pouring-coffee-3936163/",
+      "author": "Pratikxox",
+      "description": "Steaming hot coffee being poured from a glass pot into a black mug, perfect morning drink.",
+      "license": "https://www.pexels.com/license/",
+      "downloaded": "2026-10-15",
+      "dimensions": [
+        1000,
+        1779
+      ],
+      "sha256": "34fa5b28bb842e65572dc5cab1a9a74eb22af671278d9877225074bf1cc9512c"
+    }
+  ],
+  "v4.2.5": [
+    {
+      "file": "carta/arrachera.webp",
+      "title": "File:Homemade Grilled Skirt Steak 05-24-2021.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Homemade_Grilled_Skirt_Steak_05-24-2021.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Homemade_Grilled_Skirt_Steak_05-24-2021.jpg",
+      "author": "Gatorfan252525",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 657,
+      "sha256": "60342bd4b29f5e1c14a4dcd6b5c8a438f3ad0b8aa3ffd12b6f4ce8faebb965ec"
+    },
+    {
+      "file": "carta/brisket.webp",
+      "title": "File:Sausage, brisket and sides from Black's Barbecue.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sausage,_brisket_and_sides_from_Black%27s_Barbecue.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Sausage%2C_brisket_and_sides_from_Black%27s_Barbecue.jpg",
+      "author": "Heather Cowper",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 717,
+      "sha256": "e48221e4c396765bef21c9dc8ad8a9a19367be34e68148e84f49be0ecf4a9468"
+    },
+    {
+      "file": "carta/camaron.webp",
+      "title": "File:Shrimp tacos at Casa Del Sol - 2021-08-24 - Sarah Stierch.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Shrimp_tacos_at_Casa_Del_Sol_-_2021-08-24_-_Sarah_Stierch.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Shrimp_tacos_at_Casa_Del_Sol_-_2021-08-24_-_Sarah_Stierch.jpg",
+      "author": "Missvain",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "3002faff8c90c147dcb21673fcc1ad0cac9e2e1ff6000b915152155b2ab53f70"
+    },
+    {
+      "file": "carta/caprese.webp",
+      "title": "File:Party food dish 8 salad tomatoes cheese lettuce spinach.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Party_food_dish_8_salad_tomatoes_cheese_lettuce_spinach.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/13/Party_food_dish_8_salad_tomatoes_cheese_lettuce_spinach.jpg",
+      "author": "Tomwsulcer",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 982,
+      "height": 1000,
+      "sha256": "ef5b4bc214beded239bf040d8d11299a5bcd0a67a736244053cce49b187f79a7"
+    },
+    {
+      "file": "carta/cerveza.webp",
+      "title": "File:Beer wuerzburger hofbraue v.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Beer_wuerzburger_hofbraue_v.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Beer_wuerzburger_hofbraue_v.jpg",
+      "author": "Christian \"VisualBeo\" Horvat",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 667,
+      "height": 1000,
+      "sha256": "d3397074fb404bc970ddc62fd1b635a949f0d85c56a17efc93c7a8dabe4585fc"
+    },
+    {
+      "file": "carta/cheesecake.webp",
+      "title": "File:Mondays at Il Forno - Cheesecake with strawberry sauce.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mondays_at_Il_Forno_-_Cheesecake_with_strawberry_sauce.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Mondays_at_Il_Forno_-_Cheesecake_with_strawberry_sauce.jpg",
+      "author": "Alex Dugger",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 667,
+      "sha256": "5e02ec71712b5b101098efdb3165861788559ff662434b6084b12ff050bdf915"
+    },
+    {
+      "file": "carta/chilaquiles.webp",
+      "title": "File:01 Chilaquiles verdes con frijoles chinos.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:01_Chilaquiles_verdes_con_frijoles_chinos.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/92/01_Chilaquiles_verdes_con_frijoles_chinos.jpg",
+      "author": "ismael villafranco",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 669,
+      "sha256": "06f2440b883ad9dda2e7f39b5b913be55d967e55dd83a55a84f2658778105bd6"
+    },
+    {
+      "file": "carta/chili.webp",
+      "title": "File:Chili con carne (4431800858).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chili_con_carne_(4431800858).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/Chili_con_carne_%284431800858%29.jpg",
+      "author": "cyclonebill from Copenhagen, Denmark",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 664,
+      "sha256": "a040b3264418f70db3739d5c7c2332e1c521a07882af9ccd513d6dfe1108652f"
+    },
+    {
+      "file": "carta/chipilin.webp",
+      "title": "File:Tamal chipilín.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tamal_chipil%C3%ADn.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Tamal_chipil%C3%ADn.jpg",
+      "author": "Nsaum75",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 807,
+      "sha256": "22c3c886ad177ddc1d798f4478a4fc577966907ae98f096427f540aac34b2ed7"
+    },
+    {
+      "file": "carta/chocolate.webp",
+      "title": "File:Hot chocolate drink (2025).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hot_chocolate_drink_(2025).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hot_chocolate_drink_%282025%29.jpg",
+      "author": "Gpkp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 753,
+      "sha256": "4629014a7ea76899d4dc2c5a0e82bfc699d09a02343741bfe4a57ad9a147f3fb"
+    },
+    {
+      "file": "carta/chowder.webp",
+      "title": "File:Bread Bowl & Clam Chowder Soup (29842842338).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bread_Bowl_%26_Clam_Chowder_Soup_(29842842338).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Bread_Bowl_%26_Clam_Chowder_Soup_%2829842842338%29.jpg",
+      "author": "Prayitno / Thank you for (12 millions +) view from Los Angeles, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 800,
+      "sha256": "020d3d5f394004eed1b99bb9b406ff58fc57942c20fb13c354621e5061b10bf6"
+    },
+    {
+      "file": "carta/cobb.webp",
+      "title": "File:Brown Derby Cobb Salad (2440195933).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Brown_Derby_Cobb_Salad_(2440195933).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Brown_Derby_Cobb_Salad_%282440195933%29.jpg",
+      "author": "Elizabeth from Lansing, MI, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 600,
+      "height": 480,
+      "sha256": "58cddb3e688976c38fb7330d842637a51a060f00b519aa79dc47648b29cbbe9c"
+    },
+    {
+      "file": "carta/cochinita.webp",
+      "title": "File:Cochinita pibil 2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cochinita_pibil_2.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cochinita_pibil_2.jpg",
+      "author": "Popo le Chien",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 563,
+      "sha256": "8048c1ead3713a4486b50c005562a2d562672371926e4d41fefba48b29082e86"
+    },
+    {
+      "file": "carta/costillas.webp",
+      "title": "File:-food, meat- BBQ Pork Ribs and potato salad (50078700982).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:-food,_meat-_BBQ_Pork_Ribs_and_potato_salad_(50078700982).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e8/-food%2C_meat-_BBQ_Pork_Ribs_and_potato_salad_%2850078700982%29.jpg",
+      "author": "David Jackmanson from Melbourne, Australia, Australia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 883,
+      "sha256": "bfbc2b0c3b916123f2dfcd431dce68f42f31cfccd689503adf560a3a0a302f71"
+    },
+    {
+      "file": "carta/enchiladas-mineras.webp",
+      "title": "File:Enchiladas mineras.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Enchiladas_mineras.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/11/Enchiladas_mineras.jpg",
+      "author": "Martha Silva",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 604,
+      "sha256": "1685751cd9e06ef6e752d59681b073d9890d1838116a2727f035810edfb587ed"
+    },
+    {
+      "file": "carta/gorditas.webp",
+      "title": "File:Mexican street food \"Gordita\".jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mexican_street_food_%22Gordita%22.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Mexican_street_food_%22Gordita%22.jpg",
+      "author": "Diana Paola Milla Perdomo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 330,
+      "height": 440,
+      "sha256": "3efc030979d41000229ef4412cf6d88662170a30bb41c198b781e1e4f72bbb63"
+    },
+    {
+      "file": "carta/hotcakes.webp",
+      "title": "File:Pancakes with Berries (Unsplash).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pancakes_with_Berries_(Unsplash).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/72/Pancakes_with_Berries_%28Unsplash%29.jpg",
+      "author": "Herson Rodriguez hero",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 1000,
+      "height": 667,
+      "sha256": "48fa7f29c992218e0b1227f12e5c3073cc3dbcd9859800a38dc91591fdce406d"
+    },
+    {
+      "file": "carta/huevos-rancheros.webp",
+      "title": "File:Huevos rancheros con salsa.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Huevos_rancheros_con_salsa.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Huevos_rancheros_con_salsa.jpg",
+      "author": "Hippietrail at English Wikipedia",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "83957c84a10a6a8f9aa96a12daf4a2b87a2fe68996a97d3556f4446e55bf347e"
+    },
+    {
+      "file": "carta/machacado.webp",
+      "title": "File:Machacado con huevo.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Machacado_con_huevo.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Machacado_con_huevo.jpg",
+      "author": "Limbo@MX C",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "a0216cf8bcb40e409c95373ae9eb3577cb540e5a67165b069b1bf15b93649f67"
+    },
+    {
+      "file": "carta/margarita.webp",
+      "title": "File:Sonoritas DTLA - Margarita (cocktail) July 2022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sonoritas_DTLA_-_Margarita_(cocktail)_July_2022.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/92/Sonoritas_DTLA_-_Margarita_%28cocktail%29_July_2022.jpg",
+      "author": "Benoît Prieur",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 838,
+      "height": 1000,
+      "sha256": "e5181b6b787b34a304a156bf29f82f8f2482868fb4ee9410e643a144bddb8416"
+    },
+    {
+      "file": "carta/mole.webp",
+      "title": "File:Mole con pollo 2008-10-31.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Mole_con_pollo_2008-10-31.JPG",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Mole_con_pollo_2008-10-31.JPG",
+      "author": "Reforma.imufomot",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "8fcf69a9201c75a089dfb537d3f96fe9ab3227842ce10dde4e40e91851f5f735"
+    },
+    {
+      "file": "carta/nachos.webp",
+      "title": "File:Nachos-cheese (cropped).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nachos-cheese_(cropped).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Nachos-cheese_%28cropped%29.jpg",
+      "author": "chee.hong from Kuala Lumpur, Malaysia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 763,
+      "sha256": "dd96111b1c2c784f2c6a8244a94801fa0e804e0aa050696a17bdac5e51a74a0d"
+    },
+    {
+      "file": "carta/pastor.webp",
+      "title": "File:Al pastor tacos (34965815632).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Al_pastor_tacos_(34965815632).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/32/Al_pastor_tacos_%2834965815632%29.jpg",
+      "author": "T.Tseng",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "d3c18c97cec320530851bb4bcd4d01e6efb01e53cefbc5c65416d5d072996acc"
+    },
+    {
+      "file": "carta/picaditas.webp",
+      "title": "File:Picadas jarochas.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Picadas_jarochas.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Picadas_jarochas.jpg",
+      "author": "Koffermejia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 741,
+      "height": 1000,
+      "sha256": "52c3e789aadc1c465313b7d1d94835c939304a47ce61c8b157e382f122ff87ac"
+    },
+    {
+      "file": "carta/quesadillas.webp",
+      "title": "File:Cheese quesadilla.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheese_quesadilla.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Cheese_quesadilla.jpg",
+      "author": "Corn cheese",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "2d71c652f4b0eff5467a5330e475af39b9b4a275bce672ed70433c1669723424"
+    },
+    {
+      "file": "carta/risotto.webp",
+      "title": "File:뽁식당 머쉬룸 크림 리조또 1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%EB%BD%81%EC%8B%9D%EB%8B%B9_%EB%A8%B8%EC%89%AC%EB%A3%B8_%ED%81%AC%EB%A6%BC_%EB%A6%AC%EC%A1%B0%EB%98%90_1.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/1c/%EB%BD%81%EC%8B%9D%EB%8B%B9_%EB%A8%B8%EC%89%AC%EB%A3%B8_%ED%81%AC%EB%A6%BC_%EB%A6%AC%EC%A1%B0%EB%98%90_1.jpg",
+      "author": "사랑스런은탱님",
+      "license": "CC BY 2.0 kr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 500,
+      "height": 375,
+      "sha256": "ea910b431fa59a115c362e4f444bfd4b5d87f91ea4f03ed18599e11d1053b9aa"
+    },
+    {
+      "file": "carta/salmon.webp",
+      "title": "File:Liat Portal for Foodie Disorder - Homemade grilled salmon with butternut squash.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Homemade_grilled_salmon_with_butternut_squash.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Liat_Portal_for_Foodie_Disorder_-_Homemade_grilled_salmon_with_butternut_squash.jpg",
+      "author": "HaJunkiyada",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 750,
+      "height": 1000,
+      "sha256": "507c3b62948b270b3982b342afec410f9dbb8f641f4907961641ca496304c0d4"
+    },
+    {
+      "file": "carta/tlacoyos.webp",
+      "title": "File:Tlacoyos tradicionales.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tlacoyos_tradicionales.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/82/Tlacoyos_tradicionales.jpg",
+      "author": "Dahyana Yasada R. R.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 911,
+      "height": 1000,
+      "sha256": "179fa60ad7d718638ba73daebd43797f56ef5334aefbd691a0545dd1058ba4bf"
+    },
+    {
+      "file": "carta/tlayuda.webp",
+      "title": "File:TLAYUDA.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:TLAYUDA.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/82/TLAYUDA.jpg",
+      "author": "Gomez.erick",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "42eb0fefa66a2007fbe67e06e4d27ba402b7dd135a6d3ac69b3b622781eae717"
+    },
+    {
+      "file": "carta/torta-ahogada.webp",
+      "title": "File:Torta Ahogada & Radish.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Torta_Ahogada_%26_Radish.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Torta_Ahogada_%26_Radish.jpg",
+      "author": "El Gran Dee",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 960,
+      "height": 720,
+      "sha256": "7f121f48f4f17293db2e0b3585a023a38849e9603068a1507679589c5615220a"
+    },
+    {
+      "file": "carta/vino.webp",
+      "title": "File:Red Wine Glass.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Wine_Glass.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Red_Wine_Glass.jpg",
+      "author": "André Karwath aka Aka",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+      "downloaded": "2026-10-16",
+      "width": 428,
+      "height": 800,
+      "sha256": "b5774c5f5d9f41f04c7858f926911160acd880aab225a15679a4a102cdaeedd5"
+    }
+  ],
+  "v4.10.6": {
+    "version": "V4.10.6",
+    "fecha": "2026-11-26",
+    "nota": "Tamaños para pantallas chicas (DEC-021). Las versiones de 480 px salen de la foto ya servida, reducida con Pillow (LANCZOS) y guardada en WebP calidad 72; conservan su origen, autor y licencia de los registros v4.2.x. Las de patio salen del original de Unsplash, con el mismo proceso, y sustituyen a patio.webp.",
+    "licencia": "Licencia de Unsplash",
+    "licencia_url": "https://unsplash.com/license",
+    "archivos": [
+      {
+        "archivo": "/restaurante/agua-480.webp",
+        "derivada_de": "/restaurante/agua.webp",
+        "ancho": 480,
+        "alto": 719,
+        "bytes": 23012,
+        "sha256": "9e793e2a1cba6e663b2c7eacbe975c03d2a429cc9f7a023ac077b204143ab412"
+      },
+      {
+        "archivo": "/restaurante/aguacate-480.webp",
+        "derivada_de": "/restaurante/aguacate.webp",
+        "ancho": 480,
+        "alto": 359,
+        "bytes": 2878,
+        "sha256": "d1820170185562506914d5266bd90eb1bd3aefcbf559fd3ae9f9391b00179206"
+      },
+      {
+        "archivo": "/restaurante/cafe-480.webp",
+        "derivada_de": "/restaurante/cafe.webp",
+        "ancho": 480,
+        "alto": 854,
+        "bytes": 21304,
+        "sha256": "31aa49d8c08f21c7a31530cd6457320e62c0a3b73bd49be319aeb160df6706a2"
+      },
+      {
+        "archivo": "/restaurante/carta/arrachera-480.webp",
+        "derivada_de": "/restaurante/carta/arrachera.webp",
+        "ancho": 480,
+        "alto": 315,
+        "bytes": 33478,
+        "sha256": "03223552789243b6f321f2ba5b32e3b8fdb051aec0fb90ffec88e4f9332d857f"
+      },
+      {
+        "archivo": "/restaurante/carta/brisket-480.webp",
+        "derivada_de": "/restaurante/carta/brisket.webp",
+        "ancho": 480,
+        "alto": 358,
+        "bytes": 30550,
+        "sha256": "08583a4a6b07b3bee3706e6492c3201dc64b9b6d694929811c86e9276a0791d5"
+      },
+      {
+        "archivo": "/restaurante/carta/camaron-480.webp",
+        "derivada_de": "/restaurante/carta/camaron.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 25858,
+        "sha256": "e4bd0ede8d238e334bd427b190709e1a9545b04f41fb47484cbb0bf71e411c04"
+      },
+      {
+        "archivo": "/restaurante/carta/caprese-480.webp",
+        "derivada_de": "/restaurante/carta/caprese.webp",
+        "ancho": 480,
+        "alto": 489,
+        "bytes": 27342,
+        "sha256": "d5600b606121c3ce0f3e3cabe999817668d28963ccf71c9526d1d4e23b5b351a"
+      },
+      {
+        "archivo": "/restaurante/carta/cerveza-480.webp",
+        "derivada_de": "/restaurante/carta/cerveza.webp",
+        "ancho": 480,
+        "alto": 552,
+        "bytes": 21546,
+        "sha256": "bffa84288f49399c6bfb4f441c4ba2ecebd99e0507de95a9b0ffee248e8f5464",
+        "regenerada": "V4.10.13: foto sustituida (registro v4.10.13 de este archivo)"
+      },
+      {
+        "archivo": "/restaurante/carta/cheesecake-480.webp",
+        "derivada_de": "/restaurante/carta/cheesecake.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 11162,
+        "sha256": "926e94fae7c1ed51488f84010673d80ce54927e80454488e596d958b88e82920"
+      },
+      {
+        "archivo": "/restaurante/carta/chilaquiles-480.webp",
+        "derivada_de": "/restaurante/carta/chilaquiles.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 20354,
+        "sha256": "9efa0fa308183763381a157dc5c0e23f3dd4c0851563414c8ba01255d33157b7",
+        "regenerada": "V4.10.13: foto sustituida (registro v4.10.13 de este archivo)"
+      },
+      {
+        "archivo": "/restaurante/carta/chili-480.webp",
+        "derivada_de": "/restaurante/carta/chili.webp",
+        "ancho": 480,
+        "alto": 319,
+        "bytes": 12528,
+        "sha256": "4b81901186b21279a290e40610381a6b71921886d0c626461221e77b1f39705e"
+      },
+      {
+        "archivo": "/restaurante/carta/chipilin-480.webp",
+        "derivada_de": "/restaurante/carta/chipilin.webp",
+        "ancho": 480,
+        "alto": 387,
+        "bytes": 29788,
+        "sha256": "a6572b40c243b02d84b33139748d3b2df4915e1df1bddff58354497405575563"
+      },
+      {
+        "archivo": "/restaurante/carta/chocolate-480.webp",
+        "derivada_de": "/restaurante/carta/chocolate.webp",
+        "ancho": 480,
+        "alto": 361,
+        "bytes": 13454,
+        "sha256": "de3eb55731f07989d8bad8e3be1dd3c2dfb738addb8b19cf46f65179453966b7"
+      },
+      {
+        "archivo": "/restaurante/carta/chowder-480.webp",
+        "derivada_de": "/restaurante/carta/chowder.webp",
+        "ancho": 480,
+        "alto": 384,
+        "bytes": 16646,
+        "sha256": "c3ea6416141bcdbd0830b43d371f699dceaad238a86e24ad258c1d4c2124861c"
+      },
+      {
+        "archivo": "/restaurante/carta/cobb-480.webp",
+        "derivada_de": "/restaurante/carta/cobb.webp",
+        "ancho": 480,
+        "alto": 384,
+        "bytes": 18972,
+        "sha256": "be45c3c684a232f6dc3d95cd42171c90f5ef2aaf2b31bb170cd592d1e5d6993b"
+      },
+      {
+        "archivo": "/restaurante/carta/cochinita-480.webp",
+        "derivada_de": "/restaurante/carta/cochinita.webp",
+        "ancho": 480,
+        "alto": 270,
+        "bytes": 17728,
+        "sha256": "fff9b341560937d97eb863bc142c515d44f61b4506a7ea2d06e46636c6f2cfce"
+      },
+      {
+        "archivo": "/restaurante/carta/costillas-480.webp",
+        "derivada_de": "/restaurante/carta/costillas.webp",
+        "ancho": 480,
+        "alto": 424,
+        "bytes": 32552,
+        "sha256": "4e93f958a16480389d974e172768b2f3ff9ca03612e52748291b4fab2af9cdd3"
+      },
+      {
+        "archivo": "/restaurante/carta/enchiladas-mineras-480.webp",
+        "derivada_de": "/restaurante/carta/enchiladas-mineras.webp",
+        "ancho": 480,
+        "alto": 302,
+        "bytes": 22666,
+        "sha256": "f70aa3ac820c8c7cf1a323123295c88ae98a2ca8f1285fbcee113ae56e1ae611"
+      },
+      {
+        "archivo": "/restaurante/carta/hotcakes-480.webp",
+        "derivada_de": "/restaurante/carta/hotcakes.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 7754,
+        "sha256": "eaaa2b285aabf3d51fe13a0aadb765f1e8b90973f98174a8771d81242aa00c28"
+      },
+      {
+        "archivo": "/restaurante/carta/huevos-rancheros-480.webp",
+        "derivada_de": "/restaurante/carta/huevos-rancheros.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 18404,
+        "sha256": "f74edcf187e3a45e24b5413b976d10d195dcc91beb1c3cd53c6bee7f8c938c16"
+      },
+      {
+        "archivo": "/restaurante/carta/machacado-480.webp",
+        "derivada_de": "/restaurante/carta/machacado.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 14822,
+        "sha256": "a54339b21590efd572d73dc1c8042c9886b72c9637ecef4ba23488671605d2c8"
+      },
+      {
+        "archivo": "/restaurante/carta/margarita-480.webp",
+        "derivada_de": "/restaurante/carta/margarita.webp",
+        "ancho": 480,
+        "alto": 563,
+        "bytes": 70966,
+        "sha256": "3e9ed9ae58b1a2b7bd778cef66649fdec3f2a8872ee84f8412c969fbc4c4fd97",
+        "regenerada": "V4.10.13: foto sustituida (registro v4.10.13 de este archivo)"
+      },
+      {
+        "archivo": "/restaurante/carta/mole-480.webp",
+        "derivada_de": "/restaurante/carta/mole.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 19750,
+        "sha256": "1da8b8af8a17de72fcfd24980ea10cfaf17093cd356f476ccf9bd7353be55bc0"
+      },
+      {
+        "archivo": "/restaurante/carta/nachos-480.webp",
+        "derivada_de": "/restaurante/carta/nachos.webp",
+        "ancho": 480,
+        "alto": 382,
+        "bytes": 19446,
+        "sha256": "dbbdb899a28c463394eea7c30f4b76de6249d725de3a0c2443bf3c3795f4c21f"
+      },
+      {
+        "archivo": "/restaurante/carta/pastor-480.webp",
+        "derivada_de": "/restaurante/carta/pastor.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 16974,
+        "sha256": "8e9bb5a367e2ee760df3a7513d6dcc881480a064fce4f26b83176acfa750729c"
+      },
+      {
+        "archivo": "/restaurante/carta/picaditas-480.webp",
+        "derivada_de": "/restaurante/carta/picaditas.webp",
+        "ancho": 480,
+        "alto": 648,
+        "bytes": 30294,
+        "sha256": "b537dd1fb3f2c388a2470e58545620431ab9e350da04e7ed1e3cd850bfd6d8f1"
+      },
+      {
+        "archivo": "/restaurante/carta/quesadillas-480.webp",
+        "derivada_de": "/restaurante/carta/quesadillas.webp",
+        "ancho": 480,
+        "alto": 270,
+        "bytes": 17832,
+        "sha256": "6b93ab5913a0862e6acc517f243b6a2acc494a41a4601f948e3c24bd7fed5921",
+        "regenerada": "V4.10.13: foto sustituida (registro v4.10.13 de este archivo)"
+      },
+      {
+        "archivo": "/restaurante/carta/risotto-480.webp",
+        "derivada_de": "/restaurante/carta/risotto.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 21282,
+        "sha256": "65d179372e8f7a4d48537db52c3e940e8a43793d412e0b1299fa6c1f54897b6c"
+      },
+      {
+        "archivo": "/restaurante/carta/salmon-480.webp",
+        "derivada_de": "/restaurante/carta/salmon.webp",
+        "ancho": 480,
+        "alto": 640,
+        "bytes": 18018,
+        "sha256": "c4c64662b2592170c9d19297a53cbe5acacb802044a3a8ca7772554bff99b28a"
+      },
+      {
+        "archivo": "/restaurante/carta/tlacoyos-480.webp",
+        "derivada_de": "/restaurante/carta/tlacoyos.webp",
+        "ancho": 480,
+        "alto": 527,
+        "bytes": 37594,
+        "sha256": "77516826f4a7db2f28de0ce32cb231148eef1240f1b2f1152a94e929a3dc3d8a"
+      },
+      {
+        "archivo": "/restaurante/carta/tlayuda-480.webp",
+        "derivada_de": "/restaurante/carta/tlayuda.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 33834,
+        "sha256": "aaa651521071aff25d0c1019a097ea88cbe3eb3d17fa17a1927d21b9a735c4f2"
+      },
+      {
+        "archivo": "/restaurante/carta/torta-ahogada-480.webp",
+        "derivada_de": "/restaurante/carta/torta-ahogada.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 16906,
+        "sha256": "c0963bafdf39132b5ef4361443e739ceaf67f2d88f87229ae975d348de4b674c"
+      },
+      {
+        "archivo": "/restaurante/ensalada-2-480.webp",
+        "derivada_de": "/restaurante/ensalada-2.webp",
+        "ancho": 480,
+        "alto": 640,
+        "bytes": 62390,
+        "sha256": "01e11f20c8605e93bde71527446a088141da541667193c10b5e7e836b0531042"
+      },
+      {
+        "archivo": "/restaurante/ensalada-480.webp",
+        "derivada_de": "/restaurante/ensalada.webp",
+        "ancho": 480,
+        "alto": 640,
+        "bytes": 39728,
+        "sha256": "9f130ddba2f572d657ec3809d80b4690f717e509b8db47c56757f2b28a99e6c5"
+      },
+      {
+        "archivo": "/restaurante/flan-480.webp",
+        "derivada_de": "/restaurante/flan.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 8226,
+        "sha256": "faf9b029541b9ec8c25f93c256a07c95f9f265a5c047a338e29abf3b185b9658"
+      },
+      {
+        "archivo": "/restaurante/hamburguesa-2-480.webp",
+        "derivada_de": "/restaurante/hamburguesa-2.webp",
+        "ancho": 480,
+        "alto": 720,
+        "bytes": 19798,
+        "sha256": "eda0d81b9888510f7ef617b27cef5ad60511456487f15f3f83e169429cac317e"
+      },
+      {
+        "archivo": "/restaurante/hamburguesa-480.webp",
+        "derivada_de": "/restaurante/hamburguesa.webp",
+        "ancho": 480,
+        "alto": 720,
+        "bytes": 18406,
+        "sha256": "1edbc478ad4c87fafbe35e41c099e68826a8cbdd956acb1f2276b86f77a8762f"
+      },
+      {
+        "archivo": "/restaurante/hongos-480.webp",
+        "derivada_de": "/restaurante/hongos.webp",
+        "ancho": 480,
+        "alto": 321,
+        "bytes": 9586,
+        "sha256": "3ff2d1dd1c728e657fac193e043e58ad62dd9b68aebc46c5d6d342318dfc16bd"
+      },
+      {
+        "archivo": "/restaurante/limonada-480.webp",
+        "derivada_de": "/restaurante/limonada.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 9072,
+        "sha256": "ed4f07181d3728ef5a4617221d58c384e7b44172ddb675b667997f905ebfebc3"
+      },
+      {
+        "archivo": "/restaurante/pasta-480.webp",
+        "derivada_de": "/restaurante/pasta.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 18734,
+        "sha256": "0603d16e6ae6ea598d94ec7f6c4c4785e52865b787ce717e404a6c8149695833"
+      },
+      {
+        "archivo": "/restaurante/pastel-480.webp",
+        "derivada_de": "/restaurante/pastel.webp",
+        "ancho": 480,
+        "alto": 600,
+        "bytes": 32926,
+        "sha256": "c5c6c8377c0ea8b450a1b06e7f6f292de44aa4b75a97c36545ae98e9c018f736"
+      },
+      {
+        "archivo": "/restaurante/pollo-480.webp",
+        "derivada_de": "/restaurante/pollo.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 19496,
+        "sha256": "6e7ce6eb8d93c9f691580f5b2721f46591eeb2b87f97883d401f4103dada20ab"
+      },
+      {
+        "archivo": "/restaurante/queso-480.webp",
+        "derivada_de": "/restaurante/queso.webp",
+        "ancho": 480,
+        "alto": 640,
+        "bytes": 87862,
+        "sha256": "45988d617083230a1d39c9c56246b4572bafc560e4b911b45ecfbcd992fac117"
+      },
+      {
+        "archivo": "/restaurante/sopa-480.webp",
+        "derivada_de": "/restaurante/sopa.webp",
+        "ancho": 480,
+        "alto": 678,
+        "bytes": 18546,
+        "sha256": "88f6d0324766a6d44c0fbba36d1abb70cda84b40ee1b1942fb7f6e402aa762c4"
+      },
+      {
+        "archivo": "/restaurante/tacos-480.webp",
+        "derivada_de": "/restaurante/tacos.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 22118,
+        "sha256": "7a95302b55038db6470924276641a5c0708163de9183032c584cac14e8509518",
+        "regenerada": "V4.10.13: foto sustituida (registro v4.10.13 de este archivo)"
+      },
+      {
+        "archivo": "/restaurante/tocino-480.webp",
+        "derivada_de": "/restaurante/tocino.webp",
+        "ancho": 480,
+        "alto": 640,
+        "bytes": 77222,
+        "sha256": "d8dd6c116a5e5dd055e910ca070b1a86203a9cda3da1868b66b4be179987f427"
+      },
+      {
+        "archivo": "/restaurante/patio-800.webp",
+        "origen": "https://images.unsplash.com/photo-1552566626-52f8b828add9",
+        "ancho": 800,
+        "alto": 533,
+        "bytes": 68242,
+        "sha256": "aae9e1cf9f9499a3be93da437dbd2379ea22942b78fc53ee7ef979d590e1187f"
+      },
+      {
+        "archivo": "/restaurante/patio-1200.webp",
+        "origen": "https://images.unsplash.com/photo-1552566626-52f8b828add9",
+        "ancho": 1200,
+        "alto": 800,
+        "bytes": 135890,
+        "sha256": "c6a256f9f757b1a4539e9c66ebf0a8974ac7e8a27e0c3700c493c8004b4945fd"
+      },
+      {
+        "archivo": "/restaurante/patio-1400.webp",
+        "origen": "https://images.unsplash.com/photo-1552566626-52f8b828add9",
+        "ancho": 1400,
+        "alto": 933,
+        "bytes": 182114,
+        "sha256": "c5f68d5001a8434fa1eac776876c9502c8db37f875f3bc2876ceed24b27b0b24"
+      }
+    ]
+  },
+  "v4.10.13": {
+    "version": "V4.10.13",
+    "fecha": "2026-12-08",
+    "nota": "Cinco fotos que no coincidían con su plato (revisión de V4.10.13) se sustituyen. Las de Wikimedia Commons se descargaron en su versión de 1280 px de ancho desde la ficha indicada; la de Pexels, a 1000 px. Se convirtieron con Pillow (LANCZOS) a WebP calidad 76, con el lado largo de 1000 px (800 px de ancho en tacos.webp), y su versión de 480 px a calidad 72. Los registros v4.2.1 y v4.2.5 son históricos para estos archivos: sus huellas describen las fotos anteriores.",
+    "archivos": [
+      {
+        "file": "carta/chilaquiles.webp",
+        "title": "File:Chilaquiles verde (42315000854).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Chilaquiles_verde_(42315000854).jpg",
+        "author": "T.Tseng",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+        "downloaded": "2026-12-08",
+        "width": 1000,
+        "height": 750,
+        "sha256": "81241febc5f2e88487c609b76767e0aeaab83e9827db464f290b66498ee3f02a",
+        "version480": {
+          "file": "carta/chilaquiles-480.webp",
+          "width": 480,
+          "height": 360,
+          "sha256": "9efa0fa308183763381a157dc5c0e23f3dd4c0851563414c8ba01255d33157b7"
+        },
+        "motivo": "La salsa de la foto anterior no se veía verde.",
+        "sustituye": {
+          "title": "File:01 Chilaquiles verdes con frijoles chinos.jpg",
+          "author": "ismael villafranco",
+          "license": "CC BY 2.0",
+          "sha256": "06f2440b883ad9dda2e7f39b5b913be55d967e55dd83a55a84f2658778105bd6"
+        }
+      },
+      {
+        "file": "carta/quesadillas.webp",
+        "title": "File:Quesadilla 2.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Quesadilla_2.jpg",
+        "author": "Popo le Chien",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+        "downloaded": "2026-12-08",
+        "width": 1000,
+        "height": 562,
+        "sha256": "0766c73bcd0dd415f5e6acee8c82a70ee9251a7804397ee77f7aae02a18288d1",
+        "version480": {
+          "file": "carta/quesadillas-480.webp",
+          "width": 480,
+          "height": 270,
+          "sha256": "6b93ab5913a0862e6acc517f243b6a2acc494a41a4601f948e3c24bd7fed5921"
+        },
+        "motivo": "La foto anterior era poco reconocible; la nueva muestra tortilla de harina con queso fundido.",
+        "sustituye": {
+          "title": "File:Cheese quesadilla.jpg",
+          "author": "Corn cheese",
+          "license": "CC0",
+          "sha256": "2d71c652f4b0eff5467a5330e475af39b9b4a275bce672ed70433c1669723424"
+        }
+      },
+      {
+        "file": "carta/margarita.webp",
+        "title": "File:MargaritaReal.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:MargaritaReal.jpg",
+        "author": "Akke Monasso",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque. Se omiten los metadatos EXIF de la cámara.",
+        "downloaded": "2026-12-08",
+        "width": 852,
+        "height": 1000,
+        "sha256": "103a42791050decd1c23916838564ce94e208d1a7a08cf9f6381380cf9899671",
+        "version480": {
+          "file": "carta/margarita-480.webp",
+          "width": 480,
+          "height": 563,
+          "sha256": "3e9ed9ae58b1a2b7bd778cef66649fdec3f2a8872ee84f8412c969fbc4c4fd97"
+        },
+        "motivo": "La foto anterior mostraba un coctel ámbar sin sal; la carta describe limón y sal en el borde.",
+        "sustituye": {
+          "title": "File:Sonoritas DTLA - Margarita (cocktail) July 2022.jpg",
+          "author": "Benoît Prieur",
+          "license": "CC0",
+          "sha256": "e5181b6b787b34a304a156bf29f82f8f2482868fb4ee9410e643a144bddb8416"
+        }
+      },
+      {
+        "file": "carta/cerveza.webp",
+        "title": "File:Glass beer mug full.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Glass_beer_mug_full.jpg",
+        "author": "AxtImHause",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "changes": "Recorte de la franja superior (235 de 1707 px en la versión de 1280 px de ancho), que mostraba a una persona desenfocada; conversión a WebP y reducción proporcional de tamaño; sin retoque.",
+        "downloaded": "2026-12-08",
+        "width": 870,
+        "height": 1000,
+        "sha256": "efac4a99ad433bd06240318969c24bb4915e94cc5ccb0dc12655e02f75250980",
+        "version480": {
+          "file": "carta/cerveza-480.webp",
+          "width": 480,
+          "height": 552,
+          "sha256": "bffa84288f49399c6bfb4f441c4ba2ecebd99e0507de95a9b0ffee248e8f5464"
+        },
+        "motivo": "La foto anterior mostraba el logotipo de una cervecería real.",
+        "sustituye": {
+          "title": "File:Beer wuerzburger hofbraue v.jpg",
+          "author": "Christian \"VisualBeo\" Horvat",
+          "license": "CC BY-SA 3.0",
+          "sha256": "d3397074fb404bc970ddc62fd1b635a949f0d85c56a17efc93c7a8dabe4585fc"
+        }
+      },
+      {
+        "file": "tacos.webp",
+        "title": "Authentic Mexican dish with mushrooms served on a blue corn tortilla",
+        "source": "https://www.pexels.com/photo/a-bowl-of-food-beside-a-a-saucer-7601337/",
+        "author": "Los Muertos Crew",
+        "license": "Licencia de Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "changes": "Conversión a WebP y reducción proporcional de tamaño; sin recorte ni retoque.",
+        "downloaded": "2026-12-08",
+        "width": 800,
+        "height": 534,
+        "sha256": "0fc981bfc74a95a081b4f657fea406126f1f18f74272d21c628786fada59a229",
+        "version480": {
+          "file": "tacos-480.webp",
+          "width": 480,
+          "height": 320,
+          "sha256": "7a95302b55038db6470924276641a5c0708163de9183032c584cac14e8509518"
+        },
+        "motivo": "La foto anterior mostraba una botella con marca visible y no se reconocían los hongos.",
+        "sustituye": {
+          "title": "https://unsplash.com/photos/vegetable-salad-on-white-ceramic-bowl-beside-orange-bottle-_kBY5xcyDuc",
+          "author": "Jarritos Mexican Soda",
+          "license": "Licencia de Unsplash",
+          "sha256": "fd5dc7d14d6cab71245ce24498986484da6924858c550241da7b9e0e07afb211"
+        }
+      }
+    ]
+  }
+}

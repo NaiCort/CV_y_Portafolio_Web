@@ -178,5 +178,5 @@ Lo específico de Cotejo:
   - [SAT Fácil: buzón tributario, guía 2026](https://www.satfacil.com.mx/blog/buzon-tributario-sat-guia-2026)
 - **Documentos del repositorio:**
   - `docs/FICHA_DESPACHO.md`;
-  - `docs/PLAN_V4.8.md` (idea de la cuadrícula);
+  - `docs/historial/PLAN_V4.8.md` (idea de la cuadrícula);
   - `docs/SEGUIMIENTO.md`.

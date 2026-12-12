@@ -35,9 +35,10 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.10.16 | 4.12.15 | **Brío, segunda vuelta**: encabezado que acompaña, tipografía cinética, pase que crece, odómetro, reserva con elemento compartido, imagen divisoria, Anybody recortada | #113 |
 | V4.10.17 | 4.12.16 | **Brío, tercera vuelta**: página por sucursal, «¿Qué te trae?», planear la visita, quién es quién, planes para dos, evento, título a la par y disco que se gira a mano | #114 |
 | V4.10.18 | 4.12.17 | **Rosales y Vértice, segunda vuelta**: encabezado con el selector, cambio de taller con transición de vista, Saira recortada, inspección digital, mapa base, tablero que se enciende y disco de freno de Blender | #115 y #116 |
-| V4.10.19 | 4.12.18 | **Cotejo, segunda vuelta**: encabezado que acompaña, fechas vivas en el expediente, tasas con vigencia, calculadoras como hoja de cálculo, `.ics`, imprimir el previo, Literata recortada y el título sin salto | Rama `claude/cotejo-v4.10.19`; el pull request lo abre Ian |
+| V4.10.19 | 4.12.18 | **Cotejo, segunda vuelta**: encabezado que acompaña, fechas vivas en el expediente, tasas con vigencia, calculadoras como hoja de cálculo, `.ics`, imprimir el previo, Literata recortada y el título sin salto | #117 |
+| V4.12.19 | 4.12.19 | **Limpieza del repositorio**: ramas fusionadas borradas, código sin uso fuera, registros de origen a `docs/registros/`, documentos viejos a `docs/historial/` (incluido `PLAN_V4.8.md`; el orden vigente es el de esta guía) | Rama `claude/limpieza-v4.12.19`; el pull request lo abre Ian |
 
-`main` está en `8234d26`. Solo existe la rama `main` en GitHub.
+`main` está en `0466a06` (Cotejo, #117), que Vercel todavía no publica. En GitHub solo debe quedar `main`, más la rama de la entrega abierta: Claude borra su rama cuando Ian fusiona el pull request.
 
 ### 1.2 Fuera de este repositorio
 

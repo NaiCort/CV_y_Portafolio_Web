@@ -7,7 +7,7 @@
 - [SEGUIMIENTO.md](SEGUIMIENTO.md): lo hecho, lo decidido y lo que falta; leerlo antes de cualquier pedido.
 - [CONTINUAR.md](CONTINUAR.md): cómo seguir; el plan de cada demo que falta en la vuelta de mejoras y lo demás pendiente, en orden.
 - [HANDBOOK.md](HANDBOOK.md): versión adoptada del handbook único, perfiles, equivalencias, estado de cada regla y cómo se trabaja.
-- [PLAN_V4.8.md](PLAN_V4.8.md): plan de las etapas V4.8 a V4.11 y la lista de cada entrega.
+- [PLAN_V4.8.md](historial/PLAN_V4.8.md): plan de las etapas V4.8 a V4.11 y la lista de cada entrega.
 - [DECISIONES.md](DECISIONES.md): decisiones vigentes y propuestas abiertas.
 
 ## Requisitos, calidad y operación
@@ -23,7 +23,7 @@
 Las fichas siguen la Guía de identidad y calidad visual v1.1, que hace de la plantilla DESIGN del handbook.
 - **CV:** [FICHA_CV.md](FICHA_CV.md), con ideas en [IDEAS_CV.md](IDEAS_CV.md).
 - **Cotizador:** [FICHA_COTIZADOR.md](FICHA_COTIZADOR.md).
-- **Psicólogo:** [FICHA_PSICOLOGO.md](FICHA_PSICOLOGO.md); la de los temas anteriores, en [FICHA_PSICOLOGO_ANTERIOR.md](FICHA_PSICOLOGO_ANTERIOR.md).
+- **Psicólogo:** [FICHA_PSICOLOGO.md](FICHA_PSICOLOGO.md); la de los temas anteriores, en [FICHA_PSICOLOGO_ANTERIOR.md](historial/FICHA_PSICOLOGO_ANTERIOR.md).
 - **Patio 12:** [FICHA_RESTAURANTE.md](FICHA_RESTAURANTE.md), escrita a posteriori en V4.10.6.
 - **Ladera:** [FICHA_CAFE.md](FICHA_CAFE.md).
 - **Brío:** [FICHA_GIMNASIO.md](FICHA_GIMNASIO.md).
@@ -31,22 +31,22 @@ Las fichas siguen la Guía de identidad y calidad visual v1.1, que hace de la pl
 - **Cotejo:** [FICHA_DESPACHO.md](FICHA_DESPACHO.md).
 - **Revista:** [FICHA_REVISTA.md](FICHA_REVISTA.md) y [FICHA_UMBRAL.md](FICHA_UMBRAL.md).
 - **Celosía (showroom inmobiliario):** [FICHA_INMOBILIARIA.md](FICHA_INMOBILIARIA.md); su mejora visual pendiente, con las herramientas de Blender, en [MEJORA_CELOSIA.md](MEJORA_CELOSIA.md).
-- **Patio 12:** sin ficha todavía. Su ficha a posteriori va en su entrega de V4.10; su estado de cierre está en [README_PATIO12_V4.2.5.md](README_PATIO12_V4.2.5.md), [LOCALES_V4.2.5.md](LOCALES_V4.2.5.md) y [MAPA_RESTAURANTE.md](MAPA_RESTAURANTE.md).
+- **Patio 12, mapa y locales:** [MAPA_RESTAURANTE.md](MAPA_RESTAURANTE.md) y [LOCALES_V4.2.5.md](LOCALES_V4.2.5.md), con la fuente de cada punto; el estado de cierre de V4.2.5, en [README_PATIO12_V4.2.5.md](historial/README_PATIO12_V4.2.5.md).
 
 ## Investigación y referencias
 
-- **Mejoras de todas las demos (7 y 8/12/2026):** [investigacion-2026-12/](investigacion-2026-12/00_INDICE.md), 18 documentos: herramientas, uno por demo, encabezado y movimiento, sitios de referencia, Blender, respiración y Ladera.
+- **Mejoras de todas las demos (7 y 8/12/2026):** [investigacion-2026-12/](investigacion-2026-12/00_INDICE.md), con su índice: herramientas, uno por demo, encabezado y movimiento, sitios de referencia, Blender y las listas de cada vuelta. La de respiración vive en `INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md`.
 - **CV y cotizador:** [INVESTIGACION_CV.md](INVESTIGACION_CV.md), [INVESTIGACION_COTIZADOR.md](INVESTIGACION_COTIZADOR.md) y [INVESTIGACION_PRECIOS.md](INVESTIGACION_PRECIOS.md).
 - **Psicólogo:**
-  - [INVESTIGACION_PSICOLOGO.md](INVESTIGACION_PSICOLOGO.md);
-  - [INVESTIGACION_PSICOLOGO_2.md](INVESTIGACION_PSICOLOGO_2.md), sobre contenido, ley y ética;
-  - [INVESTIGACION_PSICOLOGO_DISENO.md](INVESTIGACION_PSICOLOGO_DISENO.md);
-  - [INVESTIGACION_PSICOLOGO_DISENO_2.md](INVESTIGACION_PSICOLOGO_DISENO_2.md), con Refero;
+  - [INVESTIGACION_PSICOLOGO.md](historial/INVESTIGACION_PSICOLOGO.md);
+  - [INVESTIGACION_PSICOLOGO_2.md](historial/INVESTIGACION_PSICOLOGO_2.md), sobre contenido, ley y ética;
+  - [INVESTIGACION_PSICOLOGO_DISENO.md](historial/INVESTIGACION_PSICOLOGO_DISENO.md);
+  - [INVESTIGACION_PSICOLOGO_DISENO_2.md](historial/INVESTIGACION_PSICOLOGO_DISENO_2.md), con Refero;
   - [INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md](INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md), fuentes de «Respira conmigo» y de los tiempos de transición (V4.10.12).
 - **Patio 12:** [INVESTIGACION_PATIO12.md](INVESTIGACION_PATIO12.md), fuentes del filtro de alérgenos, la reserva, el movimiento y la revisión de fotos (V4.10.13).
 - **Brío:** [INVESTIGACION_GIMNASIO.md](INVESTIGACION_GIMNASIO.md).
 - **Taller:** [INVESTIGACION_TALLER.md](INVESTIGACION_TALLER.md) y [REFERENCIAS_TALLER.md](REFERENCIAS_TALLER.md).
-- **Cotejo:** [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md), [INVESTIGACION_DESPACHO_2.md](INVESTIGACION_DESPACHO_2.md) y [REFERENCIAS_DESPACHO.md](REFERENCIAS_DESPACHO.md).
+- **Cotejo:** [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md), [INVESTIGACION_DESPACHO_2.md](historial/INVESTIGACION_DESPACHO_2.md) y [REFERENCIAS_DESPACHO.md](REFERENCIAS_DESPACHO.md).
 - **Revista:** [INVESTIGACION_REVISTA.md](INVESTIGACION_REVISTA.md) y [REFERENCIAS_REVISTA.md](REFERENCIAS_REVISTA.md).
 - **Recursos de Ladera y Patio 12:** [RECURSOS_CAFE.md](RECURSOS_CAFE.md) y [RECURSOS_RESTAURANTE.md](RECURSOS_RESTAURANTE.md).
 
@@ -55,6 +55,8 @@ Las fichas siguen la Guía de identidad y calidad visual v1.1, que hace de la pl
 Cada entrega tiene dos documentos:
 - `ESTADO_V*.md`: qué se hizo y qué queda pendiente;
 - `VALIDACION_V*.md`: cómo se comprobó. Desde V4.10.3 terminan con la tabla de puertas G0 a G7 del handbook.
+
+Desde V4.12.19, los de V4.1 a V4.9 están en [historial/](historial/), junto con los documentos que ya no rigen: el plan de V4.8, la ficha anterior de Psicólogo, las primeras investigaciones de Psicólogo y Cotejo, y el README del repositorio anterior. Los registros de origen de las fotos y fuentes están en [registros/](registros/). La auditoría que lo decidió: [AUDITORIA_LIMPIEZA_2026-12-12.md](AUDITORIA_LIMPIEZA_2026-12-12.md).
 
 | Etapa | Versiones | Tema |
 | --- | --- | --- |

@@ -31,7 +31,7 @@ Las curvas de nivel son del terreno real alrededor de cada pueblo (Coatepec, Xic
 
 ## Fotografías (V4.3.5, V4.10.15)
 
-Once fotografías de [Wikimedia Commons](https://commons.wikimedia.org/), descargadas el 13 de noviembre de 2026, reducidas a 1280 px y 640 px y convertidas a WebP sin recortes ni retoques. `public/cafe/fotos/fotos-origen.json` registra para cada una el título, la página, el autor, la licencia, la URL de descarga, las medidas y la huella SHA-256. La página `/cafe/creditos` muestra autor, licencia y enlace de cada foto.
+Once fotografías de [Wikimedia Commons](https://commons.wikimedia.org/), descargadas el 13 de noviembre de 2026, reducidas a 1280 px y 640 px y convertidas a WebP sin recortes ni retoques. `docs/registros/fotos-origen-ladera.json` registra para cada una el título, la página, el autor, la licencia, la URL de descarga, las medidas y la huella SHA-256. La página `/cafe/creditos` muestra autor, licencia y enlace de cada foto.
 
 Licencias: CC0 (latte, cortado, gotero), dominio público (secado), CC BY 3.0 (cerezas) y CC BY-SA 3.0 y 4.0 (espresso, escala de tueste). Las CC BY y CC BY-SA exigen atribución, cubierta por la página de créditos.
 

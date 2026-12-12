@@ -55,7 +55,7 @@ Se revisaron las 45 fotos de los 43 platos contra el nombre y la descripción. C
 | Cerveza de la casa | Cerveza clara en tarro liso, sin marca; recortada arriba para quitar a una persona desenfocada | [Commons](https://commons.wikimedia.org/wiki/File:Glass_beer_mug_full.jpg), AxtImHause, CC BY 4.0 |
 | Tacos de hongos | Hongos sobre tortilla de maíz azul, con salsa | [Pexels](https://www.pexels.com/photo/a-bowl-of-food-beside-a-a-saucer-7601337/), Los Muertos Crew, licencia de Pexels |
 
-**Reemplazo (8/12/2026, con permiso de Ian).** Se revisaron unas 40 candidatas en Wikimedia Commons, Unsplash y Pexels, a ojo y en grande; se descartaron las que tenían huevo, pollo o carne que la receta no lleva, y las que mostraban marcas o logotipos. La de tacos es la que menos coincide: muestra un taco con salsa roja, no tres con salsa verde, pero es la única que deja ver hongos sin marcas. El registro es `public/restaurante/fotos-origen-v4.10.13.json` y los créditos de la carta están en `creditos-fotos.html`.
+**Reemplazo (8/12/2026, con permiso de Ian).** Se revisaron unas 40 candidatas en Wikimedia Commons, Unsplash y Pexels, a ojo y en grande; se descartaron las que tenían huevo, pollo o carne que la receta no lleva, y las que mostraban marcas o logotipos. La de tacos es la que menos coincide: muestra un taco con salsa roja, no tres con salsa verde, pero es la única que deja ver hongos sin marcas. El registro es `docs/registros/fotos-origen-patio12.json` (sección v4.10.13) y los créditos de la carta están en `creditos-fotos.html`.
 
 ## 5. Guías del sector
 

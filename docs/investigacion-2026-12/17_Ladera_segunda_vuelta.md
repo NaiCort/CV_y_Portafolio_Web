@@ -112,6 +112,6 @@ Carruseles automáticos y parallax (la ficha los prohíbe), imágenes generadas,
 ## Fuentes
 
 - Documentos 06, 12 (§4 y Ladera), 13 (§4.2), 14 (§4.2) y 15 (§ Ladera) de esta carpeta.
-- Repositorio: `docs/ESTADO_V4.10.9.md`, `docs/FICHA_CAFE.md`, `docs/DECISIONES.md` (DEC-044) y `public/cafe/fotos/fotos-origen.json`.
+- Repositorio: `docs/ESTADO_V4.10.9.md`, `docs/FICHA_CAFE.md`, `docs/DECISIONES.md` (DEC-044) y `docs/registros/fotos-origen-ladera.json`.
 - Wikimedia Commons, API de búsqueda e `imageinfo` (8/12/2026), para las fotos de Xalapa, Coatepec y Xico.
 - Mosaicos de elevación abiertos: `s3.amazonaws.com/elevation-tiles-prod` (formato Terrarium), sin cuenta.

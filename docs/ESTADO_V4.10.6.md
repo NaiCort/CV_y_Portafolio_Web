@@ -67,7 +67,7 @@ Patio 12 lo usa y, con él, el estilo corregido: su estilo de color tenía los m
 - **Fotos en el tamaño justo:**
   - 46 fotos con versión de 480 px;
   - la del local en tres tamaños, desde el original de Unsplash;
-  - registro con huella en `public/restaurante/fotos-origen-v4.10.6.json`.
+  - registro con huella en `docs/registros/fotos-origen-patio12.json` (sección v4.10.6).
 
   Recorrer la carta en el teléfono baja 887 KB de fotos en lugar de 2.8 MB.
 - **Carga por página:** precarga de la foto principal al entrar directo a Inicio y a Conócenos. Conócenos bajó de 4.4 a 2.2 o 2.3 s, e Inicio queda en 2.2 s (sin la etiqueta, su foto pasó a ser el elemento principal).

@@ -1,5 +1,5 @@
 // Fotografías de Ladera: Wikimedia Commons, servidas desde public/cafe/fotos.
-// Procedencia, licencia y huella en public/cafe/fotos/fotos-origen.json.
+// Procedencia, licencia y huella en docs/registros/fotos-origen-ladera.json.
 // V4.10.15: las fotos de lugar son de Xalapa (antes, de Inglaterra e Italia). No muestran a Ladera,
 // que es ficticio: el tostador, el balcón y la calle son de otros negocios y vecinos de la ciudad.
 

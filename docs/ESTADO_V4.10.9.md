@@ -51,7 +51,7 @@
   - Archivo normal, 99.6 % de Arial (el respaldo anterior, Arial Narrow sin ajustar, era unos 17 % angosto); en negrita, 96.4 %; condensada, 78.3 %;
   - Source Serif, 104.3 % de Georgia en el texto, 101.1 % en los párrafos de entrada y 79.5 % de Georgia Bold en los títulos;
   - Android: Roboto al 100.2, 103.2 y 84.6 %. Noto Serif se dedujo de la medida de Celosía.
-- **Foto de Inicio:** versión de 1200 px (124 KB) para los teléfonos, con su registro y su huella en `fotos-origen.json`.
+- **Foto de Inicio:** versión de 1200 px (124 KB) para los teléfonos, con su registro y su huella en `docs/registros/fotos-origen-ladera.json`.
 - **Precarga en el HTML:** `scripts/prerender.mjs` escribe `dist/compartir/cafe-inicio.html` y `cafe-visitanos.html` (la tarjeta de Ladera más la precarga de su foto), y `vercel.json` los sirve en esas rutas exactas. Las demás rutas de Ladera siguen con `cafe.html`.
 - **Resultado:** Inicio de 3.91 a 2.38 s (mediana), Visítanos de 2.68 a 2.26–2.43 s; ninguna ruta pasa de un CLS de 0.003. Detalle en `RENDIMIENTO.md`.
 

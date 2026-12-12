@@ -1,3 +1,15 @@
+# V4.12.19 · versión 4.12.19 · 12 de diciembre de 2026 · Limpieza del repositorio
+
+- **Pedido de Ian:** revisar todo el portafolio, identificar lo que ya no se necesita y aplicar el informe completo (`docs/AUDITORIA_LIMPIEZA_2026-12-12.md`).
+- **Ramas:** se borraron las cuatro ya fusionadas (Brío ×2, Taller y Cotejo); en GitHub queda solo `main` y la rama abierta.
+- **Código sin uso fuera:** restos de la plantilla de Vite, `useDemoNavigation` y el `ThemeSwitcher` que Psicólogo dejó en V4.10.11. El CSS inicial baja de 9.1 a 8.9 KB en la portada y de 5.7 a 5.4 KB en las demás rutas.
+- **Registros de origen fuera del sitio publicado:** los cinco de Patio 12 se unen en `docs/registros/fotos-origen-patio12.json`; los de Ladera y de las fuentes de Patio 12 pasan a la misma carpeta. Los créditos de Patio 12 enlazan el registro en GitHub.
+- **Documentos:** un duplicado fuera y 160 documentos viejos a `docs/historial/` (la bitácora de V4.1 a V4.9, el plan de V4.8, la ficha anterior de Psicólogo y cinco investigaciones ya cubiertas), con todos los enlaces corregidos.
+- **Herramientas:** fuera la copia 4.8.2 de la skill impeccable; queda la 4.13.1 del equipo.
+- **Corrección:** la prueba de Cotejo que comparaba CSS fallaba en una copia de Windows por los saltos CRLF.
+
+  Detalle en `docs/ESTADO_V4.12.19.md`.
+
 # V4.10.19 · versión 4.12.18 · 10 de diciembre de 2026 · Cotejo: segunda vuelta
 
 - **La lista aprobada** (`docs/investigacion-2026-12/20_Cotejo_segunda_vuelta.md`, «Todas, con A5»):
@@ -269,7 +281,7 @@
 
 - **Decisión de Ian (28/11/2026, DEC-033):** el handbook es uno solo, `NaiCort/Digital-Development-Handbook`. La edición Claude se integra en él y deja de usarse; DEC-017 queda sustituida.
 - **El handbook único (versión 1.3.0)** trae el ejemplo de este piloto, con los límites al día y las lecciones de V4.10.4 a V4.10.6.
-- **Documentos:** `CLAUDE.md`, `docs/HANDBOOK.md` (versión, perfiles, equivalencias con las 68 plantillas y estado de las reglas GEN), `docs/README.md` y `docs/PLAN_V4.8.md` apuntan al handbook único. Ladera pasa a V4.10.8.
+- **Documentos:** `CLAUDE.md`, `docs/HANDBOOK.md` (versión, perfiles, equivalencias con las 68 plantillas y estado de las reglas GEN), `docs/README.md` y `docs/historial/PLAN_V4.8.md` apuntan al handbook único. Ladera pasa a V4.10.8.
 - **Prueba nueva:** `tests/v4107-handbook.test.js`.
 - Sin cambios en el sitio.
 
@@ -345,7 +357,7 @@ A pedido de Ian, después de revisar el sitio publicado:
 
 # V4.10.2 · 25 de noviembre de 2026 · Psicólogo desde cero, en tres temas
 
-- Psicólogo se reconstruye desde cero como landing de una sola página para Valeria Romero, psicóloga ficticia en Xalapa, con el contenido de la investigación (`docs/INVESTIGACION_PSICOLOGO_2.md`) en un solo archivo de datos.
+- Psicólogo se reconstruye desde cero como landing de una sola página para Valeria Romero, psicóloga ficticia en Xalapa, con el contenido de la investigación (`docs/historial/INVESTIGACION_PSICOLOGO_2.md`) en un solo archivo de datos.
 - Tres temas intercambiables con su propia estructura (ficha en `docs/FICHA_PSICOLOGO.md`):
   - **Sala con luz:** por bandas, foto en arco y una banda olivo para la primera sesión;
   - **Neblina:** portada de niebla, gafete con la cédula, honorarios en tabla y pausas fotográficas;
@@ -359,9 +371,9 @@ A pedido de Ian, después de revisar el sitio publicado:
 
 # V4.10.1 · 25 de noviembre de 2026 · Investigación de Psicólogo
 
-- Ficha a posteriori de los cuatro temas anteriores (`docs/FICHA_PSICOLOGO_ANTERIOR.md`).
-- Investigación de contenido, ley, ética, crisis, lenguaje, precios y buscadores (`docs/INVESTIGACION_PSICOLOGO_2.md`).
-- Investigación de diseño visual (`docs/INVESTIGACION_PSICOLOGO_DISENO.md`) y su ampliación con Refero Styles (`docs/INVESTIGACION_PSICOLOGO_DISENO_2.md`); Awwwards no se pudo abrir desde este entorno.
+- Ficha a posteriori de los cuatro temas anteriores (`docs/historial/FICHA_PSICOLOGO_ANTERIOR.md`).
+- Investigación de contenido, ley, ética, crisis, lenguaje, precios y buscadores (`docs/historial/INVESTIGACION_PSICOLOGO_2.md`).
+- Investigación de diseño visual (`docs/historial/INVESTIGACION_PSICOLOGO_DISENO.md`) y su ampliación con Refero Styles (`docs/historial/INVESTIGACION_PSICOLOGO_DISENO_2.md`); Awwwards no se pudo abrir desde este entorno.
 - Tres maquetas («Sala con luz», «Neblina» y «Cuaderno»), aprobadas por Ian.
 
 # V4.9.5 · 25 de noviembre de 2026 · Sin etiquetas de nivel
@@ -481,7 +493,7 @@ Tras la revisión de Ian:
 
 # V4.8.0 · 21 de noviembre de 2026 · Preparación de la fase de ajustes
 
-- Plan de V4.8 en `docs/PLAN_V4.8.md`: CV web y portafolio, cotizador base, demos en orden y ajuste final del cotizador.
+- Plan de V4.8 en `docs/historial/PLAN_V4.8.md`: CV web y portafolio, cotizador base, demos en orden y ajuste final del cotizador.
 - Catálogo de demos como datos (`src/data/demos.js`), con identificadores estables, estados, variantes y funciones; la portada ya lo usa.
 - Datos del CV (`src/data/cv.js`) que unen el CV de noviembre y el CV visual, y el PDF de noviembre en `/cv/`.
 - El contador del restaurante solo aparece dentro de `/restaurante`; la visita se conserva fuera.

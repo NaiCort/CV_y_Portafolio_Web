@@ -48,7 +48,7 @@ Revisadas contra las 68 plantillas de la versión 1.3.0. Solo se listan las que 
 | REGULATORY-ASSESSMENT | `INVESTIGACION_PSICOLOGO_2.md` (salud y datos personales en México) y el aviso de privacidad (`SEGURIDAD.md`); la revisión legal queda para el final (DEC-024) |
 | DEPLOYMENT | `DESPLIEGUE.md` |
 | PERFORMANCE-BUDGET, OPTIMIZATION-PLAN | `RENDIMIENTO.md` (presupuesto, mediciones por tema y cambios de cada versión), `npm run audit:presupuesto` y `npm run audit:cwv` |
-| ASSET-PIPELINE | `LICENCIAS.md` y los registros de origen con huella de cada conjunto de fotos (por ejemplo, `public/restaurante/fotos-origen-v4.10.6.json`) |
+| ASSET-PIPELINE | `LICENCIAS.md` y los registros de origen con huella de cada conjunto de fotos (por ejemplo, `docs/registros/fotos-origen-patio12.json` (sección v4.10.6)) |
 | COMPATIBILITY-MATRIX | DEC-003 (teléfono Android de Ian, Chrome o Edge) y los cinco anchos de las suites de navegador, de 320 a 1440 px |
 | INDUSTRY-PROFILE, MARKET-RESEARCH | `INVESTIGACION_*.md` de cada giro; `INVESTIGACION_PRECIOS.md` e `INVESTIGACION_COTIZADOR.md` para el cotizador |
 | BUSINESS-MODEL | `FICHA_COTIZADOR.md` y DEC-029 a DEC-032 (hospedaje, dominio, plan de mantenimiento y desplegables del cotizador) |

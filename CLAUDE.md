@@ -50,8 +50,7 @@ acciones ficticias del negocio.
   Gimnasio (cerrada en V4.4.8 con **Brío**) → Taller mecánico (cerrada en V4.5.6 con
   **Rosales y Vértice**) → Despacho contable (cerrada en V4.6.8 con **Cotejo**) →
   **Revista digital (cerrada en V4.7.21 con Rubor, Prisma y Umbral)**. Las siete demos están
-  terminadas; sigue la **fase de ajustes V4.8 a V4.11**, cuyo plan está en `docs/PLAN_V4.8.md`
-  (leerlo antes de trabajar): V4.8.0 preparación (hecha) → V4.8.1–V4.8.7 CV web y portafolio (cerrado en V4.8.7; la portada
+  terminadas; sigue la **fase de ajustes V4.8 a V4.11**, cuyo plan original está archivado en `docs/historial/PLAN_V4.8.md` (el orden vigente, que se lee antes de trabajar, está en `docs/CONTINUAR.md`): V4.8.0 preparación (hecha) → V4.8.1–V4.8.7 CV web y portafolio (cerrado en V4.8.7; la portada
   se prerenderiza al compilar con `scripts/prerender.mjs`; las demás rutas usan `dist/app.html`; desde V4.10.6 el código del CV se carga aparte y solo la portada lo precarga)
   en `/` → **V4.9** cotizador base (cerrado en V4.9.5) → **V4.10** demos en orden (Psicólogo, que se reconstruye desde cero como landing de una página, Patio 12, Ladera,
   Brío, Taller y Cotejo), con subversiones consecutivas V4.10.1, V4.10.2…, cada una conectada al cotizador →
@@ -268,7 +267,7 @@ de privacidad. Sin venta de refacciones. Leer `docs/FICHA_TALLER.md` antes de to
 ## Estado de Despacho contable
 
 **Despacho = Cotejo**, cerrado en V4.6.5, ampliado en V4.6.6 con la investigación extra
-(`docs/INVESTIGACION_DESPACHO_2.md`) y rediseñado en V4.6.7 y V4.6.8, con el visto bueno de Ian (18/11/2026): un solo despacho ficticio en Xalapa para
+(`docs/historial/INVESTIGACION_DESPACHO_2.md`) y rediseñado en V4.6.7 y V4.6.8, con el visto bueno de Ian (18/11/2026): un solo despacho ficticio en Xalapa para
 personas físicas y empresas, con una contadora al frente (inventada) y dos fotos ilustrativas de Unsplash
 (retrato y sala; el pie dice que la persona no es Elena). Dirección
 «Expediente»: semáforo de cumplimiento y recibo por régimen; desde V4.6.7, portada editorial (mezcla de
@@ -312,7 +311,7 @@ Leer `docs/FICHA_REVISTA.md` antes de tocar `src/giros/revista/`. Pruebas de nav
 
 ## Pendientes para las demos (V4.10)
 
-Se resuelven dentro de la entrega de cada demo (ver `docs/PLAN_V4.8.md`).
+Se resuelven dentro de la entrega de cada demo (ver `docs/historial/PLAN_V4.8.md`).
 
 1. ~~FloatingTimer solo dentro de `/restaurante/*`~~ (hecho en V4.8.0).
 2. ~~**Bienvenida:** bajar patrones y pasar el catálogo a datos~~ (hecho en V4.8: la portada es el CV

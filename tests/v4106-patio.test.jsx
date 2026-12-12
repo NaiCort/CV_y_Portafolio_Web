@@ -121,9 +121,9 @@ describe("V4.10.6: fotos en el tamaño justo", () => {
   })
 
   it("cada archivo nuevo tiene su registro y su huella", () => {
-    const registro = JSON.parse(
-      readFileSync("public/restaurante/fotos-origen-v4.10.6.json", "utf8"),
-    )
+    const registro = JSON.parse(readFileSync("docs/registros/fotos-origen-patio12.json", "utf8"))[
+      "v4.10.6"
+    ]
     const registrados = registro.archivos.map((a) => a.archivo)
     for (const { archivo, sha256 } of registro.archivos) {
       const ruta = `public${archivo}`
