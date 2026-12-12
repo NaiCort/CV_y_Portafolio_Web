@@ -35,19 +35,21 @@ Las fichas siguen la Guía de identidad y calidad visual v1.1, que hace de la pl
 
 ## Investigación y referencias
 
+Desde V4.12.20, la investigación general de cada giro (qué necesita el sitio de un psicólogo, de un gimnasio…) y los catálogos de herramientas viven en el Handbook (`NaiCort/Digital-Development-Handbook`, repositorio privado). Aquí quedan las fichas, las decisiones y las fuentes de los datos que muestra cada demo.
+
 - **Mejoras de todas las demos (7 y 8/12/2026):** [investigacion-2026-12/](investigacion-2026-12/00_INDICE.md), con su índice: herramientas, uno por demo, encabezado y movimiento, sitios de referencia, Blender y las listas de cada vuelta. La de respiración vive en `INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md`.
-- **CV y cotizador:** [INVESTIGACION_CV.md](INVESTIGACION_CV.md), [INVESTIGACION_COTIZADOR.md](INVESTIGACION_COTIZADOR.md) y [INVESTIGACION_PRECIOS.md](INVESTIGACION_PRECIOS.md).
+- **CV y cotizador:** [Handbook: research/sitios-por-giro/portafolios-cv.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/portafolios-cv.md), [INVESTIGACION_COTIZADOR.md](INVESTIGACION_COTIZADOR.md) y [INVESTIGACION_PRECIOS.md](INVESTIGACION_PRECIOS.md).
 - **Psicólogo:**
-  - [INVESTIGACION_PSICOLOGO.md](historial/INVESTIGACION_PSICOLOGO.md);
-  - [INVESTIGACION_PSICOLOGO_2.md](historial/INVESTIGACION_PSICOLOGO_2.md), sobre contenido, ley y ética;
-  - [INVESTIGACION_PSICOLOGO_DISENO.md](historial/INVESTIGACION_PSICOLOGO_DISENO.md);
-  - [INVESTIGACION_PSICOLOGO_DISENO_2.md](historial/INVESTIGACION_PSICOLOGO_DISENO_2.md), con Refero;
+  - [Handbook: research/sitios-por-giro/psicologo-sitio-real.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-sitio-real.md);
+  - [Handbook: research/sitios-por-giro/psicologo-contenido-ley-etica.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-contenido-ley-etica.md), sobre contenido, ley y ética;
+  - [Handbook: research/sitios-por-giro/psicologo-diseno-visual.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-diseno-visual.md);
+  - [Handbook: research/sitios-por-giro/psicologo-diseno-ampliado.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-diseno-ampliado.md), con Refero;
   - [INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md](INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md), fuentes de «Respira conmigo» y de los tiempos de transición (V4.10.12).
 - **Patio 12:** [INVESTIGACION_PATIO12.md](INVESTIGACION_PATIO12.md), fuentes del filtro de alérgenos, la reserva, el movimiento y la revisión de fotos (V4.10.13).
-- **Brío:** [INVESTIGACION_GIMNASIO.md](INVESTIGACION_GIMNASIO.md).
-- **Taller:** [INVESTIGACION_TALLER.md](INVESTIGACION_TALLER.md) y [REFERENCIAS_TALLER.md](REFERENCIAS_TALLER.md).
-- **Cotejo:** [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md), [INVESTIGACION_DESPACHO_2.md](historial/INVESTIGACION_DESPACHO_2.md) y [REFERENCIAS_DESPACHO.md](REFERENCIAS_DESPACHO.md).
-- **Revista:** [INVESTIGACION_REVISTA.md](INVESTIGACION_REVISTA.md) y [REFERENCIAS_REVISTA.md](REFERENCIAS_REVISTA.md).
+- **Brío:** [Handbook: research/sitios-por-giro/gimnasio.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/gimnasio.md).
+- **Taller:** [INVESTIGACION_TALLER.md](INVESTIGACION_TALLER.md) y [Handbook: research/sitios-por-giro/taller-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/taller-referencias.md).
+- **Cotejo:** [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md), [Handbook: research/sitios-por-giro/despacho-contable.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-contable.md) y [Handbook: research/sitios-por-giro/despacho-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-referencias.md).
+- **Revista:** [Handbook: research/sitios-por-giro/revista-digital.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/revista-digital.md) y [Handbook: research/sitios-por-giro/revista-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/revista-referencias.md).
 - **Recursos de Ladera y Patio 12:** [RECURSOS_CAFE.md](RECURSOS_CAFE.md) y [RECURSOS_RESTAURANTE.md](RECURSOS_RESTAURANTE.md).
 
 ## Historial por versión

@@ -1,6 +1,6 @@
 # Estado de V4.6.0 · Cotejo, primera entrega
 
-Primera entrega del giro Despacho contable, 18 de noviembre de 2026. Base: V4.5.6 en `main` (`a9b13df`). Ficha: [FICHA_DESPACHO.md](../FICHA_DESPACHO.md). Investigación: [INVESTIGACION_DESPACHO.md](../INVESTIGACION_DESPACHO.md) y [REFERENCIAS_DESPACHO.md](../REFERENCIAS_DESPACHO.md).
+Primera entrega del giro Despacho contable, 18 de noviembre de 2026. Base: V4.5.6 en `main` (`a9b13df`). Ficha: [FICHA_DESPACHO.md](../FICHA_DESPACHO.md). Investigación: [INVESTIGACION_DESPACHO.md](../INVESTIGACION_DESPACHO.md) y [Handbook: research/sitios-por-giro/despacho-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-referencias.md).
 
 ## Construido
 

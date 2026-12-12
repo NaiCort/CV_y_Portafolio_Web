@@ -93,7 +93,7 @@ Revisar que la reserva tenga:
 - número de personas;
 - horarios disponibles visibles (no un campo de hora libre);
 - nota para ocasión especial;
-- `.ics` al confirmar (`01_Herramientas.md`, sección 6).
+- `.ics` al confirmar (`Handbook: research/medios/herramientas-demos-web.md`, sección 6).
 
 ### 4.4 Movimiento (dentro de «servir la mesa»)
 
@@ -107,7 +107,7 @@ Revisar que la reserva tenga:
 ### 4.5 Imágenes
 
 - **Revisar plato por plato** que la foto corresponda al nombre y a los ingredientes. La ficha prohíbe fotos que cambian al quitar ingredientes, pero no fotos que no corresponden de origen.
-- **Si se aprueba la generación local** (`01_Herramientas.md`, 4.2):
+- **Si se aprueba la generación local** (`Handbook: research/medios/herramientas-demos-web.md`, 4.2):
   - los platos que no tengan una foto de stock que coincida se pueden generar con un modelo Apache 2.0;
   - se marcan «imagen generada» en créditos;
   - nunca personas.

@@ -228,6 +228,6 @@ La investigación completa del 7/12/2026 está fuera del repositorio, en la carp
 - `11_Celosia.md`: diagnóstico y capas;
 - `13_Encabezado_y_movimiento.md`, §1 y §4.6: el encabezado y el movimiento;
 - `14_Sitios_de_referencia.md`, §4.6 y §6: los sitios de referencia y el tutorial de mapas reales con Blender;
-- `15_Herramientas_Blender.md`: las herramientas de Blender, con fuentes.
+- `Handbook: modelado-y-animacion-3d/herramientas-blender.md`: las herramientas de Blender, con fuentes.
 
 Las demás demos tienen su documento en la misma carpeta (`04` a `10` y `02` para el CV). El orden de trabajo está en DEC-043.

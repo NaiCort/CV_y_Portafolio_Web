@@ -1,3 +1,13 @@
+# V4.12.20 · versión 4.12.20 · 12 de diciembre de 2026 · Investigación general al Handbook
+
+- **Pedido de Ian:** dejar aquí los proyectos y las demos, y llevar al Handbook la investigación que sirve para cualquier proyecto.
+- **Trasladado:** once documentos de giro (psicología, despacho contable, gimnasio, taller, revista y CV) y los catálogos de herramientas (01) y de Blender (15). Están en el Handbook 1.17.0, rama `claude/investigacion-desde-portafolio`.
+- **Queda aquí:** en cada ficha, un resumen de lo que tomó la demo y el enlace al Handbook. Como el Handbook es privado, la ficha de Psicólogo y la de Brío conservan las fuentes de sus datos de ley, salud y dinero (DEC-045).
+- **Impeccable 4.13.1:** vuelve al proyecto, actualizada desde la 4.8.2, sin modo live y con cuatro agentes de la misma versión (revisión final, `DESIGN.md`, recursos y movimiento). Servirá para Revista, Celosía y el CV.
+- **De paso:** se quitaron las menciones al selector compartido retirado y la nota vieja sobre Vercel.
+
+  Detalle en `docs/ESTADO_V4.12.20.md`.
+
 # V4.12.19 · versión 4.12.19 · 12 de diciembre de 2026 · Limpieza del repositorio
 
 - **Pedido de Ian:** revisar todo el portafolio, identificar lo que ya no se necesita y aplicar el informe completo (`docs/AUDITORIA_LIMPIEZA_2026-12-12.md`).

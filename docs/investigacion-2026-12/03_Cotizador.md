@@ -102,7 +102,7 @@ Así quien envía sabe que no es un formulario que cae en el vacío.
   - si incluye correo;
   - quién lo administra.
 
-  Antes de publicar, confirmar los precios de Vercel, Cloudflare Pages y un hospedaje tradicional mexicano el mismo día. Dato verificado hoy: en Vercel Hobby, Speed Insights y Web Analytics tienen plan gratuito (`01_Herramientas.md`). Pero **Hobby es solo para uso no comercial**, según la documentación de Vercel; para un cliente real haría falta Pro. La razón es la misma que en DEC-009 para el propio portafolio.
+  Antes de publicar, confirmar los precios de Vercel, Cloudflare Pages y un hospedaje tradicional mexicano el mismo día. Dato verificado hoy: en Vercel Hobby, Speed Insights y Web Analytics tienen plan gratuito (`Handbook: research/medios/herramientas-demos-web.md`). Pero **Hobby es solo para uso no comercial**, según la documentación de Vercel; para un cliente real haría falta Pro. La razón es la misma que en DEC-009 para el propio portafolio.
 - **Recorrido 360° (DEC-037):** el precio depende de quién hace las imágenes. Separarlo en dos líneas:
   1. **el visor:** la integración, con un precio fijo;
   2. **las imágenes:** panoramas que entrega el cliente (sin costo extra) o renders hechos por Ian en Blender, por cuarto o por modelo, «se cotiza en la propuesta» hasta medir cuánto tarda un render real (ver `11_Celosia.md`).

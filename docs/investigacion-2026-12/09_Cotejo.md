@@ -2,7 +2,7 @@
 
 7 de diciembre de 2026. Basado en:
 - el sitio publicado, visto a 1440 y 390 px;
-- `FICHA_DESPACHO.md`, `INVESTIGACION_DESPACHO.md`, `INVESTIGACION_DESPACHO_2.md`, `REFERENCIAS_DESPACHO.md`, `PLAN_V4.8.md` y `SEGUIMIENTO.md`.
+- `FICHA_DESPACHO.md`, `INVESTIGACION_DESPACHO.md`, `Handbook: research/sitios-por-giro/despacho-contable.md`, `Handbook: research/sitios-por-giro/despacho-referencias.md`, `PLAN_V4.8.md` y `SEGUIMIENTO.md`.
 
 ## 1. Estado actual
 

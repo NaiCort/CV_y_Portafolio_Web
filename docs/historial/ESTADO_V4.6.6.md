@@ -1,6 +1,6 @@
 # Estado de V4.6.6 · Despacho contable, confianza
 
-Séptima entrega de Despacho contable, 18 de noviembre de 2026. Base: V4.6.5 en `main` (`41dd3d7`) más la investigación extra ([INVESTIGACION_DESPACHO_2.md](INVESTIGACION_DESPACHO_2.md)). Responde a las respuestas de Ian a esa investigación (sección 7). Ficha: [FICHA_DESPACHO.md](../FICHA_DESPACHO.md).
+Séptima entrega de Despacho contable, 18 de noviembre de 2026. Base: V4.6.5 en `main` (`41dd3d7`) más la investigación extra ([Handbook: research/sitios-por-giro/despacho-contable.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-contable.md)). Responde a las respuestas de Ian a esa investigación (sección 7). Ficha: [FICHA_DESPACHO.md](../FICHA_DESPACHO.md).
 
 ## Construido en esta entrega
 

@@ -5,7 +5,7 @@ noviembre de 2026. Dirección «Combinada» elegida por Ian a partir de tres maq
 Rótulo y Tablero): la estructura y el selector de testigos de Tablero, con la orden de
 servicio en papel de Orden. Cada taller con sus propios colores (decisión de Ian).
 
-Investigación previa: `docs/INVESTIGACION_TALLER.md` y `docs/REFERENCIAS_TALLER.md`.
+Investigación previa: `docs/INVESTIGACION_TALLER.md` y `Digital-Development-Handbook/research/sitios-por-giro/taller-referencias.md`.
 
 ## Concepto
 
@@ -46,7 +46,7 @@ se desplaza junto al mapa; elegir una en el mapa o en la lista abre su ficha.
 ## Temas
 
 Una estructura, dos paletas cambiadas con variables de CSS. El selector va en la esquina,
-propio de esta demo (no se toca el `ThemeSwitcher` compartido). La elección se guarda en
+propio de esta demo (el selector compartido de la demo anterior se retiró en V4.12.19). La elección se guarda en
 el navegador (`taller-tema-v1`). Cambiar de tema cambia el negocio: nombre, textos,
 precios y secciones propias.
 
@@ -172,3 +172,9 @@ arriba, degradados, brillos, emojis, imágenes generadas con IA cuando hay una f
 
 Las páginas de un solo taller se ofrecen solo en su tema; si se abren desde el otro,
 explican de quién son y ofrecen cambiar.
+
+## Investigación del giro (V4.12.20)
+
+Las referencias generales de talleres pasaron al Handbook: [talleres mejor valorados y sus sitios](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/taller-referencias.md). La investigación propia de la demo, con sus fuentes de precios y de Profeco, sigue en [INVESTIGACION_TALLER.md](INVESTIGACION_TALLER.md).
+
+**Qué tomó la demo:** teléfono y WhatsApp siempre a la vista; en el teléfono, barra fija con «Llamar» y «Agendar»; cita en tres o cuatro campos con foto opcional; garantía en meses y kilómetros; precios honestos para el taller de barrio; proceso, casos, sucursales y «Mi garaje» para el multimarca. Se evita el ruido de promociones y las portadas vacías.

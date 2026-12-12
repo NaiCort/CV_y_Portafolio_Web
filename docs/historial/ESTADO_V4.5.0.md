@@ -1,6 +1,6 @@
 # Estado de V4.5.0 · Rosales y Vértice, primera entrega
 
-Primera entrega del giro Taller mecánico, 16 de noviembre de 2026. Base: V4.4.8 en `main` (`ad84ee3`). Ficha de identidad: [FICHA_TALLER.md](../FICHA_TALLER.md). Investigación: [INVESTIGACION_TALLER.md](../INVESTIGACION_TALLER.md) y [REFERENCIAS_TALLER.md](../REFERENCIAS_TALLER.md).
+Primera entrega del giro Taller mecánico, 16 de noviembre de 2026. Base: V4.4.8 en `main` (`ad84ee3`). Ficha de identidad: [FICHA_TALLER.md](../FICHA_TALLER.md). Investigación: [INVESTIGACION_TALLER.md](../INVESTIGACION_TALLER.md) y [Handbook: research/sitios-por-giro/taller-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/taller-referencias.md).
 
 ## Construido
 

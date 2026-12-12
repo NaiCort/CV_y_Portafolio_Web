@@ -241,7 +241,7 @@ Una ruta nueva con parámetro (`path="x/:id"`) necesita su plantilla en `PLANTIL
 ## Estado de Gimnasio
 
 **Gimnasio = Brío**, cerrado en V4.4.7 y ampliado en V4.4.8 con las propuestas de
-`docs/INVESTIGACION_GIMNASIO.md`: club ficticio de cinco sucursales en Xalapa con clases
+`Digital-Development-Handbook/research/sitios-por-giro/gimnasio.md`: club ficticio de cinco sucursales en Xalapa con clases
 y reservas, planes y alta, área de socio con un perfil de ejemplo, coaches con evaluación
 gratuita, tienda corta y «Tu primera visita». Dirección «Combinada» con dos temas (Cobalto y
 Distrito); las tarjetas de clase son el enlace y su video en color solo corre al
@@ -267,7 +267,7 @@ de privacidad. Sin venta de refacciones. Leer `docs/FICHA_TALLER.md` antes de to
 ## Estado de Despacho contable
 
 **Despacho = Cotejo**, cerrado en V4.6.5, ampliado en V4.6.6 con la investigación extra
-(`docs/historial/INVESTIGACION_DESPACHO_2.md`) y rediseñado en V4.6.7 y V4.6.8, con el visto bueno de Ian (18/11/2026): un solo despacho ficticio en Xalapa para
+(`Digital-Development-Handbook/research/sitios-por-giro/despacho-contable.md`) y rediseñado en V4.6.7 y V4.6.8, con el visto bueno de Ian (18/11/2026): un solo despacho ficticio en Xalapa para
 personas físicas y empresas, con una contadora al frente (inventada) y dos fotos ilustrativas de Unsplash
 (retrato y sala; el pie dice que la persona no es Elena). Dirección
 «Expediente»: semáforo de cumplimiento y recibo por régimen; desde V4.6.7, portada editorial (mezcla de

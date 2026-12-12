@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.19 (V4.12.19, limpieza del repositorio), lista en `claude/limpieza-v4.12.19` para que Ian abra el pull request. `main` tiene Cotejo (V4.10.19, #117), pero Vercel no lo publicó: producción sigue en V4.10.18 · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.20 (V4.12.20, investigación general al Handbook), lista en `claude/investigacion-al-handbook-v4.12.20` para que Ian abra el pull request, después del del Handbook (`claude/investigacion-desde-portafolio`, 1.17.0). `main` está en V4.12.19 (#118), publicado con Cotejo · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -177,8 +177,10 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Rosales y Vértice, segunda vuelta:** V4.10.18 (versión 4.12.17), lista en `claude/taller-v4.10.18` para que Ian abra el pull request. La lista del documento 19 («Todas, con A4»): encabezado que acompaña con el selector dentro, cambio de taller con transición de vista, Saira recortada y sin salto, la consulta como inspección digital con registro e impresión, mapa sobre `mapaBase`, tablero que se enciende con colores de ISO 2575 y disco de freno de Blender que gira con el desplazamiento (`ESTADO_V4.10.18.md`). Las siete fotos de los hallazgos se descargaron de Commons con permiso de Ian.
    - **Rosales y Vértice, segunda vuelta:** integrada (pull requests #115 y #116).
    - **Cotejo, segunda vuelta:** V4.10.19 (versión 4.12.18), lista en `claude/cotejo-v4.10.19` para que Ian abra el pull request. La lista del documento 20 («Todas, con A5»): encabezado que acompaña, fechas del expediente que salen del día de hoy, tasas con vigencia y una prueba que avisa cuando vencen, calculadoras como hoja de cálculo (celdas, barra de fórmulas, miles y tope de RESICO), `.ics` por obligación, imprimir el previo, «¿Qué es…?» del 32-D y del buzón, Literata recortada, el título sin salto (CLS de 0.040 a 0.001), cuadrícula de fondo y cinco movimientos (`ESTADO_V4.10.19.md`).
-   - **Cotejo, segunda vuelta:** integrada (pull request #117). Vercel no la publicó; Ian debe usar Redeploy.
+   - **Cotejo, segunda vuelta:** integrada (pull request #117). Vercel la publicó con la fusión de #118.
    - **Limpieza del repositorio:** V4.12.19 (versión 4.12.19), lista en `claude/limpieza-v4.12.19` para que Ian abra el pull request. Ramas fusionadas borradas, código y restos de plantilla sin uso fuera, registros de origen de fotos de `public/` a `docs/registros/`, 160 documentos viejos a `docs/historial/`, un duplicado y la copia vieja de la skill impeccable fuera (`ESTADO_V4.12.19.md`).
+   - **Limpieza del repositorio:** integrada (pull request #118).
+   - **Investigación general al Handbook:** V4.12.20 (versión 4.12.20), lista en `claude/investigacion-al-handbook-v4.12.20`. Once documentos de giro y los catálogos de herramientas y de Blender pasan al Handbook 1.17.0 (`ESTADO_V4.12.20.md`).
    - **Siguiente:** Revista (`CONTINUAR.md`, 2.3). Primero el recorrido y la lista; se construye lo que Ian elija.
    - **Después:** Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).

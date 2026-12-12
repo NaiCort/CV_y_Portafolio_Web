@@ -45,7 +45,7 @@ Revisadas contra las 68 plantillas de la versión 1.3.0. Solo se listan las que 
 | QA-REPORT | `VALIDACION_V*.md`; desde V4.10.3 terminan con la tabla de puertas G0 a G7 |
 | SECURITY-ACCESSIBILITY | `SEGURIDAD.md` |
 | THREAT-MODEL | Hoy, los riesgos de `SEGURIDAD.md`. El modelo de amenazas completo se hace en V4.11, antes del backend del cotizador |
-| REGULATORY-ASSESSMENT | `INVESTIGACION_PSICOLOGO_2.md` (salud y datos personales en México) y el aviso de privacidad (`SEGURIDAD.md`); la revisión legal queda para el final (DEC-024) |
+| REGULATORY-ASSESSMENT | `Handbook: research/sitios-por-giro/psicologo-contenido-ley-etica.md` (salud y datos personales en México) y el aviso de privacidad (`SEGURIDAD.md`); la revisión legal queda para el final (DEC-024) |
 | DEPLOYMENT | `DESPLIEGUE.md` |
 | PERFORMANCE-BUDGET, OPTIMIZATION-PLAN | `RENDIMIENTO.md` (presupuesto, mediciones por tema y cambios de cada versión), `npm run audit:presupuesto` y `npm run audit:cwv` |
 | ASSET-PIPELINE | `LICENCIAS.md` y los registros de origen con huella de cada conjunto de fotos (por ejemplo, `docs/registros/fotos-origen-patio12.json` (sección v4.10.6)) |

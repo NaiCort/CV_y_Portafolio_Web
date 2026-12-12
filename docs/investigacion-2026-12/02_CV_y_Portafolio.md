@@ -5,7 +5,7 @@
 - `FICHA_CV.md`, `IDEAS_CV.md` y `RENDIMIENTO.md`;
 - el código de `src/pages/Bienvenida.jsx` y `scripts/prerender.mjs`.
 
-Herramientas citadas: ver `01_Herramientas.md`.
+Herramientas citadas: ver `Handbook: research/medios/herramientas-demos-web.md`.
 
 ## 1. Estado actual
 

@@ -29,9 +29,9 @@ Cada etapa lleva su propia versión menor (decisión de Ian del 25/11/2026): V4.
    - **Calendario:** el de la sección 26 es orientativo.
 4. **V4.10, demos en orden de creación**, con subversiones consecutivas (V4.10.1, V4.10.2…):
    - Psicólogo, desde V4.10.1. Las subversiones de V4.10 van en orden (V4.10.1, V4.10.2…), sin bloques de diez por demo (corrección de Ian, 25/11/2026); cada demo sigue donde terminó la anterior. Se queda como **landing de una sola página** y **se reconstruye desde cero** (decisión de Ian, 25/11/2026):
-     - V4.10.1: ficha a posteriori de los cuatro temas anteriores (`docs/historial/FICHA_PSICOLOGO_ANTERIOR.md`) e investigación de cómo debe ser el sitio de un psicólogo (`docs/historial/INVESTIGACION_PSICOLOGO_2.md`);
-     - investigación de diseño visual (`docs/historial/INVESTIGACION_PSICOLOGO_DISENO.md`);
-     - ampliación de la investigación de diseño con Refero (`docs/historial/INVESTIGACION_PSICOLOGO_DISENO_2.md`);
+     - V4.10.1: ficha a posteriori de los cuatro temas anteriores (`docs/historial/FICHA_PSICOLOGO_ANTERIOR.md`) e investigación de cómo debe ser el sitio de un psicólogo (`Digital-Development-Handbook/research/sitios-por-giro/psicologo-contenido-ley-etica.md`);
+     - investigación de diseño visual (`Digital-Development-Handbook/research/sitios-por-giro/psicologo-diseno-visual.md`);
+     - ampliación de la investigación de diseño con Refero (`Digital-Development-Handbook/research/sitios-por-giro/psicologo-diseno-ampliado.md`);
      - V4.10.2: ficha nueva (`docs/FICHA_PSICOLOGO.md`) y reconstrucción con los tres temas.
 
      Decisión de Ian (25/11/2026): **tres temas («Sala con luz», «Neblina» y «Cuaderno»), cada uno con su propia estructura si hace falta, intercambiables desde la demo** como los temas actuales (antes había dicho dos).
@@ -62,7 +62,7 @@ Cada etapa lleva su propia versión menor (decisión de Ian del 25/11/2026): V4.
    En cada demo se quitan las aclaraciones repetidas o no pedidas (decisión de Ian del 23/11/2026), conservando los avisos de simulación que pide el principio rector. Cada demo recibe su botón «Contratar un sitio como este» con su identificador estable, y el cotizador se ajusta con ella.
 
    **Lista fija de cada entrega de V4.10** (desde V4.10.3, con el handbook):
-   1. Ficha de identidad (a posteriori si falta), con referencias de Refero cuando ayuden (`docs/historial/INVESTIGACION_PSICOLOGO_DISENO_2.md`).
+   1. Ficha de identidad (a posteriori si falta), con referencias de Refero cuando ayuden (`Digital-Development-Handbook/research/sitios-por-giro/psicologo-diseno-ampliado.md`).
    2. Aviso de privacidad de ejemplo, si la demo pide datos.
    3. «Cotiza un sitio como este» con el identificador de la demo o del tema (`ComercialCTA`, prop `cotizar`), con pruebas del contacto real y del enlace (`docs/TRAZABILIDAD.md`, RF-002 y RF-003).
    4. Fuentes de respaldo medidas (pendiente 7), con Psicólogo como modelo.

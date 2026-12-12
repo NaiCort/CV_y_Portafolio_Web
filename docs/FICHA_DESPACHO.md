@@ -2,7 +2,7 @@
 
 Guía de identidad y calidad visual v1.1 (Documento Maestro, Parte X). Versión 1: 18 de noviembre de 2026. Dirección «Expediente», elegida por Ian entre tres maquetas (Libro, Día 17 y Expediente). Nombre aprobado por Ian. **Versión 2 (V4.6.7):** portada editorial, mezcla de las maquetas «Libro mayor» y «Consulta» que eligió Ian a partir de dos referencias suyas (un despacho de Xalapa con foto grande en la portada y un sitio editorial de logística con título enorme y fotos que acompañan el desplazamiento). **Versión 3 (V4.6.8):** el mismo lenguaje en toda la demo, a partir de la maqueta que Ian aprobó («Así se ve bien»).
 
-Investigación previa: [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md) y [REFERENCIAS_DESPACHO.md](REFERENCIAS_DESPACHO.md).
+Investigación previa: [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md) y [Handbook: research/sitios-por-giro/despacho-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-referencias.md).
 
 ## Concepto
 
@@ -42,7 +42,7 @@ Regla del acento: un solo petróleo por pantalla para la acción principal; el s
 
 ## Fotografía e ilustración
 
-**Cuatro fotos, el resto dibujado** (cambio de V4.6.6 y V4.6.7, a pedido de Ian). Cotejo se apoya en documentos dibujados con HTML (expediente, recibo, previo, calendario). La investigación extra ([INVESTIGACION_DESPACHO_2.md](historial/INVESTIGACION_DESPACHO_2.md), sección 4) mostró que la foto del dueño da más confianza que no tener imagen, e Ian pidió una foto del local y de la contadora con imágenes de uso libre, como en Psicología. Reglas:
+**Cuatro fotos, el resto dibujado** (cambio de V4.6.6 y V4.6.7, a pedido de Ian). Cotejo se apoya en documentos dibujados con HTML (expediente, recibo, previo, calendario). La investigación extra ([Handbook: research/sitios-por-giro/despacho-contable.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-contable.md), sección 4) mostró que la foto del dueño da más confianza que no tener imagen, e Ian pidió una foto del local y de la contadora con imágenes de uso libre, como en Psicología. Reglas:
 
 - Cuatro: Xalapa (real, de Wikimedia Commons, CC0) en el panel de la portada; la consulta bajo el expediente; el retrato de «Con una contadora al frente» y la sala de juntas. Nada de fotos de equipos sonriendo ni apretones de manos.
 - Las ilustrativas con licencia de Unsplash; todas servidas desde el sitio en WebP, con procedencia y huella en `public/despacho/medios-origen.json`.
@@ -113,3 +113,9 @@ Más fotos de banco que las tres ilustrativas, fotos de equipos, apretones de ma
 | Tu expediente (V4.6.3) | `/despacho/expediente` | Perfil de ejemplo: semáforo, previo para aprobar, solicitudes con fecha límite; recordatorio por WhatsApp (V4.6.6) |
 | Guías cortas (V4.6.6) | `/despacho/guias` | RESICO, cartas del SAT y primera declaración anual |
 | Créditos y privacidad | `/despacho/creditos` | Fotos y tipografías; aviso de privacidad con la ley de 2025 y borrado |
+
+## Investigación del giro (V4.12.20)
+
+La investigación general de despachos contables pasó al Handbook: [qué quieren los despachos y sus clientes](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-contable.md) y [referencias de despachos](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-referencias.md). Las fuentes fiscales de la demo siguen en [INVESTIGACION_DESPACHO.md](INVESTIGACION_DESPACHO.md).
+
+**Qué tomó la demo** (V4.6.6, respuestas de Ian): «Con quién trabajamos más» sin quitar servicios; tres opiniones declaradas como inventadas; tres guías cortas (RESICO, cartas del SAT, primera declaración anual); «Antes de contratarnos»; recordatorio simulado por WhatsApp en el expediente. Sin foto de una persona real presentada como Elena ni retratos generados con IA.

@@ -1,4 +1,4 @@
-// Bloques de confianza de Cotejo (V4.6.6), a partir de docs/historial/INVESTIGACION_DESPACHO_2.md:
+// Bloques de confianza de Cotejo (V4.6.6), a partir de Digital-Development-Handbook/research/sitios-por-giro/despacho-contable.md:
 // especialidades, opiniones de ejemplo, «Antes de contratarnos» y guías cortas.
 
 // Con quién trabajamos más: Cotejo atiende a todos, pero conoce mejor estos casos.

@@ -24,7 +24,7 @@
 
 | # | Documento | Qué cubre |
 | --- | --- | --- |
-| 01 | [Herramientas](01_Herramientas.md) | Lo instalado, lo investigado y lo nuevo, con costo y veredicto. Común a todo |
+| 01 | [Herramientas](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/medios/herramientas-demos-web.md) | Lo instalado, lo investigado y lo nuevo, con costo y veredicto. Común a todo. En el Handbook desde V4.12.20 |
 | 02 | [CV y Portafolio](02_CV_y_Portafolio.md) | Portada, catálogo de demos y lo común del sitio |
 | 03 | [Cotizador](03_Cotizador.md) | Ajustes de V4.11 y lectura de precios |
 | 04 | [Psicólogo](04_Psicologo.md) | Valeria Romero, tres temas |
@@ -38,7 +38,7 @@
 | 12 | [Herramientas nuevas por demo](12_Herramientas_nuevas_por_demo.md) | Por la tarde: qué aporta lo instalado hoy, con Unlighthouse en 74 rutas, impeccable en 19 y la prueba de edición de ComfyUI |
 | 13 | [Encabezado fijo y movimiento](13_Encabezado_y_movimiento.md) | Por la noche: encabezado que se pierde al bajar en seis demos (medido), solución común, lista por demo de estructura, diseño y animación, y dónde va el *motion design* complejo |
 | 14 | [Sitios de referencia](14_Sitios_de_referencia.md) | Los 61 sitios de las listas de Ian (Awwwards, gimnasios, revistas, portafolios), el servicio de Fiverr y el tutorial de TikTok: con qué están hechos, cómo logran cada efecto, patrones de rendimiento y qué sirve para cada demo |
-| 15 | [Herramientas para Blender](15_Herramientas_Blender.md) | Qué añadir a Blender 5.3 para subir la calidad: lo que ya trae (panorama 360° probado), servidor MCP oficial, recursos CC0, extensiones por necesidad con versión y tamaño, IA 3D en 8 GB, salida a la web, aporte por demo y lista para aprobar |
+| 15 | [Herramientas para Blender](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/modelado-y-animacion-3d/herramientas-blender.md) | En el Handbook desde V4.12.20. Qué añadir a Blender 5.3 para subir la calidad: lo que ya trae (panorama 360° probado), servidor MCP oficial, recursos CC0, extensiones por necesidad con versión y tamaño, IA 3D en 8 GB, salida a la web, aporte por demo y lista para aprobar |
 | 16 | [Respiración y transiciones](../INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md) (vive fuera de esta carpeta; la copia idéntica que había aquí se quitó en V4.12.19) | Respiración cuadrada, lenta (6 por minuto) y del NHS con sus fuentes y riesgos; tiempos de interfaz (NN/g, Material), tiempo de lectura de una etiqueta y la coreografía del cambio de tema de Psicólogo (V4.10.12). Cuadros del velo en `capturas-16/` |
 | 18 | [Brío, tercera vuelta](18_Brio_tercera_vuelta.md) | Los 20 sitios de gimnasios que Ian pidió analizar el 9/12/2026: qué se toma para Brío, en orden, y qué no. Construido en V4.10.17 |
 | 19 | [Rosales y Vértice, segunda vuelta](19_Taller_segunda_vuelta.md) | Recorrido y medición del Taller el 10/12/2026 y la lista que Ian aprobó («Todas, con A4»). Construido en V4.10.18 |
