@@ -14,6 +14,7 @@
 - **Formato:** Prettier sin diferencias (`--end-of-line auto`).
 - **Pruebas:** 70 archivos, 644 pruebas aprobadas.
 - **Compilación:** correcta.
-- **Presupuesto:** 6 de 6, sin cambio (93.6 / 85.8 KB de JavaScript y 8.9 / 5.4 KB de CSS).
-- **Enlaces de documentos:** 287 archivos Markdown y un enlace roto, que ya estaba: el del agente `impeccable-asset-producer` a la skill quitada en V4.12.19 (ver «Sin resolver» en el estado).
+- **Presupuesto:** 6 de 6. JavaScript sin cambio (93.6 y 85.8 KB). CSS de 8.9 a 9.0 KB en la portada y de 5.4 a 5.5 KB en las demás rutas, por la skill dentro de `.claude/`.
+- **Impeccable:** los 63 archivos de la instalación del equipo coinciden con los de la etiqueta `skill-v4.13.1` (hash de Git, con saltos LF); los tres agentes descargados también. Se copiaron 58: los cinco del modo live quedaron fuera.
+- **Enlaces de documentos:** 339 archivos Markdown (los de la skill incluidos), sin enlaces rotos.
 - **Pruebas de navegador:** no se corrieron; solo cambian dos comentarios de código.
