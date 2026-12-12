@@ -61,7 +61,7 @@ junto al nombre): Durazno `#E3A07A`, Ciruela `#6B3A5B`, Miel `#C9952F`, Pizarra 
 ## Fotografía
 
 Fotos de Wikimedia Commons (CC0, CC BY, CC BY-SA y dominio público), reducidas a
-1280 y 640 px en WebP, con autor, licencia y huella en `public/cafe/fotos/fotos-origen.json`
+1280 y 640 px en WebP, con autor, licencia y huella en `docs/registros/fotos-origen-ladera.json`
 y créditos en `/cafe/creditos`. Desde V4.10.15 las de lugar son de Xalapa (el tostador del
 centro, un balcón, el Cofre de Perote desde una calle, una cortadora de café); muestran la
 ciudad, no a Ladera, que es ficticio. La foto principal y las de encabezado cargan con prioridad.

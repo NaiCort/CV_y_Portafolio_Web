@@ -1,5 +1,5 @@
 // Contenido único del consultorio (V4.10.2). Los tres temas leen de aquí: cambian el orden, la
-// composición y la piel, nunca las palabras ni los datos. Fuentes: docs/INVESTIGACION_PSICOLOGO_2.md
+// composición y la piel, nunca las palabras ni los datos. Fuentes: docs/historial/INVESTIGACION_PSICOLOGO_2.md
 // (contenido, ley y precios) y docs/FICHA_PSICOLOGO.md (temas). Todo es ficticio y lo dice.
 
 export const PERSONA = {

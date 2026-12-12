@@ -280,14 +280,14 @@ await suite("restaurante-v425", async ({ run, base, output }) => {
       await page.waitForFunction(() => document.querySelectorAll(".r-menu-item").length === 3)
       assert.equal(await page.locator(".r-menu-item").count(), 3)
       const registry = JSON.parse(
-        await fs.readFile("public/restaurante/fotos-origen-v4.2.5.json", "utf8"),
-      )
+        await fs.readFile("docs/registros/fotos-origen-patio12.json", "utf8"),
+      )["v4.2.5"]
       assert.equal(registry.length, 31)
-      // V4.10.13 sustituyó cuatro de estas fotos; su huella vigente está en el registro nuevo.
+      // V4.10.13 sustituyó cuatro de estas fotos; su huella vigente está en el registro v4.10.13.
       const vigentes = new Map(
-        JSON.parse(
-          await fs.readFile("public/restaurante/fotos-origen-v4.10.13.json", "utf8"),
-        ).archivos.map((item) => [item.file, item.sha256]),
+        JSON.parse(await fs.readFile("docs/registros/fotos-origen-patio12.json", "utf8"))[
+          "v4.10.13"
+        ].archivos.map((item) => [item.file, item.sha256]),
       )
       for (const item of registry) {
         assert.equal(

@@ -1,27 +1,14 @@
 import { act } from "react"
 import { describe, expect, it, vi } from "vitest"
-import ThemeSwitcher from "../src/components/ThemeSwitcher"
 import SelectorBrio from "../src/giros/gimnasio/components/SelectorTema"
 import SelectorTaller from "../src/giros/taller/components/SelectorTema"
 import { button, click, render } from "./helpers"
 
-// V4.12.1: los tres selectores de tema se pliegan en el teléfono en un solo botón. jsdom no aplica
+// V4.12.1: los selectores de tema se pliegan en el teléfono en un solo botón. jsdom no aplica
 // la media query (la ocultación es de CSS); aquí se prueba el estado: aria-expanded, data-abierto,
-// aria-controls, y que se pliegue con Escape, al tocar fuera y al elegir.
-const PSICOLOGO = [
-  { id: "sala", nombre: "Sala con luz", color: "#c96" },
-  { id: "neblina", nombre: "Neblina", color: "#678" },
-]
-
+// aria-controls, y que se pliegue con Escape, al tocar fuera y al elegir. El selector flotante de
+// Psicólogo se retiró en V4.12.19: desde V4.10.11 la demo usa el del encabezado.
 const casos = [
-  [
-    "Psicólogo",
-    (onCambiar) => (
-      <ThemeSwitcher themes={PSICOLOGO} activeTheme="sala" onThemeChange={onCambiar} />
-    ),
-    "Cambiar estilo: Sala con luz",
-    "Tema Neblina",
-  ],
   [
     "Brío",
     (onCambiar) => <SelectorBrio tema="cobalto" onCambiar={onCambiar} />,

@@ -31,7 +31,7 @@ describe("Estado del local", () => {
 describe("Fotografías de Ladera", () => {
   it("existen en public, con medidas, texto alternativo, autor y licencia libre", () => {
     const origen = JSON.parse(
-      fs.readFileSync(path.resolve("public/cafe/fotos/fotos-origen.json"), "utf8"),
+      fs.readFileSync(path.resolve("docs/registros/fotos-origen-ladera.json"), "utf8"),
     )
     for (const [id, foto] of Object.entries(FOTOS)) {
       expect(fs.existsSync(path.resolve("public", foto.src.slice(1))), id).toBe(true)

@@ -14,7 +14,7 @@
 - **Documentos que apuntaban a la edición Claude 1.1.0:**
   - `CLAUDE.md` (sección «Metodología: Digital Development Handbook»);
   - `docs/HANDBOOK.md`: versión adoptada, perfiles (las demos pasan al perfil «Portafolio con demos de negocio»), equivalencias revisadas contra las 68 plantillas de la 1.3.0 y estado de las 22 reglas GEN, que no cambiaron;
-  - `docs/README.md` y `docs/PLAN_V4.8.md` (Ladera pasa a V4.10.8).
+  - `docs/README.md` y `docs/historial/PLAN_V4.8.md` (Ladera pasa a V4.10.8).
 - **Prueba:** `tests/v4107-handbook.test.js` (3 pruebas): DEC-033 aceptada y DEC-017 sustituida; los tres documentos nombran el handbook único y su versión; ninguno dice que la edición Claude sea la adoptada.
 - **V4.10.6 marcada como desplegada** (pull request #93).
 

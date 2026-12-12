@@ -18,7 +18,7 @@
   - una sección nueva al principio, «Leer primero: seguimiento»;
   - cada entrega actualiza ahora también `docs/SEGUIMIENTO.md`;
   - Patio 12 figura como integrado (pull request #93).
-- **`docs/README.md` y `docs/PLAN_V4.8.md`:** el documento en el índice; Ladera pasa a V4.10.9.
+- **`docs/README.md` y `docs/historial/PLAN_V4.8.md`:** el documento en el índice; Ladera pasa a V4.10.9.
 - **`ESTADO_V4.10.7.md`:** desplegado (pull request #94).
 - **`tests/v4108-seguimiento.test.js`** (2 pruebas):
   - `CLAUDE.md` manda leer el documento antes de la metodología, y lo pide en cada entrega;

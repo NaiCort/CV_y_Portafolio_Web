@@ -1,7 +1,7 @@
 export { FOTO_LOCAL } from "../portada"
 
 // Fotos de Patio 12 en el tamaño justo (V4.10.6, DEC-021). Las fotos de más de 480 px tienen
-// además una versión de 480 px («-480.webp»; registro en public/restaurante/fotos-origen-v4.10.6.json).
+// además una versión de 480 px («-480.webp»; registro en docs/registros/fotos-origen-patio12.json, sección v4.10.6).
 // Con srcset y sizes, el navegador baja la chica en tarjetas y miniaturas y la grande donde se ve
 // grande. ANCHOS guarda el ancho real de cada foto servida.
 const ANCHOS = {

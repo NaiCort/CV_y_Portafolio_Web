@@ -52,7 +52,7 @@
   - margarita de limón (coctel ámbar, sin sal);
   - cerveza de la casa (copa con logotipo de una cervecería real);
   - tacos de hongos (botella con marca visible).
-- **Reemplazadas el 8/12/2026, con permiso de Ian:** cuatro fotos de Wikimedia Commons y una de Pexels, con su versión de 480 px. La cerveza se recortó arriba para quitar a una persona desenfocada. Fuentes, licencias y criterio en `INVESTIGACION_PATIO12.md` (sección 4); registro en `fotos-origen-v4.10.13.json`; créditos de la carta actualizados.
+- **Reemplazadas el 8/12/2026, con permiso de Ian:** cuatro fotos de Wikimedia Commons y una de Pexels, con su versión de 480 px. La cerveza se recortó arriba para quitar a una persona desenfocada. Fuentes, licencias y criterio en `INVESTIGACION_PATIO12.md` (sección 4); registro en `fotos-origen-patio12.json` (sección v4.10.13); créditos de la carta actualizados.
 
 ### Comida corrida: el menú del día de Xalapa (investigación 05, §5)
 

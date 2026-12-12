@@ -120,7 +120,7 @@ describe("V4.10.9: carga de la foto principal", () => {
       "/cafe/fotos/portada-640.webp 640w, /cafe/fotos/portada-1200.webp 1200w, /cafe/fotos/portada.webp 1280w",
     )
     const origen = JSON.parse(
-      fs.readFileSync(path.join(raiz, "public/cafe/fotos/fotos-origen.json"), "utf8"),
+      fs.readFileSync(path.join(raiz, "docs/registros/fotos-origen-ladera.json"), "utf8"),
     )
     const registro = origen.find((o) => o.archivo === "portada-1200.webp")
     const archivo = fs.readFileSync(path.join(raiz, "public/cafe/fotos/portada-1200.webp"))

@@ -26,7 +26,8 @@ import { advance, button, click, enter, render } from "./helpers"
 // FLIP del recibo, parpadeo de celdas, borde bajo el cursor, impresión) se prueba en
 // scripts/verify-cotejo-v41019.mjs.
 const raiz = path.resolve(import.meta.dirname, "..")
-const leer = (archivo) => fs.readFileSync(path.join(raiz, archivo), "utf8")
+// Sin \r: en una copia de Windows los archivos llegan con CRLF y las comparaciones de varias líneas fallaban.
+const leer = (archivo) => fs.readFileSync(path.join(raiz, archivo), "utf8").replace(/\r\n/g, "\n")
 const css = leer("src/giros/despacho/despacho.css")
 const $ = (s) => document.querySelector(s)
 const $$ = (s) => [...document.querySelectorAll(s)]

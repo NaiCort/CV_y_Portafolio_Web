@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.18 (V4.10.19, Cotejo en su segunda vuelta), lista en `claude/cotejo-v4.10.19` para que Ian abra el pull request. `main` sigue en V4.10.18 (#115 y #116) · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.19 (V4.12.19, limpieza del repositorio), lista en `claude/limpieza-v4.12.19` para que Ian abra el pull request. `main` tiene Cotejo (V4.10.19, #117), pero Vercel no lo publicó: producción sigue en V4.10.18 · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -16,8 +16,8 @@ Plantilla que Ian puede pegar al abrir una conversación nueva:
 
 ```text
 Trabajamos en el proyecto CV_y_Portafolio_Web (repositorio NaiCort/CV_y_Portafolio_Web).
-Lee CLAUDE.md, docs/SEGUIMIENTO.md, docs/PLAN_V4.8.md, docs/DECISIONES.md y el
-ESTADO_V4.10.* más reciente antes de empezar.
+Lee CLAUDE.md, docs/SEGUIMIENTO.md, docs/CONTINUAR.md, docs/DECISIONES.md y el
+ESTADO_V*.md más reciente de docs/ antes de empezar.
 Modo de este pedido: [investigar | proponer | implementar | revisar].
 Pedido: [lo que quiero].
 Al terminar, dime lo hecho, lo pendiente y lo que no se comprobó.
@@ -105,7 +105,7 @@ Las completas están en `CLAUDE.md`.
 | Ladera | Entregada en V4.10.9 (versión 4.12.2), integrada (pull request #98) |
 | Brío | Entregado en V4.10.10 (versión 4.12.7), integrado (pull request #104) |
 | Rosales y Vértice | Segunda vuelta en V4.10.18 (versión 4.12.17), integrada (pull requests #115 y #116) |
-| Cotejo | Segunda vuelta en V4.10.19 (versión 4.12.18), en `claude/cotejo-v4.10.19` |
+| Cotejo | Segunda vuelta en V4.10.19 (versión 4.12.18), integrada (#117) |
 | Revista | Cerrada en V4.7.21; falta decidir si lleva «Cotiza un sitio como este» |
 
 ## 5. Decisiones que más importan
@@ -177,6 +177,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Rosales y Vértice, segunda vuelta:** V4.10.18 (versión 4.12.17), lista en `claude/taller-v4.10.18` para que Ian abra el pull request. La lista del documento 19 («Todas, con A4»): encabezado que acompaña con el selector dentro, cambio de taller con transición de vista, Saira recortada y sin salto, la consulta como inspección digital con registro e impresión, mapa sobre `mapaBase`, tablero que se enciende con colores de ISO 2575 y disco de freno de Blender que gira con el desplazamiento (`ESTADO_V4.10.18.md`). Las siete fotos de los hallazgos se descargaron de Commons con permiso de Ian.
    - **Rosales y Vértice, segunda vuelta:** integrada (pull requests #115 y #116).
    - **Cotejo, segunda vuelta:** V4.10.19 (versión 4.12.18), lista en `claude/cotejo-v4.10.19` para que Ian abra el pull request. La lista del documento 20 («Todas, con A5»): encabezado que acompaña, fechas del expediente que salen del día de hoy, tasas con vigencia y una prueba que avisa cuando vencen, calculadoras como hoja de cálculo (celdas, barra de fórmulas, miles y tope de RESICO), `.ics` por obligación, imprimir el previo, «¿Qué es…?» del 32-D y del buzón, Literata recortada, el título sin salto (CLS de 0.040 a 0.001), cuadrícula de fondo y cinco movimientos (`ESTADO_V4.10.19.md`).
+   - **Cotejo, segunda vuelta:** integrada (pull request #117). Vercel no la publicó; Ian debe usar Redeploy.
+   - **Limpieza del repositorio:** V4.12.19 (versión 4.12.19), lista en `claude/limpieza-v4.12.19` para que Ian abra el pull request. Ramas fusionadas borradas, código y restos de plantilla sin uso fuera, registros de origen de fotos de `public/` a `docs/registros/`, 160 documentos viejos a `docs/historial/`, un duplicado y la copia vieja de la skill impeccable fuera (`ESTADO_V4.12.19.md`).
    - **Siguiente:** Revista (`CONTINUAR.md`, 2.3). Primero el recorrido y la lista; se construye lo que Ian elija.
    - **Después:** Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).

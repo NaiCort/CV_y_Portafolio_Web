@@ -210,8 +210,8 @@ await suite("restaurante-v424", async ({ run, base, output }) => {
     { viewport: { width: 1440, height: 950 } },
     async ({ page }) => {
       const registry = JSON.parse(
-        await fs.readFile("public/restaurante/fotos-origen-v4.2.4.json", "utf8"),
-      )
+        await fs.readFile("docs/registros/fotos-origen-patio12.json", "utf8"),
+      )["v4.2.4"]
       const { createHash } = await import("node:crypto")
       for (const item of registry)
         assert.equal(

@@ -53,7 +53,7 @@ Las pruebas de navegador van con `DEMO_START_PREVIEW=1 npm run test:browser:cv` 
 - `CLAUDE.md`: reglas de trabajo, estado de cada demo y pendientes.
 - `docs/README.md`: índice de la documentación.
 - `docs/HANDBOOK.md`: adopción del Digital Development Handbook, del que este portafolio es la demo piloto.
-- `docs/PLAN_V4.8.md`: plan de la fase actual.
+- `docs/historial/PLAN_V4.8.md`: plan de la fase actual.
 - `docs/FICHA_*.md`: fichas de identidad visual (`FICHA_CV.md` para la portada).
 - `docs/ESTADO_V*.md` y `docs/VALIDACION_V*.md`: qué se hizo y cómo se comprobó en cada versión.
 - `CHANGELOG.md`: resumen de cambios por versión.

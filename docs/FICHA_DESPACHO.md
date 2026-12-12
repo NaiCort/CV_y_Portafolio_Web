@@ -42,7 +42,7 @@ Regla del acento: un solo petróleo por pantalla para la acción principal; el s
 
 ## Fotografía e ilustración
 
-**Cuatro fotos, el resto dibujado** (cambio de V4.6.6 y V4.6.7, a pedido de Ian). Cotejo se apoya en documentos dibujados con HTML (expediente, recibo, previo, calendario). La investigación extra ([INVESTIGACION_DESPACHO_2.md](INVESTIGACION_DESPACHO_2.md), sección 4) mostró que la foto del dueño da más confianza que no tener imagen, e Ian pidió una foto del local y de la contadora con imágenes de uso libre, como en Psicología. Reglas:
+**Cuatro fotos, el resto dibujado** (cambio de V4.6.6 y V4.6.7, a pedido de Ian). Cotejo se apoya en documentos dibujados con HTML (expediente, recibo, previo, calendario). La investigación extra ([INVESTIGACION_DESPACHO_2.md](historial/INVESTIGACION_DESPACHO_2.md), sección 4) mostró que la foto del dueño da más confianza que no tener imagen, e Ian pidió una foto del local y de la contadora con imágenes de uso libre, como en Psicología. Reglas:
 
 - Cuatro: Xalapa (real, de Wikimedia Commons, CC0) en el panel de la portada; la consulta bajo el expediente; el retrato de «Con una contadora al frente» y la sala de juntas. Nada de fotos de equipos sonriendo ni apretones de manos.
 - Las ilustrativas con licencia de Unsplash; todas servidas desde el sitio en WebP, con procedencia y huella en `public/despacho/medios-origen.json`.
