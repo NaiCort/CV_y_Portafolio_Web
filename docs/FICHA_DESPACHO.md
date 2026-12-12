@@ -58,7 +58,7 @@ Regla del acento: un solo petróleo por pantalla para la acción principal; el s
 
 ## Portada editorial (V4.6.7)
 
-1. **Libro mayor:** fondo de papel con renglones y columnas de un libro contable que se palomean solos, en orden de lectura (ocre para lo que pide atención). Título enorme en Literata, «Que todo cuadre antes del 17.», con la segunda mitad en gris. Es decorativo (`aria-hidden`), se dibuja en un canvas y se desvanece hacia abajo para no competir con el título.
+1. **Libro mayor:** fondo de papel con renglones y columnas de un libro contable que se palomean solos, en orden de lectura (ocre para lo que pide atención). Título enorme en Literata, «Que todo cuadre antes del 17.», con la segunda mitad en gris. Es decorativo (`aria-hidden`), se dibuja en un canvas y se desvanece hacia abajo para no competir con el título. **Desde V4.10.20** es una hoja de cálculo que cubre la portada: celdas palomeadas desde el principio y, con el mouse, celdas cercanas que se rellenan y se borran a los 4 s. Ninguna celda con color toca el título, la bajada ni los botones.
 2. **Panel de Xalapa:** foto real de los techos de Xalapa a todo lo ancho, oscurecida, con una frase de contexto y la frase principal en ocre `#E7C27D`. La foto se aleja al desplazarse (animación ligada al desplazamiento, solo sin movimiento reducido).
 3. **Consulta:** texto a la izquierda con tres datos de confianza y, a la derecha, la foto de una consulta con el expediente de ejemplo encima, que se puede aprobar ahí mismo.
 
@@ -80,6 +80,7 @@ En el teléfono, la portada llena la pantalla para que la foto de Xalapa cargue 
 - **Momento propio:** al elegir un régimen, el recibo se recompone con FLIP (V4.10.19): lo que se queda se desliza a su lugar y lo nuevo entra con un fundido (240 ms). Con movimiento reducido, cambio inmediato.
 - En el expediente y en la portada, al aprobar el previo se traza una paloma que pasa de ámbar a verde (300 ms).
 - Las páginas cargan quietas. Las palomas de los encabezados de página suben a su ritmo al bajar, y la ámbar se cuadra en el color de la marca (`animation-timeline`, V4.10.19). La foto de Xalapa pasa de escala 1.25 a 1 mientras entra en pantalla.
+- Portada (V4.10.20): las celdas que rellena el cursor trazan su paloma en 240 ms y se desvanecen en 600 ms a los 4 s; con movimiento reducido, sin trazo ni desvanecido. En el teléfono no hay relleno.
 - Calculadoras: la celda que cambió parpadea una vez en verde de selección (200 ms) y, en el escritorio, la celda de la cuadrícula bajo el cursor lleva el borde de selección. Sin cifras que suben solas.
 - Interfaz: 200–300 ms, ease-out, entradas desde 0.95, fundido con movimiento reducido.
 

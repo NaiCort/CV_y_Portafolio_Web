@@ -43,6 +43,7 @@
 | 18 | [Brío, tercera vuelta](18_Brio_tercera_vuelta.md) | Los 20 sitios de gimnasios que Ian pidió analizar el 9/12/2026: qué se toma para Brío, en orden, y qué no. Construido en V4.10.17 |
 | 19 | [Rosales y Vértice, segunda vuelta](19_Taller_segunda_vuelta.md) | Recorrido y medición del Taller el 10/12/2026 y la lista que Ian aprobó («Todas, con A4»). Construido en V4.10.18 |
 | 20 | [Cotejo, segunda vuelta](20_Cotejo_segunda_vuelta.md) | Recorrido y medición de Cotejo el 10/12/2026: fechas de 2025 en el expediente, CLS del título, calculadoras sin tope de RESICO, y la lista, construida completa en V4.10.19 |
+| 21 | [Cotejo, portada con celdas](21_Cotejo_portada_celdas.md) | Pedido de Ian del 12/12/2026: el libro mayor de la portada con la cuadrícula de V4.8.3, celdas palomeadas y celdas que se rellenan con el cursor sin tocar el texto. Construido en V4.10.20 |
 
 ## Hallazgos que afectan a todo el sitio
 

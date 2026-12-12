@@ -54,7 +54,7 @@ Recorrido en Edge de las diez rutas de `/despacho`, a 1440 y 390 px.
 
 **Diseño**
 
-- **D1. Cuadrícula de celdas de hoja de cálculo como fondo** en Calculadoras y Precios: líneas con CSS (sin imagen), con las letras de columna y los números de renglón muy tenues en la orilla. La portada se queda con su libro mayor.
+- **D1. Cuadrícula de celdas de hoja de cálculo como fondo** en Calculadoras y Precios: líneas con CSS (sin imagen), con las letras de columna y los números de renglón muy tenues en la orilla. La portada se queda con su libro mayor (en V4.10.20, a pedido de Ian, la portada también es una hoja de cálculo: `21_Cotejo_portada_celdas.md`).
 - **D2.** Las palomas del libro mayor son la identidad y no se tocan. «Así trabajamos cada mes» ya va por pasos con fechas: se queda.
 
 **Movimiento** (de 200 a 300 ms, sin rebote, con versión reducida)

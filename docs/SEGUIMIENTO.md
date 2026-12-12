@@ -2,7 +2,7 @@
 
 Resumen vivo de lo hecho, lo decidido y lo planeado, para retomar el proyecto sin releer conversaciones anteriores. Nació del documento de seguimiento que Ian usa para dar instrucciones (5 de diciembre de 2026) y **se actualiza al cerrar cada entrega**.
 
-**Estado:** sitio en la versión 4.12.20 (V4.12.20, investigación general al Handbook), lista en `claude/investigacion-al-handbook-v4.12.20` para que Ian abra el pull request, después del del Handbook (`claude/investigacion-desde-portafolio`, 1.17.0). `main` está en V4.12.19 (#118), publicado con Cotejo · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
+**Estado:** sitio en la versión 4.12.21 (V4.10.20, portada de Cotejo con celdas), lista en `claude/cotejo-v4.10.20` para que Ian abra el pull request. `main` está en V4.12.20 (#119), publicado · Digital Development Handbook 1.5.0 integrado y 1.6.0 en su rama, a la espera de su pull request (la adopción descrita en `HANDBOOK.md` sigue en 1.3.0).
 
 **Orden de autoridad:**
 1. Lo que diga Ian en la conversación.
@@ -181,6 +181,8 @@ Está detallada en `PLAN_V4.8.md`. Para cada demo pendiente:
    - **Limpieza del repositorio:** V4.12.19 (versión 4.12.19), lista en `claude/limpieza-v4.12.19` para que Ian abra el pull request. Ramas fusionadas borradas, código y restos de plantilla sin uso fuera, registros de origen de fotos de `public/` a `docs/registros/`, 160 documentos viejos a `docs/historial/`, un duplicado y la copia vieja de la skill impeccable fuera (`ESTADO_V4.12.19.md`).
    - **Limpieza del repositorio:** integrada (pull request #118).
    - **Investigación general al Handbook:** V4.12.20 (versión 4.12.20), lista en `claude/investigacion-al-handbook-v4.12.20`. Once documentos de giro y los catálogos de herramientas y de Blender pasan al Handbook 1.17.0 (`ESTADO_V4.12.20.md`).
+   - **Investigación general al Handbook:** integrada (pull request #119), con el Handbook 1.17.0 (#6).
+   - **Cotejo, tercera vuelta:** V4.10.20 (versión 4.12.21), lista en `claude/cotejo-v4.10.20`. La portada combina el libro mayor con la cuadrícula de V4.8.3: celdas palomeadas desde el principio y celdas que se rellenan al pasar el cursor, sin tocar el texto (`ESTADO_V4.10.20.md`).
    - **Siguiente:** Revista (`CONTINUAR.md`, 2.3). Primero el recorrido y la lista; se construye lo que Ian elija.
    - **Después:** Celosía y el CV, con el plan de cada una en `CONTINUAR.md`.
    - **Al final de la vuelta, para todas las demos a la vez** (Ian, 8/12/2026): prerenderizar las rutas de las demos, empezando por `/psicologo` (se estimó entre 0.3 y 0.6 s menos en su portada).

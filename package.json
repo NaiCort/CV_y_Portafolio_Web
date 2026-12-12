@@ -1,7 +1,7 @@
 {
   "name": "cv-y-portafolio-web",
   "private": true,
-  "version": "4.12.20",
+  "version": "4.12.21",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -28,6 +28,7 @@
     "test:browser:taller:v41018": "node scripts/verify-taller-v41018.mjs",
     "test:browser:despacho": "node scripts/verify-despacho.mjs",
     "test:browser:despacho:v41019": "node scripts/verify-cotejo-v41019.mjs",
+    "test:browser:despacho:v41020": "node scripts/verify-cotejo-v41020.mjs",
     "test:browser:revista": "node scripts/verify-revista.mjs",
     "test:browser:cv": "node scripts/verify-cv.mjs",
     "test:browser:inmobiliaria": "node scripts/verify-inmobiliaria.mjs",

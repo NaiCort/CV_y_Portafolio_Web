@@ -37,9 +37,10 @@ Antes de cambiar nada, relee su documento de investigación y dime qué vas a ha
 | V4.10.18 | 4.12.17 | **Rosales y Vértice, segunda vuelta**: encabezado con el selector, cambio de taller con transición de vista, Saira recortada, inspección digital, mapa base, tablero que se enciende y disco de freno de Blender | #115 y #116 |
 | V4.10.19 | 4.12.18 | **Cotejo, segunda vuelta**: encabezado que acompaña, fechas vivas en el expediente, tasas con vigencia, calculadoras como hoja de cálculo, `.ics`, imprimir el previo, Literata recortada y el título sin salto | #117 |
 | V4.12.19 | 4.12.19 | **Limpieza del repositorio**: ramas fusionadas borradas, código sin uso fuera, registros de origen a `docs/registros/`, documentos viejos a `docs/historial/` (incluido `PLAN_V4.8.md`; el orden vigente es el de esta guía) | #118 |
-| V4.12.20 | 4.12.20 | **Investigación general al Handbook**: once documentos de giro (psicología, despacho, gimnasio, taller, revista, CV) y los catálogos de herramientas (01) y de Blender (15) pasan al Handbook 1.17.0; aquí quedan las fichas y las decisiones de cada demo | Rama `claude/investigacion-al-handbook-v4.12.20`; el pull request lo abre Ian, después del del Handbook |
+| V4.12.20 | 4.12.20 | **Investigación general al Handbook**: once documentos de giro (psicología, despacho, gimnasio, taller, revista, CV) y los catálogos de herramientas (01) y de Blender (15) pasan al Handbook 1.17.0; aquí quedan las fichas y las decisiones de cada demo | #119 |
+| V4.10.20 | 4.12.21 | **Cotejo, tercera vuelta**: la portada es una hoja de cálculo con celdas palomeadas desde el principio y celdas que se rellenan al pasar el cursor (la cuadrícula de V4.8.3), sin tocar el texto | Rama `claude/cotejo-v4.10.20`; el pull request lo abre Ian |
 
-`main` está en `3ce2101` (limpieza, #118), publicado en producción junto con Cotejo. En GitHub solo debe quedar `main`, más la rama de la entrega abierta: Claude borra su rama cuando Ian fusiona el pull request.
+`main` está en `f63d389` (investigación al Handbook, #119), publicado en producción. En GitHub solo debe quedar `main`, más la rama de la entrega abierta: Claude borra su rama cuando Ian fusiona el pull request.
 
 **Reparto con el Handbook (V4.12.20):** la investigación general de un giro o de herramientas vive en `NaiCort/Digital-Development-Handbook` (`research/sitios-por-giro/`, `research/medios/`, `modelado-y-animacion-3d/`). Aquí van las fichas, las decisiones y la fuente de cada dato que muestra una demo (DEC-045).
 
@@ -177,7 +178,9 @@ El archivo recortado lleva **nombre nuevo**, porque `/assets` y las fuentes se s
   - **sin confirmar:** que todos los autos hagan la autoprueba de focos al dar contacto. No presentarlo como regla; describir la animación como el tablero «al encender», sin afirmar más;
   - cada testigo que se explique cita su fuente en `INVESTIGACION_TALLER.md`.
 
-#### Cotejo (`/despacho`) · entregado en V4.10.19
+#### Cotejo (`/despacho`) · entregado en V4.10.19 y V4.10.20
+
+**V4.10.20:** a pedido de Ian, la portada combina el libro mayor con la cuadrícula que seguía al cursor en V4.8.3: celdas palomeadas desde el principio y, con el mouse, celdas cercanas que se rellenan y se borran a los 4 s (`21_Cotejo_portada_celdas.md`, `ESTADO_V4.10.20.md`). Pieza reutilizable: `lib/celdas.js` (cuadrícula que esquiva el texto).
 
 **Entregado** con la lista del documento 20, que Ian aprobó completa con el borde bajo el cursor (`ESTADO_V4.10.19.md`). El CLS de la portada no venía de `ch`, sino de un renglón que cabía con Times y no con Literata. Queda: probar en un teléfono real y en Safari, y actualizar `data/tasas.js` cuando el INEGI publique la UMA de 2027 (la prueba `v41019-cotejo` falla desde el 1 de febrero de 2027). Del plan de abajo no entraron, porque no estaban en la lista aprobada: D3 («Cómo trabajamos» ya iba por pasos, D2 del documento 20), las filas con recorte y el video Manim. Piezas nuevas reutilizables: `ciclo()` (fechas de un ejemplo que salen del día de hoy), `FondoHoja.jsx` (cuadrícula con celda bajo el cursor), `useRecompone` (FLIP de un contenedor) y `formatoMiles`.
 

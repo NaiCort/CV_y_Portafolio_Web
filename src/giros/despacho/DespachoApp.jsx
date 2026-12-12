@@ -69,9 +69,9 @@ function Guia() {
       </p>
       <ul className="list-disc pl-5 space-y-3">
         <li>
-          El libro mayor de la portada se palomea solo; es decorativo. El expediente sobre la foto
-          de la consulta es un ejemplo de cómo un cliente vería su situación ante el SAT. «Aprobar
-          el previo» cambia el semáforo; no se envía nada.
+          La hoja de la portada se palomea sola y, con el mouse, las celdas cercanas se rellenan; es
+          decorativa. El expediente sobre la foto de la consulta es un ejemplo de cómo un cliente
+          vería su situación ante el SAT. «Aprobar el previo» cambia el semáforo; no se envía nada.
         </li>
         <li>
           Al elegir un régimen, el recibo muestra el precio aproximado y lo que incluye. «Precios»

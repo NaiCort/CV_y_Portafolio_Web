@@ -135,6 +135,13 @@ Las demás demos ya tienen pruebas (`tests/` y `scripts/verify-*.mjs`). Su matri
 | RF-L10 | V4.10.15: el corte del método sigue al temporizador y un tono opcional, apagado de inicio, marca cada paso | `components/CortePreparacion.jsx`, `state/guia.js` (`curvaPreparacion`), `components/sonido.js` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
 | RNF-L08 | V4.10.15: fuentes recortadas a lo que usa Ladera y bolsa renderizada ligera, una por lote | `public/cafe/*-ladera.woff2`, `public/cafe/bolsa/`, `scripts/bolsa-ladera*.py` | `v41015-ladera.test.jsx`; `verify-cafe-v41015.mjs` | Aprobado |
 
+## Cotejo (V4.10.20)
+
+| ID | Requisito | Implementación | Prueba | Estado |
+| --- | --- | --- | --- | --- |
+| RF-D06 | La portada es una hoja de cálculo con celdas palomeadas desde el principio, más alrededor del título | `components/LibroMayor.jsx`, `lib/celdas.js` (`rejilla`, `marcasIniciales`), `despacho.css` (`.d-libro`) | `v41020-cotejo.test.jsx`; `verify-cotejo-v41020.mjs` | Aprobado |
+| RF-D07 | Con el mouse, las celdas cercanas se rellenan con una paloma y se borran a los 4 s; nada de color sobre el título, la bajada ni los botones; en el teléfono no hay relleno; con movimiento reducido, sin trazo | `components/LibroMayor.jsx`, `lib/celdas.js` (`excluidas`, `cercanas`) | `v41020-cotejo.test.jsx`; `verify-cotejo-v41020.mjs` | Aprobado |
+
 ## Cotejo (V4.10.19)
 
 | ID | Requisito | Implementación | Prueba | Estado |

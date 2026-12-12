@@ -1,3 +1,13 @@
+# V4.10.20 · versión 4.12.21 · 12 de diciembre de 2026 · Cotejo: portada con celdas
+
+- **Pedido de Ian:** combinar el libro mayor de la portada con la cuadrícula que seguía al cursor en el inicio del sitio en V4.8.3. Plan en `docs/investigacion-2026-12/21_Cotejo_portada_celdas.md`.
+- **La portada es una hoja de cálculo** que cubre todo el fondo, con una columna alineada con el título. Algunas celdas aparecen palomeadas desde el principio, más alrededor del título.
+- **Con el mouse,** la cuadrícula se marca alrededor del cursor y las celdas cercanas se rellenan con una paloma verde que se borra a los 4 s. Una celda ámbar que el cursor toca se cuadra en verde.
+- **El texto manda:** las celdas que tocan los renglones del título, la bajada o los botones nunca llevan color. En el teléfono solo se ven la cuadrícula y las palomas iniciales; con movimiento reducido, sin trazos ni desvanecidos.
+- **Sin costo inicial:** el JavaScript inicial no cambia y el lienzo solo dibuja mientras algo se mueve. Las demás animaciones de Cotejo no cambian.
+
+  Detalle en `docs/ESTADO_V4.10.20.md`.
+
 # V4.12.20 · versión 4.12.20 · 12 de diciembre de 2026 · Investigación general al Handbook
 
 - **Pedido de Ian:** dejar aquí los proyectos y las demos, y llevar al Handbook la investigación que sirve para cualquier proyecto.
