@@ -38,7 +38,7 @@ V4.12.19 quitó la copia 4.8.2 de la skill, pero dejó sus cuatro agentes. Ian p
 
 - **Skill:** `.claude/skills/impeccable/`, versión 4.13.1 (etiqueta `skill-v4.13.1`, motor 0.1.35), 58 archivos. Se copió de la instalación del equipo después de comprobar, archivo por archivo, que es idéntica a la publicada; solo cambian los saltos de línea.
 - **Sin modo live**, igual que antes: fuera `scripts/live-browser*.js`, `scripts/modern-screenshot.umd.js` y el agente `impeccable-manual-edit-applier`.
-- **Agentes:** los cuatro de la 4.8.2 se reemplazaron por tres de la 4.13.1, descargados de la etiqueta con permiso de Ian y comprobados por hash: `impeccable-finish-reviewer` (solo lee), `impeccable-documenter` y `impeccable-asset-producer`.
+- **Agentes:** los cuatro de la 4.8.2 se reemplazaron por cuatro de la 4.13.1, descargados de la etiqueta con permiso de Ian y comprobados por hash: `impeccable-finish-reviewer` (solo lee), `impeccable-documenter`, `impeccable-asset-producer` e `impeccable-motion-reviewer` (revisa el movimiento al terminar `animate`; lee y ejecuta comandos, no edita).
 - **Hooks:** no se encendieron; en la 4.13.1 solo se activan con `/impeccable hooks on`.
 - **`.claude/README.md`** dice versión, origen y cambios locales.
 - **Efecto en el sitio:** Tailwind también lee `.claude/`, así que el CSS inicial vuelve a 9.0 y 5.5 KB (0.1 KB más), como con la copia anterior. El presupuesto sigue en 6 de 6.
@@ -50,6 +50,5 @@ V4.12.19 quitó la copia 4.8.2 de la skill, pero dejó sus cuatro agentes. Ian p
 
 ## Sin resolver
 
-- **`impeccable-motion-reviewer`:** la 4.13.1 lo llama al terminar `animate`; no se descargó porque no estaba entre los tres archivos aprobados. Sin él, la sesión principal revisa el movimiento.
 - **Impeccable 4.13.11:** es la última versión publicada (`skill-v4.13.11`). Se instaló la 4.13.1, la del equipo, para que la skill y los agentes coincidan.
 - **Documentos mixtos** (12, 13 y 14 de la investigación de diciembre y las lecciones de `SEGUIMIENTO.md` §9): mezclan lo general con lo de cada demo. No entraron en este traslado.
