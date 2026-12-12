@@ -1,6 +1,6 @@
 # Ideas para el CV web: ahora y después
 
-21 de noviembre de 2026. Salen de `INVESTIGACION_CV.md`. Ian decidió que pueden entrar todas, pero no al mismo tiempo. Las que lucen solo con una trayectoria más larga se guardan aquí con sus requisitos, para retomarlas cuando se cumplan.
+21 de noviembre de 2026. Salen de `Handbook: research/sitios-por-giro/portafolios-cv.md`. Ian decidió que pueden entrar todas, pero no al mismo tiempo. Las que lucen solo con una trayectoria más larga se guardan aquí con sus requisitos, para retomarlas cuando se cumplan.
 
 ## Ahora (V4.8.3, hechas el 22/11/2026)
 

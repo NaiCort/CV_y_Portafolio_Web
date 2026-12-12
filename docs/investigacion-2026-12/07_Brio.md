@@ -2,7 +2,7 @@
 
 7 de diciembre de 2026. Basado en:
 - el sitio publicado, visto a 1440 y 390 px en Cobalto (Distrito no lo capturé hoy; me apoyo en la ficha);
-- `FICHA_GIMNASIO.md`, `INVESTIGACION_GIMNASIO.md`, `RENDIMIENTO.md` y `SEGUIMIENTO.md`.
+- `FICHA_GIMNASIO.md`, `Handbook: research/sitios-por-giro/gimnasio.md`, `RENDIMIENTO.md` y `SEGUIMIENTO.md`.
 
 **Es la entrega que sigue a Ladera.**
 
@@ -68,7 +68,7 @@
   - políticas de reserva claras;
   - recordatorios automáticos.
   - Lista de ejemplos 2026 en Gymdesk: «17 Best Gym & Fitness Website Examples».
-- **Investigación propia previa** (`INVESTIGACION_GIMNASIO.md`):
+- **Investigación propia previa** (`Handbook: research/sitios-por-giro/gimnasio.md`):
   - marcas reales: Smart Fit, Sports World, Orangetheory, Equinox, Barry's, Gymbox y otras;
   - las 13 referencias de Awwwards que eligió Ian.
 

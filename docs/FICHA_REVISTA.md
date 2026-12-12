@@ -31,7 +31,7 @@ Guía de identidad y calidad visual v1.1 (Documento Maestro, Parte X). Versión 
 - **Rubor:** mezcla de las maquetas A «Noche» y C «Tipográfica», con A como base de la estética y la estructura.
 - **Prisma:** mezcla de las tres maquetas (A «Nocturna», B «Papel», C «Grafito») con la paleta oscura y ámbar de A, más un azul eléctrico.
 
-Investigación y respuestas de Ian: [INVESTIGACION_REVISTA.md](INVESTIGACION_REVISTA.md) (secciones 10 a 12). Referencias: [REFERENCIAS_REVISTA.md](REFERENCIAS_REVISTA.md).
+Investigación y respuestas de Ian: [Handbook: research/sitios-por-giro/revista-digital.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/revista-digital.md) (secciones 10 a 12). Referencias: [Handbook: research/sitios-por-giro/revista-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/revista-referencias.md).
 
 ## Lo que comparten
 
@@ -189,3 +189,9 @@ Investigación y respuestas de Ian: [INVESTIGACION_REVISTA.md](INVESTIGACION_REV
 | Prisma | Publicar (envío simulado) | `/revista/prisma/publicar` |
 | Prisma | Marcadores y cuenta de ejemplo | `/revista/prisma/cuenta` |
 | Ambos | Créditos y aviso de privacidad | `/revista/:sitio/creditos` |
+
+## Investigación del giro (V4.12.20)
+
+La investigación general de revistas digitales pasó al Handbook: [qué es y cómo debe verse una revista digital](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/revista-digital.md) y [referencias de revistas](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/revista-referencias.md). Al construir la demo, los datos de ley que muestre (retratos y derecho de autor, renovación y cancelación, sonido automático) citan su fuente aquí o en `investigacion-2026-12/10_Revista.md` (DEC-045).
+
+**Qué tomará la demo:** revistas ficticias con cabecera propia, publicadas por números; la portada del número como objeto de firma; plantilla de artículo con capitular, citas, pies y crédito; boletín y apoyo simulados, con cancelación en un paso; celebridades ficticias con aviso de persona ilustrativa; en Prisma, estado de cada texto, «cómo citar» y licencia.

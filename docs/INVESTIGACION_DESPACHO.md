@@ -1,6 +1,6 @@
 # Investigación: despachos contables y sus sitios (V4.6)
 
-17 de noviembre de 2026. Ian pidió una investigación exhaustiva antes de empezar Despacho contable. Fuentes: encuestas de la industria, sitios de despachos y plataformas mexicanas abiertos en navegador, leyes y reglas del SAT, IMSS, IMCP y la SEP. Las referencias, con el indicador de cuáles se abrieron, están en [REFERENCIAS_DESPACHO.md](REFERENCIAS_DESPACHO.md).
+17 de noviembre de 2026. Ian pidió una investigación exhaustiva antes de empezar Despacho contable. Fuentes: encuestas de la industria, sitios de despachos y plataformas mexicanas abiertos en navegador, leyes y reglas del SAT, IMSS, IMCP y la SEP. Las referencias, con el indicador de cuáles se abrieron, están en [Handbook: research/sitios-por-giro/despacho-referencias.md](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/despacho-referencias.md).
 
 ## 1. Qué busca el cliente de un contador
 

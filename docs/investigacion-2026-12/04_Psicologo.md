@@ -144,7 +144,7 @@ No para esta demo: es el modelo de las demás y cumple todo. Pero hay una **demo
   - hoy ninguna demo del portafolio muestra un directorio con filtros de personas. Brío tiene coaches, pero sin agenda por persona.
 - **Riesgo:**
   - personas ficticias con fotos de stock: el mismo aviso de «la persona no es…» multiplicado por cinco;
-  - nunca con rostros generados que parezcan reales (`01_Herramientas.md`, 4.2).
+  - nunca con rostros generados que parezcan reales (`Handbook: research/medios/herramientas-demos-web.md`, 4.2).
 - **Tamaño:** grande. Solo si Ian quiere una novena demo.
 
 ## 6. Orden sugerido

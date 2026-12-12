@@ -28,6 +28,7 @@ describe("V4.12.14: guía para continuar", () => {
     expect(guia.indexOf("## 2. Prioridad 1")).toBeLessThan(guia.indexOf("## 3. Prioridad 2"))
   })
 
+  // V4.12.20: el documento 15 (herramientas de Blender) pasó al Handbook; es general, no de una demo.
   it("la investigación de mejoras está dentro del repositorio", () => {
     for (const doc of [
       "00_INDICE.md",
@@ -38,7 +39,6 @@ describe("V4.12.14: guía para continuar", () => {
       "11_Celosia.md",
       "13_Encabezado_y_movimiento.md",
       "14_Sitios_de_referencia.md",
-      "15_Herramientas_Blender.md",
       "17_Ladera_segunda_vuelta.md",
     ])
       expect(existsSync(`docs/investigacion-2026-12/${doc}`)).toBe(true)

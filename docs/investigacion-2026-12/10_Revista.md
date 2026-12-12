@@ -2,7 +2,7 @@
 
 7 de diciembre de 2026. Basado en:
 - el sitio publicado, visto a 1440 px (entrada, Rubor, Prisma y Umbral) y a 390 px (Rubor y Umbral);
-- `FICHA_REVISTA.md`, `FICHA_UMBRAL.md`, `INVESTIGACION_REVISTA.md`, `REFERENCIAS_REVISTA.md` y `SEGUIMIENTO.md`.
+- `FICHA_REVISTA.md`, `FICHA_UMBRAL.md`, `Handbook: research/sitios-por-giro/revista-digital.md`, `Handbook: research/sitios-por-giro/revista-referencias.md` y `SEGUIMIENTO.md`.
 
 ## 1. Estado actual
 
@@ -99,7 +99,7 @@
 - **Umbral con WebGL:**
   - medir también el INP (respuesta al tocar), porque un shader puede bloquear el hilo principal;
   - y probar en el teléfono de Ian.
-- **Unlighthouse** (`01_Herramientas.md`, 5) sería útil aquí: la Revista tiene decenas de rutas.
+- **Unlighthouse** (`Handbook: research/medios/herramientas-demos-web.md`, 5) sería útil aquí: la Revista tiene decenas de rutas.
 
 ### 4.3 Un relato ligado al desplazamiento en Prisma
 

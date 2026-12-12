@@ -2,9 +2,9 @@
 
 25 de noviembre de 2026. Ficha de la reconstrucción desde cero.
 - **Fuentes:**
-  - contenido y ley: `INVESTIGACION_PSICOLOGO_2.md`;
-  - diseño visual: `INVESTIGACION_PSICOLOGO_DISENO.md`;
-  - ampliación con Refero: `INVESTIGACION_PSICOLOGO_DISENO_2.md`.
+  - contenido y ley: `Handbook: research/sitios-por-giro/psicologo-contenido-ley-etica.md`;
+  - diseño visual: `Handbook: research/sitios-por-giro/psicologo-diseno-visual.md`;
+  - ampliación con Refero: `Handbook: research/sitios-por-giro/psicologo-diseno-ampliado.md`.
 - **Maquetas aprobadas por Ian** el 25/11/2026, con los cambios de la ampliación.
 - La ficha de la demo anterior queda en `FICHA_PSICOLOGO_ANTERIOR.md`.
 
@@ -249,3 +249,23 @@
 | Recursos | Tres notas breves: cuando la ansiedad sube de golpe; el duelo no tiene calendario; cuándo buscar terapia |
 | Preguntas | ¿Cuántas sesiones? ¿En línea funciona igual? ¿Atiendes adolescentes? ¿Das factura? ¿Lo cubre mi seguro? ¿Qué pasa si falto? ¿Lo que digo es confidencial? |
 | Contacto | Formulario corto (nombre, cómo contactarte y tema general, sin texto libre), WhatsApp simulado, dirección de ejemplo con mapa y horario |
+
+## Investigación del giro y fuentes (V4.12.20)
+
+La investigación general de consultorios de psicología pasó al Handbook: [sitio real frente a la demo](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-sitio-real.md), [contenido, ley y ética](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-contenido-ley-etica.md), [diseño visual](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-diseno-visual.md) y [diseño ampliado](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/psicologo-diseno-ampliado.md). El Handbook es un repositorio privado: sus enlaces solo abren para quien tiene acceso. Por eso aquí se conservan las fuentes de los datos de ley, salud, dinero o seguridad que muestra la demo (DEC-045).
+
+**Qué tomó la demo:** cédula e institución visibles con número ficticio declarado; aviso de publicidad ficticio; ayuda en crisis en el pie y junto al contacto; sin testimonios, sin autoevaluaciones y sin datos de salud en el formulario; precios de Xalapa con precio social; llamada previa de 15 minutos sin costo; factura deducible pagando con tarjeta o transferencia.
+
+| Dato que muestra la demo | Fuente |
+| --- | --- |
+| Cédula e institución en la publicidad (Ley General de Salud, art. 83; Reglamento de Publicidad, art. 19) y aviso de publicidad (art. 86) | [Meducatron](https://www.meducatron.com/blog/aviso-de-publicidad-cofepris) · [Medical Legal Center](https://medicallegalcenter.com/wp-content/uploads/2023/06/mlc-fundamentos-publicidad-medica-cofepris.pdf) |
+| Sin testimonios de pacientes (Código Ético de la SMP, art. 145) | [Código Ético de la SMP (UNAM)](https://www.psicologia.unam.mx/documentos/pdf/comite_etica/CODIGO_ETICO_SMP.pdf) |
+| Datos de salud como datos sensibles y aviso de privacidad (LFPDPPP 2025) | [Medware](https://medware.com.mx/articulos/posts/consentimiento-datos-sensibles-salud-lfpdppp-consultorio) · [Legiscope](https://www.legiscope.com/blog/aviso-privacidad-mexico-lfpdppp.html) |
+| Consentimiento informado y expediente (NOM-004-SSA3-2012) | [SIDOF](https://sidof.segob.gob.mx/notas/docFuente/5272787) |
+| Honorarios deducibles con CFDI, sin efectivo | [SAT](https://sat.gob.mx/minisitio/DeduccionesPersonales/gastos_medicos.html) |
+| Seguros que no siempre cubren terapia | [Expansión](https://expansion.mx/finanzas-personales/2026/09/20/seguro-medico-puede-no-cubrir-esto-debes-revisar) |
+| Líneas de crisis: 911, Línea de la Vida 800 911 2000, IMSS | [Find a Helpline](https://findahelpline.com/es-419/countries/mx) · [INMEGEN](https://www.inmegen.gob.mx/media/filer_public/26/05/21/sns_infografia5.pdf) · [IMSS](https://www.imss.gob.mx/node/112934) |
+| Precios de sesión en Xalapa | [Doctoralia, Xalapa](https://www.doctoralia.com.mx/enfermedades/trastorno-de-ansiedad/xalapa) |
+| Lenguaje seguro sobre suicidio | [Canadá](https://www.canada.ca/en/public-health/services/publications/healthy-living/language-matters-safe-communication-suicide-prevention.html) · [SAVE](https://www.save.org/wp-content/uploads/2026/05/Safe-Messaging-Guidelines-.pdf) |
+
+Los tiempos de «Respira conmigo» citan sus fuentes en [INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md](INVESTIGACION_RESPIRACION_Y_TRANSICIONES.md).

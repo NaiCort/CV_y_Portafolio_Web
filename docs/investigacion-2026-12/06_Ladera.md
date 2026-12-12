@@ -112,7 +112,7 @@ Los 13 puntos de la tabla de arriba, en ese orden. Lo más delicado:
 
 ### 4.4 Imágenes
 
-- **La ficha prohíbe imágenes generadas con IA**, así que la generación local de `01_Herramientas.md` **no aplica a Ladera**.
+- **La ficha prohíbe imágenes generadas con IA**, así que la generación local de `Handbook: research/medios/herramientas-demos-web.md` **no aplica a Ladera**.
 - Si faltan fotos, buscar más en Wikimedia Commons, que ya es la fuente: hay material de fincas de Coatepec y de beneficios de café con licencias libres. Verificar licencia una por una.
 - **Opción propia:** un objeto renderizado en Blender (una bolsa de café con la etiqueta de Ladera) para la suscripción. Es un render, no IA; la ficha no lo prohíbe, pero conviene confirmarlo con Ian.
 

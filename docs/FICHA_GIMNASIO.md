@@ -43,8 +43,8 @@ ficticio: sucursales, coaches, socios, precios y productos.
 ## Temas
 
 Una sola estructura y dos paletas, cambiadas con variables de CSS (sin duplicar
-componentes, a diferencia de Psicólogo). El selector es propio de Brío: no se toca el
-`ThemeSwitcher` compartido de una demo cerrada. Desde V4.10.10 va en el encabezado, plegado en un
+componentes, a diferencia de Psicólogo). El selector es propio de Brío
+(el selector compartido de la demo anterior se retiró en V4.12.19). Desde V4.10.10 va en el encabezado, plegado en un
 botón con la paleta y el color del tema (DEC-042): flotando en la esquina tapaba el disco en el
 teléfono y la barra de «Natura» en el escritorio. La elección se guarda en el navegador
 (`brio-tema-v1`).
@@ -189,3 +189,13 @@ palomitas en los planes, carruseles automáticos, emojis, imágenes generadas co
 | Primera visita | `/gimnasio/primera-visita` | Llegada, qué traer, primer entrenamiento, horas tranquilas (V4.4.8) |
 | Socio | `/gimnasio/socio` | Inicio de sesión de ejemplo, pase, reservas, semana, InBody, cancelar |
 | Créditos | `/gimnasio/creditos` | Videos y fotos con autor y licencia |
+
+## Investigación del giro y fuentes (V4.12.20)
+
+La investigación general de sitios de gimnasio pasó al Handbook: [qué funciona en sitios de gimnasio](https://github.com/NaiCort/Digital-Development-Handbook/blob/main/research/sitios-por-giro/gimnasio.md). El Handbook es un repositorio privado: sus enlaces solo abren para quien tiene acceso. Por eso aquí se conservan las fuentes de los datos de ley, salud, dinero o seguridad que muestra la demo (DEC-045).
+
+**Qué tomó la demo** (V4.4.8, a pedido de Ian): clase de prueba como segundo botón de la portada; nivel e intensidad por disciplina; «Tu primera visita» con horas tranquilas; aforo por hora; en Planes, «sin cuota de mantenimiento anual» y las preguntas de Profeco; accesibilidad y estacionamiento por sucursal; opiniones de ejemplo declaradas como ficticias; reserva al calendario (.ics).
+
+| Dato que muestra la demo | Fuente |
+| --- | --- |
+| Lo que Profeco pide revisar antes de inscribirse (costo total, cancelación, cierre, seguro, servicio médico) | [Profeco](https://www.gob.mx/profeco/prensa/pide-profeco-a-las-y-los-consumidores-revisar-contratos-de-adhesion-antes-de-firmarlos?idiom=es) |

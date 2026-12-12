@@ -2,7 +2,7 @@
 
 7 de diciembre de 2026. Basado en:
 - el sitio publicado, visto a 1440 y 390 px en el tema Rosales (Vértice no lo capturé hoy; me apoyo en la ficha);
-- `FICHA_TALLER.md`, `INVESTIGACION_TALLER.md`, `REFERENCIAS_TALLER.md`, `RENDIMIENTO.md` y `SEGUIMIENTO.md`.
+- `FICHA_TALLER.md`, `INVESTIGACION_TALLER.md`, `Handbook: research/sitios-por-giro/taller-referencias.md`, `RENDIMIENTO.md` y `SEGUIMIENTO.md`.
 
 ## 1. Estado actual
 
@@ -84,7 +84,7 @@
 ### 4.2 Transición Rosales ↔ Vértice (pendiente del plan)
 
 - **Velo con el nombre del taller nuevo y vuelta arriba,** como en Psicólogo (DEC-025).
-- **Con React 19.3** (`01_Herramientas.md`, 2.1) se puede hacer con `<ViewTransition>`:
+- **Con React 19.3** (`Handbook: research/medios/herramientas-demos-web.md`, 2.1) se puede hacer con `<ViewTransition>`:
   - el logotipo de un taller se transforma en el del otro;
   - el resto, con un fundido.
   - Pide subir React (se pregunta).

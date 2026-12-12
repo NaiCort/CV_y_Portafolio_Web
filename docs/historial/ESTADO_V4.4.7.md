@@ -28,7 +28,7 @@ Repaso de todas las páginas en el teléfono y de los datos con pruebas nuevas (
 - **Sucursal cerrada sin decir cuándo abre:** «Cerrada · abre a las 5:30» o «abre mañana a las 7:00», en el aforo y en la lista de sucursales.
 - Al entrar al área de socio, terminar el alta o apartar un pedido, la pantalla nueva empieza arriba en lugar de quedarse a media página.
 
-La investigación sobre sitios de gimnasio y su comparación con Brío está en `docs/INVESTIGACION_GIMNASIO.md`, con ocho propuestas para que Ian decida.
+La investigación sobre sitios de gimnasio y su comparación con Brío está en `Digital-Development-Handbook/research/sitios-por-giro/gimnasio.md`, con ocho propuestas para que Ian decida.
 
 ## Lo que el detector señala y no se cambia aquí
 

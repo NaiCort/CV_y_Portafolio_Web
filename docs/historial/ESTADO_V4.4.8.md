@@ -1,6 +1,6 @@
 # Estado de V4.4.8 · Brío, lo que pedía la investigación
 
-16 de noviembre de 2026. Base: V4.4.7 en `main` (`5cc970e`). Ian pidió agregar las ocho propuestas de `docs/INVESTIGACION_GIMNASIO.md`, una por una. Cada una tiene su commit y sus pruebas.
+16 de noviembre de 2026. Base: V4.4.7 en `main` (`5cc970e`). Ian pidió agregar las ocho propuestas de `Digital-Development-Handbook/research/sitios-por-giro/gimnasio.md`, una por una. Cada una tiene su commit y sus pruebas.
 
 ## Construido
 

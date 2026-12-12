@@ -80,7 +80,7 @@ Fuera de alcance, como en las otras demos: pagos reales, integración con asegur
 
    Los dos cumplen lo mismo ante Profeco: presupuesto, orden de servicio, garantía de 90 días y piezas devueltas.
 5. **Sin venta de refacciones.**
-6. **Sin referencias propias:** se armó `docs/REFERENCIAS_TALLER.md` con los talleres mejor valorados (J.D. Power, recopilaciones de 2026, cadenas mexicanas y talleres de Xalapa), con un indicador de cuáles se pudieron abrir. Ninguno se pudo abrir desde el entorno por la red.
+6. **Sin referencias propias:** se armó `Digital-Development-Handbook/research/sitios-por-giro/taller-referencias.md` con los talleres mejor valorados (J.D. Power, recopilaciones de 2026, cadenas mexicanas y talleres de Xalapa), con un indicador de cuáles se pudieron abrir. Ninguno se pudo abrir desde el entorno por la red.
 
 ## 8. Testigos del tablero: colores (V4.10.18, DEC-045)
 
